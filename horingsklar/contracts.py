@@ -161,4 +161,5 @@ def validate_metadata(meta):
     need(type(meta["stop_checks"]) is int and meta["stop_checks"] == 6)
     need(meta["stages_completed"] == ["admission", "ledger", "interpretation", "resolution", "rendering"])
     elapsed = meta["elapsed_seconds"]
-    need(type(elapsed) in (int, float) and math.isfinite(elapsed) and elapsed >= 0)
+    need(type(elapsed) in (int, float) and 0 <= elapsed <= 1e12)
+    need(math.isfinite(elapsed))

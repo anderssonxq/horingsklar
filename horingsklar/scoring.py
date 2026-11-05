@@ -82,9 +82,9 @@ def compare_prediction(prediction_dir: Path, agreement_dir: Path, output: Path, 
     agreement, packet = load_agreement(agreement_dir)
     check_integrity(prediction_dir)
     saved_packet = read_json(prediction_dir / "packet.json")
-    metadata = read_json(prediction_dir / "metadata.json", MAX_ARTIFACT_BYTES)
-    result = read_json(prediction_dir / "result.json", MAX_ARTIFACT_BYTES)
     try:
+        metadata = read_json(prediction_dir / "metadata.json", MAX_ARTIFACT_BYTES)
+        result = read_json(prediction_dir / "result.json", MAX_ARTIFACT_BYTES)
         validate_metadata(metadata)
         validate_result(result)
     except Failure as exc:

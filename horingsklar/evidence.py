@@ -29,7 +29,7 @@ CONSULT_AUDIENCE = re.compile(
     r"\b(?:inviteres|oppfordres)\s+(?:ikke\s+)?til\s+å\s+(?:gi|sende|levere)\s+(?:høringsinnspill|høringssvar|uttalelse)", re.I)
 EVENT_AUDIENCE = re.compile(r"\b(?:folkemøtet|befaringen|webinaret|informasjonsmøtet)\s+(?:er\s+)?(?:åpent|åpen|rettet|for)|inviteres\s+til\s+(?:folkemøte|befaring|webinar)", re.I)
 CLAUSE_BREAK = re.compile(r";|[.!?]\s+(?=[A-ZÆØÅ])|,\s*(?:men|mens)\s+|\bmen\s+")
-EVENT_SCOPE = re.compile(r"\b(?:under|på\s+selve)\s+(?:møtet|folkemøtet|befaringen|webinaret|informasjonsmøtet)\b", re.I)
+EVENT_SCOPE = re.compile(r"\b(?:under|på(?:\s+selve)?)\s+(?:møtet|folkemøtet|befaringen|webinaret|informasjonsmøtet)\b", re.I)
 EVENT_PARTICIPANTS = re.compile(r"\b(?:deltakere|deltakerne)\s+(?:på|i)\s+(?:møtet|folkemøtet|befaringen|webinaret|informasjonsmøtet)\b", re.I)
 
 
@@ -45,13 +45,13 @@ def qualified_date(line, match, cue_start):
     lo, hi = clause_bounds(line, cue_start, match.end())
     prefix, suffix = line[lo:match.start()], line[match.end():hi]
     return bool(re.search(r"\b(?:ikke|tidligere|opprinnelig|utsatt|endret|eller|foreløpig|utgått|opphevet|ugyldig)\b", prefix, re.I) or
-                re.match(r"\s*(?:[,–-]\s*)?(?:(?:er|var|gjelder)\s+)?(?:ikke\b|ugyldig\b|utgått\b|opphevet\b|avlyst\b)", suffix, re.I))
+                re.match(r"\s*(?:[,–(\-]\s*)?(?:(?:er|var|gjelder)\s+)?(?:ikke\b|ugyldig\b|utgått\b|opphevet\b|avlyst\b|utsatt\b)", suffix, re.I))
 
 
 def reference_role(line, match):
     lo, _ = clause_bounds(line, match.start(), match.end())
     prefix = line[lo:match.start()]
-    return "cross_reference" if re.search(r"\b(?:se\s+(?:også\s+)?|jf\.?\s*|jamfør\s+|henvisning\s+til\s+|tidligere\s+)$", prefix, re.I) else "current"
+    return "cross_reference" if re.search(r"\b(?:se\s+(?:også\s+)?(?:vedtaket\s+i\s+)?|jf\.?\s*|jamfør\s+|henvisning\s+til\s+|tidligere\s+)$", prefix, re.I) else "current"
 
 
 def date_value(match):
