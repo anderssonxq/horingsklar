@@ -1,0 +1,13 @@
+{
+  "audience": [],
+  "case_reference": [],
+  "deadline": [],
+  "event_audience": [],
+  "events": [],
+  "method": "deterministic-1",
+  "publication": [],
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "source_sha256": "114b1cca9df44fa87a5ad4253d6c59628437bd4eca7e97c5ea9b240b15236ee6",
+  "subject": []
+}

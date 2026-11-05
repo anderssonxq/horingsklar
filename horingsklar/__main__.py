@@ -17,6 +17,12 @@ def main(argv=None):
     create.add_argument("--clock", required=True, help="ISO 8601 reference datetime with offset")
     create.add_argument("--out", type=Path, default=Path("runs"))
     create.add_argument("--stop-file", type=Path)
+    second = commands.add_parser('run-v2')
+    second.add_argument('packet',type=Path)
+    second.add_argument('--clock',required=True)
+    second.add_argument('--out',type=Path,default=Path('runs'))
+    second.add_argument('--proposal',type=Path)
+    second.add_argument('--stop-file',type=Path)
     check = commands.add_parser("verify")
     check.add_argument("directory", type=Path)
     check.add_argument("--stop-file", type=Path)
@@ -42,6 +48,11 @@ def main(argv=None):
         command.add_argument("--stop-file", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command=='run-v2':
+            from .v2_io import run as run_v2
+            directory,status,code=run_v2(args.packet,args.out,args.clock,args.proposal,StopControl(args.stop_file))
+            print(json.dumps({'directory':str(directory),'status':status,'failure_code':code}))
+            return 2 if code else 0
         if args.command.startswith("annotation-"):
             from .annotations import agree, disagreements, generate_templates
             from .scoring import compare_prediction

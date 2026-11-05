@@ -32,6 +32,9 @@ def verify(directory: Path, stop=None):
     stop.check()
     check_integrity(directory)
     meta = read_json(directory / "metadata.json", MAX_ARTIFACT_BYTES)
+    if type(meta.get('schema_version')) is int and meta['schema_version']==2:
+        from .v2_io import verify as verify_v2
+        return verify_v2(directory,meta,stop)
     require(meta["engine_sha256"] == code_fingerprint(), "engine_version_changed")
     require(meta["catalogue_sha256"] == catalogue_hash(), "catalogue_changed")
     require(meta["model_calls"] == 0 and meta["failure_code"] is None, "invalid_processing_metadata")

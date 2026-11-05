@@ -1,0 +1,97 @@
+{
+  "audience": {
+    "evidence": [
+      "ev-f3d9df6267543de6ba6b3680"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+  },
+  "case_reference": {
+    "evidence": [
+      "ev-bcaaf4e777c0a69c91d04a63"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": "2026/123"
+  },
+  "deadline": {
+    "calendar": {
+      "days": null,
+      "instant": null,
+      "status": "unknown"
+    },
+    "evidence": [
+      "ev-86c6dbe4b5164acf415d740f"
+    ],
+    "reasons": [
+      "qualified_date"
+    ],
+    "state": "unclear",
+    "value": null
+  },
+  "draft_only": true,
+  "event_audience": [
+    {
+      "evidence": "ev-b51fcb110372448bf276bb1a",
+      "problem": null,
+      "wording": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "events": [
+    {
+      "evidence": "ev-41a79caa025c59a014f61a4a",
+      "reason": null,
+      "role": "meeting",
+      "state": "known",
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "issues": [
+    "deadline:unclear"
+  ],
+  "packet_id": "independent_postponed_after_date",
+  "publication_dates": [
+    {
+      "evidence": "ev-be938d50d0e46ec44b5fc778",
+      "reason": null,
+      "role": "publication",
+      "state": "known",
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    }
+  ],
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "status": "needs_review",
+  "subject": {
+    "catalogue_review": "pending",
+    "category": "culture",
+    "evidence": [
+      "ev-4c28e79719d6c01921799465"
+    ],
+    "label": "Kultur og bibliotek",
+    "state": "known"
+  },
+  "timezone": "Europe/Oslo",
+  "timezone_policy": "unstated_source_timezone_assumed_Europe/Oslo",
+  "unassigned_dates": [],
+  "warnings": [
+    "catalogue_human_review_pending",
+    "mechanical_verification_not_semantic_proof",
+    "human_review_required_before_use"
+  ]
+}

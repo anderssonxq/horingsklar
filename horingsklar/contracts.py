@@ -79,6 +79,9 @@ def date_value(value):
 
 
 def validate_result(result):
+    if isinstance(result,dict) and type(result.get('schema_version')) is int and result['schema_version']==2:
+        from .v2_io import validate_result as validate_v2
+        return validate_v2(result)
     need(isinstance(result, dict))
     if type(result.get("schema_version")) is not int or result["schema_version"] != 1:
         raise Failure("unsupported_saved_result_version")
@@ -145,6 +148,9 @@ def validate_result(result):
 
 
 def validate_metadata(meta):
+    if isinstance(meta,dict) and type(meta.get('schema_version')) is int and meta['schema_version']==2:
+        from .v2_io import validate_metadata as validate_v2
+        return validate_v2(meta)
     need(isinstance(meta, dict))
     if type(meta.get("schema_version")) is not int or meta["schema_version"] != 1:
         raise Failure("unsupported_saved_metadata_version")

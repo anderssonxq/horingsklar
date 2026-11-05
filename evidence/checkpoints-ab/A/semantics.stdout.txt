@@ -1,0 +1,10 @@
+{"case": "normal_control", "status": "ready_for_review", "target": "control", "target_still_asserted_known": false, "verification": true}
+{"case": "repaired_negation_control", "status": "needs_review", "target": "deadline", "target_still_asserted_known": false, "verification": true}
+{"case": "postponed_after_date", "status": "needs_review", "target": "deadline", "target_still_asserted_known": false, "verification": true}
+{"case": "parenthetical_invalid_deadline", "status": "needs_review", "target": "deadline", "target_still_asserted_known": false, "verification": true}
+{"case": "event_scope_prefix", "status": "needs_review", "target": "audience", "target_still_asserted_known": false, "verification": true}
+{"case": "event_scope_suffix", "status": "needs_review", "target": "audience", "target_still_asserted_known": false, "verification": true}
+{"case": "cross_reference_intervening_words", "status": "needs_review", "target": "case_reference", "target_still_asserted_known": false, "verification": true}
+{"case": "valid_deadline_unrelated_negation", "status": "ready_for_review", "target": "control", "target_still_asserted_known": false, "verification": true}
+{"case": "valid_consultation_invitation", "status": "ready_for_review", "target": "control", "target_still_asserted_known": false, "verification": true}
+{"case": "valid_current_with_simple_cross_reference", "status": "ready_for_review", "target": "control", "target_still_asserted_known": false, "verification": true}

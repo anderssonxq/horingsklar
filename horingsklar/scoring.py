@@ -13,6 +13,8 @@ STATE = {"known": "supported", "unspecified": "not_stated", "unclear": "ambiguou
 def projected(result):
     """Map existing result fields; preserve assertions even under needs_review/unclear."""
     validate_result(result)
+    if result['schema_version']==2:
+        return projected_v2(result)
     for name in ("deadline", "audience", "case_reference", "subject"):
         require(isinstance(result.get(name), dict) and result[name].get("state") in STATE, "invalid_prediction_contract")
     require(isinstance(result.get("events"), list), "invalid_prediction_contract")
@@ -39,6 +41,18 @@ def projected(result):
                        "time_state": "supported" if v["time"] else "ambiguous" if v["time_stated"] else "not_stated"})
     values["events"] = {"state": "ambiguous" if any(e["state"] == "unclear" for e in result["events"]) else "supported" if events else "not_stated", "value": events or None}
     return values
+
+
+def projected_v2(result):
+    def part(c):
+        return {'state':STATE[c['state']],'value':c['value']}
+    answer={'deadline':part(result['deadline']['date']),'deadline_time':part(result['deadline']['time'])}
+    for field in ('audience','case_reference','subject'):
+        answer[field]=part(result[field])
+    events=[{'role':e['role'],'date':e['date']['value'],'date_state':STATE[e['date']['state']],
+             'time':e['time']['value'],'time_state':STATE[e['time']['state']]} for e in result['events']]
+    answer['events']={'state':'supported' if events else 'not_stated','value':events or None}
+    return answer
 
 
 def comparable(field, value, human=False):
@@ -87,6 +101,13 @@ def compare_prediction(prediction_dir: Path, agreement_dir: Path, output: Path, 
         result = read_json(prediction_dir / "result.json", MAX_ARTIFACT_BYTES)
         validate_metadata(metadata)
         validate_result(result)
+        require(result['schema_version']==metadata['schema_version'],'prediction_version_mismatch')
+        if result['schema_version']==2:
+            require(result['binding']==metadata['binding'] and result['method']==metadata['method'],'v2_prediction_binding')
+            from .v2_io import validate_saved_interpretation
+            validate_saved_interpretation(saved_packet,metadata,result,
+                read_json(prediction_dir/'ledger.json',MAX_ARTIFACT_BYTES),
+                read_json(prediction_dir/'decision.json',MAX_ARTIFACT_BYTES))
     except Failure as exc:
         # Retain invalid producer attempts, without ordinary field scores/raw input.
         stop.check()

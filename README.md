@@ -1,5 +1,11 @@
 # Høringsklar — Phase 1
 
+Opt-in v2 is now available via `run-v2`. See [v2 contract](docs/v2-contract.md)
+and [checkpoint A/B commands and limitations](docs/checkpoints-ab.md). The new
+baseline is `deterministic-v2-1`; supplied synthetic proposals use the same ledger
+and factual resolver. Neither path invokes a model. Run
+`python scripts/check_checkpoints.py B` for the combined development gates.
+
 The focused repairs from the independent review of `23c7cdb` are documented in
 [review-repairs.md](docs/review-repairs.md). Run
 `python scripts/check_review_repairs.py` for the unit suite, both acceptance
