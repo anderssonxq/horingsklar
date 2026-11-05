@@ -1,0 +1,169 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "label": "tests",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "fixtures/normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\normal"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "label": "normal",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\normal\\20261105T161918296145Z-36082e45"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "label": "verify",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\tampered-copy"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 1,
+    "label": "tamper_verify",
+    "observed_exit": 1
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "fixtures/missing_year.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\missing-year"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "label": "missing_year",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\missing-year\\20261105T161918717810Z-d40d5cc3"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "label": "verify_missing_year",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "fixtures/real_review_pending.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\pending-review"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 2,
+    "label": "pending_review",
+    "observed_exit": 2
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "fixtures/two_sources.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\scope"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 2,
+    "label": "two_sources",
+    "observed_exit": 2
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "fixtures/normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\stopped"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "HORINGSKLAR_STOP": "1",
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 2,
+    "label": "stop",
+    "observed_exit": 2
+  }
+]

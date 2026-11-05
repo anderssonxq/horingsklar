@@ -4,11 +4,25 @@ import os
 import subprocess
 import sys
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath, PurePosixPath
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from horingsklar.common import read_json, write_json
+from horingsklar.common import Failure, read_json, write_json
+
+
+def historical_run_name(summary):
+    """Prefer portable IDs; interpret legacy path syntax explicitly, not by OS."""
+    name = summary.get("normal_run_id")
+    if name is None:
+        path = summary.get("normal_run")
+        if not isinstance(path, str):
+            raise Failure("invalid_historical_run_identity")
+        name = (PureWindowsPath(path) if "\\" in path else PurePosixPath(path)).name
+    if not isinstance(name, str) or not re.fullmatch(r"\d{8}T\d{12}Z-[0-9a-f]{8}", name):
+        raise Failure("invalid_historical_run_identity")
+    return name
 
 
 def main():
@@ -47,7 +61,7 @@ def main():
         summaries.append({"fixture": name, "record_kind": report["record_kind"], "outcomes": {r["field"]: r["outcome"] for r in report["fields"]}})
     # Also compare a genuinely existing checkpoint prediction without rerunning it.
     checkpoint = read_json(ROOT / "evidence/phase1-checkpoint/acceptance/summary.json")
-    old_name = Path(checkpoint["normal_run"]).name
+    old_name = historical_run_name(checkpoint)
     execute("historical_prediction", ["annotation-compare", ROOT / "evidence/phase1-checkpoint/acceptance/normal" / old_name, directory / "normal/agreed", "--out", directory / "historical-comparison"])
     write_json(directory / "summary.json", {"artificial_development_only": True, "genuine_annotations": "pending", "cases": summaries})
     print("Evidence directory: " + str(directory))

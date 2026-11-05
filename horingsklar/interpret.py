@@ -14,5 +14,5 @@ def interpret(ledger):
             "publication": ids("date", "publication"),
             "audience": ids("audience", "consultation") + ids("audience", "mixed"),
             "event_audience": ids("audience", "event"),
-            "case_reference": ids("reference"), "subject": ids("subject"),
+            "case_reference": ids("reference", "current"), "subject": ids("subject"),
             "source_relationship": "single_source"}

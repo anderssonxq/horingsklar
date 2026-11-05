@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T161916805851Z\\pending-review\\20261105T161919027923Z-550a5ae8", "status": "rejected", "failure_code": "human_review_incomplete"}

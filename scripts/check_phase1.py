@@ -65,6 +65,7 @@ def main():
     stopped = execute("stop", ["-m", "horingsklar", "run", "fixtures/normal.json", "--clock", CLOCK, "--out", str(directory / "stopped")], expected=2, environment={"HORINGSKLAR_STOP": "1"})
     assert stopped["failure_code"] == "stop_requested"
     report = {"all_expected_outcomes_observed": True, "engine_sha256": code_fingerprint(),
+              "normal_run_id": Path(normal["directory"]).name,
               "normal_run": normal["directory"], "uncertainty_run": uncertain["directory"],
               "tampered_copy": str(tampered), "rejected_run": rejection["directory"],
               "stopped_run": stopped["directory"], "independent_evaluation": False}

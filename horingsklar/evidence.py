@@ -28,6 +28,30 @@ CONSULT_AUDIENCE = re.compile(
     r"\bhøringen\s+(?:er\s+)?(?:ikke\s+)?(?:rettet\s+mot|henvender\s+seg\s+til|åpen\s+for)|"
     r"\b(?:inviteres|oppfordres)\s+(?:ikke\s+)?til\s+å\s+(?:gi|sende|levere)\s+(?:høringsinnspill|høringssvar|uttalelse)", re.I)
 EVENT_AUDIENCE = re.compile(r"\b(?:folkemøtet|befaringen|webinaret|informasjonsmøtet)\s+(?:er\s+)?(?:åpent|åpen|rettet|for)|inviteres\s+til\s+(?:folkemøte|befaring|webinar)", re.I)
+CLAUSE_BREAK = re.compile(r";|[.!?]\s+(?=[A-ZÆØÅ])|,\s*(?:men|mens)\s+|\bmen\s+")
+EVENT_SCOPE = re.compile(r"\b(?:under|på\s+selve)\s+(?:møtet|folkemøtet|befaringen|webinaret|informasjonsmøtet)\b", re.I)
+EVENT_PARTICIPANTS = re.compile(r"\b(?:deltakere|deltakerne)\s+(?:på|i)\s+(?:møtet|folkemøtet|befaringen|webinaret|informasjonsmøtet)\b", re.I)
+
+
+def clause_bounds(line, start, end):
+    """Local sentence/semicolon scope, without splitting date or kl. punctuation."""
+    breaks = list(CLAUSE_BREAK.finditer(line))
+    lo = max((m.end() for m in breaks if m.end() <= start), default=0)
+    hi = min((m.start() for m in breaks if m.start() >= end), default=len(line))
+    return lo, hi
+
+
+def qualified_date(line, match, cue_start):
+    lo, hi = clause_bounds(line, cue_start, match.end())
+    prefix, suffix = line[lo:match.start()], line[match.end():hi]
+    return bool(re.search(r"\b(?:ikke|tidligere|opprinnelig|utsatt|endret|eller|foreløpig|utgått|opphevet|ugyldig)\b", prefix, re.I) or
+                re.match(r"\s*(?:[,–-]\s*)?(?:(?:er|var|gjelder)\s+)?(?:ikke\b|ugyldig\b|utgått\b|opphevet\b|avlyst\b)", suffix, re.I))
+
+
+def reference_role(line, match):
+    lo, _ = clause_bounds(line, match.start(), match.end())
+    prefix = line[lo:match.start()]
+    return "cross_reference" if re.search(r"\b(?:se\s+(?:også\s+)?|jf\.?\s*|jamfør\s+|henvisning\s+til\s+|tidligere\s+)$", prefix, re.I) else "current"
 
 
 def date_value(match):
@@ -93,7 +117,6 @@ def build_ledger(packet):
             role = previous[-1][2] if previous else heading or "unassigned"
             context_start = heading_start if not previous and heading else lo
             value = date_value(match)
-            prefix = line[previous[-1][0]:match.start()] if previous else line[:match.start()]
             problem = value["problem"]
             suffix = line[match.end():]
             if value["time_stated"] and re.match(r"(?:\d|[.:]\d)", suffix):
@@ -102,11 +125,11 @@ def build_ledger(packet):
                 problem = "unsupported_time_syntax"
             if re.match(r"\s*(?:UTC|GMT|CET|CEST|[+-]\d{2}:\d{2})\b", suffix, re.I):
                 problem = "explicit_timezone_unsupported"
-            if re.search(r"\b(?:ikke|tidligere|opprinnelig|utsatt|endret|eller|foreløpig)\b", prefix, re.I):
+            if qualified_date(line, match, previous[-1][0] if previous else 0):
                 problem = "qualified_date"
             add("date", lo + match.start(), lo + match.end(), context_start, hi, value, role, problem)
         for match in REFERENCE.finditer(line):
-            add("reference", lo + match.start(), lo + match.end(), lo, hi, match[1])
+            add("reference", lo + match.start(), lo + match.end(), lo, hi, match[1], reference_role(line, match))
         consult = CONSULT_AUDIENCE.search(line)
         event = EVENT_AUDIENCE.search(line)
         if (consult or event) and lo >= audience_consumed_until:
@@ -122,6 +145,11 @@ def build_ledger(packet):
                 audience_end += 1 + len(following_text)
             wording = text[lo:audience_end]
             audience_consumed_until = audience_end
+            explicit_consultation = bool(re.search(r"\b(?:høringsinnspill|høringssvar|høringen|høringsinstanser)\b", wording, re.I))
+            if EVENT_SCOPE.search(wording) or (EVENT_PARTICIPANTS.search(wording) and not explicit_consultation):
+                event = True
+                if not explicit_consultation:
+                    consult = None
             negative = bool(re.search(r"\b(?:ikke|ingen)\b", wording, re.I))
             role = "consultation" if consult and not event else "event" if event and not consult else "mixed"
             bare_heading = bool(re.fullmatch(r"\s*(?:høringsinstanser|målgruppe\s+for\s+høringen)\s*:\s*", wording, re.I))

@@ -20,7 +20,7 @@ def require(condition, code):
 
 
 def bounded_string(value, maximum=300):
-    return isinstance(value, str) and 0 < len(value.strip()) <= maximum
+    return isinstance(value, str) and bool(value.strip()) and len(value) <= maximum
 
 
 def iso_date(value):

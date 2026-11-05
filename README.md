@@ -1,5 +1,12 @@
 # Høringsklar — Phase 1
 
+The focused repairs from the independent review of `23c7cdb` are documented in
+[review-repairs.md](docs/review-repairs.md). Run
+`python scripts/check_review_repairs.py` for the unit suite, both acceptance
+procedures and the supplied synthetic probes. Historical scoring now rejects
+malformed/unsupported v1 result contracts and records invalid attempts separately.
+Independent date/time representation (R4) remains next-phase work.
+
 An offline, deterministic consultation-intake assistant for Innlandet. A manually
 prepared UTF-8 JSON packet produces a Norwegian **review draft**, exact evidence
 spans and machine-readable processing artifacts. This is a fresh implementation,

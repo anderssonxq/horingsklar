@@ -3,14 +3,16 @@ from pathlib import Path
 
 from .admission import admit, require
 from .annotations import FIELDS, binding, load_agreement, new_output
-from .common import MAX_ARTIFACT_BYTES, StopControl, canonical, read_json, reference_clock, sha, write_json
+from .common import MAX_ARTIFACT_BYTES, Failure, StopControl, canonical, read_json, reference_clock, sha, write_json
 from .verify import check_integrity
+from .contracts import validate_result, validate_metadata
 
 STATE = {"known": "supported", "unspecified": "not_stated", "unclear": "ambiguous"}
 
 
 def projected(result):
     """Map existing result fields; preserve assertions even under needs_review/unclear."""
+    validate_result(result)
     for name in ("deadline", "audience", "case_reference", "subject"):
         require(isinstance(result.get(name), dict) and result[name].get("state") in STATE, "invalid_prediction_contract")
     require(isinstance(result.get("events"), list), "invalid_prediction_contract")
@@ -82,6 +84,17 @@ def compare_prediction(prediction_dir: Path, agreement_dir: Path, output: Path, 
     saved_packet = read_json(prediction_dir / "packet.json")
     metadata = read_json(prediction_dir / "metadata.json", MAX_ARTIFACT_BYTES)
     result = read_json(prediction_dir / "result.json", MAX_ARTIFACT_BYTES)
+    try:
+        validate_metadata(metadata)
+        validate_result(result)
+    except Failure as exc:
+        # Retain invalid producer attempts, without ordinary field scores/raw input.
+        stop.check()
+        new_output(output)
+        write_json(output / "invalid-prediction.json", {
+            "status": "invalid_output", "code": str(exc), "extraction_rerun": False,
+            "prediction_result_sha256": sha((prediction_dir / "result.json").read_bytes())})
+        raise
     clock = reference_clock(metadata["reference_clock"])
     admit(saved_packet, clock)
     require(binding(saved_packet, clock) == agreement["binding"] and saved_packet == packet, "prediction_annotation_context_mismatch")

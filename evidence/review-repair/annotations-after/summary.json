@@ -1,0 +1,42 @@
+{
+  "artificial_development_only": true,
+  "cases": [
+    {
+      "fixture": "normal",
+      "outcomes": {
+        "audience": "correct_value",
+        "case_reference": "correct_value",
+        "deadline": "correct_value",
+        "deadline_time": "correct_value",
+        "events": "correct_value",
+        "subject": "correct_value"
+      },
+      "record_kind": "ARTIFICIAL_DEVELOPMENT"
+    },
+    {
+      "fixture": "missing_year",
+      "outcomes": {
+        "audience": "correct_value",
+        "case_reference": "correct_value",
+        "deadline": "appropriate_uncertainty",
+        "deadline_time": "unnecessary_uncertainty",
+        "events": "correct_value",
+        "subject": "correct_value"
+      },
+      "record_kind": "ARTIFICIAL_DEVELOPMENT"
+    },
+    {
+      "fixture": "missed_audience",
+      "outcomes": {
+        "audience": "missing_information",
+        "case_reference": "correct_value",
+        "deadline": "correct_value",
+        "deadline_time": "correct_value",
+        "events": "correct_value",
+        "subject": "correct_value"
+      },
+      "record_kind": "ARTIFICIAL_DEVELOPMENT"
+    }
+  ],
+  "genuine_annotations": "pending"
+}
