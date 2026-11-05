@@ -1,5 +1,8 @@
 # Phase 1 implementation status — 5 November 2026
 
+Historical Phase 1 delivery record. Subsequent checkpoint commits, fresh-venv
+reproduction and annotation support are recorded in [annotation-status.md](annotation-status.md).
+
 This project was created from scratch at `C:\Users\Brage\Documents\horingsklar`.
 The supplied project summary informed the design and the supplied five-page course
 assignment informed the formal requirements. Neither supplied historical execution

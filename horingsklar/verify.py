@@ -13,9 +13,8 @@ from .resolve import resolve
 ARTIFACTS = {"packet.json", "ledger.json", "decision.json", "result.json", "card.md", "metadata.json"}
 
 
-def verify(directory: Path, stop=None):
-    stop = stop if stop is not None else StopControl()
-    stop.check()
+def check_integrity(directory: Path):
+    """Check persisted bytes only; does not rerun extraction or trust semantics."""
     manifest = read_json(directory / "manifest.json", MAX_ARTIFACT_BYTES)
     require(isinstance(manifest, dict) and set(manifest) == ARTIFACTS, "incomplete_or_unsuccessful_run")
     require({p.name for p in directory.iterdir()} == ARTIFACTS | {"manifest.json"}, "unexpected_artifact_set")
@@ -26,6 +25,12 @@ def verify(directory: Path, stop=None):
             raw = stream.read(MAX_ARTIFACT_BYTES + 1)
         require(len(raw) <= MAX_ARTIFACT_BYTES, "artifact_too_large")
         require(sha(raw) == manifest[name], "artifact_digest_mismatch")
+
+
+def verify(directory: Path, stop=None):
+    stop = stop if stop is not None else StopControl()
+    stop.check()
+    check_integrity(directory)
     meta = read_json(directory / "metadata.json", MAX_ARTIFACT_BYTES)
     require(meta["engine_sha256"] == code_fingerprint(), "engine_version_changed")
     require(meta["catalogue_sha256"] == catalogue_hash(), "catalogue_changed")

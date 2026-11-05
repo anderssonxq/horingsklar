@@ -38,8 +38,12 @@ Set-Location C:\Users\Brage\Documents\horingsklar
 & $python scripts/check_phase1.py
 ```
 
-The managed runtime already includes timezone data. A fresh venv installation is
-a reproduction instruction, not a claim that it was tested in this session.
+The managed runtime already includes timezone data. A subsequent checkpoint task
+created a fresh project `.venv` with this interpreter. Online pip installation was
+blocked by socket permissions; an explicitly documented offline copy of tzdata
+2026.5 into the venv passed dependency checks and all acceptance tests. The managed
+environment was not changed. Independent online installation remains unverified;
+see [checkpoint evidence](evidence/phase1-checkpoint/README.md).
 
 ## Run and verify one packet
 
@@ -91,6 +95,21 @@ guarantee. The application bounds bytes, source length, line length and candidat
 count. These controls are **not an OS sandbox**. The process retains the executing
 account's filesystem permissions. There are no model calls or token costs.
 
+## Human annotations (added after the Phase 1 checkpoint)
+
+Use `annotation-template`, `annotation-check`, `annotation-agree` and
+`annotation-compare` through the same `python -m horingsklar` CLI. See
+[independent R1/R2 instructions](docs/annotations.md). Templates have no parser
+answers. Reviewers may cite any exact source span; agreement requires supplied
+human adjudication even when the two records match. Completed development fixtures
+are explicitly artificial. Genuine annotations and their evaluation remain pending.
+
+`scripts/check_annotations.py` exercises that workflow without model calls;
+`scripts/inspect_ledger.py` records the bounded candidate-retention inspection.
+The Phase 1 acceptance script is still the normal regression entry point and now
+also discovers the annotation tests. [Ledger readiness](docs/ledger-readiness.md)
+explains the existing model-interpretation boundary without changing the baseline.
+
 ## Layout and further documentation
 
 - `horingsklar/`: small modules for admission, ledger, interpretation, resolution,
@@ -104,6 +123,8 @@ account's filesystem permissions. There are no model calls or token costs.
 - `docs/architecture.md`: stage responsibilities, limitations and catalogue.
 - `docs/implementation-status.md`: phase boundaries, observed execution and
   course-deliverable gaps.
+- `docs/annotation-status.md`: checkpoint, reproduction and annotation implementation evidence.
+- `evidence/`: selected versioned synthetic run evidence, retaining original `runs/` copies.
 - `runs/`: local generated evidence, excluded from Git; retain explicitly selected
   synthetic evidence when preparing the eventual submission.
 

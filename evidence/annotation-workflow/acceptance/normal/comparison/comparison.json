@@ -1,0 +1,132 @@
+{
+  "agreement_sha256": "afbbbb403b9fdfc1219e30a313a80215bff8c8e2b44aece1ba386e5f4abf3cdb",
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "normal",
+    "packet_sha256": "58600b779d53527e2a1bbc5bed4f19240e8704a56ec27f581c542cd6abe39428",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "05c134c246e40d6ea8ef3b553ab015a60712d39d828c8d51ec3c19d50474992b"
+    }
+  },
+  "extraction_rerun": false,
+  "fields": [
+    {
+      "field": "deadline",
+      "label": {
+        "state": "supported",
+        "value": "2026-11-20"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "2026-11-20"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "deadline_time",
+      "label": {
+        "state": "supported",
+        "value": "14:00"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "14:00"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "events",
+      "label": {
+        "state": "supported",
+        "value": [
+          {
+            "date": "2026-11-10",
+            "date_state": "supported",
+            "evidence": [
+              {
+                "end": 236,
+                "quote": "Folkemøte: 10. november 2026 kl. 18.00.",
+                "source_id": "s1",
+                "start": 197
+              }
+            ],
+            "role": "meeting",
+            "time": "18:00",
+            "time_state": "supported"
+          }
+        ]
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": [
+          {
+            "date": "2026-11-10",
+            "date_state": "supported",
+            "role": "meeting",
+            "time": "18:00",
+            "time_state": "supported"
+          }
+        ]
+      },
+      "state_matches": true
+    },
+    {
+      "field": "audience",
+      "label": {
+        "state": "supported",
+        "value": {
+          "qualifications": [
+            "inkludert lokale biblioteklag"
+          ],
+          "wording": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+        }
+      },
+      "missing_qualifications": [],
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "state_matches": true
+    },
+    {
+      "field": "case_reference",
+      "label": {
+        "state": "supported",
+        "value": "2026/123"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "2026/123"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "subject",
+      "label": {
+        "state": "supported",
+        "value": "culture"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "culture"
+      },
+      "state_matches": true
+    }
+  ],
+  "genuine_human_evaluation_verified": false,
+  "prediction_engine_sha256": "848f799c888b84d9550ba36d08ebfc4f81edfab03ca7a1a765fd8555f92bc121",
+  "prediction_result_sha256": "cad0004524fb1afff63f9aa639942a059ed79b01654e6acf9199ddfdc4417852",
+  "prediction_status": "ready_for_review",
+  "record_kind": "ARTIFICIAL_DEVELOPMENT",
+  "schema_version": 1,
+  "semantic_equivalence_judged": false,
+  "wrong_asserted_fields": []
+}

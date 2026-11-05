@@ -1,0 +1,130 @@
+{
+  "agreement_sha256": "b480a5ebc67d04c41de143b0ab0bdf017c33fdc22fa18a5f303f98227f1e1148",
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "artificial_missed_audience",
+    "packet_sha256": "5272b5d666f974fb84aee9998da590893e8e830d28b3fc2a1dfe092385434167",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "73dfbee979e4e8b6728c3c3f42f3e9eadc08dcd4438045f969997891545b8207"
+    }
+  },
+  "extraction_rerun": false,
+  "fields": [
+    {
+      "field": "deadline",
+      "label": {
+        "state": "supported",
+        "value": "2026-11-20"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "2026-11-20"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "deadline_time",
+      "label": {
+        "state": "supported",
+        "value": "14:00"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "14:00"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "events",
+      "label": {
+        "state": "supported",
+        "value": [
+          {
+            "date": "2026-11-10",
+            "date_state": "supported",
+            "evidence": [
+              {
+                "end": 236,
+                "quote": "Folkemøte: 10. november 2026 kl. 18.00.",
+                "source_id": "s1",
+                "start": 197
+              }
+            ],
+            "role": "meeting",
+            "time": "18:00",
+            "time_state": "supported"
+          }
+        ]
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": [
+          {
+            "date": "2026-11-10",
+            "date_state": "supported",
+            "role": "meeting",
+            "time": "18:00",
+            "time_state": "supported"
+          }
+        ]
+      },
+      "state_matches": true
+    },
+    {
+      "field": "audience",
+      "label": {
+        "state": "supported",
+        "value": {
+          "qualifications": [],
+          "wording": "Vi ber kommuner i Innlandet om skriftlige merknader."
+        }
+      },
+      "missing_qualifications": [],
+      "outcome": "missing_information",
+      "prediction": {
+        "state": "not_stated",
+        "value": null
+      },
+      "state_matches": false
+    },
+    {
+      "field": "case_reference",
+      "label": {
+        "state": "supported",
+        "value": "2026/123"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "2026/123"
+      },
+      "state_matches": true
+    },
+    {
+      "field": "subject",
+      "label": {
+        "state": "supported",
+        "value": "culture"
+      },
+      "outcome": "correct_value",
+      "prediction": {
+        "state": "supported",
+        "value": "culture"
+      },
+      "state_matches": true
+    }
+  ],
+  "genuine_human_evaluation_verified": false,
+  "prediction_engine_sha256": "848f799c888b84d9550ba36d08ebfc4f81edfab03ca7a1a765fd8555f92bc121",
+  "prediction_result_sha256": "62bd73b810a1e2304d7ee5fcc19024d283d52c4d12b6845c308d96960e543266",
+  "prediction_status": "needs_review",
+  "record_kind": "ARTIFICIAL_DEVELOPMENT",
+  "schema_version": 1,
+  "semantic_equivalence_judged": false,
+  "wrong_asserted_fields": []
+}

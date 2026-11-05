@@ -20,8 +20,43 @@ def main(argv=None):
     check = commands.add_parser("verify")
     check.add_argument("directory", type=Path)
     check.add_argument("--stop-file", type=Path)
+    templates = commands.add_parser("annotation-template", help="Blank independent R1/R2 records")
+    templates.add_argument("packet", type=Path)
+    templates.add_argument("--clock", required=True)
+    templates.add_argument("--out", type=Path, required=True)
+    templates.add_argument("--kind", choices=("HUMAN", "ARTIFICIAL_DEVELOPMENT"), default="HUMAN")
+    disagreement = commands.add_parser("annotation-check", help="Validate completed records; never infer agreement")
+    disagreement.add_argument("r1", type=Path)
+    disagreement.add_argument("r2", type=Path)
+    disagreement.add_argument("--out", type=Path, required=True)
+    agreed = commands.add_parser("annotation-agree", help="Accept only supplied completed adjudication")
+    agreed.add_argument("r1", type=Path)
+    agreed.add_argument("r2", type=Path)
+    agreed.add_argument("adjudication", type=Path)
+    agreed.add_argument("--out", type=Path, required=True)
+    score = commands.add_parser("annotation-compare", help="Compare saved prediction; no extraction")
+    score.add_argument("prediction", type=Path)
+    score.add_argument("agreement", type=Path)
+    score.add_argument("--out", type=Path, required=True)
+    for command in (templates, disagreement, agreed, score):
+        command.add_argument("--stop-file", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command.startswith("annotation-"):
+            from .annotations import agree, disagreements, generate_templates
+            from .scoring import compare_prediction
+            stop = StopControl(args.stop_file)
+            if args.command == "annotation-template":
+                report = generate_templates(args.packet, args.clock, args.out, args.kind, stop)
+            elif args.command == "annotation-check":
+                report = disagreements(args.r1, args.r2, args.out, stop)
+            elif args.command == "annotation-agree":
+                report = agree(args.r1, args.r2, args.adjudication, args.out, stop)
+            else:
+                report = compare_prediction(args.prediction, args.agreement, args.out, stop)
+            # Free text in records stays in saved artifacts, not terminal errors/logs.
+            print(json.dumps({"directory": str(args.out), "status": report.get("status", report.get("completion", "comparison_written"))}))
+            return 0
         if args.command == "run":
             directory, status, code = run(args.packet, args.out, args.clock, StopControl(args.stop_file))
             print(json.dumps({"directory": str(directory), "status": status, "failure_code": code}, ensure_ascii=True))
