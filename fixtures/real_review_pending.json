@@ -1,0 +1,28 @@
+{
+  "input_kind": "REAL_EXCERPT",
+  "packet_id": "synthetic_policy_real_pending",
+  "schema_version": 1,
+  "sources": [
+    {
+      "captured_on": "2026-11-05",
+      "locator": "Hele det originale syntetiske utviklingseksemplet",
+      "publisher": "Høringsklar – syntetisk utviklingsmateriale",
+      "review": {
+        "access": "pending",
+        "excerpt_boundary": "pending",
+        "input_route": "pending",
+        "official_source": "pending",
+        "privacy": "pending",
+        "reviewed_on": null,
+        "reviewer_code": null,
+        "rights": "pending",
+        "rights_basis": null,
+        "terms_url": null
+      },
+      "source_id": "s1",
+      "text": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november 2026 kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.\n",
+      "text_sha256": "05c134c246e40d6ea8ef3b553ab015a60712d39d828c8d51ec3c19d50474992b",
+      "url": "https://example.invalid/not-a-real-source"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# zoneinfo uses the OS timezone database on Unix; Windows needs IANA data.
+tzdata>=2024.1; sys_platform == "win32"
