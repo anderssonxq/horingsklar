@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\scope\\20261105T151346526607Z-1cbe6431", "status": "rejected", "failure_code": "exactly_one_source_supported"}

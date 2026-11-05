@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\stopped\\20261105T151346642682Z-3a00498b", "status": "rejected", "failure_code": "stop_requested"}
