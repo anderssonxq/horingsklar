@@ -13,3 +13,11 @@
 - Keep raw rejected input out of logs. Check stop controls between stages.
 - Run `python -m unittest discover -s tests -v` and the documented demo after changes.
 - Do not publish the repository or create an exam tag without the user's instruction.
+- Shared workflow and current blockers: read docs/WORKFLOW.md and docs/STATUS.md.
+- Private branch pushes and draft PRs are authorized only to
+  https://github.com/anderssonxq/projectinwork. Keep its name/visibility; do not
+  merge, force-push, publish publicly or create an exam tag.
+- Migration ends before the next implementation/model task. Import the complete
+  verified handoff first; never invent missing pins, limits or task instructions.
+- Preserve any model-attempt record across migrations/resumes. A sent or unknown
+  request must never be retried; migration grants no generation permission.

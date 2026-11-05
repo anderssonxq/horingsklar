@@ -1,0 +1,36 @@
+# Private GitHub workflow
+
+Authorized shared record: https://github.com/anderssonxq/projectinwork (private).
+Local application: `C:\Users\Brage\Documents\horingsklar`. Documents itself is
+not the Git root and must never be staged/uploaded as a directory.
+
+1. Codex inspects status, current branch/remotes, active task and actual attempt
+   records; preserves existing work; implements locally under the authorized scope.
+2. Codex commits code, tests and selected evidence, pushes a private branch and
+   creates or updates a **draft** PR. No force-push, public visibility change,
+   automatic merge or exam tag is authorized.
+3. ChatGPT reviews the PR at its **exact full head SHA**, reads committed evidence,
+   identifies that SHA in findings, and distinguishes executed checks from retained
+   reports. Until bootstrap is merged, review the branch/PR rather than placeholder main.
+4. Codex reads the review, verifies which SHA it covers, addresses supported
+   findings, runs relevant checks, updates STATUS, commits and pushes to that PR.
+5. A later head requires a new review. User approval/normal GitHub review handles
+   merging separately. A short user message initiates each handoff; no background
+   watcher, autonomous agent board or communication subscription is configured.
+
+Review originals belong under `reviews/<reviewed-sha>/` with byte-preserving Git
+attributes and verified manifests. Active tasks derive from their **complete**
+handoff, with path/authorization adaptations recorded explicitly. Never replace a
+missing original task with an inferred summary. Keep runtime/model pins, limits,
+single-request budgets, stop conditions and evidence requirements intact.
+
+Keep models, downloaded executables/runtime archives, caches, credentials, genuine
+private annotations and unrelated personal files out of Git. Preserve project
+history and original evidence. History review is required before first push; do
+not silently rewrite history to remove a discovered blocker.
+
+The prompt file authorizes migration first and explicitly says to stop after it.
+The subsequent Qwen task is not performed as part of migration. Attempt states
+are evidence-based: not started, reserved, sent, completed or unknown. Any sent or
+uncertain send consumes the single-request boundary; a migration/resume never
+authorizes retry. No attempt is reserved or sent by setting up GitHub.

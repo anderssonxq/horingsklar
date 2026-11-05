@@ -8,3 +8,12 @@ STOP
 .env
 real-inputs/
 /annotations/
+/models/
+/model-assets/
+/runtime/
+/runtime-assets/
+/downloads/
+*.gguf
+*.gguf.part
+*.exe
+*.dll
