@@ -8,3 +8,5 @@ reviews/d6f933e/** -text
 evidence/github-migration/** -text
 diagnostics/original-v1/*.py -text
 evidence/task001/** -text
+diagnostics/llama-b12110/** -text
+evidence/task002/** -text

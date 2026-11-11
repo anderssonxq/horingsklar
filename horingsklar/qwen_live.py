@@ -127,6 +127,11 @@ def observe_response(response):
 
 
 def validate_live_response(response,tokens):
+    """Legacy Task001/v2 predicate; retained for historical dispatch and mocks.
+
+    New OFFLINE native-v3 correction lives in native_response.py. This frozen
+    predicate is not silently redefined and grants no new generation budget.
+    """
     require(isinstance(response,dict),'runtime_response_object')
     raw=response.get('content')
     require(isinstance(raw,str) and raw.isascii(),'model_payload_bound_or_ascii')

@@ -137,6 +137,12 @@ backend, evidence, actual counts/timings and response-field limitations are in
 [the development record](docs/TASK001.md). No accepted real-model card or accuracy
 result is claimed; ordinary v1/v2 behavior remains covered by the regression gates.
 
+Task002 adds an [offline saved-response audit](docs/TASK002.md). Its versioned
+native accounting/context correction accepts the recorded runtime shape, then
+the unchanged strict adapter rejects the unchanged proposal for temporal coverage.
+The original Task001 verdict and consumed budget are preserved; no new inference
+or accepted card is authorized or produced.
+
 - `horingsklar/`: small modules for admission, ledger, interpretation, resolution,
   rendering, run orchestration, verification and CLI.
 - `fixtures/`: 12 original agent-authored development packets. The

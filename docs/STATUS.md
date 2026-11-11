@@ -1,4 +1,39 @@
-# Current status — Task 001, 11 November 2026
+# Current status — Task 002, 11 November 2026
+
+Task002 is **complete, OFFLINE ONLY**. Starting clean HEAD and connector-verified pushed
+PR #1 head: `4c578e228856780deb085927a8325b1ac36e9180`. No later work or
+unfinished Git operation was found. PR #1 was refreshed only for that verified
+pushed Task001 work. New Task002 changes are local and not yet pushed.
+
+Pinned C++ source audit confirms the runtime response mapping defects. A separate
+v3 native validator and v1 OFFLINE reassessment are implemented; Task001's legacy
+predicate, rejected verdict and original files remain unchanged. The actual saved
+shape passes corrected runtime accounting/context; its unchanged content then
+raises **v2_temporal_coverage** in the existing strict adapter. No card, accepted
+prediction, score or human label is produced.
+
+Task001's original verdict is **unexpected_prompt_cache_reuse** and its one
+request remains consumed. Task002 has zero new reservations, requests or model
+calls. No runtime launch, model/tokenizer loading, tokenization, preflight or
+generation is part of this task. Original run/evidence/journal preservation was
+snapshotted (67 files) before implementation; all 67 size/hash checks still match,
+including the durable journal. Original committed Task001 evidence, reviews,
+fixtures and Task001 documentation/task have no changes.
+
+Observed checks: 12 focused regressions passed; offline audit exit0; altered
+context rejected with exit1 before reassessment. Checkpoint B passed **123 tests**,
+both acceptance procedures, original semantic/contract diagnostics and v2 checks.
+A clean export of tree `fc216da4a4c7201f99c9dfdeb8f1fea02226471c` passed the
+same gate with no model assets or parent diagnostics. All commands/logs and the
+separate reassessment are retained under `evidence/task002/`; original runs stay
+under `runs/`. No runtime or model/tokenizer asset was loaded. Budget remains
+consumed. Task002 changes remain local; no blocked shell Git retry was attempted.
+Scope: tasks/002-offline-runtime-contract-audit.md;
+source mapping, versions and commands: docs/TASK002.md.
+
+## Historical Task001 status (preserved)
+
+# Task 001, 11 November 2026
 
 ## Real-runtime continuation — one completed, rejected request
 

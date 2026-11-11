@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpse_2un2c\\checkout\\runs\\annotations-20261111T164857013541Z\\normal\\checked", "status": "awaiting_human_adjudication"}

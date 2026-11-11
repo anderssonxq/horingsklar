@@ -39,6 +39,10 @@ def main(argv=None):
     live_replay = commands.add_parser('qwen-live-replay',help='Verify accepted real evidence; no inference')
     live_replay.add_argument('directory',type=Path)
     live_replay.add_argument('--stop-file',type=Path)
+    audit = commands.add_parser('qwen-response-audit',help='OFFLINE Task002 reassessment of unchanged saved evidence')
+    audit.add_argument('directory',type=Path)
+    audit.add_argument('--out',type=Path,required=True)
+    audit.add_argument('--stop-file',type=Path)
     templates = commands.add_parser("annotation-template", help="Blank independent R1/R2 records")
     templates.add_argument("packet", type=Path)
     templates.add_argument("--clock", required=True)
@@ -61,6 +65,13 @@ def main(argv=None):
         command.add_argument("--stop-file", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command=='qwen-response-audit':
+            from .offline_reassessment import reassess
+            report=reassess(args.directory,args.out,StopControl(args.stop_file))
+            print(json.dumps({'directory':str(args.out),'original_verdict':report['original']['execution_verdict'],
+                'runtime_contract':report['runtime_contract']['status'],'proposal_verdict':report['proposal'].get('code'),
+                'new_model_calls':0,'budget_remaining':0}))
+            return 0
         if args.command=='qwen-live':
             from .qwen_live import execute
             directory,report=execute(args.out.resolve(),args.generate,stop=StopControl(args.stop_file))

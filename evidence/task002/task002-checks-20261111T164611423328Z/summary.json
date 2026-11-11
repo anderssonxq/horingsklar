@@ -1,0 +1,9 @@
+{
+  "model_or_tokenizer_loaded": false,
+  "new_model_calls": 0,
+  "offline_proposal_verdict": "v2_temporal_coverage",
+  "original_budget_consumed": true,
+  "original_bytes_preserved": true,
+  "runtime_contract_verdict": "accepted",
+  "runtime_launched": false
+}
