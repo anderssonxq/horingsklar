@@ -1,6 +1,9 @@
 # Current status — recovered migration, 11 November 2026
 
-Stage: **local preparation complete; Git transport blocked**. No push or PR yet.
+Stage: **local history integration complete; ready for user-operated push**.
+Remote push and PR are **not yet verified**. Codex command networking remains
+restricted; no networking, escalation or further network diagnosis was attempted
+in this local integration turn.
 Project root: `C:\Users\Brage\Documents\horingsklar`.
 Existing branch `bootstrap/github-workflow` and remote `github` remain in place.
 Starting HEAD: `4c1b52abb6f2cea9e03a626510d6eccdc23c6821`; application checkpoint
@@ -84,21 +87,52 @@ immutable evidence whitespace warnings were retained; new authored files passed
 their scoped whitespace check. The earlier per-object scan was stopped before
 reporting and replaced by the complete batched scan.
 
-## Remaining unblock and migration steps
+## Local history integration and user-operated push
 
-Permit authenticated Git HTTPS egress to `github.com:443` for this command
-environment through its managed network policy, then resume. The current policy
-does not permit requesting sandbox escalation. No machine-wide TLS/proxy change
-is requested. The user's ordinary-PowerShell comparison already establishes
-external reachability; another identical external probe is unnecessary.
+The user fetched main through ordinary PowerShell with:
 
-Once permitted transport works: fetch main and any existing migration branch,
-recheck actual placeholder/workflows, perform the specifically authorized normal
-unrelated-history merge if still applicable, and retain the Høringsklar README
-in its expected conflict. Verify both parent ancestries. Push the explicit branch
-normally; create/reuse an ordinary `[WIP] Import Høringsklar and review handoff`
-PR, leave it open/unmerged with auto-merge off, and verify remote SHA plus source,
-task/status/review files at that SHA. **No pushed SHA or PR URL exists yet.**
+```powershell
+git -C "C:\Users\Brage\Documents\horingsklar" fetch --no-tags --no-prune github "refs/heads/main:refs/remotes/github/main"
+```
+
+This agent then inspected the existing local ref without shell networking. It was
+exactly `3a4ca07f9e110fd9bd42cef3505565df4340c5ec`, with only README.md, exactly
+15 bytes equal to `# projectinwork`. Starting local HEAD was
+`365e1a1465d40b403aefcd6d421cd690635e2db6`, with a clean working tree and no
+unfinished Git operation. Both known preparation checkpoints and all prior work
+were preserved. The completed review import and active task were reused unchanged.
+
+The histories had no common ancestor. A normal local merge was performed:
+
+```powershell
+git merge --no-commit --no-ff --allow-unrelated-histories refs/remotes/github/main
+```
+
+Only the expected README add/add conflict occurred. It was resolved with exact
+README bytes from starting HEAD, not a blanket merge strategy. Integration commit:
+`5f0d0b4766e57ba8bbff5fcdc1aa0f43b7fcddd2`.
+Its ordered parents are the starting local HEAD and the fetched placeholder.
+The integration tree is identical to the starting local tree. The following status
+commit records this local result; it does not claim a remote push.
+
+Migration checks verify ancestry of the starting HEAD, preparation checkpoint
+4c1b52a, application checkpoint d6f933e, earlier project checkpoints and the fetched
+placeholder. Review/task/evidence bytes and application code remain unchanged.
+No full application suite was rerun for this history/status-only integration.
+The verification receipt is `evidence/github-migration/local-history-integration.json`.
+
+The branch is ready for an ordinary non-force push by the user in PowerShell:
+
+```powershell
+git -C "C:\Users\Brage\Documents\horingsklar" push -u github bootstrap/github-workflow
+```
+
+That command has **not** been executed here. A normal push will reject conflicting
+remote branch advancement instead of overwriting it. After the push, verify its
+remote head and only then create/reuse an ordinary
+`[WIP] Import Høringsklar and review handoff` PR to main. Keep GitHub Free, the
+repository private, auto-merge off and the PR open/unmerged. Remote push, current
+remote head and PR creation remain unverified; no pushed SHA or PR URL is claimed.
 
 Stop after migration. V2-01/V2-02 fixes, model/runtime setup and inference require
 a separate explicit next-task instruction.
