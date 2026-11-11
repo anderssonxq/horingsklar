@@ -1,5 +1,36 @@
 # Current status — Task 001, 11 November 2026
 
+## Real-runtime continuation in progress
+
+User-operated push and connector PR read verified
+`f5e69b6160ad0e6e5dee0fa38f6f0d311bdbe684` on the existing branch/PR #1.
+The PR description now reflects that pushed readiness/mock checkpoint only.
+At recovery the working tree was clean; no unfinished operation or later commit
+was present. Original checkpoints, review/evidence and mock records are preserved.
+
+All six host downloads and receipt exist; primary hashes match immutable pins.
+CRC/safe paths/executable hashes and licences were inspected. Runtime reports
+0.9.0-dev, build12110/cd959bae9. No download or external network probe was repeated.
+The new CPU runtime preflight loaded the pinned asset, used one 8192-token slot,
+and measured the unchanged complete prompt at **3992 tokens**, including special
+tokens and assistant prefix, with exact detokenization roundtrip. No completion
+was reserved or sent. Live implementation and final checks remain in progress.
+
+The same read-only Task001 reviewer reviewed the new live boundaries. One focused
+correction pass addresses cancellation before socket creation and verified owned
+cleanup before successful persistence. All new tests use explicit artificial
+backends/HTTP servers or harmless processes, not model completions.
+
+Final pre-generation gates passed: 111 tests in a clean export of tree
+`40cb139b802e9135195dde5e9b3f7048f7a650ca`; both acceptance procedures,
+original semantic/contract diagnostics and v2 acceptance all exit0. Final focused
+run has 21 live-orchestration/HTTP tests plus the Windows job test passing, with
+another zero-request preflight and verified owned cleanup. Evidence is versioned
+under `evidence/task001/live-runtime/`. The original one request remains unused
+at this pre-generation checkpoint. No new local implementation has been pushed.
+
+## Historical preparation-stage status
+
 Migration is complete. The user reports the ordinary PowerShell push, and a
 GitHub connector read verified PR #1 open/unmerged, not draft, auto-merge off,
 with head `79d5ea765fde5ef9c14afcbf7381566de0c5d3ad`:

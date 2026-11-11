@@ -1,0 +1,10 @@
+0.00.040.071 I srv  llama_server: initializing ...
+0.00.040.079 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.040.251 I srv  init_listene: The UI is disabled
+0.00.040.251 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.047.766 I srv    load_model: loading model 'C:\Users\Brage\Documents\horingsklar\model-assets\task001\qwen2.5-0.5b-instruct-q4_k_m.gguf'
+0.00.340.737 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.439.596 I cmn          init: llama threadpool init, n_threads = 8
+0.00.511.688 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.00.517.520 I srv  server_run_i: model loaded
+0.00.517.528 I srv  server_on_li: listening on http://127.0.0.1:64407

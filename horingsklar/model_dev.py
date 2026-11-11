@@ -1,4 +1,4 @@
-"""Task001 offline preparation and strict adapter. No live inference transport.
+"""Task001 offline/mock preparation and strict adapter; live path is qwen_live.
 
 Development proposal/result version 3 reuses v2 factual validation/resolution.
 The ordinary v1/v2 file and historical-scoring dispatch remain unchanged.
@@ -186,8 +186,8 @@ def prior_attempt(path):
         record=read_json(path)
         digest=hash_asset(path)
         state=record.get('state')
-        require(record.get('schema_version')==1 and record.get('kind')=='LOCAL_MODEL_DEVELOPMENT'
-                and state in ('reserved','send_intent','completed','unknown','stopped_before_send'),
+        require(record.get('schema_version') in (1,2) and record.get('kind')=='LOCAL_MODEL_DEVELOPMENT'
+                and state in ('reserved','send_intent','completed','unknown','stopped_before_send','response_received','accepted','rejected'),
                 'unrecognized_prior_attempt')
     except (Failure,OSError,ValueError,TypeError,AttributeError):
         state='unknown'

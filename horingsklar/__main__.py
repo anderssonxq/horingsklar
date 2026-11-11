@@ -32,6 +32,13 @@ def main(argv=None):
     replay = commands.add_parser('qwen-mock-replay', help='Replay explicit mock envelope; zero inference')
     replay.add_argument('directory',type=Path)
     replay.add_argument('--stop-file',type=Path)
+    live = commands.add_parser('qwen-live', help='Pinned local runtime; no completion unless --generate')
+    live.add_argument('--out',type=Path,required=True)
+    live.add_argument('--generate',action='store_true')
+    live.add_argument('--stop-file',type=Path)
+    live_replay = commands.add_parser('qwen-live-replay',help='Verify accepted real evidence; no inference')
+    live_replay.add_argument('directory',type=Path)
+    live_replay.add_argument('--stop-file',type=Path)
     templates = commands.add_parser("annotation-template", help="Blank independent R1/R2 records")
     templates.add_argument("packet", type=Path)
     templates.add_argument("--clock", required=True)
@@ -54,6 +61,17 @@ def main(argv=None):
         command.add_argument("--stop-file", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command=='qwen-live':
+            from .qwen_live import execute
+            directory,report=execute(args.out.resolve(),args.generate,stop=StopControl(args.stop_file))
+            print(json.dumps({'directory':str(directory),'status':report['status'],'code':report['failure_code'],
+                'requests_reserved':report['new_requests_reserved'],'requests_sent':report['new_requests_sent'],
+                'requests_completed':report['new_requests_completed']}))
+            return 0 if report['status'] in ('proposal_accepted','runtime_ready_no_request') else 2
+        if args.command=='qwen-live-replay':
+            from .qwen_live import replay_real
+            print(json.dumps(replay_real(args.directory,StopControl(args.stop_file))))
+            return 0
         if args.command=='qwen-prepare':
             from .model_dev import prepare
             report=prepare(args.out,stop=StopControl(args.stop_file))
