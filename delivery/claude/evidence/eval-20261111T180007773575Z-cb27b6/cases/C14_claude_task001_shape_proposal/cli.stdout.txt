@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\eval-20261111T180007773575Z-cb27b6\\cases\\C14_claude_task001_shape_proposal\\out\\20261111T180011578505Z-f98c0392", "status": "rejected", "failure_code": "v2_temporal_coverage"}

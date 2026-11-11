@@ -1,0 +1,12 @@
+PASS eq rejects a wrong value
+PASS eq on a missing path fails
+PASS eq null matches an explicit null
+PASS ne on a missing path passes
+PASS len rejects wrong length
+PASS not_contains_text detects text
+PASS leak check flags source text saved in a rejected run
+PASS runner exits 1 when expectations are not met
+PASS exactly the three broken cases are UNEXPECTED
+PASS missing input is a recorded harness error, later cases still run
+
+10/10 negative controls behaved as stated
