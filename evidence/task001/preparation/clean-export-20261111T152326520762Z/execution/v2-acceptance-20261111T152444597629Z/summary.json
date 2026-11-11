@@ -1,0 +1,19 @@
+{
+  "model_calls": 0,
+  "runs": {
+    "alternative": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\alternative\\20261111T152520107104Z-f79f7997",
+    "conflict_date": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\conflict_date\\20261111T152504447502Z-c78788bd",
+    "conflict_time": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\conflict_time\\20261111T152501312963Z-56ce4788",
+    "dst_fold": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\dst_fold\\20261111T152510584128Z-43a70b14",
+    "dst_gap": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\dst_gap\\20261111T152507565391Z-e0fe0f26",
+    "invalid_date": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\invalid_date\\20261111T152452160562Z-0b38fd66",
+    "invalid_time": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\invalid_time\\20261111T152455309518Z-e959f5ac",
+    "missing_year": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\missing_year\\20261111T152448261084Z-3c81f5b4",
+    "no_time": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\no_time\\20261111T152458327658Z-dbe10870",
+    "normal": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\normal\\20261111T152445273501Z-e108c6bb",
+    "postponed": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\postponed\\20261111T152513734858Z-d05fdffe",
+    "withdrawn": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\withdrawn\\20261111T152516905514Z-9ec4f5eb"
+  },
+  "supplied_run": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp8nxwrhvp\\checkout\\runs\\v2-acceptance-20261111T152444597629Z\\supplied\\20261111T152523355048Z-af51052a",
+  "synthetic_development_only": true
+}

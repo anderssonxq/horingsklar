@@ -1,0 +1,30 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_alternative",
+    "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+    }
+  },
+  "generation_seconds": 0.0,
+  "generation_tokens": 2,
+  "kind": "MOCK_TEST",
+  "mock_requests_completed": 1,
+  "mock_requests_sent": 1,
+  "mock_send_intent": true,
+  "owner": "07e7099bd587420c9c0b1543f88c1dec",
+  "prompt_tokens": 3,
+  "requests_completed": 0,
+  "requests_reserved": 1,
+  "requests_sent": 0,
+  "response_sha256": "bc6692b2d887cb880dad21af70228a2e010eacd86e7aeda388509fa9b17967e3",
+  "schema_version": 1,
+  "startup_seconds": 0.01600000000325963,
+  "state": "completed",
+  "stop_reason": "eos",
+  "truncated": false,
+  "verdict": "response_received_not_yet_validated"
+}

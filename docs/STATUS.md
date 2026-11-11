@@ -16,8 +16,36 @@ No real request has been reserved, sent or completed in this development turn.
 No prior attempt or pinned asset was found in the inspected local locations.
 Missing evidence does not reset any externally consumed budget. The pinned
 assets are absent; no network retry or escalation is authorized/attempted.
-Checkpoint 2 continues only through safe local preparation until prerequisites
-are verified. Model/task constraints remain in the complete active task.
+Checkpoint 1 commit: `200e48344ae8d5c2c94a5f483625702c7511dc9c`.
+Checkpoint 2 stops at a concrete setup blocker: the two pinned assets are absent
+and command networking remains restricted. Safe local adapter/schema/prompt,
+exclusive journal, mock lifecycle tests and mock saved replay are implemented.
+No live runtime transport is enabled; real help/flags/tokenizer/process-tree
+cleanup and sampling verification remain prerequisites. The setup verdict is
+`pinned_assets_missing_or_mismatched`; actual token counts, timings and runtime
+stop reason are null. RAM inspection via Win32_ComputerSystem was access denied.
+No command-network probe, escalation, download, asset load or inference occurred.
+
+One read-only AI code reviewer checked the boundaries; one focused correction
+pass fixed pre-dispatch STOP handling, prior-attempt reporting and an empty-schema
+edge case, with regressions. This is not independent human annotation/evaluation.
+Preparation evidence is under `evidence/task001/preparation/`, with original runs
+retained under `runs/qwen-preparation-*`. See `docs/TASK001.md` for the exact
+unexecuted host download commands, pins and remaining runtime work.
+
+Final development checks: **89 unit tests passed** in the final clean export;
+Phase 1, annotation, review probes, original semantic/contract checks and v2
+acceptance all exited 0. All **16** focused mock checks passed. The setup CLI
+exited 2 with its expected blocker; intact mock replay exited 0 with zero new
+calls; tampered mock replay exited 1 (`development_artifact_digest`).
+Clean-export staged tree: `1d84fb10b73885f4aebac73ccbe1fd6f1ed8d7a2`.
+Command/exit logs and the artificial mock envelope/card are retained in the
+preparation evidence. Download helper syntax check: 0 errors; not executed.
+
+Both checkpoints' changes are local. Last verified pushed SHA remains `79d5ea7`
+(full SHA above); PR #1 description is left unchanged for these unpushed commits.
+The private PR stays open/unmerged with auto-merge off. Use an ordinary host push
+of this same branch; no API snapshot commits or replacement history are used.
 
 ## Historical migration status (preserved below)
 

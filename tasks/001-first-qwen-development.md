@@ -1,4 +1,12 @@
-# Task 001: first Qwen development — PENDING, NOT EXECUTED
+# Task 001: readiness complete; Qwen setup blocked
+
+Execution update, 11 November 2026: the separate launch instruction authorized
+both checkpoints. Checkpoint 1 is committed as `200e48344ae8d5c2c94a5f483625702c7511dc9c`.
+Checkpoint 2 has safe local/mock preparation but stops on absent pinned assets
+and restricted command networking. No real request was reserved or sent. Actual
+state, evidence, commands and remaining prerequisites: `docs/STATUS.md` and
+`docs/TASK001.md`. The complete specification below and immutable original remain
+binding. The following import-era authorization statements describe migration.
 
 This repository-owned copy preserves the complete original task below.
 Reading/importing it during migration does not authorize execution. Both checkpoints

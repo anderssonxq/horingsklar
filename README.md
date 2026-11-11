@@ -125,6 +125,12 @@ explains the existing model-interpretation boundary without changing the baselin
 
 ## Layout and further documentation
 
+Task 001's separately authorized development preparation is documented in
+[the development record](docs/TASK001.md). Its non-generating `qwen-prepare`
+command retains a setup blocker while pinned assets/runtime checks are missing.
+Mock adapter/replay checks perform zero real inference. Existing v1/v2 commands
+and annotation contracts retain their behavior.
+
 - `horingsklar/`: small modules for admission, ledger, interpretation, resolution,
   rendering, run orchestration, verification and CLI.
 - `fixtures/`: 12 original agent-authored development packets. The

@@ -1,0 +1,166 @@
+{
+  "adapter_constants": [
+    "schema_version",
+    "method",
+    "binding"
+  ],
+  "attempt": {
+    "binding": {
+      "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+      "catalogue_version": "development-1",
+      "packet_id": "v2_alternative",
+      "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+      "reference_clock": "2026-11-05T12:00:00+01:00",
+      "source_sha256": {
+        "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+      }
+    },
+    "generation_seconds": 0.0,
+    "generation_tokens": 2,
+    "kind": "MOCK_TEST",
+    "mock_requests_completed": 1,
+    "mock_requests_sent": 1,
+    "mock_send_intent": true,
+    "owner": "07e7099bd587420c9c0b1543f88c1dec",
+    "prompt_tokens": 3,
+    "requests_completed": 0,
+    "requests_reserved": 1,
+    "requests_sent": 0,
+    "response_sha256": "bc6692b2d887cb880dad21af70228a2e010eacd86e7aeda388509fa9b17967e3",
+    "schema_version": 1,
+    "startup_seconds": 0.01600000000325963,
+    "state": "completed",
+    "stop_reason": "eos",
+    "truncated": false,
+    "verdict": "response_received_not_yet_validated"
+  },
+  "attempt_sha256": "f85685ef48d419ecdd9f88e0022abae2b99d613bbf6d487e93988debc42b2da3",
+  "card": "**KUNSTIGE TESTDATA (MOCK_TEST). Ingen modellgenerering.**\n\n# Høringsklar v2 – kontrollutkast\n\n**SYNTHETIC · needs_review**\nMetode: `mock-qwen-cpu-dev-1`. Modellkall: 0. Menneskelig kontroll kreves.\n\n## Svarfrist\nDato: 2026-11-20; tid: 14:00; kalender: Fremtidig tidspunkt; kalenderdager: 15; tidspunkt: 2026-11-20T13:00:00+00:00. [ev-130cdba39938a5439d6e948b](#ev-130cdba39938a5439d6e948b)\n\n## Hendelser\n\n## Målgruppe for høringen\nunspecified \n\n## Saksreferanse\nIkke oppgitt \n\n## Emne\nIkke oppgitt \nKatalog: menneskelig gjennomgang gjenstår.\n\n## Deltakere på arrangement\n\n## Kontrollgrunnlag\nReferanseklokke: 2026-11-05T12:00:00+01:00. Europe/Oslo.\nPakkehash: c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251\nUavklarte datoer: 2.\nMekanisk samsvar beviser ikke semantisk riktighet. Ingen automatisk publisering.\n\n[Pakke](packet.json) · [Evidens](ledger.json) · [Forslag, resultat og forsøksmetadata](envelope.json)\n\n## Eksakte kildepassasjer\nUtgiver: Høringsklar – syntetisk utviklingsmateriale; lokator: Hele det originale syntetiske utviklingseksemplet; opprettet/hentet: 2026\\-11\\-05\nKildetekstens SHA-256: `8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1`\n\n<a id=\"ev-7dff619e0afb645969f268cc\"></a>\n\n**ev-7dff619e0afb645969f268cc** [67, 102) · subject · signal: uavklart\n\n> Høring om bibliotekplan i Innlandet\n\n<a id=\"ev-1c54eefebd396227782f0010\"></a>\n\n**ev-1c54eefebd396227782f0010** [114, 130) · date · signal: publication\n\n> Publisert: 2\\. november 2026\\.\n\n<a id=\"ev-fa7ec66fc0a74af45e7295bd\"></a>\n\n**ev-fa7ec66fc0a74af45e7295bd** [132, 152) · reference · signal: current\n\n> Saksnummer: 2026/123\\.\n\n<a id=\"ev-130cdba39938a5439d6e948b\"></a>\n\n**ev-130cdba39938a5439d6e948b** [208, 235) · date · signal: unassigned\n\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n\n<a id=\"ev-e838aa81160ef1ba7d2f85b6\"></a>\n\n**ev-e838aa81160ef1ba7d2f85b6** [248, 275) · date · signal: meeting\n\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n\n<a id=\"ev-a51aed933b3a787158492739\"></a>\n\n**ev-a51aed933b3a787158492739** [0, 66) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-b87d44928f93080310838d58\"></a>\n\n**ev-b87d44928f93080310838d58** [0, 372) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-431329cf75701e03ee6368b2\"></a>\n\n**ev-431329cf75701e03ee6368b2** [67, 102) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-5250df5cc55c854b60d4b2d9\"></a>\n\n**ev-5250df5cc55c854b60d4b2d9** [103, 131) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-23caff66f5a69be80bce3bf5\"></a>\n\n**ev-23caff66f5a69be80bce3bf5** [132, 153) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-ded5dfa2e14cdcea12216d91\"></a>\n\n**ev-ded5dfa2e14cdcea12216d91** [154, 236) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-9c8ed87a38c155b8a5ed90ab\"></a>\n\n**ev-9c8ed87a38c155b8a5ed90ab** [237, 276) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-0481af0e5d593eb476af2559\"></a>\n\n**ev-0481af0e5d593eb476af2559** [277, 329) · passage · signal: uavklart\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n\n<a id=\"ev-c1edee313844a7b09a50685f\"></a>\n\n**ev-c1edee313844a7b09a50685f** [330, 372) · passage · signal: event\n\n> SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring\\.\n> Høring om bibliotekplan i Innlandet\n> Publisert: 2\\. november 2026\\.\n> Saksnummer: 2026/123\\.\n> Skriftlige høringssvar må være kommunen i hende innen 20\\. november 2026 kl\\. 14\\.00\\.\n> Folkemøte: 10\\. november 2026 kl\\. 18\\.00\\.\n> Vi ber kommuner i Innlandet om skriftlige merknader\\.\n> Folkemøtet er åpent for alle interesserte\\.\n",
+  "engine_sha256": "34b1ccd51195e7eba6f216922cf8ccb7106936adfc8efc32f16b6513262664e8",
+  "evidence_class": "MOCK_TEST",
+  "historical_completion_requests": 0,
+  "method": "mock-qwen-cpu-dev-1",
+  "new_replay_requests": 0,
+  "proposal": {
+    "audience": [],
+    "binding": {
+      "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+      "catalogue_version": "development-1",
+      "packet_id": "v2_alternative",
+      "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+      "reference_clock": "2026-11-05T12:00:00+01:00",
+      "source_sha256": {
+        "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+      }
+    },
+    "case_reference": [],
+    "event_audience": [],
+    "method": "mock-qwen-cpu-dev-1",
+    "schema_version": 3,
+    "subject": null,
+    "temporal": [
+      {
+        "id": "ev-1c54eefebd396227782f0010",
+        "reason": null,
+        "role": "unresolved"
+      },
+      {
+        "id": "ev-130cdba39938a5439d6e948b",
+        "reason": null,
+        "role": "deadline"
+      },
+      {
+        "id": "ev-e838aa81160ef1ba7d2f85b6",
+        "reason": null,
+        "role": "unresolved"
+      }
+    ]
+  },
+  "proposal_sha256": "dbcac267948a34818ea8fcd20899899d1778dd4a5cf79d39d582b7a083223aa3",
+  "raw_payload_ascii": "{\n  \"audience\": [],\n  \"case_reference\": [],\n  \"event_audience\": [],\n  \"subject\": null,\n  \"temporal\": [\n    {\n      \"id\": \"ev-1c54eefebd396227782f0010\",\n      \"reason\": null,\n      \"role\": \"unresolved\"\n    },\n    {\n      \"id\": \"ev-130cdba39938a5439d6e948b\",\n      \"reason\": null,\n      \"role\": \"deadline\"\n    },\n    {\n      \"id\": \"ev-e838aa81160ef1ba7d2f85b6\",\n      \"reason\": null,\n      \"role\": \"unresolved\"\n    }\n  ]\n}\n",
+  "raw_payload_sha256": "bc6692b2d887cb880dad21af70228a2e010eacd86e7aeda388509fa9b17967e3",
+  "result": {
+    "audience": {
+      "evidence": [],
+      "state": "unspecified",
+      "value": null
+    },
+    "binding": {
+      "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+      "catalogue_version": "development-1",
+      "packet_id": "v2_alternative",
+      "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+      "reference_clock": "2026-11-05T12:00:00+01:00",
+      "source_sha256": {
+        "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+      }
+    },
+    "case_reference": {
+      "evidence": [],
+      "state": "unspecified",
+      "value": null
+    },
+    "deadline": {
+      "calendar": {
+        "days": 15,
+        "instant": "2026-11-20T13:00:00+00:00",
+        "status": "future"
+      },
+      "date": {
+        "reasons": [],
+        "state": "known",
+        "value": "2026-11-20"
+      },
+      "evidence": [
+        "ev-130cdba39938a5439d6e948b"
+      ],
+      "time": {
+        "reasons": [],
+        "state": "known",
+        "value": "14:00"
+      }
+    },
+    "draft_only": true,
+    "event_audience": [],
+    "events": [],
+    "input_kind": "SYNTHETIC",
+    "method": "mock-qwen-cpu-dev-1",
+    "model_calls": 0,
+    "packet_id": "v2_alternative",
+    "publication_dates": [],
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "schema_version": 3,
+    "semantic_correctness_proven": false,
+    "status": "needs_review",
+    "subject": {
+      "evidence": [],
+      "label": null,
+      "state": "unspecified",
+      "value": null
+    },
+    "temporal_dispositions": [
+      {
+        "id": "ev-1c54eefebd396227782f0010",
+        "reason": null,
+        "role": "unresolved"
+      },
+      {
+        "id": "ev-130cdba39938a5439d6e948b",
+        "reason": null,
+        "role": "deadline"
+      },
+      {
+        "id": "ev-e838aa81160ef1ba7d2f85b6",
+        "reason": null,
+        "role": "unresolved"
+      }
+    ],
+    "unassigned_dates": [
+      "ev-1c54eefebd396227782f0010",
+      "ev-e838aa81160ef1ba7d2f85b6"
+    ]
+  },
+  "schema_version": 1,
+  "status": "proposal_accepted",
+  "type": "qwen-development-envelope"
+}

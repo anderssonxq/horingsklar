@@ -26,6 +26,12 @@ def main(argv=None):
     check = commands.add_parser("verify")
     check.add_argument("directory", type=Path)
     check.add_argument("--stop-file", type=Path)
+    prep = commands.add_parser('qwen-prepare', help='Non-generating pinned Task001 setup audit')
+    prep.add_argument('--out',type=Path,required=True)
+    prep.add_argument('--stop-file',type=Path)
+    replay = commands.add_parser('qwen-mock-replay', help='Replay explicit mock envelope; zero inference')
+    replay.add_argument('directory',type=Path)
+    replay.add_argument('--stop-file',type=Path)
     templates = commands.add_parser("annotation-template", help="Blank independent R1/R2 records")
     templates.add_argument("packet", type=Path)
     templates.add_argument("--clock", required=True)
@@ -48,6 +54,15 @@ def main(argv=None):
         command.add_argument("--stop-file", type=Path)
     args = parser.parse_args(argv)
     try:
+        if args.command=='qwen-prepare':
+            from .model_dev import prepare
+            report=prepare(args.out,stop=StopControl(args.stop_file))
+            print(json.dumps({'directory':str(args.out),'status':report['status'],'code':report['failure_code'],'model_calls':0}))
+            return 2
+        if args.command=='qwen-mock-replay':
+            from .model_dev import verify_mock
+            print(json.dumps(verify_mock(args.directory,StopControl(args.stop_file))))
+            return 0
         if args.command=='run-v2':
             from .v2_io import run as run_v2
             directory,status,code=run_v2(args.packet,args.out,args.clock,args.proposal,StopControl(args.stop_file))

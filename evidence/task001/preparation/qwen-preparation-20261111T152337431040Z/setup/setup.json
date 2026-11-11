@@ -1,0 +1,94 @@
+{
+  "actual_generation_tokens": null,
+  "actual_prompt_tokens": null,
+  "assets": [
+    {
+      "bytes": null,
+      "expected_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "kind": "model",
+      "observed_sha256": null,
+      "path": "C:\\Users\\Brage\\Documents\\horingsklar\\model-assets\\task001\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "present": false,
+      "verified": false
+    },
+    {
+      "bytes": null,
+      "expected_sha256": "98901e327c252875accaf2d1bf364e10e868843b0b63468baad1aa945cdc5da2",
+      "kind": "runtime",
+      "observed_sha256": null,
+      "path": "C:\\Users\\Brage\\Documents\\horingsklar\\runtime-assets\\task001\\llama-b12110-bin-win-cpu-x64.zip",
+      "present": false,
+      "verified": false
+    }
+  ],
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_alternative",
+    "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+    }
+  },
+  "chat_template": null,
+  "engine_sha256": "34b1ccd51195e7eba6f216922cf8ccb7106936adfc8efc32f16b6513262664e8",
+  "evidence_class": "SYNTHETIC_DEVELOPMENT_SETUP_ONLY",
+  "failure_code": "pinned_assets_missing_or_mismatched",
+  "fixture_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+  "generation_seconds": null,
+  "host": {
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "free_disk_bytes": 7589556224,
+    "logical_cpu_count": 16,
+    "machine": "AMD64",
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14",
+    "ram_bytes": null,
+    "ram_measurement": "not_measured"
+  },
+  "model_calls": 0,
+  "new_completion_request_completed": false,
+  "new_completion_request_reserved": false,
+  "new_completion_request_sent": false,
+  "pins": {
+    "checked_date": "2026-11-05",
+    "executed_or_downloaded_during_review": false,
+    "model": {
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "repository": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    "runtime": {
+      "asset": "llama-b12110-bin-win-cpu-x64.zip",
+      "attestation_url": "https://github.com/ggml-org/llama.cpp/attestations/63573996",
+      "build": "b12110",
+      "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12110",
+      "repository": "ggml-org/llama.cpp",
+      "sha256": "98901e327c252875accaf2d1bf364e10e868843b0b63468baad1aa945cdc5da2",
+      "source_commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8"
+    }
+  },
+  "prior_attempt": {
+    "budget_consumed_or_uncertain": null,
+    "budget_reuse_permitted": false,
+    "record_present": false,
+    "sha256": null,
+    "state": "not_found"
+  },
+  "recorded_at": "2026-11-11T15:23:42.126804+00:00",
+  "runtime_stop_reason": null,
+  "schema_version": 1,
+  "startup_seconds": null,
+  "status": "setup_blocked",
+  "tokenizer_configuration": null,
+  "type": "task001-setup",
+  "unverified": [
+    "runtime licence/help/version/executable hashes",
+    "CPU flags and owned process cleanup",
+    "loaded tokenizer, special tokens, assistant prefix and slot context",
+    "fully templated prompt token count",
+    "licences and complete resolved sampling settings"
+  ]
+}

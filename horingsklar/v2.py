@@ -115,10 +115,10 @@ def baseline(book):
             'subject':{'id':subjects[0]['id'],'category':next(iter(cats))} if len(cats)==1 else None}
 
 
-def validate_proposal(book, proposal):
+def validate_proposal(book, proposal, *, version=2, methods=METHODS):
     require(isinstance(proposal,dict) and set(proposal)=={'schema_version','method','binding','temporal','audience','event_audience','case_reference','subject'},'v2_proposal_fields')
-    require(type(proposal['schema_version']) is int and proposal['schema_version']==2,'v2_proposal_version')
-    require(proposal['method'] in METHODS and proposal['binding']==book['binding'],'v2_proposal_binding_or_method')
+    require(type(proposal['schema_version']) is int and proposal['schema_version']==version,'v2_proposal_version')
+    require(proposal['method'] in methods and proposal['binding']==book['binding'],'v2_proposal_binding_or_method')
     byid = {c['id']:c for c in book['candidates']}
     rows = proposal['temporal']
     require(isinstance(rows,list) and len(rows)<=128,'v2_temporal_list')
@@ -169,8 +169,8 @@ def group(cs,clock,current=False):
     return {'date':dc,'time':tc,'calendar':calc,'evidence':ids}
 
 
-def resolve(book,proposal,clock):
-    validate_proposal(book,proposal)
+def resolve(book,proposal,clock, *, version=2, methods=METHODS, model_calls=0):
+    validate_proposal(book,proposal,version=version,methods=methods)
     cs = {c['id']:c for c in book['candidates']}
     def selected(role):
         return [cs[r['id']] for r in proposal['temporal'] if r['role']==role]
@@ -187,16 +187,16 @@ def resolve(book,proposal,clock):
     events=[{'role':r['role'],**group([cs[r['id']]],clock)} for r in proposal['temporal'] if r['role'] in ('meeting','site_visit','webinar')]
     publication=[{'role':'publication',**group([cs[r['id']]],clock)} for r in proposal['temporal'] if r['role']=='publication']
     ready=deadline['date']['state']=='known' and deadline['time']['state']!='unclear' and all(v['state']=='known' for v in (audience,ref,subject)) and not unassigned and deadline['calendar']['status']!='ambiguous_or_nonexistent_local_time' and all(e['date']['state']=='known' and e['time']['state']!='unclear' and e['calendar']['status']!='ambiguous_or_nonexistent_local_time' for e in events)
-    return {'schema_version':2,'method':proposal['method'],'binding':book['binding'],
+    return {'schema_version':version,'method':proposal['method'],'binding':book['binding'],
             'packet_id':book['binding']['packet_id'],'input_kind':book['input_kind'],'reference_clock':clock.isoformat(),
-            'status':'ready_for_review' if ready else 'needs_review','draft_only':True,'model_calls':0,'semantic_correctness_proven':False,
+            'status':'ready_for_review' if ready else 'needs_review','draft_only':True,'model_calls':model_calls,'semantic_correctness_proven':False,
             'deadline':deadline,'events':events,'publication_dates':publication,
             'audience':audience,'case_reference':ref,'subject':subject,
             'event_audience':[{'evidence':i,'wording':cs[i]['value']} for i in proposal['event_audience']],
             'unassigned_dates':unassigned,'temporal_dispositions':proposal['temporal']}
 
 
-def render(packet,book,result):
+def render(packet,book,result, *, artifact_links=None):
     states={'known':'Oppgitt','unspecified':'Ikke oppgitt','unclear':'Uklart'}
     roles={'meeting':'Møte','site_visit':'Befaring','webinar':'Webinar','publication':'Publisering'}
     calendars={'future':'Fremtidig tidspunkt','past':'Tidspunkt passert','future_date':'Fremtidig dato','past_date':'Dato passert','same_date_time_unspecified':'Samme dato; tidspunkt ikke oppgitt','at_reference_time':'Lik referanseklokken','unknown_date':'Ukjent dato','unknown_time':'Uklart klokkeslett','ambiguous_or_nonexistent_local_time':'Uavklart tidspunkt ved sommertidsskifte'}
@@ -205,12 +205,13 @@ def render(packet,book,result):
     def temporal_text(g):
         reasons=g['date']['reasons']+g['time']['reasons']
         return f"Dato: {g['date']['value'] or states[g['date']['state']]}; tid: {g['time']['value'] or states[g['time']['state']]}; kalender: {calendars.get(g['calendar']['status'],'Ukjent')}; kalenderdager: {g['calendar']['days'] if g['calendar']['days'] is not None else 'ukjent'}; tidspunkt: {g['calendar']['instant'] or 'ukjent'}. " + ('Årsak: '+', '.join(reasons)+'. ' if reasons else '') + links(g['evidence'])
-    lines=['# Høringsklar v2 – kontrollutkast','',f"**{packet['input_kind']} · {result['status']}**",f"Metode: `{result['method']}`. Modellkall: 0. Menneskelig kontroll kreves.",'','## Svarfrist',temporal_text(result['deadline']),'','## Hendelser']
+    lines=['# Høringsklar v2 – kontrollutkast','',f"**{packet['input_kind']} · {result['status']}**",f"Metode: `{result['method']}`. Modellkall: {result['model_calls']}. Menneskelig kontroll kreves.",'','## Svarfrist',temporal_text(result['deadline']),'','## Hendelser']
     for g in result['events']+result['publication_dates']:
         lines.append('- '+roles[g['role']]+': '+temporal_text(g))
     lines+=['','## Målgruppe for høringen',safe(result['audience']['value'] or result['audience']['state'])+' '+links(result['audience']['evidence']),'','## Saksreferanse',safe(result['case_reference']['value'] or 'Ikke oppgitt')+' '+links(result['case_reference']['evidence']),'','## Emne',safe(result['subject']['label'] or 'Ikke oppgitt')+' '+links(result['subject']['evidence']),'Katalog: menneskelig gjennomgang gjenstår.']
     lines+=['','## Deltakere på arrangement']+[safe(e['wording']) for e in result['event_audience']]
-    lines+=['','## Kontrollgrunnlag',f"Referanseklokke: {result['reference_clock']}. Europe/Oslo.",f"Pakkehash: {book['binding']['packet_sha256']}",f"Uavklarte datoer: {len(result['unassigned_dates'])}.",'Mekanisk samsvar beviser ikke semantisk riktighet. Ingen automatisk publisering.','', '[Pakke](packet.json) · [Evidens](ledger.json) · [Forslag](decision.json) · [Resultat](result.json) · [Metadata](metadata.json)','', '## Eksakte kildepassasjer']
+    artifacts=artifact_links if artifact_links is not None else '[Pakke](packet.json) · [Evidens](ledger.json) · [Forslag](decision.json) · [Resultat](result.json) · [Metadata](metadata.json)'
+    lines+=['','## Kontrollgrunnlag',f"Referanseklokke: {result['reference_clock']}. Europe/Oslo.",f"Pakkehash: {book['binding']['packet_sha256']}",f"Uavklarte datoer: {len(result['unassigned_dates'])}.",'Mekanisk samsvar beviser ikke semantisk riktighet. Ingen automatisk publisering.','', artifacts,'', '## Eksakte kildepassasjer']
     source=packet['sources'][0]
     lines += [safe('Utgiver: '+source['publisher']+'; lokator: '+source['locator']+'; opprettet/hentet: '+source['captured_on']), 'Kildetekstens SHA-256: `'+source['text_sha256']+'`']
     for c in book['candidates']:

@@ -13,6 +13,7 @@ real-inputs/
 /runtime/
 /runtime-assets/
 /downloads/
+/task-state/
 *.gguf
 *.gguf.part
 *.exe
