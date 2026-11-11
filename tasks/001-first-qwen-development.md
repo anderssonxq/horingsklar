@@ -1,4 +1,14 @@
-# Task 001: readiness complete; Qwen setup blocked
+# Task 001: one real request completed; rejection retained
+
+Final continuation: live backend checkpoint
+`ab113fec974883569469d547c57db1c7e75bfa7e`; original single request reserved,
+sent and completed once. Exit2, `unexpected_prompt_cache_reuse`, no accepted
+card or replay. Raw response/usage and durable consumed-budget record are retained
+under `evidence/task001/real-attempt/` and original runs/state locations. No retry,
+reset, response repair or validation change was performed. See docs/STATUS.md and
+docs/TASK001.md for exact counts/timings, field-semantics limitations and evidence.
+The original Task001 generation budget is exhausted. Earlier records below are
+historical; the immutable task/specification remains unchanged.
 
 Execution update, 11 November 2026: the separate launch instruction authorized
 both checkpoints. Checkpoint 1 is committed as `200e48344ae8d5c2c94a5f483625702c7511dc9c`.

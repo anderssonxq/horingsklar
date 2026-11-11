@@ -1,0 +1,26 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_alternative",
+    "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+    }
+  },
+  "budget_consumed_or_locked": true,
+  "evidence": "runs\\task001-completion-20261111T161807120933Z\\real",
+  "frozen_manifest_sha256": "a1b1c774fa4e923658cf0fccdfa0fb5f9e9425044240b67a46b426ace2626870",
+  "generation_seconds": 14.765999999988708,
+  "kind": "LOCAL_MODEL_DEVELOPMENT",
+  "owner": "808d8f600e62408bb201f51d261129ef",
+  "requests_completed": 1,
+  "requests_reserved": 1,
+  "requests_sent": 1,
+  "response_sha256": "66401209b8e49771c1d16ccd1369b0922570d4854e1f08e545b7140e3fe631a8",
+  "schema_version": 2,
+  "send_intent": true,
+  "state": "rejected",
+  "verdict": "unexpected_prompt_cache_reuse"
+}

@@ -131,6 +131,12 @@ command retains a setup blocker while pinned assets/runtime checks are missing.
 Mock adapter/replay checks perform zero real inference. Existing v1/v2 commands
 and annotation contracts retain their behavior.
 
+The later live CPU continuation performed exactly one synthetic Qwen completion
+and retained a validator rejection. Its original budget is exhausted. The live
+backend, evidence, actual counts/timings and response-field limitations are in
+[the development record](docs/TASK001.md). No accepted real-model card or accuracy
+result is claimed; ordinary v1/v2 behavior remains covered by the regression gates.
+
 - `horingsklar/`: small modules for admission, ledger, interpretation, resolution,
   rendering, run orchestration, verification and CLI.
 - `fixtures/`: 12 original agent-authored development packets. The

@@ -2,6 +2,39 @@
 
 ## Real-runtime continuation (11 November 2026)
 
+**Completed one attempt; retained rejection.** The live implementation was
+committed before generation as `ab113fec974883569469d547c57db1c7e75bfa7e`.
+The exact single command was:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m horingsklar qwen-live --out "C:\Users\Brage\Documents\horingsklar\runs\task001-completion-20261111T161807120933Z\real" --generate
+```
+
+Observed exit2, one reserved/sent/completed request, 3992 prompt and 297 generated
+tokens (297 returned IDs), EOS, no truncation. Startup/setup 2.110s; generation
+wall time 14.766s; total 17.078s. Cleanup verified. Verdict:
+`unexpected_prompt_cache_reuse`. It rejected before the model proposal validator;
+there is no accepted card/prediction or accepted-proposal replay.
+
+The frozen validator expected tokens_cached=0, but the actual response has 4288,
+while timings.cache_n=0. This does not demonstrate reuse of an earlier prompt.
+The actual response also omits the n_ctx member expected by a subsequent check,
+which was not reached. Audit those b12110 field semantics against pinned source
+in a later offline task; do not change this historical verdict or claim success.
+No code, prompt, schema, sampling setting or predicate changed after generation.
+No second request or offline reclassification was performed.
+
+Full raw response, returned usage/settings/IDs, source/ledger/messages/schema,
+template/tokenizer/config/code fingerprints, journal and cleanup are retained at
+`evidence/task001/real-attempt/task001-completion-20261111T161807120933Z/`.
+The original run and ignored durable journal remain unchanged. Offline audit
+verified all 28 manifest members and bounds/hashes, frozen bindings, journal
+equality and consumed-budget blocking, with zero new inference. This is one
+synthetic development observation, not accuracy, human evaluation, holdout
+evidence or a speed comparison. Task001 now has **zero remaining completions**.
+
+The following text records the earlier implementation/pre-generation stages.
+
 The user reports pushing `f5e69b6160ad0e6e5dee0fa38f6f0d311bdbe684`;
 the connector verified that exact PR #1 head. Its description was refreshed only
 for pushed work. This continuation preserves the original single-request budget.

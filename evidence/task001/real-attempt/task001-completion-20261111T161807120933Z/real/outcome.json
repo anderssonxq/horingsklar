@@ -1,0 +1,19 @@
+{
+  "actual_generation_tokens": 297,
+  "actual_prompt_tokens": 3992,
+  "elapsed_seconds": 17.078000000008615,
+  "engine_sha256": "ad135def7ccb2674dbb39f13db282baee48c0d7017348e8833e1b8b09cb3e10a",
+  "evidence_class": "SYNTHETIC_DEVELOPMENT",
+  "failure_code": "unexpected_prompt_cache_reuse",
+  "generation_seconds": 14.765999999988708,
+  "new_requests_completed": 1,
+  "new_requests_reserved": 1,
+  "new_requests_sent": 1,
+  "replay_new_calls": null,
+  "schema_version": 2,
+  "startup_seconds": 2.110000000000582,
+  "status": "unsuccessful_attempt",
+  "stop_reason": "eos",
+  "truncated": false,
+  "type": "task001-real-runtime-outcome"
+}

@@ -1,6 +1,29 @@
 # Current status — Task 001, 11 November 2026
 
-## Real-runtime continuation in progress
+## Real-runtime continuation — one completed, rejected request
+
+Live implementation checkpoint: `ab113fec974883569469d547c57db1c7e75bfa7e`.
+The ONE permitted completion was reserved, sent and completed. The original
+budget is consumed permanently; no retry, reset or second completion occurred.
+The real command exited **2**, retaining `unexpected_prompt_cache_reuse` before
+proposal acceptance. There is no accepted card, scored prediction or replay.
+
+Actual prompt **3992 tokens**, generation **297 tokens / 297 returned IDs**;
+EOS, truncated=false. Startup/setup **2.110s**, generation **14.766s**, total
+**17.078s**. Owned process/job termination and transport closure passed.
+Original run: `runs/task001-completion-20261111T161807120933Z/real`.
+Versioned copy and offline audit: `evidence/task001/real-attempt/`.
+
+The field tokens_cached=4288 triggered the guard, although timings.cache_n=0.
+This discrepancy does not demonstrate prior-prompt reuse or semantic failure by
+the model. The pinned runtime's field semantics require a later offline audit;
+its response also omits n_ctx expected by a later, unreached guard. Validation
+was not weakened after seeing the response. Raw response, full usage/settings,
+frozen input/ledger/prompt and durable journal are preserved unchanged. All 28
+manifest members/hashes/bounds, frozen hashes and consumed-budget blocking passed
+an offline audit with zero new inference. No actual model result was scored.
+
+The following recovery/pre-generation observations describe their earlier stage.
 
 User-operated push and connector PR read verified
 `f5e69b6160ad0e6e5dee0fa38f6f0d311bdbe684` on the existing branch/PR #1.
@@ -27,7 +50,7 @@ original semantic/contract diagnostics and v2 acceptance all exit0. Final focuse
 run has 21 live-orchestration/HTTP tests plus the Windows job test passing, with
 another zero-request preflight and verified owned cleanup. Evidence is versioned
 under `evidence/task001/live-runtime/`. The original one request remains unused
-at this pre-generation checkpoint. No new local implementation has been pushed.
+at that pre-generation checkpoint. No new local implementation has been pushed.
 
 ## Historical preparation-stage status
 
