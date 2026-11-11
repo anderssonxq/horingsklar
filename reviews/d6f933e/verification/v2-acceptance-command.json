@@ -1,0 +1,11 @@
+{
+  "name": "v2-acceptance",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-X",
+    "utf8",
+    "scripts/check_v2.py"
+  ],
+  "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+  "exit": 0
+}

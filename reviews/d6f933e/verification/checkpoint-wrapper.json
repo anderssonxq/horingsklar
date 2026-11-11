@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-X",
+    "utf8",
+    "scripts/check_checkpoints.py",
+    "B"
+  ],
+  "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+  "exit": 1,
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "tzdata_package": "2026.5"
+}

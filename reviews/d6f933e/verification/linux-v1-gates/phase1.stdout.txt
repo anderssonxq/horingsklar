@@ -1,0 +1,10 @@
+tests: exit 0 (expected 0)
+normal: exit 0 (expected 0)
+verify: exit 0 (expected 0)
+tamper_verify: exit 1 (expected 1)
+missing_year: exit 0 (expected 0)
+verify_missing_year: exit 0 (expected 0)
+pending_review: exit 2 (expected 2)
+two_sources: exit 2 (expected 2)
+stop: exit 2 (expected 2)
+Evidence directory: /workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/phase1-20261105T175840383322Z

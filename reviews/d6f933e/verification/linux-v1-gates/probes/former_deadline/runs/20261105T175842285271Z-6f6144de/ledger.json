@@ -1,0 +1,156 @@
+{
+  "candidates": [
+    {
+      "context": "Høring om bibliotekplan i Innlandet",
+      "context_end": 102,
+      "context_start": 67,
+      "end": 102,
+      "id": "ev-f0c8810d6c77fe0c3ab6fbe3",
+      "kind": "subject",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "role": null,
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 67,
+      "value": [
+        "culture"
+      ]
+    },
+    {
+      "context": "Publisert: 2. november 2026.",
+      "context_end": 131,
+      "context_start": 103,
+      "end": 130,
+      "id": "ev-c27eb7a89ea901b476b2386e",
+      "kind": "date",
+      "problem": null,
+      "quote": "2. november 2026",
+      "role": "publication",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 114,
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Saksnummer: 2026/123.",
+      "context_end": 153,
+      "context_start": 132,
+      "end": 152,
+      "id": "ev-ba0620fd7627b0d0ee353c91",
+      "kind": "reference",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123",
+      "role": "current",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 132,
+      "value": "2026/123"
+    },
+    {
+      "context": "Tidligere høringsfrist: 20. november 2026 kl. 14.00.",
+      "context_end": 206,
+      "context_start": 154,
+      "end": 205,
+      "id": "ev-17fd7060fea0a913f3e96b79",
+      "kind": "date",
+      "problem": "qualified_date",
+      "quote": "20. november 2026 kl. 14.00",
+      "role": "deadline",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 178,
+      "value": {
+        "date": "2026-11-20",
+        "problem": null,
+        "time": "14:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Ny frist: 27. november 2026 kl. 14.00.",
+      "context_end": 245,
+      "context_start": 207,
+      "end": 244,
+      "id": "ev-667d63f341549424ffaff292",
+      "kind": "date",
+      "problem": null,
+      "quote": "27. november 2026 kl. 14.00",
+      "role": "unassigned",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 217,
+      "value": {
+        "date": "2026-11-27",
+        "problem": null,
+        "time": "14:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "context_end": 285,
+      "context_start": 246,
+      "end": 284,
+      "id": "ev-1fa590798c31b59f7cafe55e",
+      "kind": "date",
+      "problem": null,
+      "quote": "10. november 2026 kl. 18.00",
+      "role": "meeting",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 257,
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "context_end": 385,
+      "context_start": 286,
+      "end": 385,
+      "id": "ev-9a7f45b3be9da87715f756f0",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "role": "consultation",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 286,
+      "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+    },
+    {
+      "context": "Folkemøtet er åpent for alle interesserte.",
+      "context_end": 428,
+      "context_start": 386,
+      "end": 428,
+      "id": "ev-5126eb24f93608f8a5ad0495",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Folkemøtet er åpent for alle interesserte.",
+      "role": "event",
+      "source_id": "s1",
+      "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e",
+      "start": 386,
+      "value": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 1,
+  "source_id": "s1",
+  "source_sha256": "71c738a4e819b53aade4ae02747dbac30edbd621b3a726df6f8f6927246a689e"
+}

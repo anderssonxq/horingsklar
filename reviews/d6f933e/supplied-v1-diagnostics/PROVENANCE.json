@@ -1,0 +1,12 @@
+[
+  {
+    "name": "reproduce_semantic_residuals.py",
+    "origin": "Original supplied independent review of d88d6c8, re-uploaded unchanged",
+    "sha256": "beab62ca49c46d460bd70e25fa06d406af4f967ca5a3661f4e4054d9fcc1a92e"
+  },
+  {
+    "name": "reproduce_contract_audit.py",
+    "origin": "Original supplied independent review of d88d6c8, re-uploaded unchanged",
+    "sha256": "68be5ca510d28aa8d733f26393ecbe343b4787083dfc82707a89a3aa40028c3d"
+  }
+]

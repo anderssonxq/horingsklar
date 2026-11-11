@@ -1,0 +1,28 @@
+{
+  "archive_bytes": 959582,
+  "archive_sha256": "3e41294b8307e3108ebe8d0c92d9b46cc65bc693ddfa8c307c91c249645bbfa1",
+  "original_task_sha256": "aa6f11f7e48067845e0020e07b89bb637852e70151952c339fe923966ad5063e",
+  "manifest_entries_verified": 840,
+  "original_files_imported": 841,
+  "adaptations": [
+    {
+      "from": "this bundle's REVIEW.md",
+      "to": "reviews/d6f933e/REVIEW.md"
+    },
+    {
+      "from": "this\n   bundle's supplied-v1-diagnostics directory",
+      "to": "reviews/d6f933e/supplied-v1-diagnostics directory"
+    },
+    {
+      "from": "Read RUNTIME_SOURCES.md.",
+      "to": "Read reviews/d6f933e/RUNTIME_SOURCES.md and reviews/d6f933e/RUNTIME_PINS.json."
+    },
+    {
+      "from": "frontend, agent board, final holdout evaluation, publication, push, exam tag,",
+      "to": "frontend, agent board, final holdout evaluation, public publication, main-branch merge, exam/release tags,"
+    }
+  ],
+  "complete_original_body_roundtrip_verified": true,
+  "readiness_executed": false,
+  "model_request_sent": false
+}

@@ -1,0 +1,27 @@
+{
+  "audience": [
+    "ev-c197578d93e2fd5676d58bd3"
+  ],
+  "case_reference": [
+    "ev-cb1a44a014ed34ecb19b73d0"
+  ],
+  "deadline": [
+    "ev-eb786d80a21d13e83a6ab236"
+  ],
+  "event_audience": [
+    "ev-c0e3466a33422681df47f02f"
+  ],
+  "events": [
+    "ev-717de81d036e40e971e10f29"
+  ],
+  "method": "deterministic-1",
+  "publication": [
+    "ev-6ee4ea7c611c7e2a785fc35b"
+  ],
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "source_sha256": "05c134c246e40d6ea8ef3b553ab015a60712d39d828c8d51ec3c19d50474992b",
+  "subject": [
+    "ev-1f7727a92403d5ba0d6bdfee"
+  ]
+}

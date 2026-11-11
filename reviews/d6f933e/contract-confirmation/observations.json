@@ -1,0 +1,122 @@
+{
+  "actual_model_calls": 0,
+  "classification": "SYNTHETIC_DEVELOPMENT_REVIEW",
+  "observations": [
+    {
+      "case": "normal_v2_control",
+      "extraction_and_resolution_entrypoints_blocked": true,
+      "field_outcomes": {
+        "audience": "correct_value",
+        "case_reference": "correct_value",
+        "deadline": "correct_value",
+        "deadline_time": "correct_value",
+        "events": "correct_value",
+        "subject": "correct_value"
+      },
+      "status": "ready_for_review",
+      "verified": true,
+      "wrong_asserted_fields": []
+    },
+    {
+      "case": "wrong_but_well_formed_saved_date",
+      "deadline": {
+        "field": "deadline",
+        "label": {
+          "state": "supported",
+          "value": "2026-11-20"
+        },
+        "outcome": "wrong_asserted_value",
+        "prediction": {
+          "state": "supported",
+          "value": "2026-11-19"
+        },
+        "state_matches": true
+      },
+      "expected": "Score the saved wrong assertion as wrong without repairing it.",
+      "extraction_and_resolution_entrypoints_blocked": true,
+      "wrong_asserted_fields": [
+        "deadline"
+      ]
+    },
+    {
+      "case": "old_engine_same_contract_control",
+      "extraction_and_resolution_entrypoints_blocked": true,
+      "full_verify_exit": 1,
+      "full_verify_stdout": "{\"verified\": false, \"code\": \"engine_version_changed\"}",
+      "historical_score_succeeded": true,
+      "wrong_asserted_fields": []
+    },
+    {
+      "case": "unsupported_saved_proposal",
+      "code": "v2_proposal_version",
+      "exception": "Failure",
+      "invalid_output_retained": true,
+      "invalid_record": {
+        "code": "v2_proposal_version",
+        "extraction_rerun": false,
+        "prediction_result_sha256": "6bd249379e0aee827eb4798e884316eb5e41f696c2f5c34a14daa9a0f7e66b3d",
+        "status": "invalid_output"
+      },
+      "ordinary_score_written": false
+    },
+    {
+      "case": "wrong_ledger_span",
+      "code": "invalid_saved_prediction_contract",
+      "exception": "Failure",
+      "invalid_output_retained": true,
+      "invalid_record": {
+        "code": "invalid_saved_prediction_contract",
+        "extraction_rerun": false,
+        "prediction_result_sha256": "6bd249379e0aee827eb4798e884316eb5e41f696c2f5c34a14daa9a0f7e66b3d",
+        "status": "invalid_output"
+      },
+      "ordinary_score_written": false
+    },
+    {
+      "case": "wrong_kind_ledger_value",
+      "code": "invalid_saved_prediction_contract",
+      "exception": "Failure",
+      "invalid_output_retained": true,
+      "invalid_record": {
+        "code": "invalid_saved_prediction_contract",
+        "extraction_rerun": false,
+        "prediction_result_sha256": "6bd249379e0aee827eb4798e884316eb5e41f696c2f5c34a14daa9a0f7e66b3d",
+        "status": "invalid_output"
+      },
+      "ordinary_score_written": false
+    },
+    {
+      "case": "duplicate_saved_proposal_key",
+      "code": "duplicate_json_key",
+      "exception": "Failure",
+      "invalid_output_retained": true,
+      "ordinary_score_written": false
+    },
+    {
+      "artifact_bytes": {
+        "card.md": 4411008,
+        "decision.json": 1106,
+        "ledger.json": 1086222,
+        "manifest.json": 513,
+        "metadata.json": 1178,
+        "packet.json": 14376,
+        "result.json": 16561
+      },
+      "case": "rendered_card_byte_bound",
+      "expected": "A successful run should be within saved-artifact read limits, or be rejected with a controlled output-size failure before successful status.",
+      "packet_bytes": 14376,
+      "run_exit": 0,
+      "run_result": {
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/contract-v2-confirmation/render-byte-bound-runs/20261105T180256795321Z-4ecfa13c",
+        "failure_code": null,
+        "status": "ready_for_review"
+      },
+      "source_characters": 13820,
+      "verify_exit": 1,
+      "verify_stdout": "{\"verified\": false, \"code\": \"artifact_too_large\"}"
+    }
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "project": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+  "python": "3.12.14"
+}

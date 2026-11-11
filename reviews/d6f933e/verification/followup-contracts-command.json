@@ -1,0 +1,15 @@
+{
+  "name": "followup-contracts",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-X",
+    "utf8",
+    "/workspace/scratch/b890227a0950/upload/reproduce_contract_audit.py",
+    "--project",
+    "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "--out",
+    "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts"
+  ],
+  "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+  "exit": 0
+}

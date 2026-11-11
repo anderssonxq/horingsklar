@@ -1,0 +1,26 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "scripts/check_review_repairs.py"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "/workspace/scratch/b890227a0950/review/reproduce_semantic_residuals.py",
+      "--project",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/checkpoint-B-20261105T175839673041Z/semantics"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 2
+  }
+]

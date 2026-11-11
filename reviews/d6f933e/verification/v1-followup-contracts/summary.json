@@ -1,0 +1,302 @@
+{
+  "classification": "ARTIFICIAL_DEVELOPMENT",
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+    "python": "3.12.14"
+  },
+  "prediction": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/baseline/20261105T175946981637Z-6a58043f",
+  "probes": [
+    {
+      "case": "unknown_result_schema",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/unknown_result_schema/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/unknown_result_schema/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unsupported_saved_result_version\"}\n"
+      },
+      "code": "unsupported_saved_result_version",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_temporal_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/bad_temporal_boolean/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/bad_temporal_boolean/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_metadata_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/bad_metadata_boolean/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/bad_metadata_boolean/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "big_elapsed_integer",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/big_elapsed_integer/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/big_elapsed_integer/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_result_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/malformed_result_json/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/malformed_result_json/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unreadable_or_invalid_json\"}\n"
+      },
+      "code": "unreadable_or_invalid_json",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "duplicate_result_key",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/duplicate_result_key/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/duplicate_result_key/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"duplicate_json_key\"}\n"
+      },
+      "code": "duplicate_json_key",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_metadata_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/malformed_metadata_json/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/malformed_metadata_json/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unreadable_or_invalid_json\"}\n"
+      },
+      "code": "unreadable_or_invalid_json",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "historical_engine_control",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/historical_engine_control/prediction",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/agreement",
+          "--out",
+          "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/historical_engine_control/cli-comparison"
+        ],
+        "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"directory\": \"/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-root/followup-contracts/historical_engine_control/cli-comparison\", \"status\": \"comparison_written\"}\n"
+      },
+      "invalid_output_record": false,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": true,
+      "outcome": "comparison_written",
+      "uncaught_exception_observed": false,
+      "wrong_asserted_fields": []
+    },
+    {
+      "case": "invalid_agreement_control",
+      "code": "agreement_artifact_mismatch",
+      "invalid_output_record": false,
+      "outcome": "rejected"
+    }
+  ],
+  "producer_fixtures": [
+    {
+      "failure_code": "source_hash_mismatch",
+      "fixture": "bad_hash.json",
+      "producer_status": "rejected"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "conflicting_deadlines.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "instruction_like.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "missing_year.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "negative_audience.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "no_time.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "normal.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "publication_vs_deadline.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "failure_code": "human_review_incomplete",
+      "fixture": "real_review_pending.json",
+      "producer_status": "rejected"
+    },
+    {
+      "failure_code": "exactly_one_source_supported",
+      "fixture": "two_sources.json",
+      "producer_status": "rejected"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "unknown.json",
+      "producer_status": "abstain"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "unspecified_audience.json",
+      "producer_status": "needs_review"
+    }
+  ]
+}

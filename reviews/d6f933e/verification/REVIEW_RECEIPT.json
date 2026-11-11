@@ -1,0 +1,39 @@
+{
+  "classification": "SYNTHETIC_DEVELOPMENT_REVIEW",
+  "reviewed_commit": "d6f933e4d3a6efc10377896763b90f8c418bdaab",
+  "archive_sha256": "785054a9fbd54bbe7524e009278c172ab449f229967660453e2567e3a129c8dc",
+  "original_files": 1712,
+  "original_files_changed": [],
+  "environment": {
+    "platform": "Linux x86_64",
+    "python": "3.12.14",
+    "tzdata_package": "2026.5"
+  },
+  "unit_tests_passed": 70,
+  "original_acceptance_procedures_passed": true,
+  "v1_followup_semantic_cases": 10,
+  "v1_followup_contract_cases": 9,
+  "v2_cli_commands_passed": 26,
+  "copied_windows_v2_outputs_verified": 13,
+  "temporal_expected_cases_passed": 16,
+  "temporal_policy_observations": 1,
+  "temporal_outputs_verified": 17,
+  "proposal_cases": {
+    "valid_controls_accepted": 3,
+    "invalid_cases_rejected": 81,
+    "unexpected_acceptances_or_exceptions": 0
+  },
+  "cross_version_context_cases_passed": 3,
+  "checkpoint_wrapper_clean_export_passed": false,
+  "checkpoint_wrapper_failure": "External ROOT.parent/reproduce_semantic_residuals.py not included in repository",
+  "explicit_equivalent_followup_commands_passed": true,
+  "findings": [
+    "V2-01 successful run can write card above verifier byte limit",
+    "V2-02 checkpoint wrapper depends on loose parent-directory scripts"
+  ],
+  "genuine_human_labels_created": false,
+  "downloaded_or_invoked_model": false,
+  "next_task": "Two narrow fixes, then at most one pinned local CPU Qwen development completion",
+  "core_contract_observations": 8,
+  "actual_model_calls_during_review": 0
+}

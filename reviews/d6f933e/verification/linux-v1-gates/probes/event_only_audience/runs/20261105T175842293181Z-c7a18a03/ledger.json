@@ -1,0 +1,120 @@
+{
+  "candidates": [
+    {
+      "context": "Høring om bibliotekplan i Innlandet",
+      "context_end": 102,
+      "context_start": 67,
+      "end": 102,
+      "id": "ev-2be4988715240fb340e67b80",
+      "kind": "subject",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "role": null,
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 67,
+      "value": [
+        "culture"
+      ]
+    },
+    {
+      "context": "Publisert: 2. november 2026.",
+      "context_end": 131,
+      "context_start": 103,
+      "end": 130,
+      "id": "ev-6a8b2ca13cc6a31c0ba1ce97",
+      "kind": "date",
+      "problem": null,
+      "quote": "2. november 2026",
+      "role": "publication",
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 114,
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Saksnummer: 2026/123.",
+      "context_end": 153,
+      "context_start": 132,
+      "end": 152,
+      "id": "ev-9d28d9f15e13ec4209730d5a",
+      "kind": "reference",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123",
+      "role": "current",
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 132,
+      "value": "2026/123"
+    },
+    {
+      "context": "Høringsfrist: 20. november 2026 kl. 14.00.",
+      "context_end": 196,
+      "context_start": 154,
+      "end": 195,
+      "id": "ev-9da6ba6264a1b16aa634646e",
+      "kind": "date",
+      "problem": null,
+      "quote": "20. november 2026 kl. 14.00",
+      "role": "deadline",
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 168,
+      "value": {
+        "date": "2026-11-20",
+        "problem": null,
+        "time": "14:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "context_end": 236,
+      "context_start": 197,
+      "end": 235,
+      "id": "ev-9a13faea442382b7850b38e8",
+      "kind": "date",
+      "problem": null,
+      "quote": "10. november 2026 kl. 18.00",
+      "role": "meeting",
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 208,
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Kun deltakere på folkemøtet inviteres til å gi uttalelse under møtet.",
+      "context_end": 306,
+      "context_start": 237,
+      "end": 306,
+      "id": "ev-02da310910ad6c14632b1813",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Kun deltakere på folkemøtet inviteres til å gi uttalelse under møtet.",
+      "role": "event",
+      "source_id": "s1",
+      "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf",
+      "start": 237,
+      "value": "Kun deltakere på folkemøtet inviteres til å gi uttalelse under møtet."
+    }
+  ],
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 1,
+  "source_id": "s1",
+  "source_sha256": "6578fb844954164f269cca78df6348cc2fea68b13667102c29791074d49d9bdf"
+}

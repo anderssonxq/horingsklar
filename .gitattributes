@@ -4,3 +4,5 @@
 *.md text eol=lf
 *.ps1 text eol=lf
 evidence/checkpoints-ab/** -text
+reviews/d6f933e/** -text
+evidence/github-migration/** -text

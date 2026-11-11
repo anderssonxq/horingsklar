@@ -7,7 +7,11 @@ not the Git root and must never be staged/uploaded as a directory.
 1. Codex inspects status, current branch/remotes, active task and actual attempt
    records; preserves existing work; implements locally under the authorized scope.
 2. Codex commits code, tests and selected evidence, pushes a private branch and
-   creates or updates a **draft** PR. No force-push, public visibility change,
+   creates or updates an **ordinary open** PR, left unmerged with auto-merge off.
+   GitHub Free is the user-reported current plan; no paid features are needed.
+   No Actions, Codespaces or automatic AI reviews are authorized. Inspect both
+   branches for workflow triggers before pushing or opening a PR.
+   No force-push, public visibility change,
    automatic merge or exam tag is authorized.
 3. ChatGPT reviews the PR at its **exact full head SHA**, reads committed evidence,
    identifies that SHA in findings, and distinguishes executed checks from retained
@@ -28,6 +32,12 @@ Keep models, downloaded executables/runtime archives, caches, credentials, genui
 private annotations and unrelated personal files out of Git. Preserve project
 history and original evidence. History review is required before first push; do
 not silently rewrite history to remove a discovered blocker.
+
+Use Prompt 1 headed "Updated 11 November 2026" in the numbered Downloads copy;
+the unnumbered copy was still dated 5 November when inspected. This instruction
+supersedes the earlier draft-PR requirement. The complete pending task is
+`tasks/001-first-qwen-development.md`, with immutable originals in
+`reviews/d6f933e/`.
 
 The prompt file authorizes migration first and explicitly says to stop after it.
 The subsequent Qwen task is not performed as part of migration. Attempt states

@@ -1,0 +1,44 @@
+{
+  "audience": [
+    "ev-d36dcfc9d4f82aee5ab439db"
+  ],
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_postponed",
+    "packet_sha256": "30deb1a592287ebc7ce4561d1a1453a0b9f54b7e5db58766d652ae4624070f3e",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "ac5f2549437c1cefc431e43c31ccc43904806a98f97133b9479f3e0e53ce5b40"
+    }
+  },
+  "case_reference": [
+    "ev-94be8426548a4345d652576f"
+  ],
+  "event_audience": [
+    "ev-fdd4ce26794c6e3a90113c19"
+  ],
+  "method": "deterministic-v2-1",
+  "schema_version": 2,
+  "subject": {
+    "category": "culture",
+    "id": "ev-e871fe0affad857cdb7507df"
+  },
+  "temporal": [
+    {
+      "id": "ev-bb0d22600b137735391181c9",
+      "reason": null,
+      "role": "publication"
+    },
+    {
+      "id": "ev-65470082bc39b452df736628",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-160502c74bd48c48cc516bc5",
+      "reason": null,
+      "role": "meeting"
+    }
+  ]
+}
