@@ -1,4 +1,27 @@
-# Current status — recovered migration, 11 November 2026
+# Current status — Task 001, 11 November 2026
+
+Migration is complete. The user reports the ordinary PowerShell push, and a
+GitHub connector read verified PR #1 open/unmerged, not draft, auto-merge off,
+with head `79d5ea765fde5ef9c14afcbf7381566de0c5d3ad`:
+https://github.com/anderssonxq/projectinwork/pull/1.
+
+The separate user launch instruction authorizes Task 001's two checkpoints.
+Readiness corrections V2-01/V2-02 are implemented; checkpoint B passed locally,
+including unit tests, both acceptance procedures, review probes and v2 checks.
+Clean-export verification also passed with no parent-directory diagnostics.
+Selected execution evidence: `evidence/task001/readiness/`; design and commands:
+`docs/TASK001.md`. New development work is local, not yet pushed.
+
+No real request has been reserved, sent or completed in this development turn.
+No prior attempt or pinned asset was found in the inspected local locations.
+Missing evidence does not reset any externally consumed budget. The pinned
+assets are absent; no network retry or escalation is authorized/attempted.
+Checkpoint 2 continues only through safe local preparation until prerequisites
+are verified. Model/task constraints remain in the complete active task.
+
+## Historical migration status (preserved below)
+
+# Recovered migration, 11 November 2026
 
 Stage: **local history integration complete; ready for user-operated push**.
 Remote push and PR are **not yet verified**. Codex command networking remains

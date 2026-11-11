@@ -11,6 +11,14 @@ from .catalogue import catalogue_hash
 from . import v2
 
 
+def write_artifact(path, value, raw=False):
+    """Enforce the replay reader's encoded-byte bound before persistence."""
+    data = value if raw else canonical(value)
+    require(isinstance(data, bytes) and len(data) <= MAX_ARTIFACT_BYTES,
+            'artifact_byte_limit_exceeded')
+    path.write_bytes(data)
+
+
 def validate_binding(b):
     from .contracts import keys, string, need
     keys(b,'packet_id packet_sha256 source_sha256 reference_clock catalogue_version catalogue_sha256')
@@ -154,16 +162,16 @@ def run(packet_path,output_root,clock_text,proposal_path=None,stop=None):
         stop.check(); clock=reference_clock(clock_text)
         packet=admit(read_json(packet_path),clock)
         meta['binding']=v2.binding(packet,clock); meta['reference_clock']=clock.isoformat()
-        write_json(out/'packet.json',packet); meta['stages_completed'].append('admission')
+        write_artifact(out/'packet.json',packet); meta['stages_completed'].append('admission')
         stop.check(); book=v2.ledger(packet,clock)
-        write_json(out/'ledger.json',book); meta['stages_completed'].append('ledger')
+        write_artifact(out/'ledger.json',book); meta['stages_completed'].append('ledger')
         stop.check(); proposal=read_json(proposal_path,MAX_ARTIFACT_BYTES) if proposal_path else v2.baseline(book)
         v2.validate_proposal(book,proposal)
         require(proposal['method']==meta['method'],'v2_method_mismatch')
-        write_json(out/'decision.json',proposal); meta['stages_completed'].append('interpretation')
+        write_artifact(out/'decision.json',proposal); meta['stages_completed'].append('interpretation')
         stop.check(); result=v2.resolve(book,proposal,clock); validate_result(result)
-        write_json(out/'result.json',result); meta['stages_completed'].append('resolution')
-        stop.check(); (out/'card.md').write_bytes(v2.render(packet,book,result).encode('utf-8'))
+        write_artifact(out/'result.json',result); meta['stages_completed'].append('resolution')
+        stop.check(); write_artifact(out/'card.md',v2.render(packet,book,result).encode('utf-8'),raw=True)
         meta['stages_completed'].append('rendering'); stop.check(); meta['status']=result['status']
     except Failure as exc:
         meta['failure_code']=str(exc)
@@ -171,9 +179,9 @@ def run(packet_path,output_root,clock_text,proposal_path=None,stop=None):
         meta['failure_code']='processing_error'
     meta.update(elapsed_seconds=round(time.monotonic()-started,6),finished_at=datetime.now(timezone.utc).isoformat(),stop_checks=stop.checks)
     if meta['failure_code']:
-        write_json(out/'failure.json',{'status':'rejected','code':meta['failure_code']})
-    write_json(out/'metadata.json',meta)
-    write_json(out/'manifest.json',{p.name:sha(p.read_bytes()) for p in sorted(out.iterdir())})
+        write_artifact(out/'failure.json',{'status':'rejected','code':meta['failure_code']})
+    write_artifact(out/'metadata.json',meta)
+    write_artifact(out/'manifest.json',{p.name:sha(p.read_bytes()) for p in sorted(out.iterdir())})
     return out,meta['status'],meta['failure_code']
 
 

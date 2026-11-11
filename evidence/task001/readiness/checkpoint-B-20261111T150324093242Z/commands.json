@@ -1,0 +1,50 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/check_review_repairs.py"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\diagnostics\\original-v1\\reproduce_semantic_residuals.py",
+      "--project",
+      "C:\\Users\\Brage\\Documents\\horingsklar",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261111T150324093242Z\\semantics"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\diagnostics\\original-v1\\reproduce_contract_audit.py",
+      "--project",
+      "C:\\Users\\Brage\\Documents\\horingsklar",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261111T150324093242Z\\contracts"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/check_v2.py"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0
+  }
+]

@@ -17,8 +17,8 @@ def main():
     out = ROOT / 'runs' / ('checkpoint-' + args.checkpoint + '-' + datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
     out.mkdir(parents=True)
     jobs = [('v1-gates', ['scripts/check_review_repairs.py']),
-            ('semantics', [str(ROOT.parent/'reproduce_semantic_residuals.py'), '--project', str(ROOT), '--out', str(out/'semantics')]),
-            ('contracts', [str(ROOT.parent/'reproduce_contract_audit.py'), '--project', str(ROOT), '--out', str(out/'contracts')])]
+            ('semantics', [str(ROOT/'diagnostics/original-v1/reproduce_semantic_residuals.py'), '--project', str(ROOT), '--out', str(out/'semantics')]),
+            ('contracts', [str(ROOT/'diagnostics/original-v1/reproduce_contract_audit.py'), '--project', str(ROOT), '--out', str(out/'contracts')])]
     if args.checkpoint == 'B':
         jobs.append(('v2', ['scripts/check_v2.py']))
     commands = []
