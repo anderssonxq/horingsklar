@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\normal\\20261105T151345816481Z-2b0a0fb9", "status": "ready_for_review", "failure_code": null}

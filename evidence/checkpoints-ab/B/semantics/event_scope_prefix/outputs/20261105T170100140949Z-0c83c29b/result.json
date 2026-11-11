@@ -1,0 +1,93 @@
+{
+  "audience": {
+    "evidence": [],
+    "reasons": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "case_reference": {
+    "evidence": [
+      "ev-0f822b05b13cdf7ba77a457f"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": "2026/123"
+  },
+  "deadline": {
+    "calendar": {
+      "days": 15,
+      "instant": "2026-11-20T13:00:00+00:00",
+      "status": "future"
+    },
+    "evidence": [
+      "ev-49cac18cec6f4526e41449bf"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": {
+      "date": "2026-11-20",
+      "problem": null,
+      "time": "14:00",
+      "time_stated": true,
+      "year_stated": true
+    }
+  },
+  "draft_only": true,
+  "event_audience": [],
+  "events": [
+    {
+      "evidence": "ev-d48ea3b9076b2eb02710149d",
+      "reason": null,
+      "role": "meeting",
+      "state": "known",
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "issues": [
+    "audience:unspecified"
+  ],
+  "packet_id": "independent_event_scope_prefix",
+  "publication_dates": [
+    {
+      "evidence": "ev-97eed14e541c74b2de7d29ab",
+      "reason": null,
+      "role": "publication",
+      "state": "known",
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    }
+  ],
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "status": "needs_review",
+  "subject": {
+    "catalogue_review": "pending",
+    "category": "culture",
+    "evidence": [
+      "ev-b2ac69b9cc377bca4022f4d6"
+    ],
+    "label": "Kultur og bibliotek",
+    "state": "known"
+  },
+  "timezone": "Europe/Oslo",
+  "timezone_policy": "unstated_source_timezone_assumed_Europe/Oslo",
+  "unassigned_dates": [],
+  "warnings": [
+    "catalogue_human_review_pending",
+    "mechanical_verification_not_semantic_proof",
+    "human_review_required_before_use"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_missing_year",
+    "packet_sha256": "538506f67d79b39ea8a067466d5ca2bbe943d6bd88c46985dbf34169690a3dff",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db"
+    }
+  },
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "elapsed_seconds": 0.006224,
+  "engine_sha256": "1c055e15e2b0b5b6cc6f2b6c9c938256846a8f0f13d8787c7f936789ed240482",
+  "failure_code": null,
+  "finished_at": "2026-11-05T17:59:47.085237+00:00",
+  "method": "deterministic-v2-1",
+  "model_calls": 0,
+  "python": "3.12.14",
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "run_id": "20261105T175947079008Z-30d9c715",
+  "schema_version": 2,
+  "stages_completed": [
+    "admission",
+    "ledger",
+    "interpretation",
+    "resolution",
+    "rendering"
+  ],
+  "started_at": "2026-11-05T17:59:47.079008+00:00",
+  "status": "needs_review",
+  "stop_checks": 6,
+  "version": "0.2.0"
+}

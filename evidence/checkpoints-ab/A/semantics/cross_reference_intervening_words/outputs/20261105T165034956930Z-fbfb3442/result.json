@@ -1,0 +1,99 @@
+{
+  "audience": {
+    "evidence": [
+      "ev-e6612a8a6cfadaf926a7ebf3"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+  },
+  "case_reference": {
+    "evidence": [],
+    "reasons": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "deadline": {
+    "calendar": {
+      "days": 15,
+      "instant": "2026-11-20T13:00:00+00:00",
+      "status": "future"
+    },
+    "evidence": [
+      "ev-9f58b837354d5e4b848a7d3c"
+    ],
+    "reasons": [],
+    "state": "known",
+    "value": {
+      "date": "2026-11-20",
+      "problem": null,
+      "time": "14:00",
+      "time_stated": true,
+      "year_stated": true
+    }
+  },
+  "draft_only": true,
+  "event_audience": [
+    {
+      "evidence": "ev-9043798f3559b2b696b6b866",
+      "problem": null,
+      "wording": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "events": [
+    {
+      "evidence": "ev-4a45cb5b01218138347e23da",
+      "reason": null,
+      "role": "meeting",
+      "state": "known",
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "issues": [
+    "case_reference:unspecified"
+  ],
+  "packet_id": "independent_cross_reference_intervening_words",
+  "publication_dates": [
+    {
+      "evidence": "ev-45110a1d54c0e71a32eb50ea",
+      "reason": null,
+      "role": "publication",
+      "state": "known",
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    }
+  ],
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "status": "needs_review",
+  "subject": {
+    "catalogue_review": "pending",
+    "category": "culture",
+    "evidence": [
+      "ev-14644f58312134da3ded0eaa"
+    ],
+    "label": "Kultur og bibliotek",
+    "state": "known"
+  },
+  "timezone": "Europe/Oslo",
+  "timezone_policy": "unstated_source_timezone_assumed_Europe/Oslo",
+  "unassigned_dates": [],
+  "warnings": [
+    "catalogue_human_review_pending",
+    "mechanical_verification_not_semantic_proof",
+    "human_review_required_before_use"
+  ]
+}

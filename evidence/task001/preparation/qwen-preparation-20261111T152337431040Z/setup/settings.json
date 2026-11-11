@@ -1,0 +1,15 @@
+{
+  "context": 8192,
+  "context_shift": false,
+  "generation_limit": 2048,
+  "generation_seconds": 600,
+  "gpu_layers": 0,
+  "prompt_cache": false,
+  "prompt_limit": 6144,
+  "seed": 42,
+  "slots": 1,
+  "startup_seconds": 120,
+  "temperature": 0.2,
+  "threads": 8,
+  "warmup": false
+}

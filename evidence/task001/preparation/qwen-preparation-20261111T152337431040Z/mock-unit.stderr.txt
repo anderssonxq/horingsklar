@@ -1,0 +1,21 @@
+test_empty_candidate_kinds_have_valid_impossible_item_schema (test_model_dev.ModelDevelopment.test_empty_candidate_kinds_have_valid_impossible_item_schema) ... ok
+test_exclusive_budget_survives_new_instance_and_corruption (test_model_dev.ModelDevelopment.test_exclusive_budget_survives_new_instance_and_corruption) ... ok
+test_live_backend_and_real_envelope_fail_closed (test_model_dev.ModelDevelopment.test_live_backend_and_real_envelope_fail_closed) ... ok
+test_mock_provenance_replay_and_tampering (test_model_dev.ModelDevelopment.test_mock_provenance_replay_and_tampering) ... ok
+test_never_repairs_interpretation (test_model_dev.ModelDevelopment.test_never_repairs_interpretation) ... ok
+test_no_retry_after_transport_error_and_cleanup (test_model_dev.ModelDevelopment.test_no_retry_after_transport_error_and_cleanup) ... ok
+test_prior_record_never_becomes_zero_new_usage (test_model_dev.ModelDevelopment.test_prior_record_never_becomes_zero_new_usage) ... ok
+test_prompt_token_budget_prevents_reservation (test_model_dev.ModelDevelopment.test_prompt_token_budget_prevents_reservation) ... ok
+test_schema_and_prompt_are_not_answer_key (test_model_dev.ModelDevelopment.test_schema_and_prompt_are_not_answer_key) ... ok
+test_setup_retains_prior_unknown_without_reserving (test_model_dev.ModelDevelopment.test_setup_retains_prior_unknown_without_reserving) ... ok
+test_shared_resolution_preserves_wrong_assertion (test_model_dev.ModelDevelopment.test_shared_resolution_preserves_wrong_assertion) ... ok
+test_stop_before_start_and_during_wait_cleanup (test_model_dev.ModelDevelopment.test_stop_before_start_and_during_wait_cleanup) ... ok
+test_stop_persisted_at_send_intent_prevents_dispatch (test_model_dev.ModelDevelopment.test_stop_persisted_at_send_intent_prevents_dispatch) ... ok
+test_strict_adapter_and_honest_methods (test_model_dev.ModelDevelopment.test_strict_adapter_and_honest_methods) ... ok
+test_timeout_after_send_consumes_mock_slot_and_cleans_up (test_model_dev.ModelDevelopment.test_timeout_after_send_consumes_mock_slot_and_cleans_up) ... ok
+test_usage_stop_and_truncation_fail_closed (test_model_dev.ModelDevelopment.test_usage_stop_and_truncation_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.496s
+
+OK

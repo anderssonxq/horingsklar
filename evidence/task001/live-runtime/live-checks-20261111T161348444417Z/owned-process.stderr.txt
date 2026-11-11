@@ -1,0 +1,6 @@
+test_owned_parent_and_child_die_unrelated_process_survives (test_owned_process.ProcessOwnership.test_owned_parent_and_child_die_unrelated_process_survives) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 5.693s
+
+OK

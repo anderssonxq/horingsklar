@@ -1,0 +1,19 @@
+{
+  "model_calls": 0,
+  "runs": {
+    "alternative": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/alternative/20261105T175948087197Z-8cd1a263",
+    "conflict_date": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_date/20261105T175947601423Z-0f2f3d05",
+    "conflict_time": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_time/20261105T175947494658Z-0e4ee4e3",
+    "dst_fold": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_fold/20261105T175947797512Z-6d7342e9",
+    "dst_gap": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_gap/20261105T175947706220Z-4bf75108",
+    "invalid_date": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_date/20261105T175947180936Z-2993fa4f",
+    "invalid_time": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_time/20261105T175947291278Z-d470693b",
+    "missing_year": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/missing_year/20261105T175947079008Z-30d9c715",
+    "no_time": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/no_time/20261105T175947390869Z-68728243",
+    "normal": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/normal/20261105T175946975041Z-5446b3d9",
+    "postponed": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/postponed/20261105T175947892455Z-504d8ef8",
+    "withdrawn": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/withdrawn/20261105T175947987958Z-c892d6b4"
+  },
+  "supplied_run": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/supplied/20261105T175948179759Z-2b30a047",
+  "synthetic_development_only": true
+}

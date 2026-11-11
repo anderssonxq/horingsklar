@@ -1,0 +1,278 @@
+# Current status — Task 002, 11 November 2026
+
+Task002 is **complete, OFFLINE ONLY**. Starting clean HEAD and connector-verified pushed
+PR #1 head: `4c578e228856780deb085927a8325b1ac36e9180`. No later work or
+unfinished Git operation was found. PR #1 was refreshed only for that verified
+pushed Task001 work. New Task002 changes are local and not yet pushed.
+
+Pinned C++ source audit confirms the runtime response mapping defects. A separate
+v3 native validator and v1 OFFLINE reassessment are implemented; Task001's legacy
+predicate, rejected verdict and original files remain unchanged. The actual saved
+shape passes corrected runtime accounting/context; its unchanged content then
+raises **v2_temporal_coverage** in the existing strict adapter. No card, accepted
+prediction, score or human label is produced.
+
+Task001's original verdict is **unexpected_prompt_cache_reuse** and its one
+request remains consumed. Task002 has zero new reservations, requests or model
+calls. No runtime launch, model/tokenizer loading, tokenization, preflight or
+generation is part of this task. Original run/evidence/journal preservation was
+snapshotted (67 files) before implementation; all 67 size/hash checks still match,
+including the durable journal. Original committed Task001 evidence, reviews,
+fixtures and Task001 documentation/task have no changes.
+
+Observed checks: 12 focused regressions passed; offline audit exit0; altered
+context rejected with exit1 before reassessment. Checkpoint B passed **123 tests**,
+both acceptance procedures, original semantic/contract diagnostics and v2 checks.
+A clean export of tree `fc216da4a4c7201f99c9dfdeb8f1fea02226471c` passed the
+same gate with no model assets or parent diagnostics. All commands/logs and the
+separate reassessment are retained under `evidence/task002/`; original runs stay
+under `runs/`. No runtime or model/tokenizer asset was loaded. Budget remains
+consumed. Task002 changes remain local; no blocked shell Git retry was attempted.
+Scope: tasks/002-offline-runtime-contract-audit.md;
+source mapping, versions and commands: docs/TASK002.md.
+
+## Historical Task001 status (preserved)
+
+# Task 001, 11 November 2026
+
+## Real-runtime continuation — one completed, rejected request
+
+Live implementation checkpoint: `ab113fec974883569469d547c57db1c7e75bfa7e`.
+The ONE permitted completion was reserved, sent and completed. The original
+budget is consumed permanently; no retry, reset or second completion occurred.
+The real command exited **2**, retaining `unexpected_prompt_cache_reuse` before
+proposal acceptance. There is no accepted card, scored prediction or replay.
+
+Actual prompt **3992 tokens**, generation **297 tokens / 297 returned IDs**;
+EOS, truncated=false. Startup/setup **2.110s**, generation **14.766s**, total
+**17.078s**. Owned process/job termination and transport closure passed.
+Original run: `runs/task001-completion-20261111T161807120933Z/real`.
+Versioned copy and offline audit: `evidence/task001/real-attempt/`.
+
+The field tokens_cached=4288 triggered the guard, although timings.cache_n=0.
+This discrepancy does not demonstrate prior-prompt reuse or semantic failure by
+the model. The pinned runtime's field semantics require a later offline audit;
+its response also omits n_ctx expected by a later, unreached guard. Validation
+was not weakened after seeing the response. Raw response, full usage/settings,
+frozen input/ledger/prompt and durable journal are preserved unchanged. All 28
+manifest members/hashes/bounds, frozen hashes and consumed-budget blocking passed
+an offline audit with zero new inference. No actual model result was scored.
+
+The following recovery/pre-generation observations describe their earlier stage.
+
+User-operated push and connector PR read verified
+`f5e69b6160ad0e6e5dee0fa38f6f0d311bdbe684` on the existing branch/PR #1.
+The PR description now reflects that pushed readiness/mock checkpoint only.
+At recovery the working tree was clean; no unfinished operation or later commit
+was present. Original checkpoints, review/evidence and mock records are preserved.
+
+All six host downloads and receipt exist; primary hashes match immutable pins.
+CRC/safe paths/executable hashes and licences were inspected. Runtime reports
+0.9.0-dev, build12110/cd959bae9. No download or external network probe was repeated.
+The new CPU runtime preflight loaded the pinned asset, used one 8192-token slot,
+and measured the unchanged complete prompt at **3992 tokens**, including special
+tokens and assistant prefix, with exact detokenization roundtrip. No completion
+was reserved or sent. Live implementation and final checks remain in progress.
+
+The same read-only Task001 reviewer reviewed the new live boundaries. One focused
+correction pass addresses cancellation before socket creation and verified owned
+cleanup before successful persistence. All new tests use explicit artificial
+backends/HTTP servers or harmless processes, not model completions.
+
+Final pre-generation gates passed: 111 tests in a clean export of tree
+`40cb139b802e9135195dde5e9b3f7048f7a650ca`; both acceptance procedures,
+original semantic/contract diagnostics and v2 acceptance all exit0. Final focused
+run has 21 live-orchestration/HTTP tests plus the Windows job test passing, with
+another zero-request preflight and verified owned cleanup. Evidence is versioned
+under `evidence/task001/live-runtime/`. The original one request remains unused
+at that pre-generation checkpoint. No new local implementation has been pushed.
+
+## Historical preparation-stage status
+
+Migration is complete. The user reports the ordinary PowerShell push, and a
+GitHub connector read verified PR #1 open/unmerged, not draft, auto-merge off,
+with head `79d5ea765fde5ef9c14afcbf7381566de0c5d3ad`:
+https://github.com/anderssonxq/projectinwork/pull/1.
+
+The separate user launch instruction authorizes Task 001's two checkpoints.
+Readiness corrections V2-01/V2-02 are implemented; checkpoint B passed locally,
+including unit tests, both acceptance procedures, review probes and v2 checks.
+Clean-export verification also passed with no parent-directory diagnostics.
+Selected execution evidence: `evidence/task001/readiness/`; design and commands:
+`docs/TASK001.md`. New development work is local, not yet pushed.
+
+No real request has been reserved, sent or completed in this development turn.
+No prior attempt or pinned asset was found in the inspected local locations.
+Missing evidence does not reset any externally consumed budget. The pinned
+assets are absent; no network retry or escalation is authorized/attempted.
+Checkpoint 1 commit: `200e48344ae8d5c2c94a5f483625702c7511dc9c`.
+Checkpoint 2 stops at a concrete setup blocker: the two pinned assets are absent
+and command networking remains restricted. Safe local adapter/schema/prompt,
+exclusive journal, mock lifecycle tests and mock saved replay are implemented.
+No live runtime transport is enabled; real help/flags/tokenizer/process-tree
+cleanup and sampling verification remain prerequisites. The setup verdict is
+`pinned_assets_missing_or_mismatched`; actual token counts, timings and runtime
+stop reason are null. RAM inspection via Win32_ComputerSystem was access denied.
+No command-network probe, escalation, download, asset load or inference occurred.
+
+One read-only AI code reviewer checked the boundaries; one focused correction
+pass fixed pre-dispatch STOP handling, prior-attempt reporting and an empty-schema
+edge case, with regressions. This is not independent human annotation/evaluation.
+Preparation evidence is under `evidence/task001/preparation/`, with original runs
+retained under `runs/qwen-preparation-*`. See `docs/TASK001.md` for the exact
+unexecuted host download commands, pins and remaining runtime work.
+
+Final development checks: **89 unit tests passed** in the final clean export;
+Phase 1, annotation, review probes, original semantic/contract checks and v2
+acceptance all exited 0. All **16** focused mock checks passed. The setup CLI
+exited 2 with its expected blocker; intact mock replay exited 0 with zero new
+calls; tampered mock replay exited 1 (`development_artifact_digest`).
+Clean-export staged tree: `1d84fb10b73885f4aebac73ccbe1fd6f1ed8d7a2`.
+Command/exit logs and the artificial mock envelope/card are retained in the
+preparation evidence. Download helper syntax check: 0 errors; not executed.
+
+Both checkpoints' changes are local. Last verified pushed SHA remains `79d5ea7`
+(full SHA above); PR #1 description is left unchanged for these unpushed commits.
+The private PR stays open/unmerged with auto-merge off. Use an ordinary host push
+of this same branch; no API snapshot commits or replacement history are used.
+
+## Historical migration status (preserved below)
+
+# Recovered migration, 11 November 2026
+
+Stage: **local history integration complete; ready for user-operated push**.
+Remote push and PR are **not yet verified**. Codex command networking remains
+restricted; no networking, escalation or further network diagnosis was attempted
+in this local integration turn.
+Project root: `C:\Users\Brage\Documents\horingsklar`.
+Existing branch `bootstrap/github-workflow` and remote `github` remain in place.
+Starting HEAD: `4c1b52abb6f2cea9e03a626510d6eccdc23c6821`; application checkpoint
+`d6f933e4d3a6efc10377896763b90f8c418bdaab` remains its ancestor. No later commits,
+active merge/rebase/cherry-pick or staged changes were found. Prior untracked
+network diagnostics were preserved. No reset, history reconstruction, ownership
+change or lock deletion was performed.
+
+The unnumbered workflow file was still Prepared 5 November, which was reported
+before following it. The attached `(1).txt` is Updated 11 November. Only its
+Prompt 1 is followed. GitHub Free ordinary open/unmerged PR scope supersedes the
+earlier draft-PR requirement. Prompt 2 remains pending separate user instruction.
+
+## Verified handoff — missing-input blocker resolved
+
+Archive: `C:\Users\Brage\Downloads\horingsklar-v2-review-and-first-qwen-task.zip`.
+Size: 959,582 bytes. SHA-256:
+`3e41294b8307e3108ebe8d0c92d9b46cc65bc693ddfa8c307c91c249645bbfa1`.
+ZIP CRC, safe paths, duplicate/case-collision checks and all 840 original manifest
+hashes passed. All 841 files including HANDOFF_FILES.json were extracted/reused
+under Documents/horingsklar-v2-review-d6f933e and imported into `reviews/d6f933e/`.
+Differing existing bytes would stop before writes. No original Documents material
+was moved/deleted/normalized or staged as a directory. Git attributes preserve
+imported bytes. Review attribution and runtime receipts remain original.
+
+Active task: `tasks/001-first-qwen-development.md`, **pending, not executed**.
+The complete original task is retained with documented reversible changes to
+repository-owned references and authorized private-push/ordinary-PR scope. Every
+pin, hash, validation requirement, budget, deadline and stop condition remains.
+Immutable original: `reviews/d6f933e/CODEX_FIRST_QWEN_TASK.txt`.
+Import proof: `evidence/github-migration/handoff-import.json`.
+Neither readiness checkpoint nor the model task was executed during migration.
+
+## Remote and command-network observations
+
+Authenticated connector account: `anderssonxq`. Fresh reads confirm
+https://github.com/anderssonxq/projectinwork is private, with only main at
+`3a4ca07f9e110fd9bd42cef3505565df4340c5ec`, only README.md (15 bytes), and zero PRs.
+No workflow triggers exist in that tree or the local application tree; none are
+introduced. No Actions, paid feature, automatic review or billing change occurred.
+
+One bounded new command probe: `git ls-remote --heads github`, exit **128**.
+Exact stderr:
+
+```text
+fatal: unable to access 'https://github.com/anderssonxq/projectinwork.git/': Failed to connect to github.com port 443 after 47 ms: Could not connect to server
+```
+
+Executable: `C:\Program Files\Git\cmd\git.exe`, Git 2.51.0.windows.2.
+No matching explicit Git proxy/TLS settings or selected proxy environment variables
+were found. Supplied session policy restricts command networking and automatically
+rejects sandbox-approval escalation; no permitted network-enabled approval route
+is available here. Narrow redacted observations and exact probe records are under
+`evidence/github-migration/2026-11-11/`. No credentials/full environment were dumped.
+
+Classification: connection failure before any reported TLS/authentication failure.
+No ownership or account/billing error was reported; DNS failure is not established
+by this error alone. The user separately reported ordinary-PowerShell connectivity
+and the exact safe.directory exception. This agent did not execute that external
+test. Connector reads do not establish command networking. No unchanged retry,
+TLS bypass, wildcard safe.directory, proxy edit or API-created history was used.
+
+## Attempt state and verification
+
+No application attempt-named record was found outside ignored environment/run
+data. The imported review receipt states zero model calls and no model download
+or execution. No reservation/setup/completion request occurred in this migration.
+The development task is **not started here**. Before future execution, inspect
+any later local/external record: missing or uncertain send state never resets
+the single-request budget. No genuine human labels/reviews were manufactured.
+
+Prior 70-test and v1/v2 acceptance evidence remains historical under
+`evidence/checkpoints-ab/`. No application tests were rerun for documentation/Git
+integration. Migration checks cover import hashes, full-task completeness,
+scoped content/history review, Git state/ancestry and committed/exported bytes.
+Immutable evidence whitespace is preserved and reported rather than normalized.
+The completed batched local audit covered 1,583 objects / 1,138 blobs (9,018,409
+content bytes), with no tested credential signatures, forbidden asset paths or
+blobs over 10 MB. These are bounded checks, not proof of secret absence. Ten
+immutable evidence whitespace warnings were retained; new authored files passed
+their scoped whitespace check. The earlier per-object scan was stopped before
+reporting and replaced by the complete batched scan.
+
+## Local history integration and user-operated push
+
+The user fetched main through ordinary PowerShell with:
+
+```powershell
+git -C "C:\Users\Brage\Documents\horingsklar" fetch --no-tags --no-prune github "refs/heads/main:refs/remotes/github/main"
+```
+
+This agent then inspected the existing local ref without shell networking. It was
+exactly `3a4ca07f9e110fd9bd42cef3505565df4340c5ec`, with only README.md, exactly
+15 bytes equal to `# projectinwork`. Starting local HEAD was
+`365e1a1465d40b403aefcd6d421cd690635e2db6`, with a clean working tree and no
+unfinished Git operation. Both known preparation checkpoints and all prior work
+were preserved. The completed review import and active task were reused unchanged.
+
+The histories had no common ancestor. A normal local merge was performed:
+
+```powershell
+git merge --no-commit --no-ff --allow-unrelated-histories refs/remotes/github/main
+```
+
+Only the expected README add/add conflict occurred. It was resolved with exact
+README bytes from starting HEAD, not a blanket merge strategy. Integration commit:
+`5f0d0b4766e57ba8bbff5fcdc1aa0f43b7fcddd2`.
+Its ordered parents are the starting local HEAD and the fetched placeholder.
+The integration tree is identical to the starting local tree. The following status
+commit records this local result; it does not claim a remote push.
+
+Migration checks verify ancestry of the starting HEAD, preparation checkpoint
+4c1b52a, application checkpoint d6f933e, earlier project checkpoints and the fetched
+placeholder. Review/task/evidence bytes and application code remain unchanged.
+No full application suite was rerun for this history/status-only integration.
+The verification receipt is `evidence/github-migration/local-history-integration.json`.
+
+The branch is ready for an ordinary non-force push by the user in PowerShell:
+
+```powershell
+git -C "C:\Users\Brage\Documents\horingsklar" push -u github bootstrap/github-workflow
+```
+
+That command has **not** been executed here. A normal push will reject conflicting
+remote branch advancement instead of overwriting it. After the push, verify its
+remote head and only then create/reuse an ordinary
+`[WIP] Import Høringsklar and review handoff` PR to main. Keep GitHub Free, the
+repository private, auto-merge off and the PR open/unmerged. Remote push, current
+remote head and PR creation remain unverified; no pushed SHA or PR URL is claimed.
+
+Stop after migration. V2-01/V2-02 fixes, model/runtime setup and inference require
+a separate explicit next-task instruction.

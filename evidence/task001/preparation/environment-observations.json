@@ -1,0 +1,11 @@
+{
+  "recording": "Transcribed from executed PowerShell tool result",
+  "command": "Get-CimInstance -ClassName Win32_ComputerSystem -OperationTimeoutSec 5 | Select-Object TotalPhysicalMemory",
+  "process_exit_code": 0,
+  "query_succeeded": false,
+  "error": "Access denied; HRESULT 0x80041003",
+  "ram_bytes": null,
+  "permission_change_attempted": false,
+  "download_script": "PowerShell AST parse only: exit 0, no syntax errors. Script NOT executed.",
+  "network_probes_or_downloads": 0
+}

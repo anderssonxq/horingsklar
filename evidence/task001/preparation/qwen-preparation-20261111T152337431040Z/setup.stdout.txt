@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\qwen-preparation-20261111T152337431040Z\\setup", "status": "setup_blocked", "code": "pinned_assets_missing_or_mismatched", "model_calls": 0}

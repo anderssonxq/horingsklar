@@ -1,0 +1,70 @@
+{
+  "current_engine_sha256": "1c055e15e2b0b5b6cc6f2b6c9c938256846a8f0f13d8787c7f936789ed240482",
+  "records": [
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/alternative/20261105T170226726633Z-b1004cd3",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/conflict_date/20261105T170225318790Z-acb6f36f",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/conflict_time/20261105T170225038673Z-e80cd017",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/dst_fold/20261105T170225880385Z-58be0842",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/dst_gap/20261105T170225600758Z-cbf60cf7",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/invalid_date/20261105T170224215326Z-4c1b8143",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/invalid_time/20261105T170224492438Z-6de54ef3",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/missing_year/20261105T170223934669Z-6ae7ac81",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/no_time/20261105T170224763523Z-96ece659",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/normal/20261105T170223656513Z-726dc815",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/postponed/20261105T170226176469Z-4a11c54c",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/supplied/20261105T170226998693Z-43f4a4f5",
+      "schema_version": 2,
+      "verified": true
+    },
+    {
+      "directory": "evidence/checkpoints-ab/v2-final/withdrawn/20261105T170226452569Z-fa61d2be",
+      "schema_version": 2,
+      "verified": true
+    }
+  ]
+}

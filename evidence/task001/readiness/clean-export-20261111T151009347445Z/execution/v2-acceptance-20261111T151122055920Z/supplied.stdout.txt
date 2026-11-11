@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\v2-acceptance-20261111T151122055920Z\\supplied\\20261111T151158870880Z-62a66984", "status": "ready_for_review", "failure_code": null}

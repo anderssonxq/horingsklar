@@ -1,0 +1,420 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/normal"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/normal/20261105T175946975041Z-5446b3d9"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/missing_year.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/missing_year"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/missing_year/20261105T175947079008Z-30d9c715"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/invalid_date.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_date"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_date/20261105T175947180936Z-2993fa4f"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/invalid_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_time"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/invalid_time/20261105T175947291278Z-d470693b"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/no_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/no_time"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/no_time/20261105T175947390869Z-68728243"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/conflict_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_time"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_time/20261105T175947494658Z-0e4ee4e3"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/conflict_date.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_date"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/conflict_date/20261105T175947601423Z-0f2f3d05"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/dst_gap.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_gap"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_gap/20261105T175947706220Z-4bf75108"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/dst_fold.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_fold"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/dst_fold/20261105T175947797512Z-6d7342e9"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/postponed.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/postponed"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/postponed/20261105T175947892455Z-504d8ef8"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/withdrawn.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/withdrawn"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/withdrawn/20261105T175947987958Z-c892d6b4"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/alternative.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/alternative"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/alternative/20261105T175948087197Z-8cd1a263"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/alternative.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--proposal",
+      "fixtures/v2/alternative.proposal.json",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/supplied"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/v2-acceptance-20261105T175946941683Z/supplied/20261105T175948179759Z-2b30a047"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "exit": 0,
+    "expected": 0
+  }
+]

@@ -1,0 +1,133 @@
+{
+  "audience": {
+    "evidence": [
+      "ev-ca0c663df28de03e4cc5fa4e"
+    ],
+    "state": "known",
+    "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+  },
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_no_time",
+    "packet_sha256": "2891ce4b84fa377fdea5dacf0271dd6d4b8b8bd9984bcf1cfd0220cc7a503346",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "b4995040a785a119969c75cc09046129f8a92dbcdb4e7290d5c59f206361c158"
+    }
+  },
+  "case_reference": {
+    "evidence": [
+      "ev-f7ab750b7746d3ec5e6bff31"
+    ],
+    "state": "known",
+    "value": "2026/123"
+  },
+  "deadline": {
+    "calendar": {
+      "days": 15,
+      "instant": null,
+      "status": "future_date"
+    },
+    "date": {
+      "reasons": [],
+      "state": "known",
+      "value": "2026-11-20"
+    },
+    "evidence": [
+      "ev-ae33dfca90c59bec3a50948a"
+    ],
+    "time": {
+      "reasons": [],
+      "state": "unspecified",
+      "value": null
+    }
+  },
+  "draft_only": true,
+  "event_audience": [
+    {
+      "evidence": "ev-57f5bb098c5dfab8a59c5364",
+      "wording": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "events": [
+    {
+      "calendar": {
+        "days": 5,
+        "instant": "2026-11-10T17:00:00+00:00",
+        "status": "future"
+      },
+      "date": {
+        "reasons": [],
+        "state": "known",
+        "value": "2026-11-10"
+      },
+      "evidence": [
+        "ev-8df1cef06e42756ad73982bc"
+      ],
+      "role": "meeting",
+      "time": {
+        "reasons": [],
+        "state": "known",
+        "value": "18:00"
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "method": "deterministic-v2-1",
+  "model_calls": 0,
+  "packet_id": "v2_no_time",
+  "publication_dates": [
+    {
+      "calendar": {
+        "days": -3,
+        "instant": null,
+        "status": "past_date"
+      },
+      "date": {
+        "reasons": [],
+        "state": "known",
+        "value": "2026-11-02"
+      },
+      "evidence": [
+        "ev-244964d5eae2e87f9aa57b96"
+      ],
+      "role": "publication",
+      "time": {
+        "reasons": [],
+        "state": "unspecified",
+        "value": null
+      }
+    }
+  ],
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "schema_version": 2,
+  "semantic_correctness_proven": false,
+  "status": "ready_for_review",
+  "subject": {
+    "evidence": [
+      "ev-7985a2bbda724bf61d1c5932"
+    ],
+    "label": "Kultur og bibliotek",
+    "state": "known",
+    "value": "culture"
+  },
+  "temporal_dispositions": [
+    {
+      "id": "ev-244964d5eae2e87f9aa57b96",
+      "reason": null,
+      "role": "publication"
+    },
+    {
+      "id": "ev-ae33dfca90c59bec3a50948a",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-8df1cef06e42756ad73982bc",
+      "reason": null,
+      "role": "meeting"
+    }
+  ],
+  "unassigned_dates": []
+}

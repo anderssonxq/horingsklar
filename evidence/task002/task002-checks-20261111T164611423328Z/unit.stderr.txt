@@ -1,0 +1,17 @@
+test_actual_native_shape_and_original_legacy_verdict (test_native_response.NativeResponse.test_actual_native_shape_and_original_legacy_verdict) ... ok
+test_context_and_slot_evidence_required_and_strict (test_native_response.NativeResponse.test_context_and_slot_evidence_required_and_strict) ... ok
+test_every_runtime_count_missing_boolean_float_negative_or_string (test_native_response.NativeResponse.test_every_runtime_count_missing_boolean_float_negative_or_string) ... ok
+test_file_tampering_detected_before_contract_or_proposal (test_native_response.NativeResponse.test_file_tampering_detected_before_contract_or_proposal) ... ok
+test_inconsistent_accounting_rejected (test_native_response.NativeResponse.test_inconsistent_accounting_rejected) ... ok
+test_nonzero_actual_reuse_is_rejected (test_native_response.NativeResponse.test_nonzero_actual_reuse_is_rejected) ... ok
+test_original_attempt_hash_and_consumed_budget_preserved (test_native_response.NativeResponse.test_original_attempt_hash_and_consumed_budget_preserved) ... ok
+test_reassessment_has_separate_verdict_and_never_launches_runtime (test_native_response.NativeResponse.test_reassessment_has_separate_verdict_and_never_launches_runtime) ... ok
+test_rehashing_altered_manifest_does_not_replace_original_anchor (test_native_response.NativeResponse.test_rehashing_altered_manifest_does_not_replace_original_anchor) ... ok
+test_request_and_token_lists_cross_checked (test_native_response.NativeResponse.test_request_and_token_lists_cross_checked) ... ok
+test_stop_truncation_sampling_types_and_generated_ids_strict (test_native_response.NativeResponse.test_stop_truncation_sampling_types_and_generated_ids_strict) ... ok
+test_unchanged_proposal_still_rejected_by_shared_validator (test_native_response.NativeResponse.test_unchanged_proposal_still_rejected_by_shared_validator) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.741s
+
+OK

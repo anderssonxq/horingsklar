@@ -1,0 +1,17 @@
+{
+  "input_kind": "SYNTHETIC",
+  "packet_id": "temporal_same_date_different_notation",
+  "schema_version": 1,
+  "sources": [
+    {
+      "captured_on": "2026-11-05",
+      "locator": "Hele det originale syntetiske utviklingseksemplet",
+      "publisher": "Høringsklar – syntetisk utviklingsmateriale",
+      "review": null,
+      "source_id": "s1",
+      "text": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november 2026 kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.\nHøringsfrist: 2026-11-20 kl. 14:00.\n",
+      "text_sha256": "797cdfaef5098055fb8ab681da2fa7a55771a05d69500411224d3dcef0a64361",
+      "url": null
+    }
+  ]
+}

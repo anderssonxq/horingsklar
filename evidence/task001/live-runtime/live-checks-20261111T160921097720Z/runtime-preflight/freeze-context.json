@@ -1,0 +1,21 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_alternative",
+    "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+    }
+  },
+  "candidate_count": 14,
+  "decoding": "json_schema",
+  "engine_sha256": "da615f4b1c686fdae6830c210c3d8b3dacc195b6a6a5e3fa8da5eef2a5f7876a",
+  "fixture_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+  "method": "local-qwen-cpu-dev-1",
+  "prompt_mapping": "lossless source plus Unicode offsets; compact JSON whitespace",
+  "recorded_before_send": "2026-11-11T16:09:38.902464+00:00",
+  "schema_version": 2,
+  "settings_sha256": "71e4005886c698bbfef3bc4fea6497355b679630ea29ddccdd906e262eb373c7"
+}

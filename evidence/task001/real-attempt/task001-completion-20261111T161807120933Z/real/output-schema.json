@@ -1,0 +1,137 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "audience": {
+      "items": {
+        "enum": [
+          "ev-a51aed933b3a787158492739",
+          "ev-b87d44928f93080310838d58",
+          "ev-431329cf75701e03ee6368b2",
+          "ev-5250df5cc55c854b60d4b2d9",
+          "ev-23caff66f5a69be80bce3bf5",
+          "ev-ded5dfa2e14cdcea12216d91",
+          "ev-9c8ed87a38c155b8a5ed90ab",
+          "ev-0481af0e5d593eb476af2559",
+          "ev-c1edee313844a7b09a50685f"
+        ],
+        "type": "string"
+      },
+      "maxItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "case_reference": {
+      "items": {
+        "enum": [
+          "ev-fa7ec66fc0a74af45e7295bd"
+        ],
+        "type": "string"
+      },
+      "maxItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "event_audience": {
+      "items": {
+        "enum": [
+          "ev-a51aed933b3a787158492739",
+          "ev-b87d44928f93080310838d58",
+          "ev-431329cf75701e03ee6368b2",
+          "ev-5250df5cc55c854b60d4b2d9",
+          "ev-23caff66f5a69be80bce3bf5",
+          "ev-ded5dfa2e14cdcea12216d91",
+          "ev-9c8ed87a38c155b8a5ed90ab",
+          "ev-0481af0e5d593eb476af2559",
+          "ev-c1edee313844a7b09a50685f"
+        ],
+        "type": "string"
+      },
+      "maxItems": 128,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "subject": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "category": {
+              "enum": [
+                "culture"
+              ],
+              "type": "string"
+            },
+            "id": {
+              "const": "ev-7dff619e0afb645969f268cc"
+            }
+          },
+          "required": [
+            "id",
+            "category"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "temporal": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "enum": [
+              "ev-1c54eefebd396227782f0010",
+              "ev-130cdba39938a5439d6e948b",
+              "ev-e838aa81160ef1ba7d2f85b6"
+            ],
+            "type": "string"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "enum": [
+                  "qualified_or_invalid"
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "role": {
+            "enum": [
+              "deadline",
+              "meeting",
+              "site_visit",
+              "webinar",
+              "publication",
+              "unresolved",
+              "excluded"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    }
+  },
+  "required": [
+    "temporal",
+    "audience",
+    "event_audience",
+    "case_reference",
+    "subject"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,19 @@
+{
+  "actual_generation_tokens": null,
+  "actual_prompt_tokens": 3992,
+  "elapsed_seconds": 2.0159999999887077,
+  "engine_sha256": "ad135def7ccb2674dbb39f13db282baee48c0d7017348e8833e1b8b09cb3e10a",
+  "evidence_class": "SYNTHETIC_DEVELOPMENT",
+  "failure_code": null,
+  "generation_seconds": null,
+  "new_requests_completed": 0,
+  "new_requests_reserved": 0,
+  "new_requests_sent": 0,
+  "replay_new_calls": null,
+  "schema_version": 2,
+  "startup_seconds": 1.8589999999967404,
+  "status": "runtime_ready_no_request",
+  "stop_reason": null,
+  "truncated": null,
+  "type": "task001-real-runtime-outcome"
+}

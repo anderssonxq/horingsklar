@@ -1,0 +1,302 @@
+{
+  "classification": "ARTIFICIAL_DEVELOPMENT",
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14"
+  },
+  "prediction": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\baseline\\20261105T165035351008Z-ace1cf69",
+  "probes": [
+    {
+      "case": "unknown_result_schema",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\unknown_result_schema\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\unknown_result_schema\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unsupported_saved_result_version\"}\n"
+      },
+      "code": "unsupported_saved_result_version",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_temporal_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\bad_temporal_boolean\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\bad_temporal_boolean\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_metadata_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\bad_metadata_boolean\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\bad_metadata_boolean\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "big_elapsed_integer",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\big_elapsed_integer\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\big_elapsed_integer\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"invalid_saved_prediction_contract\"}\n"
+      },
+      "code": "invalid_saved_prediction_contract",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_result_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\malformed_result_json\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\malformed_result_json\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unreadable_or_invalid_json\"}\n"
+      },
+      "code": "unreadable_or_invalid_json",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "duplicate_result_key",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\duplicate_result_key\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\duplicate_result_key\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"duplicate_json_key\"}\n"
+      },
+      "code": "duplicate_json_key",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_metadata_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\malformed_metadata_json\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\malformed_metadata_json\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 1,
+        "stderr": "",
+        "stdout": "{\"verified\": false, \"code\": \"unreadable_or_invalid_json\"}\n"
+      },
+      "code": "unreadable_or_invalid_json",
+      "exception_type": "Failure",
+      "invalid_output_record": true,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": false,
+      "outcome": "exception",
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "historical_engine_control",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "cli": {
+        "argv": [
+          "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-m",
+          "horingsklar",
+          "annotation-compare",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\historical_engine_control\\prediction",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\agreement",
+          "--out",
+          "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-A-20261105T165028532827Z\\contracts\\historical_engine_control\\cli-comparison"
+        ],
+        "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"directory\": \"C:\\\\Users\\\\Brage\\\\Documents\\\\horingsklar\\\\runs\\\\checkpoint-A-20261105T165028532827Z\\\\contracts\\\\historical_engine_control\\\\cli-comparison\", \"status\": \"comparison_written\"}\n"
+      },
+      "invalid_output_record": false,
+      "invalid_retention_gap_observed": false,
+      "ordinary_comparison_record": true,
+      "outcome": "comparison_written",
+      "uncaught_exception_observed": false,
+      "wrong_asserted_fields": []
+    },
+    {
+      "case": "invalid_agreement_control",
+      "code": "agreement_artifact_mismatch",
+      "invalid_output_record": false,
+      "outcome": "rejected"
+    }
+  ],
+  "producer_fixtures": [
+    {
+      "failure_code": "source_hash_mismatch",
+      "fixture": "bad_hash.json",
+      "producer_status": "rejected"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "conflicting_deadlines.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "instruction_like.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "missing_year.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "negative_audience.json",
+      "producer_status": "needs_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "no_time.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "normal.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "publication_vs_deadline.json",
+      "producer_status": "ready_for_review"
+    },
+    {
+      "failure_code": "human_review_incomplete",
+      "fixture": "real_review_pending.json",
+      "producer_status": "rejected"
+    },
+    {
+      "failure_code": "exactly_one_source_supported",
+      "fixture": "two_sources.json",
+      "producer_status": "rejected"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "unknown.json",
+      "producer_status": "abstain"
+    },
+    {
+      "contract": "accepted",
+      "failure_code": null,
+      "fixture": "unspecified_audience.json",
+      "producer_status": "needs_review"
+    }
+  ]
+}

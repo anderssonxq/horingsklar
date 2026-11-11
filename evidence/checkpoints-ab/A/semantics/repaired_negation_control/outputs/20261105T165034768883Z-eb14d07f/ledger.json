@@ -1,0 +1,135 @@
+{
+  "candidates": [
+    {
+      "context": "Høring om bibliotekplan i Innlandet",
+      "context_end": 102,
+      "context_start": 67,
+      "end": 102,
+      "id": "ev-08c089d69a31a1f81db07389",
+      "kind": "subject",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "role": null,
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 67,
+      "value": [
+        "culture"
+      ]
+    },
+    {
+      "context": "Publisert: 2. november 2026.",
+      "context_end": 131,
+      "context_start": 103,
+      "end": 130,
+      "id": "ev-8cd8923a0ebeb620287c66d3",
+      "kind": "date",
+      "problem": null,
+      "quote": "2. november 2026",
+      "role": "publication",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 114,
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Saksnummer: 2026/123.",
+      "context_end": 153,
+      "context_start": 132,
+      "end": 152,
+      "id": "ev-59141f922672a85f3dc202b3",
+      "kind": "reference",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123",
+      "role": "current",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 132,
+      "value": "2026/123"
+    },
+    {
+      "context": "Høringsfrist: 20. november 2026 kl. 14.00 er ikke lenger gyldig.",
+      "context_end": 218,
+      "context_start": 154,
+      "end": 195,
+      "id": "ev-3a270f378aaa7bcf69540c8a",
+      "kind": "date",
+      "problem": "qualified_date",
+      "quote": "20. november 2026 kl. 14.00",
+      "role": "deadline",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 168,
+      "value": {
+        "date": "2026-11-20",
+        "problem": null,
+        "time": "14:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "context_end": 289,
+      "context_start": 250,
+      "end": 288,
+      "id": "ev-d6df18e7dc5905424a4df68c",
+      "kind": "date",
+      "problem": null,
+      "quote": "10. november 2026 kl. 18.00",
+      "role": "meeting",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 261,
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "context_end": 389,
+      "context_start": 290,
+      "end": 389,
+      "id": "ev-98c0cc0adc6a2344422ca476",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "role": "consultation",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 290,
+      "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+    },
+    {
+      "context": "Folkemøtet er åpent for alle interesserte.",
+      "context_end": 432,
+      "context_start": 390,
+      "end": 432,
+      "id": "ev-7e3f85557d97e20690643cce",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Folkemøtet er åpent for alle interesserte.",
+      "role": "event",
+      "source_id": "s1",
+      "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002",
+      "start": 390,
+      "value": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 1,
+  "source_id": "s1",
+  "source_sha256": "9f89eb5ec05a8cc2675212510b3d6431668d6ff72364e8d8d6eb3d159a39e002"
+}

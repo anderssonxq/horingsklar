@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T152450202654Z\\normal\\predictions\\20261105T152450735301Z-7e2861b0", "status": "ready_for_review", "failure_code": null}

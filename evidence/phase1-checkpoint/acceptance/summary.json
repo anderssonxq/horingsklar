@@ -1,0 +1,10 @@
+{
+  "all_expected_outcomes_observed": true,
+  "engine_sha256": "68543bfe1dc76812c438f707ecc7b807970c436c2142f0c5cf601f36f102a8a9",
+  "independent_evaluation": false,
+  "normal_run": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\normal\\20261105T151345816481Z-2b0a0fb9",
+  "rejected_run": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\pending-review\\20261105T151346407550Z-49394ebc",
+  "stopped_run": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\stopped\\20261105T151346642682Z-3a00498b",
+  "tampered_copy": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\tampered-copy",
+  "uncertainty_run": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\phase1-20261105T151345228827Z\\missing-year\\20261105T151346160928Z-8a6d571f"
+}

@@ -1,0 +1,12 @@
+negated_before_cue defect_observed=False
+negated_after_date defect_observed=False
+former_deadline defect_observed=False
+event_only_audience defect_observed=False
+cross_reference defect_observed=False
+missing_year_known_time defect_observed=True
+raw_text_bound defect_observed=False
+unknown_result_schema defect_observed=False
+invalid_temporal_types defect_observed=False
+historical_path_portability defect_observed=True
+model_boundary defect_observed=integration-constraint
+Evidence: /workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/review-repair-20261105T175839709709Z/probes/review_observations.json

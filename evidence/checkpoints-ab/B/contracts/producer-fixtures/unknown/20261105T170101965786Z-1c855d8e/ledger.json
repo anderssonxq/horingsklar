@@ -1,0 +1,9 @@
+{
+  "candidates": [],
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 1,
+  "source_id": "s1",
+  "source_sha256": "114b1cca9df44fa87a5ad4253d6c59628437bd4eca7e97c5ea9b240b15236ee6"
+}

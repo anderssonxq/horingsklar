@@ -1,0 +1,56 @@
+{
+  "audience": {
+    "evidence": [],
+    "reasons": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "case_reference": {
+    "evidence": [],
+    "reasons": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "deadline": {
+    "calendar": {
+      "days": null,
+      "instant": null,
+      "status": "unknown"
+    },
+    "evidence": [],
+    "reasons": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "draft_only": true,
+  "event_audience": [],
+  "events": [],
+  "input_kind": "SYNTHETIC",
+  "issues": [
+    "deadline:unspecified",
+    "audience:unspecified",
+    "case_reference:unspecified",
+    "subject:unspecified"
+  ],
+  "packet_id": "unknown",
+  "publication_dates": [],
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "schema_version": 1,
+  "source_relationship": "single_source",
+  "status": "abstain",
+  "subject": {
+    "catalogue_review": "pending",
+    "category": null,
+    "evidence": [],
+    "label": null,
+    "state": "unspecified"
+  },
+  "timezone": "Europe/Oslo",
+  "timezone_policy": "unstated_source_timezone_assumed_Europe/Oslo",
+  "unassigned_dates": [],
+  "warnings": [
+    "catalogue_human_review_pending",
+    "mechanical_verification_not_semantic_proof",
+    "human_review_required_before_use"
+  ]
+}

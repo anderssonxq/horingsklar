@@ -1,0 +1,15 @@
+{
+  "tree": "fc216da4a4c7201f99c9dfdeb8f1fea02226471c",
+  "argv": [
+    "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+    "-X",
+    "utf8",
+    "scripts/check_checkpoints.py",
+    "B"
+  ],
+  "cwd": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpse_2un2c\\checkout",
+  "exit_code": 0,
+  "no_parent_diagnostics": true,
+  "retained_logs": 144,
+  "model_calls": 0
+}

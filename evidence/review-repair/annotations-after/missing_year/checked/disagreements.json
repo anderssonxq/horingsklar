@@ -1,0 +1,20 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "missing_year",
+    "packet_sha256": "4b3aed22dbede98410b276299f4bae485e2c2dcc7df6c34cbea071c0c5206d42",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "393cfb7cc58724e3b9a7ffb35693d9cf26f75d24e95dca2df35b4420bc4a9e74"
+    }
+  },
+  "differences": [],
+  "labels_agreed": false,
+  "original_sha256": {
+    "R1": "617f4aad17a0048020bf7b7009f3c4991da25659eacb4e63b805f540e9d9f0a2",
+    "R2": "c1aff0316868658806c5412736a038b96d8f7c2a758c26656a37443d31b66117"
+  },
+  "record_kind": "ARTIFICIAL_DEVELOPMENT",
+  "status": "awaiting_human_adjudication"
+}

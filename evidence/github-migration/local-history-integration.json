@@ -1,0 +1,34 @@
+{
+  "scope": "local-only integration; no networking or model execution",
+  "starting_head": "365e1a1465d40b403aefcd6d421cd690635e2db6",
+  "integration_commit": "5f0d0b4766e57ba8bbff5fcdc1aa0f43b7fcddd2",
+  "ordered_parents": [
+    "365e1a1465d40b403aefcd6d421cd690635e2db6",
+    "3a4ca07f9e110fd9bd42cef3505565df4340c5ec"
+  ],
+  "verified_ancestors": [
+    "365e1a1465d40b403aefcd6d421cd690635e2db6",
+    "4c1b52abb6f2cea9e03a626510d6eccdc23c6821",
+    "d6f933e4d3a6efc10377896763b90f8c418bdaab",
+    "6a218a37d81dcfcb5f42e99c5fa8accd9a6c30e1",
+    "d88d6c800bb7272338e23bab5d25c9c9fe8a4a62",
+    "23c7cdba4f5658d00c5319bdbea9cda46239722b",
+    "fd9b2a2a25fdb9e8bdec8cdfcddf86ddbce1e8a3",
+    "3a4ca07f9e110fd9bd42cef3505565df4340c5ec"
+  ],
+  "integration_tree_equals_start": true,
+  "readme_bytes_preserved": true,
+  "review_manifest_hashes_passed": 840,
+  "committed_review_files_equal_working_bytes": 841,
+  "unexpected_conflicts": false,
+  "remote_push_executed": false,
+  "remote_push_verified": false,
+  "pr_created": false,
+  "full_application_tests_rerun": false,
+  "commands": [
+    "git merge --no-commit --no-ff --allow-unrelated-histories refs/remotes/github/main",
+    "git diff --cached --exit-code 365e1a1",
+    "git merge-base --is-ancestor <checkpoint> <integration>",
+    "git archive --format=zip <integration> reviews/d6f933e"
+  ]
+}

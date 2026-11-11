@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\supplied\\20261105T170226998693Z-43f4a4f5", "status": "ready_for_review", "failure_code": null}

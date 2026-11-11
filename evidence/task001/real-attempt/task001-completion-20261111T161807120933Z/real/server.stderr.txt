@@ -1,0 +1,21 @@
+0.00.044.282 I srv  llama_server: initializing ...
+0.00.044.291 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.044.497 I srv  init_listene: The UI is disabled
+0.00.044.501 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable
+0.00.052.858 I srv    load_model: loading model 'C:\Users\Brage\Documents\horingsklar\model-assets\task001\qwen2.5-0.5b-instruct-q4_k_m.gguf'
+0.00.386.557 W load: control-looking token: 128247 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden
+0.00.494.082 I cmn          init: llama threadpool init, n_threads = 8
+0.00.568.250 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 8192, kv_unified = 'false'
+0.00.575.592 I srv  server_run_i: model loaded
+0.00.575.602 I srv  server_on_li: listening on http://127.0.0.1:52759
+0.00.767.130 I slot get_availabl: id  0 | task -1 | selected slot by id (0)
+0.00.767.304 I slot launch_slot_: id  0 | task 1 | processing task, is_child = 0
+0.04.131.582 I slot print_timing: id  0 | task 1 | prompt processing, n_tokens =   2048, progress = 0.51, t =   3.36 s / 608.76 tokens per second
+0.11.630.882 I slot print_timing: id  0 | task 1 | n_gen =    125, tg =  41.10 t/s, tg_3s =  41.43 t/s
+0.14.646.855 I slot print_timing: id  0 | task 1 | n_gen =    255, tg =  42.10 t/s, tg_3s =  43.10 t/s
+0.15.514.599 I slot print_timing: id  0 | task 1 | prompt eval time =    7846.41 ms /  3992 tokens (    1.97 ms per token,   508.77 tokens per second)
+0.15.514.607 I slot print_timing: id  0 | task 1 |        eval time =    6900.85 ms /   297 tokens (   23.31 ms per token,    42.89 tokens per second)
+0.15.514.608 I slot print_timing: id  0 | task 1 |       total time =   14747.26 ms /  4289 tokens
+0.15.514.609 I slot print_timing: id  0 | task 1 |    graphs reused =        294
+0.15.514.610 I slot print_timing: id  0 | task 1 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.15.514.764 I slot      release: id  0 | task 1 | stop processing: n_tokens = 4288, truncated = 0

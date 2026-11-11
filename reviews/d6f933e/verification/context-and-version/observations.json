@@ -1,0 +1,20 @@
+[
+  {
+    "case": "v1_result_v2_metadata",
+    "code": "prediction_version_mismatch",
+    "invalid_record": true,
+    "ordinary_score": false
+  },
+  {
+    "case": "v2_result_v1_metadata",
+    "code": "prediction_version_mismatch",
+    "invalid_record": true,
+    "ordinary_score": false
+  },
+  {
+    "case": "valid_v2_wrong_comparison_clock",
+    "code": "prediction_annotation_context_mismatch",
+    "invalid_record": false,
+    "ordinary_score": false
+  }
+]

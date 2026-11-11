@@ -1,0 +1,6 @@
+{
+  "consistent_with_reported_no_prior_real_request": true,
+  "missing_evidence_resets_budget": false,
+  "original_single_request_limit": 1,
+  "prior_real_or_uncertain_records": []
+}

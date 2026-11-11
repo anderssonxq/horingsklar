@@ -1,0 +1,15 @@
+{
+  "verification": "Offline hashes/bindings/budget audit only; no inference or proposal reclassification",
+  "artifact_count": 28,
+  "all_artifacts_bounded_and_hash_verified": true,
+  "frozen_manifest_verified": true,
+  "journal_copy_matches_durable_original": true,
+  "requests_reserved": 1,
+  "requests_sent": 1,
+  "requests_completed": 1,
+  "accepted_proposal": false,
+  "new_model_calls": 0,
+  "future_request_blocked": true,
+  "engine_matches_frozen": true,
+  "implementation_commit": "ab113fec974883569469d547c57db1c7e75bfa7e"
+}

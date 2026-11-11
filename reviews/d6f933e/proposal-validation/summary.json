@@ -1,0 +1,574 @@
+{
+  "argv": [
+    "runs/independent-contract-v2/proposal-types/probe_proposal_types.py",
+    "--project",
+    ".",
+    "--out",
+    "runs/independent-contract-v2/proposal-types/results"
+  ],
+  "classification": "SYNTHETIC_DEVELOPMENT_AUDIT",
+  "count": 84,
+  "mismatches": [],
+  "observations": [
+    {
+      "accepted": true,
+      "case": "valid_supplied_control",
+      "expected_valid": true,
+      "wrapper": {
+        "decision_saved": true,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/valid_supplied_control/run/20261105T175938792162Z-cfb5a05e",
+        "failure_code": null,
+        "failure_saved": false,
+        "result_saved": true,
+        "status": "ready_for_review"
+      }
+    },
+    {
+      "accepted": true,
+      "case": "valid_optional_abstentions",
+      "expected_valid": true
+    },
+    {
+      "accepted": true,
+      "case": "valid_different_event_role",
+      "expected_valid": true
+    },
+    {
+      "accepted": false,
+      "case": "version_True",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "version_2.0",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "version_'2'",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "version_None",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "version_[]",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "version_{}",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_version"
+    },
+    {
+      "accepted": false,
+      "case": "method_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "method_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "method_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "method_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "binding_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "binding_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "binding_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "binding_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_list"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_list"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_list"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_list"
+    },
+    {
+      "accepted": false,
+      "case": "audience_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "audience_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "audience_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "audience_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "unknown_top_field",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_fields",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/unknown_top_field/run/20261105T175938797877Z-2d007276",
+        "failure_code": "v2_proposal_fields",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "binding_extra_field",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "binding_wrong_clock",
+      "expected_valid": false,
+      "failure_code": "v2_proposal_binding_or_method"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_missing_candidate",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_coverage",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/temporal_missing_candidate/run/20261105T175938801638Z-a12572af",
+        "failure_code": "v2_temporal_coverage",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "temporal_duplicate_candidate",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_coverage",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/temporal_duplicate_candidate/run/20261105T175938804922Z-64893da4",
+        "failure_code": "v2_temporal_coverage",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "temporal_wrong_kind",
+      "expected_valid": false,
+      "failure_code": "v2_wrong_temporal_id"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_unknown_field",
+      "expected_valid": false,
+      "failure_code": "v2_temporal_fields"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_id_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_wrong_temporal_id"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_id_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_wrong_temporal_id"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_id_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_wrong_temporal_id"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_id_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_wrong_temporal_id"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_role_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_unknown_role"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_role_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_unknown_role"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_role_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_unknown_role"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_role_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_unknown_role"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_reason_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_unexpected_reason"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_reason_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_unexpected_reason"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_reason_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_unexpected_reason"
+    },
+    {
+      "accepted": false,
+      "case": "temporal_reason_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_unexpected_reason"
+    },
+    {
+      "accepted": false,
+      "case": "audience_nonstring_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "audience_wrong_kind",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "audience_duplicate",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "audience_unknown_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_nonstring_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_wrong_kind",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_duplicate",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "event_audience_unknown_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_nonstring_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_wrong_kind",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_duplicate",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape"
+    },
+    {
+      "accepted": false,
+      "case": "case_reference_unknown_id",
+      "expected_valid": false,
+      "failure_code": "v2_selection_id"
+    },
+    {
+      "accepted": false,
+      "case": "audience_cardinality_two_distinct",
+      "expected_valid": false,
+      "failure_code": "v2_selection_shape",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/audience_cardinality_two_distinct/run/20261105T175938808005Z-dca053f9",
+        "failure_code": "v2_selection_shape",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "audience_conflicting_roles",
+      "expected_valid": false,
+      "failure_code": "v2_conflicting_audience_roles",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/audience_conflicting_roles/run/20261105T175938811291Z-45126d14",
+        "failure_code": "v2_conflicting_audience_roles",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "subject_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_id_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_id_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_id_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_id_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_id_type_4",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    },
+    {
+      "accepted": false,
+      "case": "subject_category_type_0",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_category_type_1",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_category_type_2",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_category_type_3",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_category_type_4",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_unknown_category",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence",
+      "wrapper": {
+        "decision_saved": false,
+        "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-contract-v2/proposal-types/results/subject_unknown_category/run/20261105T175938814595Z-2d29dac2",
+        "failure_code": "v2_subject_evidence",
+        "failure_saved": true,
+        "result_saved": false,
+        "status": "rejected"
+      }
+    },
+    {
+      "accepted": false,
+      "case": "subject_unsupported_category",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_wrong_kind",
+      "expected_valid": false,
+      "failure_code": "v2_subject_evidence"
+    },
+    {
+      "accepted": false,
+      "case": "subject_unknown_field",
+      "expected_valid": false,
+      "failure_code": "v2_subject_fields"
+    }
+  ],
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "project": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+  "python": "3.12.14"
+}

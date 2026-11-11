@@ -1,0 +1,32 @@
+Continue the existing Høringsklar project at C:\Users\Brage\Documents\horingsklar.
+
+Task: repair the confirmed correctness and reproduction findings from the attached review of commit 23c7cdba4f5658d00c5319bdbea9cda46239722b.
+
+This is an implementation task. Inspect the current working tree and version, read AGENTS.md and the review, then implement focused fixes and execute the relevant checks. Preserve existing work and historical artifacts. If the code has advanced since the reviewed commit, establish which findings still apply before changing it.
+
+First retain the reviewed behavior as a local checkpoint and reproduce the relevant original synthetic cases. The supplied review bundle is development evidence, not independent human gold or final evaluation data. Add the cases to the appropriate development/regression suite; never tune against reserved final evaluation cases.
+
+Fix these six issue groups:
+
+R1. An explicitly negated, invalid or former deadline must not be asserted as the current deadline. Cover negation before the cue and qualification after the date. Conservative uncertainty is acceptable if amendment interpretation remains unsupported. Retain positive cases, including a valid deadline near unrelated negative wording.
+
+R2. A statement limiting participation at a meeting must not become the consultation audience. Preserve event/consultation roles and qualifications. Include both event-only and genuine consultation invitation controls.
+
+R3. A cross-reference such as 'Se også sak 2025/456' alone must not become the current consultation's case reference. Preserve candidate evidence and distinguish or withhold its role.
+
+R5. Add complete versioned structural validation for saved predictions before historical scoring. Reject unknown versions, malformed value types and invalid temporal flags. Keep historical scoring independent of rerunning extraction and separate from current-code full verification. Do not hide malformed attempts or describe them as semantically correct results.
+
+R6. Enforce string limits against the original string, including leading/trailing whitespace. Check nonblank content separately. Inspect the shared helper's call sites. Do not silently normalize the source or change hashes.
+
+R7. Make the historical acceptance lookup portable across Windows and POSIX. Use a portable run identity/relative path and handle archived Windows paths explicitly where necessary. Do not rewrite archived historical artifacts.
+
+Keep R4 (independent date/time representation) and the new model-decision contract as explicit next-phase work. Do not silently change result semantics or remove parser-equivalence checks as a shortcut in this repair task. If a supported schema change is genuinely needed for these fixes, version it explicitly and retain supported historical behavior.
+
+Run the development unit tests, scripts/check_phase1.py and scripts/check_annotations.py, plus the new regressions and appropriate positive controls. Preserve fresh output directories and the original failing review evidence. Report the environment actually used; do not claim another operating system was tested without executing there.
+
+Confirm that existing blank-template, independent-label, adjudication, wrong-assertion scoring, source/hash/clock binding and full saved-output verification protections still hold. Keep real human review and labels pending where not supplied.
+
+Scope excludes model integration/downloads, two-source expansion, a frontend, the frozen comparison, publication and an exam tag. Work on a task branch and make a local reviewed checkpoint using existing Git identity if configured; do not invent one.
+
+Finish with changed files, exact executed commands and outcomes, evidence paths, addressed and remaining review IDs, and the next bounded task: a versioned interpretation/result contract that preserves independently known times and permits source-supported model role choices without allowing invented facts.
+

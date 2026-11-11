@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/scripts/check_checkpoints.py", line 47, in <module>
+    main()
+  File "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/scripts/check_checkpoints.py", line 34, in main
+    raise RuntimeError('Checkpoint command failed')
+RuntimeError: Checkpoint command failed

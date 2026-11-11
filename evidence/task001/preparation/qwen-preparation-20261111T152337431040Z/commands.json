@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_model_dev.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "qwen-prepare",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\qwen-preparation-20261111T152337431040Z\\setup"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 2,
+    "expected": 2
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "qwen-mock-replay",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\qwen-preparation-20261111T152337431040Z\\accepted-mock"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "qwen-mock-replay",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\qwen-preparation-20261111T152337431040Z\\tampered-mock"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 1,
+    "expected": 1
+  }
+]
