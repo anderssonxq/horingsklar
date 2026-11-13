@@ -27,6 +27,8 @@ ERRORS={
     'product_unsupported_audience_evidence':'Modellen valgte et sitat som ikke støtter en målgruppe. Ingen godkjent oversikt er laget. Se kilden og de tekniske detaljene.',
     'overview_submission_evidence':'Modellens svarinstruksjoner viser til et sitat uten leveringsinstruksjon. Ingen godkjent oversikt er laget. Bruk den offisielle kilden.',
     'overview_statement_evidence':'Modellens omtale mangler gyldige kildebelegg. Ingen godkjent oversikt er laget.',
+    'overview_quote_binding':'Modellens sitat samsvarer ikke med kildebelegget. Ingen godkjent oversikt er laget.',
+    'overview_summary_evidence':'Omtalen viser bare til en overskrift eller et ufullstendig tekstfragment. Ingen godkjent oversikt er laget.',
     'unsupported_source_url':'Bruk en HTTPS-lenke til en høringsside på innlandetfylke.no under /politikk/horinger/. Andre kilder og PDF støttes ikke ennå. Du kan lime inn et gjennomgått utdrag i stedet.',
     'source_private_destination':'Kilden peker ikke til en støttet offentlig nettadresse.',
     'source_fetch_failed':'Kunngjøringen kunne ikke hentes. Kontroller lenken og nettforbindelsen, eller lim inn teksten i stedet.',

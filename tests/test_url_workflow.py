@@ -15,7 +15,8 @@ from unittest.mock import patch,Mock
 from horingsklar import v2
 from horingsklar.common import Failure,canonical,reference_clock,sha,text_hash
 from horingsklar.official_source import POLICY,extract_article,validate_url,public_addresses,download,fetch_notice
-from horingsklar.product_contract import packet_from_form,output_schema,adapt,resolve_proposal
+from horingsklar.product_contract import packet_from_form,output_schema,messages,adapt,resolve_proposal
+from horingsklar.narrative_review import submission_evidence,summary_evidence
 from horingsklar.audience_evidence import eligible_audiences
 from horingsklar.product import ProductService,card_html
 from horingsklar.product_render import markdown_card
@@ -122,6 +123,28 @@ class SourceFetch(unittest.TestCase):
 
 
 class AudienceOverview(unittest.TestCase):
+    def test_actual_prompt_exposes_shared_eligibility_without_losing_literal_context(self):
+        for text in ('Frist for innspill er 4. desember 2026.\n\nÅpent møte',
+                     'Vi ber kommuner om innspill til åpningstidene.\n\nSend skriftlige innspill via svarskjemaet.\n\nMøtet er åpent for alle interesserte.'):
+            packet,book=book_for(text);schema=output_schema(book);chat=messages(packet,book,schema)
+            data=json.loads(chat[1]['content']);eligible=data['eligible_evidence']
+            for field,ids in eligible_audiences(book).items():
+                self.assertEqual(set(eligible[field]),ids)
+                self.assertEqual(set(schema['properties'][field]['items'].get('enum',[])),ids)
+            self.assertEqual(set(eligible['submission']),submission_evidence(book))
+            self.assertEqual(set(eligible['summary']),summary_evidence(book))
+            for field in ('summary','submission'):
+                variants=schema['properties'][field]['items'].get('anyOf',[])
+                self.assertEqual({row['properties']['evidence']['const'][0] for row in variants},set(eligible[field]))
+            self.assertEqual([c['quote'] for c in data['candidates']],[c['quote'] for c in book['candidates']])
+            self.assertEqual(set(data['contexts'].values()),{c['context'] for c in book['candidates']})
+            self.assertNotIn('output_schema',data)
+            self.assertIn('even without a question mark',chat[0]['content'])
+            self.assertNotIn('Vi ber om innspill til åpningstidene',chat[0]['content'])
+            for field in ('summary','feedback_request','submission'):
+                for row in schema['properties'][field]['items'].get('anyOf',[]):
+                    self.assertEqual(len(row['properties']['evidence']['const']),1)
+
     def test_positive_and_negative_audience_eligibility_shared_by_schema_and_adapter(self):
         controls=[('Frist for innspill er 4. desember 2026.\n\nÅpent møte\n\nInnspill merkes med «2025/321».',False,False),
                   ('Høringsinstanser: Kommuner og frivillige organisasjoner.',True,False),
@@ -145,7 +168,8 @@ class AudienceOverview(unittest.TestCase):
     def test_bounded_norwegian_statements_keep_citations_in_html_markdown_json(self):
         packet,book=book_for('Planen foreslår bedre åpningstid for bibliotekene.')
         ident=next(c['id'] for c in book['candidates'] if c['quote'].startswith('Planen'))
-        proposal=payload(book);proposal['summary']=[{'text':'Planen foreslår bedre åpningstid.','evidence':[ident]}]
+        basis=next(c['quote'] for c in book['candidates'] if c['id']==ident)
+        proposal=payload(book);proposal['summary']=[{'basis':basis,'text':'Planen foreslår bedre åpningstid.','evidence':[ident]}]
         result=resolve_proposal(book,adapt(json.dumps(proposal,ensure_ascii=False).encode('utf-8'),book),CLOCK)
         self.assertFalse(result['narrative_semantics_verified'])
         for rendered in (card_html(packet,book,result,'ARTIFICIAL',.01),markdown_card(packet,book,result)):
@@ -154,9 +178,22 @@ class AudienceOverview(unittest.TestCase):
                             ({'text':' '*361+'x','evidence':[ident]},'overview_statement_text'),
                             ({'text':'Tekst\u202e','evidence':[ident]},'overview_statement_text'),
                             ({'text':'Kort norsk tekst.','evidence':['unknown']},'overview_statement_evidence'),
+                            ({'text':'Kort norsk tekst.','evidence':[ident,ident]},'overview_statement_evidence'),
                             ({'text':'Kort norsk tekst.','evidence':[]},'overview_statement_evidence')]:
-            altered=copy.deepcopy(proposal);altered['summary']=[change]
+            altered=copy.deepcopy(proposal);altered['summary']=[{'basis':basis,**change}]
             with self.assertRaisesRegex(Failure,code):adapt(canonical(altered),book)
+
+    def test_summary_requires_exact_quote_binding_and_rejects_heading_only_support(self):
+        _,book=book_for('Hovedtiltak er å:\n\nPlanen foreslår flere åpningstimer for å bedre tilgjengeligheten.')
+        passages={c['quote']:c['id'] for c in book['candidates'] if c['kind']=='passage'}
+        heading='Hovedtiltak er å:';full='Planen foreslår flere åpningstimer for å bedre tilgjengeligheten.'
+        self.assertNotIn(passages[heading],summary_evidence(book));self.assertIn(passages[full],summary_evidence(book))
+        p=payload(book);p['summary']=[{'basis':full,'evidence':[passages[heading]],'text':'Planen gir bedre tilgjengelighet.'}]
+        with self.assertRaisesRegex(Failure,'overview_quote_binding'):adapt(canonical(p),book)
+        p['summary'][0]['basis']=heading
+        with self.assertRaisesRegex(Failure,'overview_summary_evidence'):adapt(canonical(p),book)
+        p['summary'][0].update(basis=full,evidence=[passages[full]])
+        self.assertTrue(adapt(canonical(p),book)['overview']['summary'])
 
     def test_wrapped_audience_exception_cannot_be_lost_by_selecting_only_its_first_line(self):
         _,book=book_for('Høringsinstanser: Kommuner og organisasjoner.\nUnntatt avdelinger utenfor regionen.')
@@ -183,14 +220,15 @@ class AudienceOverview(unittest.TestCase):
         packet,book=book_for('Svarfrist: 8.desember 2026.\n\nSkriftlige innspill leveres i svarskjemaet.')
         ident=next(c['id'] for c in book['candidates'] if c['kind']=='passage' and c['quote'].startswith('Skriftlige'))
         proposal=payload(book);text='Frist for innspill er 8. desember 2026.'
-        proposal['summary']=[{'text':text,'evidence':[ident]}]
+        basis=next(c['quote'] for c in book['candidates'] if c['id']==ident)
+        proposal['summary']=[{'basis':basis,'text':text,'evidence':[ident]}]
         result=resolve_proposal(book,adapt(canonical(proposal),book),CLOCK)
         self.assertTrue(result['partial_review_draft']);self.assertEqual(result['status'],'needs_review')
         self.assertEqual(result['overview']['summary'][0]['text'],text)
         self.assertEqual(result['overview_review']['warnings'][0]['code'],'narrative_date_not_in_cited_passage')
         self.assertIn('Delvis oversikt',card_html(packet,book,result,'ARTIFICIAL',.01))
         self.assertIn('Delvis oversikt',markdown_card(packet,book,result))
-        proposal['summary']=[];proposal['submission']=[{'text':'Innspill merkes med «2026/215».','evidence':[ident]}]
+        proposal['summary']=[];proposal['submission']=[{'basis':basis,'text':'Innspill merkes med «2026/215».','evidence':[ident]}]
         result=resolve_proposal(book,adapt(canonical(proposal),book),CLOCK)
         self.assertEqual(result['overview_review']['warnings'][0]['code'],'narrative_reference_not_in_cited_passage')
 
@@ -199,10 +237,10 @@ class AudienceOverview(unittest.TestCase):
         passages={c['quote']:c['id'] for c in book['candidates'] if c['kind']=='passage'}
         correct=passages['Send skriftlige innspill via svarskjemaet.']
         schema=output_schema(book)
-        self.assertEqual(schema['properties']['submission']['items']['properties']['evidence']['items']['enum'],[correct])
-        bad=payload(book);bad['submission']=[{'text':'Send innspill via svarskjemaet.','evidence':[passages['Svarfrist: 8.desember 2026.']]}]
+        self.assertEqual(schema['properties']['submission']['items']['anyOf'][0]['properties']['evidence']['const'],[correct])
+        bad=payload(book);bad['submission']=[{'basis':'Svarfrist: 8.desember 2026.','text':'Send innspill via svarskjemaet.','evidence':[passages['Svarfrist: 8.desember 2026.']]}]
         with self.assertRaisesRegex(Failure,'overview_submission_evidence'):adapt(canonical(bad),book)
-        bad['submission'][0]['evidence']=[correct];self.assertTrue(adapt(canonical(bad),book)['overview']['submission'])
+        bad['submission'][0].update(evidence=[correct],basis='Send skriftlige innspill via svarskjemaet.');self.assertTrue(adapt(canonical(bad),book)['overview']['submission'])
 
 
 class URLHTTP(unittest.TestCase):

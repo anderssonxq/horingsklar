@@ -1,4 +1,45 @@
-# Current status — official URL preview and overview, 13 November 2026
+# Current status — final URL check, 14 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
+`http://127.0.0.1:8501`. Restart an older instance. Branch
+`feature/working-prototype`; PR #3 remains open/unmerged.
+
+Prompt now exposes the same field-specific eligibility as schema/adapter and
+recognises explicit requests for comments without question marks. Restart clears
+the old preview/confirmation and defaults to URL; recoverable manual drafts stay.
+Contract v7 binds each literal narrative basis quote to one matching passage ID;
+summary support excludes unpunctuated/short headings. No source text is truncated.
+
+Final-code request 20: actual fv. 33 URL fetch **0.406s**, matching inspected
+3268-character preview; no attachments fetched. Qwen3/Vulkan saved a partial review
+draft in **50.438s** including startup (**41.281s** generation; **50.781s** HTTP).
+Actual preflight: **5890/6144 tokens**. HTML, Markdown and JSON downloads worked;
+refresh/repeated action did not generate again. Agent confirmation actor is truthful.
+
+Deadline 4 December 2026 (time unspecified), 17 November meeting at 18:00,
+reference 2025/7314 and audience selections were correct. Submission citation was
+supported. **Not a fully supported summary success:** first summary sentence adds
+accessibility/traffic-safety purposes absent from its cited introduction (present
+elsewhere in the source). The other two summary citations were supported, but one
+repeats the deadline. Feedback extraction stayed empty with an honest source fallback.
+No citation was replaced or rejected result relabelled as a full success.
+
+The original allowance is now **20/20 consumed**, including failed request 18,
+incorrect-summary request 19 and partial request 20. No autonomous requests remain;
+no fourth generation or fresh final-prompt synthetic completion was sent. All prior
+records remain intact. Final run: `runs/product/20261113T235111056516Z-8aa6cd6b`.
+The precise remaining live problem is summary-to-passage semantic support.
+
+Checks: **181 Python tests**, **10 controller checks** and documented demo pass.
+One prior full run had a transient Windows file-lock error on owned.err during
+process-test cleanup; isolated ownership check and subsequent full suite passed.
+Actual app/model job cleanup passed. Browser/native controls could not initialise
+(kernel-assets path error, os error 3); URL layout/clicks, preview edits, confirmation,
+refresh/progress/cancellation and rendered downloads still need a visual check.
+
+## Previous URL checkpoint (preserved)
+
+# Official URL preview and overview, 13 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
 `http://127.0.0.1:8501`. Restart an older app instance. Branch

@@ -116,7 +116,7 @@ async function recover(){
       // An edit not acknowledged before refresh must never reveal an old card.
       const uncertain=session.pending&&!restarted;
       active=null;fetching=false;busy(uncertain);
-      if(restarted){session.revision=state.revision;session.pending=null;restoreForm({kind:'SYNTHETIC',mode:'model'},'');}
+      if(restarted){session.revision=state.revision;session.pending=null;restoreForm({input_route:'url',kind:'SYNTHETIC',mode:'model'},'');}
       remember();
       showError(restarted?'Appen er startet på nytt. Forrige analyse og tekst kan ikke gjenopprettes fra denne økten. Ingen ny analyse er sendt.':'Siste endring ble ikke bevart i appens minne. Det gamle kortet er skjult. Legg inn teksten på nytt; ingen analyse er sendt.');
       if(uncertain)$('reconnect').classList.remove('hidden');

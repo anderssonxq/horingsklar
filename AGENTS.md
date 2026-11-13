@@ -6,7 +6,8 @@
   environment, health and source-change checks passed; the verified C: duplicate
   was removed. See docs/RELOCATION.md and evidence/product/relocation.json.
   Reuse D: assets and never reset either budget. Autonomous development has
-  consumed 17/20 requests; preserve its durable journal across resumes.
+  consumed 20/20 requests; preserve its durable journal across resumes. No
+  autonomous completion requests remain. Never reclassify testing as user action.
 
 - Current product priority: official Innlandet URL -> cleaned editable preview ->
   Norwegian overview with the existing local completion. Supported HTTPS HTML
@@ -14,11 +15,13 @@
   attachment downloads or security bypass. Normal URL input uses one exact-preview
   privacy confirmation, not fabricated human rights/provenance reviews. New URL
   packets have their own versioned machine provenance; preserve historical contracts.
-- The combined URL/audience continuation used its maximum TWO new completions
-  (requests 16/17). Do not send another development completion in that continuation.
-  Both retained narrative outputs had unsupported submission citations; current
-  schema/adapter reject those choices. A fresh live check of the final guard needs
-  a later explicit instruction; do not count the retained outputs as fully valid.
+- The 14 November continuation superseded the previous two-call stop and used
+  requests 18/19/20 within the original allowance. Product contract v7 binds each
+  narrative basis quote to one exact passage ID and excludes heading-only summary
+  evidence. Request 20 saved a partial real-URL draft (50.438s) with correct central
+  facts and submission support, but its first summary sentence still cites an
+  insufficient passage. Do not count it as a fully supported narrative success.
+  Preserve all earlier rejected/incorrect runs. See docs/STATUS.md for the exact gap.
 
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.

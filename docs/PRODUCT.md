@@ -69,15 +69,25 @@ exception. Root packet IDs and historical hashes are never rewritten.
 
 ## One completion and versioned overview
 
-Product contract v5 / local-qwen3-overview-v2 uses the same completion for the
+Product contract v7 / local-qwen3-overview-v2 uses the same completion for the
 existing structured selections and summary, feedback_request and submission
-arrays. Each narrative statement has bounded Norwegian text and 1–3 permitted
-passage IDs. There are at most 3 summary and 2 statements in each other field.
-Types, lengths, duplicate/unknown IDs and privacy patterns are checked in code.
+arrays. Each statement has bounded Norwegian text, a literal basis quote and
+exactly one matching passage ID, bound together in the decoding schema and
+independently checked by the adapter. There are at most 3 summary and 2 statements
+in each other field. Types, lengths, duplicate/unknown IDs and privacy patterns
+are checked in code. Summary support conservatively requires a punctuated
+sentence-like passage of at least four words; fragments/headings may lead to
+abstention. This is eligibility, not semantic verification.
 The complete measured prompt must fit 6144 tokens plus at most 2048 generated
 within the existing 8192 context. Literal quotes and context stay available;
 redundant copied values/full schema are omitted, never source candidates.
 Thinking off, sampling, pin verification and runtime accounting stay unchanged.
+The actual messages expose compact eligible_evidence lists derived from the same
+audience/submission/summary helpers as schema and adapter, without duplicating
+quotes/schema or losing source context. Explicit requests for comments count as
+feedback requests without a question mark. No fictional feedback topic is supplied
+as a prompt example. App restart explicitly resets to URL input and clears old
+preview, source metadata and confirmation; recoverable manual drafts are preserved.
 
 Shared audience eligibility admits explicit respondents or attendees, including
 qualified/wrapped wording and sentences with dates. Pure deadlines, reference
@@ -99,7 +109,45 @@ unknown years/times, separate audiences and exact quotes remain inspectable.
 Provisional category and runtime metadata sit below the useful overview/details.
 Historical cards/decisions/results are not rewritten to add new narrative.
 
-## Actual demonstration and precise remaining check
+## Current final-code demonstration — 14 November 2026
+
+The actual CMD-launched development app fetched fv. 33 in 0.406s; its 3268-character
+preview matched the exact text inspected by the agent. No attachment was fetched
+and the confirmation actor remained agent_development, not a fabricated user review.
+Request 20 used final contract v7 with 5890 measured prompt tokens (limit 6144).
+It passed the adapter and saved rendered HTML plus downloaded Markdown/JSON in
+50.438s including startup, with 41.281s generation on the existing Vulkan model.
+The actual HTTP action completed in 50.781s. Refresh and repeated action-ID checks
+sent no additional completion. Owned app/model cleanup was verified.
+
+Central facts and their exact evidence were inspected: deadline 4 December 2026,
+time unspecified; meeting 17 November at 18:00; response reference 2025/7314;
+respondents unspecified; affected landowners can reserve individual conversations.
+Submission prose correctly cites the explicit marking/delivery paragraph and links
+the official source. The bounded exact-submission alternative was not needed.
+
+**The narrative goal is not fully met.** The first summary sentence mentions
+accessibility/traffic safety but cites only the introduction, which states future
+road improvements. Those purposes exist elsewhere in the source, not in its chosen
+support. The second sentence correctly cites the deadline but repeats it; the
+third correctly cites the county's inability to answer compensation-level questions
+during consultation. feedback_request remained empty, with an honest source fallback.
+The result is a partial review draft, not a fully supported narrative success.
+Basis-to-ID binding cannot prove paraphrase truth. No citation was silently replaced.
+
+Requests 18/19 remain intact: 18 was rejected for duplicate citation IDs and also
+copied a fictional prompt example into feedback; 19 saved a technically accepted
+draft whose summaries cited a bare heading. Contract v7 excludes that heading-only
+choice and removes the contaminating example. All three requests consumed the ONE
+original journal, now **20/20 used**; no autonomous completion remains. The final
+synthetic control could only be checked offline; no fourth generation was sent.
+
+Final private run: `runs/product/20261113T235111056516Z-8aa6cd6b`.
+Real raw inputs/outputs remain local and ignored; historical model/runtime/catalogue
+assets and results are unchanged. Temporary downloaded exports are under
+`tmp/url-final-real-f7ecf6b29b2145b18720a9acc85573f7`.
+
+## Previous demonstration (preserved historical observation)
 
 The actual CMD-launched development app fetched the supported fv. 33 URL in
 0.422s, producing a 3268-character preview and counting 8 attachments without
@@ -123,7 +171,7 @@ both old choices in offline checks. **No fresh live generation after that final
 guard was run**: this combined continuation's two-request maximum is spent.
 The retained outputs are not claimed as fully valid final-adapter successes.
 
-The ONE original autonomous journal is 17/20 consumed; never reset it. Normal
+At that previous checkpoint the original journal was 17/20 consumed. Normal
 presentation use has no lifetime request cap. Full private runs:
 `runs/product/20261113T221213600826Z-93aec1aa` and
 `runs/product/20261113T221252541815Z-243a24d0`. Real raw data remains ignored.
@@ -144,8 +192,9 @@ bounded evidence-linked narrative, audience negatives/positives and submission
 citation rejection. HTML/Markdown/JSON review outputs are checked from recorded
 results without another completion. Node is only a development-check dependency.
 
-Browser inventory reported unavailable native pipe AND browser access host.
-No Edge launch was retried. The actual app/API and shipped controller were
+The latest computer-use and browser controls failed initialization with
+"failed to write kernel assets ... path specified ... os error 3". No Edge
+launch was retried. The actual app/API and shipped controller were
 exercised; a human still needs to check new URL layout, preview edits,
 confirmation, refresh, progress/cancellation and rendered downloads visually.
 All results remain review drafts; source coverage and the provisional catalogue

@@ -41,20 +41,23 @@ og ugyldiggjør personvernbekreftelsen. Nettleseren lagrer bare en tilfeldig nø
 og revisjon; teksten ligger i appminnet. En omstart av appen avslutter denne
 øktgjenopprettingen. Lagrede analyser forblir lokale og ignoreres av Git.
 
-Den faktiske fv. 33-siden ble hentet på **0.422s**; to lokale Qwen3-kall lagret
-reell URL-oversikt på **38.578s** og original syntetisk kontroll på **10.796s**.
-Frist/møte/referanse og målgruppekontroll fungerte. **Begge modellutdata valgte
-feil støttesitat for svarinstruksjonene.** De er bevart, ikke omgjort til fullt
-valide resultater. Den endelige schema-/adapterkontrollen avviser disse valgene;
-en ny live-generering med den siste kontrollen er ikke kjørt fordi denne
-fortsettelsens grense på to kall er brukt. Delvise inspeksjonsutkast viser
-kildebegrensninger uttrykkelig. Se [kort aktuell status](docs/STATUS.md).
+Siste faktiske kjøring med kontrakt v7 hentet fv. 33-siden på **0.406s** og lagret
+et delvis kontrollutkast på **50.438s**, inkludert modelloppstart; selve genereringen
+tok **41.281s**. Frist, møte, saksreferanse, målgruppe og svarinstruksjoner hadde
+riktig kildegrunnlag. **Første setning i omtalen viser fortsatt til et for snevert
+sitat:** tilgjengelighet og trafikksikkerhet står i en annen passasje enn den
+modellen valgte. Resten av omtalen har støtte, men gjentar også fristen. Ingen
+nærmere spørsmål ble hentet ut. Dette er ikke en fullt kildeunderbygget suksess.
+Alle opprinnelige resultater er bevart. Utviklingsjournalen er **20/20 brukt**;
+ingen flere autonome modellkall er gjort eller tilgjengelige. Se
+[kort aktuell status](docs/STATUS.md) for den konkrete gjenstående begrensningen.
 
 Omtale med kilde-ID er ikke bevist sann. Modellen kan avstå fra å hente ut
 spørsmål; da vises en ærlig henvisning til kunngjøringen. Fraværende år, tid og
 målgruppe skal forbli ukjent. Ingen automatisk baseline erstatter modellfeil.
-Nettleserautomatisering var utilgjengelig; faktisk app/HTTP og kontrollerlogikk
-ble testet. En menneskelig visuell sjekk av ny URL-flyt gjenstår.
+Nettleserautomatisering kunne ikke initialiseres; faktisk app/HTTP, generert HTML,
+nedlastinger og kontrollerlogikk ble testet. En menneskelig visuell sjekk av
+URL-flyt, redigering, bekreftelse, oppdatering/fremdrift og nedlastinger gjenstår.
 
 Oppsett, kontrakter, kontroller og begrensninger: [PRODUCT.md](docs/PRODUCT.md).
 Ingen nye modellnedlastinger, trening, katalogendringer eller betalt inferens.

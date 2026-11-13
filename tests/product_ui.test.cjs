@@ -171,3 +171,20 @@ test('URL fetch and refresh never analyse; confirmation is cleared by preview ed
   await refreshed.element('analyse').onclick();assert.equal(server.posts,1);assert.equal(server.fetches,1);
   for(const value of b.storage.values())assert.equal(value.includes('Endret utdrag'),false);
 });
+
+test('restart resets a confirmed URL preview to empty URL input without a new request',async()=>{
+  const server=new Server(),b=await browser(server);
+  server.state={...server.state,revision:2,form:{input_route:'url',preview_id:'old-preview',kind:'OFFICIAL_URL',
+    text:'Old private preview',title:'Old title',fetch_url:'https://innlandetfylke.no/old',
+    privacy_confirm:true,confirmed_revision:2,source_details:{publisher:'Old publisher',source_url:'old',retrieved_at:'old'},mode:'model'}};
+  await b.run('recover()');assert.equal(b.element('privacyConfirm').checked,true);
+  server.state={revision:0,form:null,example:'',job:null,instance:'server-two'};
+  await b.run('recover()');
+  assert.equal(b.run('inputRoute'),'url');assert.equal(b.run('previewId'),null);assert.equal(b.run('confirmedRevision'),null);
+  assert.equal(b.run('sourceDetails'),null);assert.equal(b.element('noticeUrl').value,'');
+  assert.equal(b.element('text').value,'');assert.equal(b.element('privacyConfirm').checked,false);
+  assert.equal(b.element('previewArea').classList.contains('hidden'),true);
+  await b.element('analyse').onclick();assert.equal(server.posts,0);assert.equal(server.fetches,0);
+  const refreshed=await browser(server,b.storage);
+  assert.equal(refreshed.run('inputRoute'),'url');assert.equal(refreshed.element('privacyConfirm').checked,false);
+});

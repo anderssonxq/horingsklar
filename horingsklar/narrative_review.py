@@ -4,6 +4,13 @@ from .v2 import parts
 import re
 
 
+def summary_evidence(book):
+    """Conservative complete-sentence support; bare headings are not summaries."""
+    return {c['id'] for c in book['candidates'] if c['kind']=='passage'
+            and re.search(r'[.!?][»”"\']?$',c['quote'].strip())
+            and len(re.findall(r'\w+',c['quote']))>=4}
+
+
 def submission_evidence(book):
     """Only passages with an explicit response/submission instruction are eligible."""
     eligible=set()
