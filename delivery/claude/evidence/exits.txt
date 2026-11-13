@@ -1,0 +1,3 @@
+eval exit=0
+demo exit=0
+selfcheck exit=0

@@ -1,0 +1,21 @@
+C01_v1_normal                        exit 0/0  MATCH
+C02_v2_normal                        exit 0/0  MATCH
+C03_v1_missing_year                  exit 0/0  MATCH
+C04_v2_missing_year                  exit 0/0  MATCH
+C05_v2_dst_gap                       exit 0/0  MATCH
+C06_v2_conflict_date                 exit 0/0  MATCH
+C07_v2_postponed                     exit 0/0  MATCH
+C08_v1_real_review_pending           exit 2/2  MATCH
+C09_v1_two_sources                   exit 2/2  MATCH
+C10_v1_bad_hash                      exit 2/2  MATCH
+C11_v1_instruction_like              exit 0/0  MATCH
+C12_claude_v2_injection              exit 0/0  MATCH
+C13_v2_alternative_supplied          exit 0/0  MATCH
+C14_claude_task001_shape_proposal    exit 2/2  MATCH
+C15_v1_tamper_card                   exit 1/1  MATCH
+C16_v1_tamper_card_rehashed          exit 1/1  MATCH
+C17_v2_tamper_result_rehashed        exit 1/1  MATCH
+C18_v1_stop_env                      exit 2/2  MATCH
+
+Cases matched 18/18; checks 187/187; expected rejections 8/8; model calls 0
+Evidence: delivery/claude/runs/eval-20261111T180007773575Z-cb27b6

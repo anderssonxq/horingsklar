@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\eval-20261111T180007773575Z-cb27b6\\cases\\C18_v1_stop_env\\out\\20261111T180012178233Z-255be25d", "status": "rejected", "failure_code": "stop_requested"}

@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\eval-20261111T180007773575Z-cb27b6\\cases\\C08_v1_real_review_pending\\out\\20261111T180010110839Z-a0815ee3", "status": "rejected", "failure_code": "human_review_incomplete"}

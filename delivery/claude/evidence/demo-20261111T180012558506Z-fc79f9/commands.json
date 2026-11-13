@@ -1,0 +1,149 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\fixtures\\normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out"
+    ],
+    "cwd": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source",
+    "elapsed_seconds": 0.117,
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "error": null,
+    "exit": 0,
+    "label": "normal",
+    "stderr_bytes": 0,
+    "stderr_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/normal.stderr.txt",
+    "stdout_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/normal.stdout.txt",
+    "stdout_json": {
+      "directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out\\20261111T180012771855Z-68b5b268",
+      "failure_code": null,
+      "status": "ready_for_review"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out\\20261111T180012771855Z-68b5b268"
+    ],
+    "cwd": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source",
+    "elapsed_seconds": 0.112,
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "error": null,
+    "exit": 0,
+    "label": "verify",
+    "stderr_bytes": 0,
+    "stderr_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/verify.stderr.txt",
+    "stdout_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/verify.stdout.txt",
+    "stdout_json": {
+      "model_calls": 0,
+      "semantic_correctness_proven": false,
+      "status": "ready_for_review",
+      "verified": true
+    }
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\fixtures\\missing_year.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out"
+    ],
+    "cwd": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source",
+    "elapsed_seconds": 0.115,
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "error": null,
+    "exit": 0,
+    "label": "missing_year",
+    "stderr_bytes": 0,
+    "stderr_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/missing_year.stderr.txt",
+    "stdout_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/missing_year.stdout.txt",
+    "stdout_json": {
+      "directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out\\20261111T180013004652Z-81e6e329",
+      "failure_code": null,
+      "status": "needs_review"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\fixtures\\real_review_pending.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out"
+    ],
+    "cwd": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source",
+    "elapsed_seconds": 0.106,
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "error": null,
+    "exit": 2,
+    "label": "pending_review",
+    "stderr_bytes": 0,
+    "stderr_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/pending_review.stderr.txt",
+    "stdout_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/pending_review.stdout.txt",
+    "stdout_json": {
+      "directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\out\\20261111T180013115168Z-42e0efd0",
+      "failure_code": "human_review_incomplete",
+      "status": "rejected"
+    }
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Python313\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\demo-20261111T180012558506Z-fc79f9\\tampered-copy"
+    ],
+    "cwd": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source",
+    "elapsed_seconds": 0.114,
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "error": null,
+    "exit": 1,
+    "label": "tamper_verify",
+    "stderr_bytes": 0,
+    "stderr_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/tamper_verify.stderr.txt",
+    "stdout_file": "delivery/claude/runs/demo-20261111T180012558506Z-fc79f9/tamper_verify.stdout.txt",
+    "stdout_json": {
+      "code": "rendering_recomputation_mismatch",
+      "verified": false
+    }
+  }
+]
