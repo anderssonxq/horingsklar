@@ -52,10 +52,16 @@ class LocalModel:
     def __init__(self,root=PROJECT_ROOT):
         self.root=root;self.pins=read_json(root/'config/prototype-model.json')
         self.process=None;self.client=None;self.properties=None;self.info={};self._verified_model=None
-        self._guard=threading.Lock();self._closed=False;atexit.register(self.close)
+        self._guard=threading.Lock();self._closed=False;self._starting=False;atexit.register(self.close)
 
     @property
     def name(self):return self.pins['model']['repository']+' · Q4_K_M'
+
+    def status(self):
+        with self._guard:
+            alive=self.process is not None and self.process.poll() is None
+            loaded=alive and self.properties is not None and not self._closed
+            return {'loaded':loaded,'state':'loaded' if loaded else 'loading' if self._starting else 'not_loaded'}
 
     def assets(self,mode):
         model=self.root/'model-assets/prototype'/self.pins['model']['file']
@@ -95,6 +101,11 @@ class LocalModel:
 
     def start(self,stop,progress):
         if self.process and self.process.poll() is None:return
+        self._starting=True
+        try:self._start_preferred(stop,progress)
+        finally:self._starting=False
+
+    def _start_preferred(self,stop,progress):
         self.close();self._closed=False
         preferred='vulkan' if (self.root/'runtime-assets/prototype'/self.pins['runtime']['vulkan_file']).exists() else 'cpu'
         failures=[]
@@ -191,6 +202,7 @@ class LocalModel:
     def close(self):
         with self._guard:
             self._closed=True;client=self.client;process=self.process;self.client=None;self.process=None
+            self.properties=None
         if client:client.close()
         if process:
             process.close()

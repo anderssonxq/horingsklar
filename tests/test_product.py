@@ -24,6 +24,7 @@ CLOCK='2026-11-13T12:00:00+01:00'
 class FakeModel:
     """Explicit artificial test double; simulated usage is not a real model call."""
     name='ARTIFICIAL TEST MODEL'
+    def status(self):return {'loaded':False,'state':'not_loaded'}
     def __init__(self,root):self.root=root;self.info={'mode':'MOCK_TEST'};self.process=None;self.calls=0;self.bad=False;self.closed=False
     def start(self,stop,progress):stop.check()
     def prepare(self,chat,schema,stop,out):

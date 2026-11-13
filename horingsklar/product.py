@@ -14,6 +14,7 @@ from .product_budget import DevelopmentAllowance
 from .product_contract import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form
 from .product_runtime import LocalModel,validate_response,wait_for
 from .v2_io import write_artifact
+from .product_render import markdown_card
 
 
 class RequestStop:
@@ -35,6 +36,8 @@ ERRORS={
     'stop_requested':'Analysen er avbrutt. Ingen ny modellforespørsel sendes automatisk.',
     'request_timeout':'Modellen svarte ikke innen ti minutter. Forsøket er lagret som ufullført.',
     'product_busy':'En analyse pågår. Vent eller avbryt den først.',
+    'stale_draft':'Teksten er endret i denne økten. Hent den nyeste teksten før en ny, bevisst analyse.',
+    'action_input_changed':'Denne analysehandlingen tilhører en annen tekst. Ingen ny analyse er sendt.',
     'prototype_development_allowance_exhausted':'Utviklingskvoten er brukt. Presentasjonsappen har ikke denne levetidsgrensen.',
 }
 
@@ -57,12 +60,13 @@ def card_html(packet,book,result,method,elapsed):
         return '<span>'+date_text(g['date'])+'</span><small>'+('kl. '+date_text(g['time']) if g['time']['value'] else 'Klokkeslett ikke oppgitt' if g['time']['state']=='unspecified' else 'Uklart klokkeslett')+'</small>'+links(g['evidence'])
     def scalar(field,label):
         value=result[field]['label'] if field=='subject' else result[field]['value']
-        return '<section class="fact"><h3>'+label+'</h3><p>'+esc(value or ('Ikke oppgitt' if result[field]['state']=='unspecified' else 'Uklart – må kontrolleres'))+'</p>'+links(result[field]['evidence'])+'</section>'
+        absent='Ingen støttet emnekategori valgt' if field=='subject' else ('Ikke oppgitt' if result[field]['state']=='unspecified' else 'Uklart – må kontrolleres')
+        return '<section class="fact"><h3>'+label+'</h3><p>'+esc(value or absent)+'</p>'+links(result[field]['evidence'])+'</section>'
     r=['<article class="review-card"><div class="card-top"><span class="eyebrow">KONTROLLUTKAST</span><span class="badge">Menneskelig gjennomgang kreves</span></div>',
        '<h2>'+esc(packet['sources'][0]['locator'])+'</h2>',
        '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Reelt, bruker-gjennomgått utdrag')+' · '+esc(method)+f' · {elapsed:.1f} sekunder</p>',
        '<section class="deadline"><h3>Svarfrist</h3>'+group(result['deadline'])+'</section>',
-       '<div class="facts">'+scalar('audience','Hvem er høringen rettet mot?')+scalar('case_reference','Saksreferanse')+scalar('subject','Emne')+'</div>',
+       '<div class="facts">'+scalar('audience','Hvem er høringen rettet mot?')+scalar('case_reference','Saksreferanse')+scalar('subject','Emnekategori')+'</div>',
        '<section class="fact"><h3>Møter og andre hendelser</h3>']
     roles={'meeting':'Møte','site_visit':'Befaring','webinar':'Webinar','publication':'Publisering'}
     if not result['events']:r.append('<p>Ingen entydig hendelsesdato valgt.</p>')
@@ -142,7 +146,7 @@ class ProductService:
                 result=v2.resolve(book,proposal,clock,version=VERSION,methods=(MODEL_METHOD,),model_calls=1)
                 label=self.model.name+' · lokal modell'
             stop.check();write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
-            markdown=v2.render(packet,book,result)
+            markdown=markdown_card(packet,book,result,meta)
             card=card_html(packet,book,result,label,time.monotonic()-start)
             write_artifact(out/'card.md',markdown.encode('utf-8'),raw=True)
             write_artifact(out/'card.html',card.encode('utf-8'),raw=True)

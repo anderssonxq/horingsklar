@@ -27,6 +27,19 @@ the next deliberate analysis. The model stays loaded between successful runs.
 There is no lifetime20-request limit on presentation use. A separately labelled
 baseline never silently replaces a failed model response.
 
+Refreshing the same browser tab now restores its input/method, running progress
+and cancellation, or its completed card. Recovery never starts another analysis.
+Editing the notice clears the previous card. Recovery uses app memory; browser
+session storage contains only opaque identifiers and a revision, no notice text.
+If the app restarts or a last edit was not received before refresh, the page
+explains what could not be restored and keeps older cards hidden.
+
+The model indicator follows the running process after analysis, failure,
+cancellation and reconnection. New Markdown downloads are standalone Norwegian
+review cards: readable uncertainty, exact supporting quotes, separate shared
+context and no dependencies on adjacent JSON files. Historical saved outputs
+remain unchanged. Restart an older running app to load these code changes.
+
 Four distinct synthetic notices passed through the actual CMD-launched app,
 Qwen3 and strict validator into saved cards with working downloads: library
 22.469s (including startup), transport 11.406s, missing information 8.922s,

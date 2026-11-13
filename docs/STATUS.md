@@ -1,4 +1,40 @@
-# Current status ? working local Qwen3 product, 13 November 2026
+# Current status — refresh recovery and standalone cards, 13 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then manually open
+`http://127.0.0.1:8501`. Restart an older running app to load the new code.
+Branch: `feature/working-prototype`; existing PR #3 stays open and unmerged.
+The pinned working Qwen3-8B Q4_K_M/Vulkan runtime is unchanged.
+
+The same browser tab now recovers input/method and its running progress,
+cancellation or completed card after refresh. Reconnection uses existing jobs,
+never another inference. Edits invalidate the old card; revision checks prevent
+a late draft or an unacknowledged edit from restoring a stale result. Browser
+session storage contains only opaque IDs and a revision. Drafts live in app
+memory, ending at server restart; unavailable recovery is explained explicitly.
+
+The model indicator observes process liveness/readiness after job updates,
+failure/cancellation, focus/reconnection and periodically. New Markdown cards
+and downloads use readable Norwegian uncertainties, neutral emnekategori wording,
+exact supporting quotes and separate shared context. Exports are self-contained;
+original saved cards, decisions/results, manifests and historical renderers are
+unchanged. Recorded Qwen3 results were reused for export checks.
+
+Validation: 26 focused Python tests, 8 shipped-controller DOM/HTTP-double checks,
+all 152 Python tests, the documented teammate demo and actual CMD startup/session/
+download smoke passed. No new model call was needed: the original development
+journal remains 11/20 consumed and Task001 remains consumed. No new evaluation
+package was created.
+
+Visual check still needed: the Windows Computer Use native pipe is unavailable.
+No Edge launch was retried. A human should refresh during an analysis, check
+progress/cancellation and a completed card, edit the input, inspect the model
+indicator and open a new Markdown download. Endpoint/controller behavior passed;
+visual browser interaction is not claimed. Prior real-model timings below remain
+historical observations, not new runs or accuracy evidence.
+
+## Previous product checkpoint (preserved)
+
+# Working local Qwen3 product, 13 November 2026
 
 Active checkout: `D:\Projects\horingsklar`, branch `feature/working-prototype`,
 existing PR #3 (leave open/unmerged). Launch:

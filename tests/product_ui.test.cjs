@@ -1,0 +1,150 @@
+// Executes the shipped controller against a small DOM/HTTP double, not a browser.
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const fs=require('node:fs');
+const path=require('node:path');
+const source=fs.readFileSync(path.join(__dirname,'../web/app.js'),'utf8');
+const example={id:'library',title:'Bibliotekplan',text:'SYNTHETIC bibliotek'};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const flush=async()=>{for(let i=0;i<30;i++)await Promise.resolve();};
+
+class Server{
+  constructor(){this.state={revision:0,form:null,example:'',job:null,instance:'server-one'};this.posts=0;this.status='not_loaded';this.lostResponse=false;this.offline=false;}
+  async fetch(url,options={}){
+    if(this.offline)throw Error('offline');
+    const body=options.body?JSON.parse(options.body):null;
+    let data;
+    if(url==='/api/examples')data=[example];
+    else if(url==='/api/model')data={name:'Qwen3',state:this.status,loaded:this.status==='loaded',development:true};
+    else if(url==='/api/session'){
+      if(body&&body.revision>this.state.revision)this.state={...this.state,...body,job:null};
+      data=this.state;
+    }else if(url==='/api/analyse'){
+      this.posts++;this.state={...this.state,revision:body.revision,form:body.form,example:body.example,job:this.job('running')};data=this.state.job;
+      if(this.lostResponse){this.lostResponse=false;throw Error('response lost after delivery');}
+    }else if(url.startsWith('/api/cancel/')){this.state.job=this.job('cancelled');this.status='not_loaded';data={cancel_requested:true};}
+    else if(url==='/api/jobs/job-one')data=this.state.job;
+    else if(url.endsWith('/markdown'))data='# Kontrollutkast';
+    else if(url.endsWith('/json'))data={result:{draft_only:true}};
+    else throw Error('unexpected '+url);
+    return {ok:true,status:200,headers:{get:()=>typeof data==='string'?'text/markdown':'application/json'},json:async()=>clone(data),text:async()=>data};
+  }
+  job(status){return {id:'job-one',status,message:status==='running'?'Modellen tolker høringen lokalt':'Analysen er avbrutt',elapsed:2.5,metadata:{status},card_html:status==='saved'?'<article>Saved library</article>':null};}
+}
+
+async function browser(server,storage=new Map()){
+  const nodes=new Map(),timers=new Map(),intervals=[],events={};let timer=0;
+  function element(id){
+    if(!nodes.has(id)){
+      const classes=new Set(['downloads','progress','error','diagnostics','realFields','reconnect'].includes(id)?['hidden']:[]);
+      nodes.set(id,{id,value:'',checked:false,disabled:false,textContent:'',innerHTML:'',dataset:{},listeners:{},
+        classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,force)=>{if(force??!classes.has(x))classes.add(x);else classes.delete(x);}},
+        addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){}});
+    }
+    return nodes.get(id);
+  }
+  const panel=['example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
+  element('kind').value='SYNTHETIC';element('mode').value='model';
+  const reviews=['privacy','rights','excerpt_boundary','official_source','input_route'].map(k=>{const e=element(k);e.dataset.review=k;panel.push(e);return e;});
+  const document={hidden:false,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
+  const context=vm.createContext({TOKEN:'test',document,sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
+    crypto:{randomUUID:()=> 'opaque-'+Math.random().toString(16).slice(2)},fetch:server.fetch.bind(server),
+    window:{addEventListener:(k,fn)=>events[k]=fn},
+    setTimeout:(fn,ms)=>{timers.set(++timer,{fn,ms});return timer;},clearTimeout:id=>timers.delete(id),setInterval:fn=>intervals.push(fn),
+    Blob:class{},URL:{createObjectURL:()=>'',revokeObjectURL(){}},console});
+  vm.runInContext(source,context);await flush();
+  return {context,storage,nodes,element,events,intervals,run:code=>vm.runInContext(code,context),
+    async select(){element('example').value='library';for(const fn of element('example').listeners.change)fn();await flush();},
+    async tick(ms){for(const [id,t] of [...timers])if(t.ms===ms){timers.delete(id);await t.fn();}await flush();}};
+}
+
+test('refresh restores running input, progress, cancellation and saved card without POST',async()=>{
+  const server=new Server(),first=await browser(server);await first.select();await first.element('analyse').onclick();await flush();
+  assert.equal(server.posts,1);
+  const refreshed=await browser(server,first.storage);
+  assert.equal(refreshed.element('text').value,example.text);
+  assert.equal(refreshed.element('mode').value,'model');
+  assert.equal(refreshed.element('progressMessage').textContent,'Modellen tolker høringen lokalt');
+  assert.equal(refreshed.element('cancel').disabled,false);assert.equal(server.posts,1);
+  server.state.job=server.job('saved');server.status='loaded';await refreshed.tick(0);
+  assert.match(refreshed.element('card').innerHTML,/Saved library/);assert.equal(refreshed.element('downloads').classList.contains('hidden'),false);
+  assert.match(refreshed.element('modelName').textContent,/lastet og klar/);
+  const completed=await browser(server,first.storage);assert.match(completed.element('card').innerHTML,/Saved library/);
+  await completed.element('downloadMd').onclick();await completed.element('downloadJson').onclick();assert.equal(server.posts,1);
+  for(const raw of first.storage.values()){
+    assert.equal(raw.includes(example.text),false);assert.equal(raw.includes(example.title),false);
+    assert.deepEqual(Object.keys(JSON.parse(raw)).sort(),['id','instance','pending','revision']);
+  }
+});
+
+test('edits clear old result and an unsent edit cannot restore the old card on refresh',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.state.job=server.job('saved');await b.tick(400);
+  b.element('text').value='Different edited notice';b.run("changed({target:$('text')})");
+  assert.equal(b.element('card').innerHTML,'');assert.equal(b.element('syntheticConfirm').checked,false);
+  // Refresh before the scheduled draft save: persisted revision is newer than server.
+  const restored=await browser(server,b.storage);
+  assert.equal(restored.element('card').innerHTML,'');assert.equal(restored.element('text').value,'');
+  assert.match(restored.element('error').textContent,/Siste endring/);assert.equal(server.posts,1);
+  const secondRefresh=await browser(server,b.storage);
+  assert.equal(secondRefresh.element('card').innerHTML,'');assert.equal(server.posts,1);
+});
+
+test('acknowledged edited draft restores mode without an older result',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.state.job=server.job('saved');await b.tick(400);
+  b.element('text').value='Edited';b.element('mode').value='baseline';b.run("changed({target:$('text')})");await b.tick(150);
+  const refreshed=await browser(server,b.storage);
+  assert.equal(refreshed.element('text').value,'Edited');assert.equal(refreshed.element('mode').value,'baseline');
+  assert.equal(refreshed.element('card').innerHTML,'');assert.equal(server.posts,1);
+});
+
+test('lost POST response recovers by GET, and cancellation updates model status',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();server.lostResponse=true;
+  await b.element('analyse').onclick();await flush();assert.equal(server.posts,1);
+  const refreshed=await browser(server,b.storage);
+  assert.equal(refreshed.element('cancel').disabled,false);assert.equal(server.posts,1);
+  await refreshed.element('cancel').onclick();await refreshed.tick(0);
+  assert.match(refreshed.element('error').textContent,/avbrutt/);assert.match(refreshed.element('modelName').textContent,/lastes ved neste analyse/);
+  assert.equal(refreshed.element('card').innerHTML,'');assert.equal(server.posts,1);
+});
+
+test('connection recovery and server restart never submit another analysis',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.offline=true;await b.tick(400);
+  assert.equal(b.element('analyse').disabled,true);assert.equal(b.element('modelName').dataset.state,'unavailable');
+  server.offline=false;await b.element('reconnect').onclick();assert.equal(server.posts,1);
+  server.state={revision:0,form:null,example:'',job:null,instance:'server-two'};
+  const refreshed=await browser(server,b.storage);
+  assert.match(refreshed.element('error').textContent,/startet på nytt/);assert.equal(refreshed.element('card').innerHTML,'');assert.equal(server.posts,1);
+});
+
+test('periodic and focus status checks stop claiming ready after process exit',async()=>{
+  const server=new Server(),b=await browser(server);server.status='loaded';b.intervals[0]();await flush();
+  assert.match(b.element('modelName').textContent,/lastet og klar/);
+  server.status='not_loaded';b.events.focus();await flush();
+  assert.match(b.element('modelName').textContent,/lastes ved neste analyse/);assert.equal(server.posts,0);
+});
+
+test('unknown delivery with no known job stays blocked instead of enabling a second analysis',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.tick(150);
+  const record=JSON.parse(b.storage.get('horingsklar-session-v1'));record.pending='unknown-delivery';
+  b.storage.set('horingsklar-session-v1',JSON.stringify(record));
+  const refreshed=await browser(server,b.storage);
+  assert.equal(refreshed.element('analyse').disabled,true);
+  assert.match(refreshed.element('error').textContent,/ikke bekreftet/);
+  await refreshed.element('analyse').onclick();assert.equal(server.posts,0);
+});
+
+test('failure refreshes loaded state and a late older status response is ignored',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.status='loaded';await b.run('refreshModel()');
+  server.status='not_loaded';server.state.job=server.job('failed');await b.tick(400);
+  assert.match(b.element('modelName').textContent,/lastes ved neste analyse/);
+  let release;const original=b.context.fetch;
+  b.context.fetch=(url,options)=>url==='/api/model'?new Promise(resolve=>release=resolve):original(url,options);
+  const old=b.run('refreshModel()');b.context.fetch=original;await b.run('refreshModel()');
+  release({ok:true,headers:{get:()=> 'application/json'},json:async()=>({name:'Qwen3',state:'loaded'})});await old;
+  assert.match(b.element('modelName').textContent,/lastes ved neste analyse/);assert.equal(server.posts,1);
+});

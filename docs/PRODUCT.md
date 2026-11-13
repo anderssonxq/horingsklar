@@ -7,6 +7,27 @@ historical journal. Work branch: `feature/working-prototype`, existing PR #3.
 
 ## Launch and use
 
+The current interface recovers a running or completed analysis when the same
+browser tab refreshes. It restores input/method and reconnects to existing
+progress, cancellation, evidence and downloads without sending another analysis.
+Edits detach the old card. Only opaque IDs and a revision go into browser
+session storage; drafts stay in the current app process's memory. Closing that
+browser session or restarting the app ends automatic recovery. Admitted saved
+run files remain intact. An unavailable job or unacknowledged last edit is
+explained explicitly; uncertain delivery is never retried automatically.
+
+The model indicator checks actual process liveness/readiness on initialization,
+after job updates, failure and cancellation, on reconnect/focus and periodically.
+It distinguishes loading, loaded and not loaded, and shows unavailable status
+when the app cannot be reached.
+
+New saved Markdown cards and fresh downloads use the product renderer. They
+include Norwegian review/uncertainty wording, a neutrally labelled emnekategori,
+exact selected quotes with inline evidence anchors and separate deduplicated
+context. The file works without neighbouring JSON files. Downloading from an
+existing retained job renders a fresh export without modifying its original
+card, result, decision or manifest. Structured downloads remain available.
+
 In ordinary PowerShell:
 
 ```powershell
@@ -109,6 +130,22 @@ Focused artificial tests cover cancellation, timeout and persistence failures.
 
 ## Reproduce checks
 
+Focused presentation checks (no model calls):
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p 'test_product*.py' -v
+node --test tests/product_ui.test.cjs
+```
+
+Node is needed only for the controller tests, not for launching the app. Those
+tests execute the shipped JavaScript with DOM/HTTP doubles and do not claim a
+visual browser test. HTTP regressions cover recovery/cancellation, stale draft
+ordering, server restart, process exit and new exports of recorded Qwen3 results.
+The actual CMD launcher/session/download routes also passed a baseline smoke
+check with zero model calls. Windows Computer Use could not connect to its
+native pipe, so a human still needs to check refresh/progress/cancellation,
+edited-input clearing, indicator wording, and downloaded Markdown visually.
+
 ```powershell
 Set-Location D:\Projects\horingsklar
 & .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
@@ -120,7 +157,7 @@ Set-Location D:\Projects\horingsklar
 # ... scripts/run_product_examples.py --live --example transport
 ```
 
-145 unit tests pass, including runtime accounting, exact reference/cross-reference
+152 unit tests pass, including runtime accounting, exact reference/cross-reference
 spans, observed invalid role combinations, action deduplication, sequential input,
 stop/timeout, save failures and exclusive Windows port binding. The combined
 checkpoint gate, both acceptance procedures, legacy semantic/contract diagnostics,

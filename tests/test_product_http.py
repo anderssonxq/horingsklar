@@ -24,9 +24,10 @@ class ProductHTTP(unittest.TestCase):
         self.addCleanup(self.server.server_close);self.addCleanup(self.server.shutdown)
         self.base='http://127.0.0.1:'+str(self.server.server_port)
 
-    def request(self,path,data=None,token=True):
+    def request(self,path,data=None,token=True,session=None):
         headers={'Content-Type':'application/json'}
         if token:headers['X-Horingsklar-Token']=self.app.token
+        if session:headers['X-Horingsklar-Session']=session
         req=urllib.request.Request(self.base+path,data=json.dumps(data).encode() if data is not None else None,headers=headers)
         return urllib.request.urlopen(req)
 
@@ -57,3 +58,100 @@ class ProductHTTP(unittest.TestCase):
     def test_second_live_instance_cannot_reuse_the_same_port(self):
         with self.assertRaises(OSError):LocalServer(self.server.server_address,make_handler(self.app))
         self.assertEqual(self.model.calls,0)
+
+    def test_refresh_recovers_running_progress_cancellation_and_saved_card(self):
+        entered=threading.Event();release=threading.Event();complete=self.model.complete
+        def blocked(request,out):
+            entered.set();release.wait(3);return complete(request,out)
+        self.model.complete=blocked;self.addCleanup(release.set)
+        example=json.loads((Path(__file__).parents[1]/'examples/notices.json').read_bytes())[0]
+        form={**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'model'}
+        body={'action_id':'one','revision':1,'example':'library','form':form}
+        with self.request('/api/analyse',body,session='tab-one') as r:job=json.load(r)
+        self.assertTrue(entered.wait(2))
+        for _ in range(2):
+            with self.request('/api/session',session='tab-one') as r:state=json.load(r)
+            self.assertEqual(state['job']['id'],job['id']);self.assertEqual(state['job']['status'],'running')
+            self.assertEqual(state['form'],form);self.assertEqual(state['example'],'library')
+            self.assertIn('Modellen',state['job']['message'])
+        with self.request('/api/session',session='different-tab') as r:self.assertIsNone(json.load(r)['job'])
+        release.set()
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            with self.request('/api/session',session='tab-one') as r:state=json.load(r)
+            if state['job']['status']!='running':break
+            time.sleep(.01)
+        self.assertEqual(state['job']['status'],'saved');self.assertTrue(state['job']['card_html'])
+        with self.request('/api/analyse',body,session='tab-one') as r:self.assertEqual(json.load(r)['id'],job['id'])
+        self.assertEqual(self.model.calls,1)
+        changed={**form,'text':form['text'].replace('1. desember','2. desember')}
+        with self.request('/api/session',{'revision':2,'form':changed,'example':''},session='tab-one'):pass
+        with self.request('/api/session',{'revision':1,'form':form},session='tab-one'):pass
+        with self.request('/api/session',session='tab-one') as r:state=json.load(r)
+        self.assertEqual(state['form'],changed);self.assertIsNone(state['job'])
+        with self.assertRaises(urllib.error.HTTPError):
+            self.request('/api/analyse',{**body,'action_id':'stale'},session='tab-one')
+        self.assertEqual(self.model.calls,1)
+
+    def test_refreshed_running_job_can_be_cancelled_without_new_generation(self):
+        entered=threading.Event()
+        def blocked(request,out):
+            self.model.calls+=1;entered.set()
+            while not self.model.closed:time.sleep(.005)
+            raise RuntimeError('artificial cancelled worker')
+        self.model.complete=blocked
+        example=json.loads((Path(__file__).parents[1]/'examples/notices.json').read_bytes())[0]
+        with self.request('/api/analyse',{'action_id':'cancel-one','revision':1,'form':{**example,'kind':'SYNTHETIC','synthetic_confirm':True}},session='cancel-tab') as r:job=json.load(r)
+        self.assertTrue(entered.wait(2))
+        with self.request('/api/session',session='cancel-tab') as r:self.assertEqual(json.load(r)['job']['id'],job['id'])
+        with self.request('/api/cancel/'+job['id'],{}):pass
+        deadline=time.monotonic()+3
+        while time.monotonic()<deadline:
+            with self.request('/api/session',session='cancel-tab') as r:state=json.load(r)
+            if state['job']['status']!='running':break
+            time.sleep(.01)
+        self.assertEqual(state['job']['status'],'cancelled');self.assertIsNone(state['job']['card_html'])
+        self.assertTrue(self.model.closed);self.assertEqual(self.model.calls,1)
+
+    def test_server_restart_is_distinguishable_and_drafts_are_memory_only(self):
+        form={'text':'unsent private draft','mode':'baseline'}
+        with self.request('/api/session',{'revision':3,'form':form},session='tab'):pass
+        with self.request('/api/session',session='tab') as r:state=json.load(r)
+        replacement=Application(ProductService(Path(self.tmp.name),model=FakeModel(Path(self.tmp.name))))
+        restored=replacement.recover('tab')
+        self.assertNotEqual(restored['instance'],state['instance'])
+        self.assertIsNone(restored['form']);self.assertIsNone(restored['job'])
+        self.assertEqual(list(Path(self.tmp.name).iterdir()),[])
+
+    def test_model_status_observes_loaded_process_exit_and_close(self):
+        from horingsklar.product_runtime import LocalModel
+        from unittest.mock import Mock
+        model=LocalModel();self.addCleanup(model.close);self.app.service.model=model
+        with self.request('/api/model') as r:self.assertEqual(json.load(r)['state'],'not_loaded')
+        model._starting=True
+        with self.request('/api/model') as r:self.assertEqual(json.load(r)['state'],'loading')
+        model._starting=False;model.process=Mock();model.process.poll.return_value=None
+        model.process.cleanup_verified=True;model.properties={'verified':'artificial'}
+        with self.request('/api/model') as r:self.assertTrue(json.load(r)['loaded'])
+        model.process.poll.return_value=1
+        with self.request('/api/model') as r:
+            status=json.load(r);self.assertFalse(status['loaded']);self.assertEqual(status['state'],'not_loaded')
+        model.close()
+        with self.request('/api/model') as r:self.assertFalse(json.load(r)['loaded'])
+
+    def test_new_download_of_recorded_result_keeps_historical_card_bytes(self):
+        from horingsklar import v2
+        from horingsklar.common import reference_clock
+        root=Path(__file__).parents[1];source=root/'evidence/product/uncertain'
+        folder=Path(self.tmp.name)/'recorded';folder.mkdir()
+        packet=json.loads((source/'packet.json').read_bytes());result=json.loads((source/'result.json').read_bytes())
+        book=v2.ledger(packet,reference_clock(result['reference_clock']))
+        for name,value in [('packet',packet),('result',result),('ledger',book),('metadata',{'model':{'model_name':'Qwen3-8B Q4_K_M'}})]:
+            (folder/(name+'.json')).write_text(json.dumps(value),encoding='utf-8')
+        historical=(source/'card.md').read_bytes();(folder/'card.md').write_bytes(historical)
+        self.app.jobs['recorded']={'status':'saved','answer':{'directory':str(folder)}}
+        with self.request('/api/jobs/recorded/markdown') as r:download=r.read().decode('utf-8')
+        self.assertIn('År mangler i teksten',download)
+        self.assertNotIn('Uavklarte datoer: 0',download);self.assertNotIn('(ledger.json)',download)
+        self.assertNotIn('needs_review',download);self.assertIn('Eksakt støttesitat',download)
+        self.assertEqual((folder/'card.md').read_bytes(),historical);self.assertEqual(self.model.calls,0)

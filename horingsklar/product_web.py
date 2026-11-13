@@ -1,5 +1,6 @@
 """Local presentation app. Start: python -m horingsklar.product_web"""
 import argparse
+import copy
 import json
 import secrets
 import socket
@@ -14,6 +15,7 @@ import uuid
 
 from .common import PROJECT_ROOT,Failure,canonical,no_duplicates
 from .product import ProductService,RequestStop,user_error
+from .product_render import markdown_card
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -30,17 +32,49 @@ class Application:
     def __init__(self,service=None,development=False):
         self.service=service or ProductService(development=development)
         self.token=secrets.token_hex(32);self.jobs={};self.actions={};self.lock=threading.Lock();self.active=None
+        # Drafts live only in this process. The browser stores an opaque key/revision.
+        self.sessions={};self.instance=uuid.uuid4().hex
 
-    def begin(self,body):
+    def session(self,ident):
+        if not ident or len(ident)>80 or not all(c.isalnum() or c=='-' for c in ident):raise Failure('invalid_form')
+        return self.sessions.setdefault(ident,{'revision':0,'form':None,'example':'','job_id':None})
+
+    def draft(self,ident,body):
+        revision=body.get('revision');form=body.get('form');example=body.get('example','')
+        if type(revision) is not int or revision<1 or not isinstance(form,dict) or not isinstance(example,str) or len(example)>80:
+            raise Failure('invalid_form')
+        with self.lock:
+            session=self.session(ident)
+            if revision>session['revision']:
+                session.update(revision=revision,form=copy.deepcopy(form),example=example,job_id=None)
+            return copy.deepcopy(session)
+
+    def recover(self,ident):
+        with self.lock:
+            session=copy.deepcopy(self.session(ident))
+            job=self.jobs.get(session['job_id'])
+            return {**session,'instance':self.instance,'job':self.public(job) if job else None}
+
+    def begin(self,body,session_id=None):
         action=body.get('action_id');form=body.get('form')
         if not isinstance(action,str) or len(action)>80 or not isinstance(form,dict):raise Failure('invalid_form')
         with self.lock:
-            if action in self.actions:return self.jobs[self.actions[action]]
+            key=(session_id,action)
+            if key in self.actions:
+                job=self.jobs[self.actions[key]]
+                if job['form']!=form:raise Failure('action_input_changed')
+                return job
+            session=self.session(session_id) if session_id else None
+            if session is not None:
+                revision=body.get('revision')
+                if type(revision) is not int or revision<session['revision']:raise Failure('stale_draft')
             if self.active and self.jobs[self.active]['status']=='running':raise Failure('product_busy')
             ident=uuid.uuid4().hex;event=threading.Event()
             job={'id':ident,'status':'running','message':'Klargjør analysen …','started':time.monotonic(),
-                 'event':event,'answer':None}
-            self.jobs[ident]=job;self.actions[action]=ident;self.active=ident
+                 'event':event,'answer':None,'form':copy.deepcopy(form)}
+            self.jobs[ident]=job;self.actions[key]=ident;self.active=ident
+            if session is not None:
+                session.update(revision=revision,form=copy.deepcopy(form),example=body.get('example',''),job_id=ident)
         def work():
             try:
                 answer=self.service.analyse(form,stop=RequestStop(event,self.service.root),progress=lambda text:job.update(message=text))
@@ -78,9 +112,13 @@ def make_handler(app):
                 raw=(PROJECT_ROOT/'web/index.html').read_text(encoding='utf-8').replace('__APP_TOKEN__',app.token)
                 return self.send(200,raw.encode(),'text/html; charset=utf-8')
             if path=='/health':return self.send(200,{'status':'ok','app':'Høringsklar'})
+            if path=='/app.js':return self.send(200,(PROJECT_ROOT/'web/app.js').read_bytes(),'text/javascript; charset=utf-8')
             if not self.authenticated():return self.send(403,{'error':'Åpne appen på den lokale startadressen.'})
+            if path=='/api/session':
+                try:return self.send(200,app.recover(self.headers.get('X-Horingsklar-Session')))
+                except Failure:return self.send(400,{'error':'Ugyldig nettleserøkt.'})
             if path=='/api/examples':return self.send(200,json.loads((PROJECT_ROOT/'examples/notices.json').read_bytes()))
-            if path=='/api/model':return self.send(200,{'name':app.service.model.name,'loaded':bool(app.service.model.process),
+            if path=='/api/model':return self.send(200,{'name':app.service.model.name,**app.service.model.status(),
                 'development':app.service.development,'development_requests':app.service.allowance.used() if app.service.development else None})
             parts=path.split('/')
             if len(parts)>=4 and parts[1:3]==['api','jobs'] and parts[3] in app.jobs:
@@ -88,7 +126,10 @@ def make_handler(app):
                 if len(parts)==4:return self.send(200,app.public(job))
                 if len(parts)==5 and job['status']=='saved':
                     folder=Path(job['answer']['directory'])
-                    if parts[4]=='markdown':return self.send(200,(folder/'card.md').read_bytes(),'text/markdown; charset=utf-8')
+                    if parts[4]=='markdown':
+                        # Render a new standalone export; never overwrite saved historical cards.
+                        data={name:json.loads((folder/(name+'.json')).read_bytes()) for name in ('packet','ledger','result','metadata')}
+                        return self.send(200,markdown_card(data['packet'],data['ledger'],data['result'],data['metadata']).encode('utf-8'),'text/markdown; charset=utf-8')
                     if parts[4]=='json':
                         names=('packet','ledger','decision','result','metadata')
                         return self.send(200,{k:json.loads((folder/(k+'.json')).read_bytes()) for k in names})
@@ -103,7 +144,8 @@ def make_handler(app):
                 if not 0<length<=65536:raise Failure('input_too_large')
                 body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
                 path=urlsplit(self.path).path
-                if path=='/api/analyse':return self.send(202,app.public(app.begin(body)))
+                if path=='/api/session':return self.send(200,app.draft(self.headers.get('X-Horingsklar-Session'),body))
+                if path=='/api/analyse':return self.send(202,app.public(app.begin(body,self.headers.get('X-Horingsklar-Session'))))
                 if path=='/api/shutdown':
                     for job in list(app.jobs.values()):job['event'].set()
                     threading.Thread(target=self.server.shutdown,daemon=True).start()
