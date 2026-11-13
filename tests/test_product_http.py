@@ -13,6 +13,7 @@ import urllib.request
 from horingsklar.product import ProductService
 from horingsklar.product_web import Application,make_handler,LocalServer
 from test_product import FakeModel
+from test_product_privacy import HARMLESS_TEXT
 
 
 class ProductHTTP(unittest.TestCase):
@@ -57,6 +58,30 @@ class ProductHTTP(unittest.TestCase):
 
     def test_second_live_instance_cannot_reuse_the_same_port(self):
         with self.assertRaises(OSError):LocalServer(self.server.server_address,make_handler(self.app))
+        self.assertEqual(self.model.calls,0)
+
+    def test_generated_identifier_reproducer_passes_http_while_flagged_title_fails(self):
+        form={'text':HARMLESS_TEXT,'title':'Eget syntetisk eksempel','kind':'SYNTHETIC',
+              'synthetic_confirm':True,'mode':'baseline'}
+        for action,title,status in [('harmless',form['title'],'saved'),('flagged','test@example.invalid','failed')]:
+            with self.subTest(action=action):
+                with self.request('/api/analyse',{'action_id':action,'form':{**form,'title':title}}) as response:job=json.load(response)
+                deadline=time.monotonic()+3
+                while job['status']=='running' and time.monotonic()<deadline:
+                    time.sleep(.01)
+                    with self.request('/api/jobs/'+job['id']) as response:job=json.load(response)
+                self.assertEqual(job['status'],status);self.assertEqual(job['metadata']['model_calls'],0)
+                if status=='saved':
+                    with self.request('/api/jobs/'+job['id']+'/json') as response:data=json.load(response)
+                    self.assertEqual(data['packet']['packet_id'],'notice_ef90795482e8c93d')
+                    self.assertEqual(data['packet']['sources'][0]['text'],HARMLESS_TEXT)
+                    self.assertEqual(data['result']['deadline']['date']['value'],'2026-12-09')
+                else:
+                    self.assertEqual(job['metadata']['failure_code'],'privacy_pattern_flagged')
+                    self.assertIsNone(job['card_html'])
+                    folder=Path(self.app.jobs[job['id']]['answer']['directory'])
+                    self.assertFalse((folder/'packet.json').exists())
+                    for path in folder.iterdir():self.assertNotIn(title,path.read_text(encoding='utf-8'))
         self.assertEqual(self.model.calls,0)
 
     def test_refresh_recovers_running_progress_cancellation_and_saved_card(self):

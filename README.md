@@ -47,6 +47,11 @@ candidate. Known “Se også”/“jf.” citations cannot be selected as the cu
 response reference. Try the new labelled **Sykkelveg** and **Miljøplan** examples;
 both passed actual Qwen3 inference, including the example with a missing year.
 
+Harmless notices no longer fail the privacy check because their generated packet
+identifier resembles a phone number. Only an identifier verified against the
+source hash gets that exception; source text and user-controlled metadata still
+undergo the existing checks.
+
 Four distinct synthetic notices passed through the actual CMD-launched app,
 Qwen3 and strict validator into saved cards with working downloads: library
 22.469s (including startup), transport 11.406s, missing information 8.922s,

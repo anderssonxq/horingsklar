@@ -43,13 +43,17 @@ def https_url(value):
         return False
 
 
-def privacy_backstop(packet):
+def privacy_backstop(packet, *, generated_packet_id=None):
     # All string VALUES, including metadata. No claim of name/PII recognition.
-    def strings(value):
+    # Only admit() supplies the expected generated ID, after validating the
+    # source text/hash. Other callers keep the ordinary metadata scan.
+    def strings(value, root=False):
         if isinstance(value, str):
             yield value
         elif isinstance(value, dict):
             for key, item in value.items():
+                if root and key == "packet_id" and item == generated_packet_id:
+                    continue
                 if key != "text_sha256":
                     yield from strings(item)
         elif isinstance(value, list):
@@ -58,7 +62,7 @@ def privacy_backstop(packet):
     patterns = [r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",
                 r"(?<!\d)(?:\+47[ -]?)?(?:\d{8}|\d{11}|\d{3}[ -]\d{2}[ -]\d{3}|\d{2}[ -]\d{2}[ -]\d{2}[ -]\d{2})(?!\d)",
                 r"\b(?:telefon|mobil|kontaktperson|signatur|fotograf|photo\s*credit)\b|\bfoto\s*:"]
-    for value in strings(packet):
+    for value in strings(packet, root=True):
         require(not any(re.search(p, value, re.I) for p in patterns), "privacy_pattern_flagged")
 
 
@@ -77,11 +81,12 @@ def admit(packet, clock):
     require(bounded_string(text, MAX_TEXT_CHARS), "invalid_text_size")
     require(not any((unicodedata.category(c) == "Cc" and c not in "\n\t") or c in "\u2028\u2029" for c in text), "text_requires_lf_no_controls")
     require(not any(0x202A <= ord(c) <= 0x202E or 0x2066 <= ord(c) <= 0x2069 for c in text), "text_direction_controls_rejected")
-    require(isinstance(source["text_sha256"], str) and source["text_sha256"] == text_hash(text), "source_hash_mismatch")
+    source_digest = text_hash(text)
+    require(isinstance(source["text_sha256"], str) and source["text_sha256"] == source_digest, "source_hash_mismatch")
     require(bounded_string(source["locator"]) and bounded_string(source["publisher"]), "missing_provenance")
     captured = iso_date(source["captured_on"])
     require(captured <= clock.date(), "provenance_after_reference_clock")
-    privacy_backstop(packet)
+    privacy_backstop(packet, generated_packet_id="notice_" + source_digest[:16])
     if packet["input_kind"] == "SYNTHETIC":
         require(source["url"] is None and source["review"] is None, "synthetic_requires_null_url_and_review")
     else:

@@ -121,7 +121,7 @@ cards above. The model, runtime, catalogue/hash and output field structure stay
 unchanged. Six wording regressions cover original spans, missing/invalid dates,
 reference variants, negative/bare controls and current/cross-reference selection;
 the HTTP regression exercises the new examples and exports without inference.
-All 159 Python tests and the documented demo pass.
+All 166 Python tests and the documented demo pass, including the later admission fix.
 
 No admitted real excerpt with recorded human review was available. No real
 notice was relabelled synthetic or supplied with invented confirmations; real
@@ -192,7 +192,7 @@ Set-Location D:\Projects\horingsklar
 # ... scripts/run_product_examples.py --live --example transport
 ```
 
-159 unit tests pass, including runtime accounting, exact reference/cross-reference
+166 unit tests pass, including runtime accounting, exact reference/cross-reference
 spans, observed invalid role combinations, action deduplication, sequential input,
 stop/timeout, save failures and exclusive Windows port binding. The combined
 checkpoint gate, both acceptance procedures, legacy semantic/contract diagnostics,
@@ -202,12 +202,21 @@ these new product successes. All 67 historical size/hash pins still match.
 
 ## Limits and visual checking
 
-An existing unrelated admission limitation surfaced in synthetic controls: the
-privacy backstop also scans a generated hash-based packet ID. An eight-digit run
-in that ID can falsely trigger its phone-number check even when the text is
-nonpersonal. This task leaves that guard unchanged. Parser unit controls use
-explicit synthetic packet IDs; the two delivered UI examples passed the normal
-admission path. Actual personal data must still be removed and reviewed.
+The generated-ID privacy false positive is fixed. After validating the source
+text and its complete SHA-256, admission derives the expected `notice_` ID and
+exempts only an exactly matching root `packet_id` from the privacy scan. It does
+not rewrite the ID, source, hashes or historical outputs. A similar-looking ID,
+an ID from another source or a stale source hash does not receive that exception.
+Titles/locators, source text, publishers, URLs, rights/provenance descriptions and
+other user-controlled strings retain their existing checks. Generic privacy
+checks used for annotations receive no generated-ID exception.
+
+The exact no-final-newline synthetic reproducer producing
+`notice_ef90795482e8c93d` now passes normal form admission and the actual CMD/HTTP
+baseline route. Forged IDs and representative flagged source/metadata controls
+still fail. Rejected input is not saved. These checks make zero model calls;
+the original development allowance remains 15/20 consumed. Actual personal data
+must still be removed and reviewed; the pattern checks are only a backstop.
 
 All outputs are review drafts. One source, a limited provisional catalogue and
 bounded date/reference extraction are supported. Exact evidence does not prove

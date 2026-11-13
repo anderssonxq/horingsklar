@@ -1,4 +1,29 @@
-# Current status — compact dates and response marking, 13 November 2026
+# Current status — verified generated-ID privacy fix, 13 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
+`http://127.0.0.1:8501` manually. Restart an older app instance for this fix.
+Branch `feature/working-prototype`, existing PR #3 stays open/unmerged.
+
+The harmless issue #2 reproducer now passes normal admission with the unchanged
+identifier `notice_ef90795482e8c93d`. The only new exception is the root packet ID
+when it exactly equals the expected ID derived from the validated source hash.
+Forged/generated-looking IDs, another source's ID and stale hashes still fail.
+Source text, titles/locators, publisher, URLs and provenance/rights descriptions
+keep their existing privacy checks; generic annotation checks are unchanged.
+
+Six focused admission regressions and the normal HTTP route check cover both
+acceptance and rejection, including no raw rejected input in saved artifacts.
+The actual CMD-launched app saved the harmless baseline card and rejected a
+flagged title. All 166 Python tests and the documented demo pass.
+
+Zero new model completions; the durable allowance remains 15/20 consumed.
+Historical records/outputs, compact-date/reference improvements, model, runtime
+and catalogue are preserved. No remaining blocker is known for this fix; real
+excerpts still require the existing genuine human review flow.
+
+## Previous product checkpoint (preserved)
+
+# Compact dates and response marking, 13 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
 `http://127.0.0.1:8501` manually. Restart an older running app for the changes.
