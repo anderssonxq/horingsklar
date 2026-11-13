@@ -208,8 +208,8 @@ def render(packet,book,result, *, artifact_links=None):
     lines=['# Høringsklar v2 – kontrollutkast','',f"**{packet['input_kind']} · {result['status']}**",f"Metode: `{result['method']}`. Modellkall: {result['model_calls']}. Menneskelig kontroll kreves.",'','## Svarfrist',temporal_text(result['deadline']),'','## Hendelser']
     for g in result['events']+result['publication_dates']:
         lines.append('- '+roles[g['role']]+': '+temporal_text(g))
-    lines+=['','## Målgruppe for høringen',safe(result['audience']['value'] or result['audience']['state'])+' '+links(result['audience']['evidence']),'','## Saksreferanse',safe(result['case_reference']['value'] or 'Ikke oppgitt')+' '+links(result['case_reference']['evidence']),'','## Emne',safe(result['subject']['label'] or 'Ikke oppgitt')+' '+links(result['subject']['evidence']),'Katalog: menneskelig gjennomgang gjenstår.']
-    lines+=['','## Deltakere på arrangement']+[safe(e['wording']) for e in result['event_audience']]
+    lines+=['','## Målgruppe for høringen',safe(result['audience']['value'] or states[result['audience']['state']])+' '+links(result['audience']['evidence']),'','## Saksreferanse',safe(result['case_reference']['value'] or 'Ikke oppgitt')+' '+links(result['case_reference']['evidence']),'','## Emne',safe(result['subject']['label'] or 'Ikke oppgitt')+' '+links(result['subject']['evidence']),'Katalog: menneskelig gjennomgang gjenstår.']
+    lines+=['','## Deltakere på arrangement']+[safe(e['wording'])+' '+links([e['evidence']]) for e in result['event_audience']]
     artifacts=artifact_links if artifact_links is not None else '[Pakke](packet.json) · [Evidens](ledger.json) · [Forslag](decision.json) · [Resultat](result.json) · [Metadata](metadata.json)'
     lines+=['','## Kontrollgrunnlag',f"Referanseklokke: {result['reference_clock']}. Europe/Oslo.",f"Pakkehash: {book['binding']['packet_sha256']}",f"Uavklarte datoer: {len(result['unassigned_dates'])}.",'Mekanisk samsvar beviser ikke semantisk riktighet. Ingen automatisk publisering.','', artifacts,'', '## Eksakte kildepassasjer']
     source=packet['sources'][0]

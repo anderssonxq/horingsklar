@@ -1,5 +1,28 @@
 # Høringsklar constraints
 
+## Current product scope — GitHub issue #2, 13 November 2026
+
+- Work on feature/working-prototype; preserve and merge compatible published/local
+  work, including delivery/claude, with ordinary Git history. No reset/force push.
+- The user authorizes a reusable local browser UI, official Qwen3-8B Q4_K_M and
+  llama.cpp downloads, ordinary project dependencies and local inference. These
+  permissions supersede the older Phase1/frontend/download stopping points below.
+- Preserve Task001/002 historical bytes and the consumed task001 journal. Product
+  runs use their own path, actual input/clock and no historical experiment cap.
+- Autonomous prototype development has ONE durable allowance of at most 20 real
+  completion requests total across resumes. User presentation requests are separate
+  deliberate actions and have no lifetime 20-request cap. Never reset either record.
+- One active generation per deliberate analysis action; no rerender-triggered calls,
+  automatic retries, silent baseline fallback, cloud/paid inference or publication.
+- Initial model Qwen3-8B Q4_K_M, thinking off. Prefer official Vulkan on RX6950XT;
+  bounded setup fallback CPU is allowed. Pin/verify assets before execution/loading.
+- Finish the actual notice -> model -> validation -> useful Norwegian card workflow
+  on at least three distinct synthetic notices; retain concise real outputs/timings.
+- Ordinary private checkpoint pushes/product PR against main are authorized; leave
+  PR unmerged, auto-merge off, and the migration PR intact. Assets/private data ignored.
+
+## Historical foundation constraints (current product authorization takes precedence)
+
 - Work only in this project. Never import, modify, tag or depend on Air Brief.
 - Python 3.11+, offline prepared JSON input. No fetching, crawling, database or frontend.
 - No personal data. Real excerpts require actual human provenance, rights, privacy,

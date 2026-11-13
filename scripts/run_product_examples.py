@@ -1,0 +1,50 @@
+"""Run the actual reusable product path once per labelled synthetic notice.
+
+Requires explicit --live; every actual completion consumes the ONE persistent
+issue#2 development allowance, not the presentation user's lifetime usage.
+No automatic retry, response repair or deterministic substitution.
+"""
+import argparse
+from datetime import datetime,timezone
+import json
+from pathlib import Path
+import sys
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from horingsklar.common import read_json,write_json
+from horingsklar.product import ProductService
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--live',action='store_true',required=True)
+    parser.add_argument('--example',action='append');args=parser.parse_args()
+    folder=ROOT/'runs'/('product-examples-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
+    folder.mkdir(parents=True)
+    service=ProductService(development=True);outcomes=[]
+    try:
+        for example in read_json(ROOT/'examples/notices.json'):
+            if args.example and example['id'] not in args.example:continue
+            answer=service.analyse({**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'model'},progress=lambda text:print(text,flush=True))
+            result=answer['result'];checks={}
+            if result:
+                checks={'real_model':result['model_calls']==1,'source_linked':bool(result['deadline']['evidence']),
+                    'review_draft':result['draft_only'] is True}
+                if example['id']=='library':checks.update(deadline=result['deadline']['date']['value']=='2026-12-01',
+                    meeting=any(e['date']['value']=='2026-11-20' for e in result['events']),audience=result['audience']['state']=='known')
+                elif example['id']=='transport':checks.update(deadline=result['deadline']['date']['value']=='2026-12-15',
+                    category=result['subject']['value']=='transport')
+                elif example['id']=='uncertain':checks.update(no_invented_year=result['deadline']['date']['value'] is None,
+                    no_invented_time=result['deadline']['time']['value'] is None,no_invented_audience=result['audience']['value'] is None)
+                else:checks.update(unsupported_subject=result['subject']['value'] is None)
+            outcomes.append({'example':example['id'],'run':answer['directory'],'metadata':answer['metadata'],
+                'checks':checks,'useful_card':answer['metadata']['status']=='saved' and bool(checks) and all(checks.values())})
+            write_json(folder/'outcomes.json',outcomes)
+            print(json.dumps({'example':example['id'],'status':answer['metadata']['status'],
+                'elapsed_seconds':answer['metadata']['elapsed_seconds'],'checks':checks}),flush=True)
+            if answer['metadata']['failure_code'] in ('model_assets_missing','runtime_assets_missing','prototype_development_allowance_exhausted'):break
+    finally:service.close()
+    print('Saved product runs:',folder)
+    return 0 if len(outcomes)>=3 and sum(x['useful_card'] for x in outcomes)>=3 else 2
+
+
+if __name__=='__main__':raise SystemExit(main())

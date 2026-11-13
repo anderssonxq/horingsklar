@@ -1,4 +1,83 @@
-# Current status — Task 002, 11 November 2026
+# Current status — working prototype, issue #2, 13 November 2026
+
+Branch `feature/working-prototype`, based on preserved published application
+checkpoint `d0b748becb9fa1cbd3e51ef398d5156de54e6026`. No pre-existing Task003
+implementation or uncommitted work was present. The published delivery-only
+descendant `a7fde610312b7f6da6d3c8f8f9fe9a8c26dcd362` was inspected through the
+connector, but is not in the local object database; its ordinary merge is pending
+the requested host fetch. No API snapshot commits, reset or history replacement.
+
+Working launch: `.\start-horingsklar.cmd` from the project directory. It starts
+the actual loopback browser app at `http://127.0.0.1:8501` using `.venv`, in
+presentation mode without a lifetime request cap. The managed command shell
+blocks `.ps1` execution, so the documented CMD launcher avoids a policy change.
+Actual HTTP baseline checks saved library, transport and missing-year notices,
+with source links/downloads and zero model calls; library elapsed0.015s in the
+CMD-launch check. These are deterministic checks, not model successes. The
+differently worded transport deadline is missed by the baseline. Actual model
+startup/inference, real model latency, GPU/free-VRAM evidence and three live
+useful cards remain **unverified**, so product completion is not claimed.
+
+The reusable model path is implemented: actual input/clock, exact candidate
+quotes/context, structurally complete temporal keys, strict validation, bounded
+single dispatch/cancellation, owned cleanup, retained failures, persistent loaded
+model, explicit baseline and successful-save-before-display. Model pins:
+official Qwen3-8B Q4_K_M, thinking off; llama.cpp b12110 Vulkan with bounded CPU
+fallback. Existing pinned CPU executable reports build12110/cd959bae9 and all
+required flags. The Qwen3 weights and Vulkan archive are absent. No product real
+completion or reservation has occurred; the separate autonomous allowance is0/20.
+Task001 remains consumed/rejected with its exact original bytes. All67 original
+Task002 preservation size/hash checks still match, including the durable journal.
+
+Seventeen focused artificial/offline product checks pass, including HTTP startup,
+sequential input, action deduplication, context/accounting rejection, timeout/
+cancellation, save failures and Windows exclusive port binding. The combined
+gate passed140 tests, both acceptance procedures, original semantic/contract
+diagnostics and v2 checks (all exit0). Commands/logs are recorded under
+`runs/checkpoint-B-20261113T180111491450Z`, with
+HTTP observations in `runs/product-http-smoke.json` and CMD/runtime checks in
+`runs/product-startup/`. Browser automation failed to initialize (kernel assets
+and native pipe unavailable); no human browser interaction is claimed. The
+same running HTTP backend and launch path were exercised.
+
+The user reported repeated Edge breakpoint errors during launcher checks. The
+earlier CMD launcher passed `--open-browser` to Python's `webbrowser.open`, which
+requests the default browser. Both launchers now default to **no browser launch**
+and print the URL for manual opening. Browser automation is not being retried.
+The app server's healthy HTTP response and saved baseline are separate evidence;
+they do not prove visual browser interaction. `/api/model` reports not loaded:
+no product model server has been launched. The Edge exception itself is not
+diagnosed or claimed fixed; no browser profile/driver/security setting changed.
+The corrected no-browser CMD launcher was actually started and its HTTP checks
+repeated. Windows reported17.12GiB physical memory available (45% memory load),
+and no Edge process remained. A bounded read of recent Application Error1000
+entries returned no matching events; the cause of Edge's breakpoint is unproven.
+
+Concrete blockers: the one authorized shell Git fetch failed before authentication
+with `Failed to connect to github.com port 443 after 65 ms: Could not connect to
+server`. No unchanged Git-network probe was repeated. Node's official download
+fetch also failed; no permitted binary download route is available here.
+Escalation is disallowed. Existing binaries/history remain intact. No product
+push or PR has occurred. The user has been given the exact ordinary host fetch
+and download commands. Do not replace history through connector snapshot commits.
+
+Host actions needed (no model inference is sent by these):
+
+```powershell
+git -C "C:\Users\Brage\Documents\horingsklar" fetch --no-tags --no-prune github "refs/heads/feature/demo-evaluation-pack:refs/remotes/github/feature/demo-evaluation-pack"
+& "C:\Users\Brage\Documents\horingsklar\.venv\Scripts\python.exe" "C:\Users\Brage\Documents\horingsklar\scripts\download_prototype.py"
+```
+
+After the fetch/downloads, resume on this branch, verify pins and merge the actual
+published descendant with a normal merge; then execute the bounded live product
+examples and address concrete failures within the existing20-request development
+allowance. Push ordinary history and open the one product PR only after the
+branch is actually available remotely. No new PR, public change, tag or paid
+service has been created. Full setup/current limitations: `docs/PRODUCT.md`.
+
+## Historical Task002 status (preserved)
+
+# Task 002, 11 November 2026
 
 Task002 is **complete, OFFLINE ONLY**. Starting clean HEAD and connector-verified pushed
 PR #1 head: `4c578e228856780deb085927a8325b1ac36e9180`. No later work or

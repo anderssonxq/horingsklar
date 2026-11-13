@@ -1,4 +1,45 @@
-# Høringsklar — Phase 1
+# Høringsklar — lokal høringsassistent
+
+Paste one reviewed Norwegian consultation excerpt, run a local model, and inspect
+a Norwegian review draft with separate deadline/events/audiences and exact source
+evidence. The reusable interface is implemented on `feature/working-prototype`;
+**live Qwen3 execution is not yet verified because the required downloads are
+blocked in the development command environment**. This is not yet a claim of a
+completed live-model product. The explicit deterministic baseline works locally.
+
+From ordinary Windows PowerShell:
+
+```powershell
+Set-Location C:\Users\Brage\Documents\horingsklar
+# Only if .venv is missing: py -3.12 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+& .\.venv\Scripts\python.exe scripts/download_prototype.py
+.\start-horingsklar.cmd
+```
+
+Open `http://127.0.0.1:8501`, choose **Bibliotekplan**, confirm the labelled text
+is synthetic, and click **Analyser høring**. Model mode is the default. Inspect
+the source links and download Markdown/JSON; select or edit another notice for
+the next deliberate analysis. The model stays loaded between successful runs.
+There is no lifetime20-request limit on presentation use. A separately labelled
+baseline never silently replaces a failed model response.
+
+Setup pins official Qwen3-8B Q4_K_M (thinking off) and llama.cpp b12110 Windows
+Vulkan, with CPU fallback. Weights and binaries remain ignored. No cloud/paid
+inference or website fetching. The download script never launches inference.
+The CMD launcher avoids requiring a PowerShell script-policy change; the `.ps1`
+launcher is also available where scripts are permitted. All cards require human
+review; one source and a small provisional catalogue are supported. Real input
+needs actual privacy/provenance/rights checks and must not contain personal data.
+See [product setup, limits and checks](docs/PRODUCT.md) and
+[current status](docs/STATUS.md) for actual results and remaining blockers.
+
+## Historical foundation documentation
+
+The following Phase1/v2/Task001 instructions describe the preserved earlier paths;
+their no-frontend/no-model statements do not describe the new opt-in product UI.
+
+### Phase 1
 
 Opt-in v2 is now available via `run-v2`. See [v2 contract](docs/v2-contract.md)
 and [checkpoint A/B commands and limitations](docs/checkpoints-ab.md). The new

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "model": {
+    "repository": "Qwen/Qwen3-8B-GGUF",
+    "revision": "7c41481f57cb95916b40956ab2f0b139b296d974",
+    "file": "Qwen3-8B-Q4_K_M.gguf",
+    "bytes": 5027783488,
+    "sha256": "d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785",
+    "url": "https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q4_K_M.gguf",
+    "licence": "Apache-2.0"
+  },
+  "runtime": {
+    "repository": "ggml-org/llama.cpp",
+    "release": "b12110",
+    "source_commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+    "vulkan_file": "llama-b12110-bin-win-vulkan-x64.zip",
+    "vulkan_sha256": "9732a5e48887ca54d0bfe4af4324dc85fd56cd8cda19b52df3542fa6ebe6874f",
+    "vulkan_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12110/llama-b12110-bin-win-vulkan-x64.zip",
+    "cpu_file": "llama-b12110-bin-win-cpu-x64.zip",
+    "cpu_sha256": "98901e327c252875accaf2d1bf364e10e868843b0b63468baad1aa945cdc5da2",
+    "cpu_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12110/llama-b12110-bin-win-cpu-x64.zip"
+  },
+  "settings": {
+    "context": 8192,
+    "generation_limit": 2048,
+    "threads": 8,
+    "slots": 1,
+    "seed": 42,
+    "temperature": 0.2,
+    "enable_thinking": false,
+    "timeout_seconds": 600,
+    "prompt_cache": false
+  },
+  "sources": [
+    "https://huggingface.co/api/models/Qwen/Qwen3-8B-GGUF?blobs=true",
+    "https://github.com/ggml-org/llama.cpp/releases/expanded_assets/b12110"
+  ]
+}
