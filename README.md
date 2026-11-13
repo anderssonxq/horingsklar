@@ -1,80 +1,63 @@
-# Høringsklar — lokal høringsassistent
+# Høringsklar — fra høringslenke til oversikt
 
-Paste one reviewed Norwegian consultation excerpt, run a local model, and inspect
-a Norwegian review draft with separate deadline/events/audiences and exact source
-evidence. The working checkout, environment, assets and journals now live at
-`D:\Projects\horingsklar`. Launch from ordinary PowerShell:
+Lim inn lenken til en offisiell høring. Få en kort norsk omtale, svarfrist,
+opplysninger om innspill og møter, og kildepassasjer du kan kontrollere.
+Alle resultater er utkast som må gjennomgås før bruk.
+
+Start fra vanlig PowerShell (start en eldre app på nytt for å laste endringene):
 
 ```powershell
 & "D:\Projects\horingsklar\start-horingsklar.cmd"
 ```
 
-Open `http://127.0.0.1:8501` manually. No browser opens automatically. The existing
-D: environment and downloaded model/runtime are ready; reuse them. On a fresh
-checkout only, set up the pinned official assets first:
+Åpne `http://127.0.0.1:8501` manuelt. Ingen nettleser åpnes automatisk.
+Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
 
-```powershell
-Set-Location D:\Projects\horingsklar
-# Only if .venv is missing: py -3.12 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-& .\.venv\Scripts\python.exe scripts/download_prototype.py
-```
+1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
+2. Se over den korte, redigerbare forhåndsvisningen. Tittel, utgiver, faktisk
+   kildeadresse og hentetid fylles inn automatisk. Fjern eventuelle
+   personopplysninger og bekreft bare denne gjennomgangen.
+3. Velg **Lag oversikt** én gang. Les omtalen, fristen og kildebeleggene; åpne
+   offisielle svarinstruksjoner og last ned Markdown eller JSON ved behov.
 
-Open `http://127.0.0.1:8501`, choose **Bibliotekplan**, confirm the labelled text
-is synthetic, and click **Analyser høring**. Model mode is the default. Inspect
-the source links and download Markdown/JSON; select or edit another notice for
-the next deliberate analysis. The model stays loaded between successful runs.
-There is no lifetime20-request limit on presentation use. A separately labelled
-baseline never silently replaces a failed model response.
+Støttet eksempel: [fv. 33 Skreia–Bilitt](https://innlandetfylke.no/politikk/horinger/horing-fv-33-skreia-bilitt-i-ostre-toten-kommune.82893.aspx).
 
-Refreshing the same browser tab now restores its input/method, running progress
-and cancellation, or its completed card. Recovery never starts another analysis.
-Editing the notice clears the previous card. Recovery uses app memory; browser
-session storage contains only opaque identifiers and a revision, no notice text.
-If the app restarts or a last edit was not received before refresh, the page
-explains what could not be restored and keeps older cards hidden.
+**Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.** Appen følger
+ikke artikkellenker eller laster ned vedlegg. Støtten gjelder offentlige HTML-
+kunngjøringer under `/politikk/horinger/`; kildepolitikken står i
+[config/official-sources.json](config/official-sources.json). Andre verter,
+PDF, private mål og uegnede eller for store sider avvises uten automatisk kutting.
+URL-parametere beholdes; TLS-verifisering er på.
 
-The model indicator follows the running process after analysis, failure,
-cancellation and reconnection. New Markdown downloads are standalone Norwegian
-review cards: readable uncertainty, exact supporting quotes, separate shared
-context and no dependencies on adjacent JSON files. Historical saved outputs
-remain unchanged. Restart an older running app to load these code changes.
+**Lim inn tekst i stedet / prøv et eksempel** er sekundære valg. Den gamle
+manuelle realutdragsruten beholder sine faktiske dokumentasjonskrav; normale
+URL-brukere skal ikke fylle ut fem attestasjoner eller R1/R2-koder. Maskinell
+henting og den konkrete personvernbekreftelsen lagres med egne, sannferdige
+proveniensfelt. En slik bekreftelse er ingen rettighets- eller fasitgjennomgang.
 
-Norwegian dates such as `17.november 2026 klokken 18.00` now work without
-rewriting the pasted text. Explicit response-marking wording such as
-`Innspill og merknader merkes med «2026/6421»` also supplies a case-reference
-candidate. Known “Se også”/“jf.” citations cannot be selected as the current
-response reference. Try the new labelled **Sykkelveg** and **Miljøplan** examples;
-both passed actual Qwen3 inference, including the example with a missing year.
+Oppdatering av samme nettleserfane gjenoppretter forhåndsvisning, løpende analyse
+eller lagret kort uten ny modellforespørsel. Endringer fjerner gammel oversikt
+og ugyldiggjør personvernbekreftelsen. Nettleseren lagrer bare en tilfeldig nøkkel
+og revisjon; teksten ligger i appminnet. En omstart av appen avslutter denne
+øktgjenopprettingen. Lagrede analyser forblir lokale og ignoreres av Git.
 
-Harmless notices no longer fail the privacy check because their generated packet
-identifier resembles a phone number. Only an identifier verified against the
-source hash gets that exception; source text and user-controlled metadata still
-undergo the existing checks.
+Den faktiske fv. 33-siden ble hentet på **0.422s**; to lokale Qwen3-kall lagret
+reell URL-oversikt på **38.578s** og original syntetisk kontroll på **10.796s**.
+Frist/møte/referanse og målgruppekontroll fungerte. **Begge modellutdata valgte
+feil støttesitat for svarinstruksjonene.** De er bevart, ikke omgjort til fullt
+valide resultater. Den endelige schema-/adapterkontrollen avviser disse valgene;
+en ny live-generering med den siste kontrollen er ikke kjørt fordi denne
+fortsettelsens grense på to kall er brukt. Delvise inspeksjonsutkast viser
+kildebegrensninger uttrykkelig. Se [kort aktuell status](docs/STATUS.md).
 
-Four distinct synthetic notices passed through the actual CMD-launched app,
-Qwen3 and strict validator into saved cards with working downloads: library
-22.469s (including startup), transport 11.406s, missing information 8.922s,
-unsupported subject 6.125s. The same model stayed loaded between inputs. The
-RX6950XT reports Vulkan0; a separate zero-completion load check confirms 37/37
-layers offloaded. [Genuine samples and timings](evidence/product/samples.json)
-retain the real outputs, including unknown year/time/audience and unknown subject.
+Omtale med kilde-ID er ikke bevist sann. Modellen kan avstå fra å hente ut
+spørsmål; da vises en ærlig henvisning til kunngjøringen. Fraværende år, tid og
+målgruppe skal forbli ukjent. Ingen automatisk baseline erstatter modellfeil.
+Nettleserautomatisering var utilgjengelig; faktisk app/HTTP og kontrollerlogikk
+ble testet. En menneskelig visuell sjekk av ny URL-flyt gjenstår.
 
-These are development checks, not a model-accuracy study. Cards can still be
-wrong or rejected and always require review. No new browser automation was
-performed after the earlier Edge failures; final HTTP routes were exercised,
-and a fresh manual visual check remains useful. The old verified duplicate was
-removed from C:, recovering 5,729,497,088 bytes (5.34 GiB).
-
-Setup pins official Qwen3-8B Q4_K_M (thinking off) and llama.cpp b12110 Windows
-Vulkan, with CPU fallback. Weights and binaries remain ignored. No cloud/paid
-inference or website fetching. The download script never launches inference.
-The CMD launcher avoids requiring a PowerShell script-policy change; the `.ps1`
-launcher is also available where scripts are permitted. All cards require human
-review; one source and a small provisional catalogue are supported. Real input
-needs actual privacy/provenance/rights checks and must not contain personal data.
-See [product setup, limits and checks](docs/PRODUCT.md) and
-[current status](docs/STATUS.md) for actual results and remaining blockers.
+Oppsett, kontrakter, kontroller og begrensninger: [PRODUCT.md](docs/PRODUCT.md).
+Ingen nye modellnedlastinger, trening, katalogendringer eller betalt inferens.
 
 ## Historical foundation documentation
 

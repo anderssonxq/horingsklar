@@ -37,7 +37,8 @@ class FakeModel:
         self.calls+=1
         dates=self.schema['properties']['temporal']['required']
         temporal={d:{'role':'unresolved','reason':None} for d in dates}
-        content={'temporal':temporal,'audience':[],'event_audience':[],'case_reference':[],'subject':None}
+        content={'temporal':temporal,'audience':[],'event_audience':[],'case_reference':[],'subject':None,
+                 'summary':[],'feedback_request':[],'submission':[]}
         if self.bad and dates:content['temporal'].pop(dates[-1])
         return {'content':json.dumps(content),'tokens_predicted':2,'tokens_evaluated':3,
             'tokens':[1,2],'tokens_cached':4,'timings':{'cache_n':0,'prompt_n':3,'predicted_n':2},

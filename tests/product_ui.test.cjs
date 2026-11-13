@@ -10,7 +10,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 const flush=async()=>{for(let i=0;i<30;i++)await Promise.resolve();};
 
 class Server{
-  constructor(){this.state={revision:0,form:null,example:'',job:null,instance:'server-one'};this.posts=0;this.status='not_loaded';this.lostResponse=false;this.offline=false;}
+  constructor(){this.state={revision:0,form:null,example:'',job:null,instance:'server-one'};this.posts=0;this.fetches=0;this.status='not_loaded';this.lostResponse=false;this.offline=false;}
   async fetch(url,options={}){
     if(this.offline)throw Error('offline');
     const body=options.body?JSON.parse(options.body):null;
@@ -20,6 +20,8 @@ class Server{
     else if(url==='/api/session'){
       if(body&&body.revision>this.state.revision)this.state={...this.state,...body,job:null};
       data=this.state;
+    }else if(url==='/api/fetch'){
+      this.fetches++;this.state={...this.state,revision:body.revision,job:null,fetch:{status:'running',message:'Henter kunngjøringen'},form:{input_route:'url',fetch_url:body.url}};data=this.state;
     }else if(url==='/api/analyse'){
       this.posts++;this.state={...this.state,revision:body.revision,form:body.form,example:body.example,job:this.job('running')};data=this.state.job;
       if(this.lostResponse){this.lostResponse=false;throw Error('response lost after delivery');}
@@ -44,7 +46,7 @@ async function browser(server,storage=new Map()){
     }
     return nodes.get(id);
   }
-  const panel=['example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
+  const panel=['noticeUrl','fetchNotice','privacyConfirm','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
   element('kind').value='SYNTHETIC';element('mode').value='model';
   const reviews=['privacy','rights','excerpt_boundary','official_source','input_route'].map(k=>{const e=element(k);e.dataset.review=k;panel.push(e);return e;});
   const document={hidden:false,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
@@ -147,4 +149,25 @@ test('failure refreshes loaded state and a late older status response is ignored
   const old=b.run('refreshModel()');b.context.fetch=original;await b.run('refreshModel()');
   release({ok:true,headers:{get:()=> 'application/json'},json:async()=>({name:'Qwen3',state:'loaded'})});await old;
   assert.match(b.element('modelName').textContent,/lastes ved neste analyse/);assert.equal(server.posts,1);
+});
+
+test('URL fetch and refresh never analyse; confirmation is cleared by preview edits',async()=>{
+  const server=new Server(),b=await browser(server);
+  b.element('noticeUrl').value='https://innlandetfylke.no/politikk/horinger/test.aspx';
+  await b.element('fetchNotice').onclick();assert.equal(server.fetches,1);assert.equal(server.posts,0);
+  const refreshed=await browser(server,b.storage);assert.equal(server.fetches,1);assert.equal(server.posts,0);
+  server.state.fetch={status:'saved'};server.state.form={input_route:'url',preview_id:'preview-one',kind:'OFFICIAL_URL',
+    title:'Offisiell test',text:'Et gjennomgått utdrag',mode:'model',fetch_url:b.element('noticeUrl').value,
+    source_details:{publisher:'Innlandet fylkeskommune',source_url:b.element('noticeUrl').value,retrieved_at:'2026-11-13T12:00:00Z'}};
+  await refreshed.tick(400);assert.equal(refreshed.element('text').value,'Et gjennomgått utdrag');
+  await refreshed.element('analyse').onclick();assert.equal(server.posts,0);
+  refreshed.element('privacyConfirm').checked=true;refreshed.run("changed({target:$('privacyConfirm')})");await refreshed.tick(150);
+  assert.equal(server.state.form.privacy_confirm,true);
+  assert.equal(server.state.form.confirmed_revision,server.state.revision);
+  refreshed.element('text').value='Endret utdrag';refreshed.run("changed({target:$('text')})");
+  assert.equal(refreshed.element('privacyConfirm').checked,false);
+  await refreshed.element('analyse').onclick();assert.equal(server.posts,0);
+  refreshed.element('privacyConfirm').checked=true;refreshed.run("changed({target:$('privacyConfirm')})");await refreshed.tick(150);
+  await refreshed.element('analyse').onclick();assert.equal(server.posts,1);assert.equal(server.fetches,1);
+  for(const value of b.storage.values())assert.equal(value.includes('Endret utdrag'),false);
 });

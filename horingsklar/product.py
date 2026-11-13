@@ -11,7 +11,7 @@ from . import v2
 from .admission import require
 from .common import PROJECT_ROOT,Failure,canonical,code_fingerprint,reference_clock,sha
 from .product_budget import DevelopmentAllowance
-from .product_contract import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form
+from .product_contract import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form,resolve_proposal
 from .product_runtime import LocalModel,validate_response,wait_for
 from .v2_io import write_artifact
 from .product_render import markdown_card
@@ -24,6 +24,23 @@ class RequestStop:
 
 
 ERRORS={
+    'product_unsupported_audience_evidence':'Modellen valgte et sitat som ikke støtter en målgruppe. Ingen godkjent oversikt er laget. Se kilden og de tekniske detaljene.',
+    'overview_submission_evidence':'Modellens svarinstruksjoner viser til et sitat uten leveringsinstruksjon. Ingen godkjent oversikt er laget. Bruk den offisielle kilden.',
+    'overview_statement_evidence':'Modellens omtale mangler gyldige kildebelegg. Ingen godkjent oversikt er laget.',
+    'unsupported_source_url':'Bruk en HTTPS-lenke til en høringsside på innlandetfylke.no under /politikk/horinger/. Andre kilder og PDF støttes ikke ennå. Du kan lime inn et gjennomgått utdrag i stedet.',
+    'source_private_destination':'Kilden peker ikke til en støttet offentlig nettadresse.',
+    'source_fetch_failed':'Kunngjøringen kunne ikke hentes. Kontroller lenken og nettforbindelsen, eller lim inn teksten i stedet.',
+    'source_fetch_timeout':'Hentingen tok for lang tid. Prøv senere eller lim inn et kortere, gjennomgått utdrag.',
+    'source_unsupported_type':'Bare HTML-kunngjøringer støttes. PDF, vedlegg og komprimert innhold er ikke analysert. Lim inn et relevant utdrag i stedet.',
+    'source_too_large':'Siden er for stor til å hentes her. Lim inn et kortere, gjennomgått utdrag i stedet.',
+    'source_text_too_long':'Artikkelen er for lang. Ingen tekst er automatisk kuttet. Lim inn et kortere, gjennomgått utdrag.',
+    'source_article_not_found':'Fant ikke en entydig kunngjøringsartikkel. Bruk tekstinnliming i stedet.',
+    'source_redirect_limit':'Lenken videresender for mange ganger. Bruk den direkte offisielle lenken eller lim inn teksten.',
+    'source_http_error':'Kilden svarte ikke med en tilgjengelig kunngjøring. Kontroller lenken eller lim inn teksten.',
+    'source_encoding_error':'Teksten kunne ikke leses sikkert. Lim inn et gjennomgått utdrag i stedet.',
+    'url_preview_unavailable':'Forhåndsvisningen er ikke tilgjengelig i denne appøkten. Hent lenken på nytt; ingen analyse er sendt.',
+    'preview_privacy_confirmation_required':'Se over forhåndsvisningen, fjern personopplysninger og bekreft dette før analyse.',
+    'preview_confirmation_stale':'Teksten er endret. Se over den nye forhåndsvisningen og bekreft den på nytt.',
     'model_assets_missing':'Modellen er ikke lastet ned. Kjør .venv\\Scripts\\python.exe scripts\\download_prototype.py i vanlig PowerShell.',
     'runtime_assets_missing':'Den lokale modellmotoren mangler. Kjør oppsettskriptet.',
     'privacy_pattern_flagged':'Teksten eller kildeopplysningene kan inneholde personopplysninger. Fjern dem og kontroller utdraget manuelt.',
@@ -62,12 +79,26 @@ def card_html(packet,book,result,method,elapsed):
         value=result[field]['label'] if field=='subject' else result[field]['value']
         absent='Ingen støttet emnekategori valgt' if field=='subject' else ('Ikke oppgitt' if result[field]['state']=='unspecified' else 'Uklart – må kontrolleres')
         return '<section class="fact"><h3>'+label+'</h3><p>'+esc(value or absent)+'</p>'+links(result[field]['evidence'])+'</section>'
+    overview=result.get('overview',{})
+    narrative_warnings=result.get('overview_review',{}).get('warnings',[])
+    def statements(field,fallback):
+        rows=overview.get(field,[])
+        return ''.join('<p>'+esc(row['text'])+' '+links(row['evidence'])+'</p>'+''.join(
+            '<p class="error">Kildekontroll nødvendig: '+esc(w['message'])+'</p>' for w in narrative_warnings if w['field']==field and w['index']==index)
+            for index,row in enumerate(rows)) or '<p>'+fallback+'</p>'
+    source=packet['sources'][0]
+    source_link='<p><a href="'+esc(source['url'])+'" target="_blank" rel="noopener noreferrer">Åpne offisiell kilde og svarinstruksjoner</a></p>' if source.get('url') else ''
     r=['<article class="review-card"><div class="card-top"><span class="eyebrow">KONTROLLUTKAST</span><span class="badge">Menneskelig gjennomgang kreves</span></div>',
        '<h2>'+esc(packet['sources'][0]['locator'])+'</h2>',
-       '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Reelt, bruker-gjennomgått utdrag')+' · '+esc(method)+f' · {elapsed:.1f} sekunder</p>',
+       '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Offisiell kunngjøring · bekreftet forhåndsvisning' if packet['input_kind']=='OFFICIAL_URL' else 'Reelt, bruker-gjennomgått utdrag')+f' · {elapsed:.1f} sekunder</p>',
+       '<section><h3>Kort om høringen</h3>'+statements('summary','Ingen kort omtale er laget fra denne teksten.')+'</section>',
+       '<p class="error">Delvis oversikt: omtalen har konkrete kildebegrensninger som må kontrolleres. Modellens opprinnelige tekst er beholdt.</p>' if narrative_warnings else '',
+       '<section class="fact"><h3>Hva bes det om innspill til?</h3>'+statements('feedback_request','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.')+source_link+'</section>',
        '<section class="deadline"><h3>Svarfrist</h3>'+group(result['deadline'])+'</section>',
-       '<div class="facts">'+scalar('audience','Hvem er høringen rettet mot?')+scalar('case_reference','Saksreferanse')+scalar('subject','Emnekategori')+'</div>',
-       '<section class="fact"><h3>Møter og andre hendelser</h3>']
+       scalar('audience','Hvem inviteres til å svare?'),
+       '<section class="fact"><h3>Hvordan gir du innspill?</h3>'+statements('submission','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')+source_link+'</section>',
+       '<p class="helper">Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.</p>' if packet['input_kind']=='OFFICIAL_URL' else '',
+       '<section class="fact"><h3>Møter og informasjon</h3>']
     roles={'meeting':'Møte','site_visit':'Befaring','webinar':'Webinar','publication':'Publisering'}
     if not result['events']:r.append('<p>Ingen entydig hendelsesdato valgt.</p>')
     for event in result['events']:r.append('<div class="event"><b>'+roles[event['role']]+'</b>'+group(event)+'</div>')
@@ -76,7 +107,7 @@ def card_html(packet,book,result,method,elapsed):
     for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+' '+links([attendee['evidence']])+'</p>')
     r.append('</section>')
     warnings=['Dette er et kildebasert kontrollutkast. Kontroller frist, målgruppe og alle kildebelegg før bruk.',
-              'Emnekatalogen er en utviklingskatalog; menneskelig kataloggjennomgang gjenstår.']
+              'Et gyldig kildebelegg beviser ikke at modellens sammendrag er riktig. Les støttesitatene.']
     if result['status']!='ready_for_review':warnings.insert(0,'Noen opplysninger mangler eller er uklare. Utkastet krever særlig kontroll.')
     if result['unassigned_dates']:warnings.append('Én eller flere datoer har uavklart rolle. Se kildeteksten.')
     if result['publication_dates']:
@@ -84,7 +115,13 @@ def card_html(packet,book,result,method,elapsed):
         for event in result['publication_dates']:r.append('<p>'+group(event)+'</p>')
         r.append('</details>')
     r.append('<div class="warnings"><h3>Før du bruker kortet</h3><ul>'+''.join('<li>'+esc(w)+'</li>' for w in warnings)+'</ul></div>')
-    r.append('<details open class="evidence"><summary>Kildebelegg · eksakte passasjer</summary>')
+    r.append('<details class="evidence"><summary>Kilde og detaljer · eksakte passasjer</summary>'+source_link+
+             '<p>'+esc(source['publisher'])+' · '+esc(source['captured_on'])+'</p>'+scalar('case_reference','Saksreferanse')+scalar('subject','Foreløpig emnekategori')+
+             '<p class="helper">'+esc(method)+'</p>')
+    if packet['input_kind']=='OFFICIAL_URL':
+        p=packet['provenance'];actor=p['privacy_confirmation']['actor']
+        r.append('<p class="helper">Hentet '+esc(p['retrieved_at'])+' · '+
+                 ('Agentens egen utviklingsgjennomgang av forhåndsvisningen.' if actor=='agent_development' else 'Brukerens personvernbekreftelse av forhåndsvisningen.')+'</p>')
     # Every selected fact links to an actual exact candidate quote/context.
     for ident in sorted(selected,key=lambda i:evidence[i]['start']):
         c=evidence[ident]
@@ -98,7 +135,7 @@ class ProductService:
         self.root=root;self.model=model or LocalModel(root);self.development=development
         self.lock=threading.Lock();self.allowance=DevelopmentAllowance(root)
 
-    def analyse(self,form,clock_text=None,stop=None,progress=lambda _:None):
+    def analyse(self,form,clock_text=None,stop=None,progress=lambda _:None,source_record=None):
         require(self.lock.acquire(blocking=False),'product_busy')
         stop=stop or RequestStop(root=self.root);start=time.monotonic()
         out=self.root/'runs/product'/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'-'+uuid.uuid4().hex[:8])
@@ -111,7 +148,8 @@ class ProductService:
             out.mkdir(parents=True,exist_ok=False)
             stop.check();clock=reference_clock(clock_text or datetime.now(timezone.utc).isoformat())
             meta['reference_clock']=clock.isoformat()
-            progress('Kontrollerer teksten …');packet=packet_from_form(form,clock)
+            progress('Kontrollerer teksten …');packet=packet_from_form(form,clock,source_record,
+                'agent_development' if self.development else 'user')
             write_artifact(out/'packet.json',packet)
             stop.check();book=v2.ledger(packet,clock);write_artifact(out/'ledger.json',book)
             mode=form.get('mode','model');require(mode in ('model','baseline'),'invalid_analysis_mode')
@@ -143,8 +181,9 @@ class ProductService:
                 payload=validate_response(response,request,self.model.properties, __import__('json').loads((out/'slots.json').read_bytes()))
                 write_artifact(out/'payload.bin',payload,raw=True)
                 proposal=adapt(payload,book)
-                result=v2.resolve(book,proposal,clock,version=VERSION,methods=(MODEL_METHOD,),model_calls=1)
+                result=resolve_proposal(book,proposal,clock)
                 label=self.model.name+' · lokal modell'
+            meta['validation_status']='partial_narrative_review' if result.get('partial_review_draft') else 'draft_checks_passed_not_semantic_proof'
             stop.check();write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
             markdown=markdown_card(packet,book,result,meta)
             card=card_html(packet,book,result,label,time.monotonic()-start)

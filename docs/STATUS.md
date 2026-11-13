@@ -1,4 +1,54 @@
-# Current status — verified generated-ID privacy fix, 13 November 2026
+# Current status — official URL preview and overview, 13 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
+`http://127.0.0.1:8501`. Restart an older app instance. Branch
+`feature/working-prototype`; existing PR #3 remains open/unmerged.
+
+URL is the main input. Supported Innlandet consultation HTML is fetched with
+bounded HTTPS/bytes/redirects and public pinned destination addresses. Source
+policy: config/official-sources.json. Article extraction omits navigation,
+identifiable contact/image-credit blocks and email tokens; preview still needs
+the exact privacy confirmation. No crawling, attachment download or fabricated
+human review. URL packets have versioned machine provenance and actor-bound
+preview hash/revision. Editing invalidates confirmation. Existing refresh,
+runtime-status and standalone export behavior is retained.
+
+The same local Qwen3 completion now supplies structured facts plus bounded
+Norwegian summary/feedback/submission statements with passage IDs (product v5).
+Audience eligibility is shared by schema and adapter, preserving explicit groups
+and mixed/qualified wording while rejecting pure deadlines/references/headings.
+The original erroneous user run notice_a3319fd62215ff01 remains unchanged; both
+unsupported selections fail the new eligibility policy offline.
+
+Actual URL demonstration: fv. 33 article fetched in **0.422s**, 3,268 cleaned
+characters; eight attachments counted, none fetched. Agent inspected that exact
+preview; recorded actor is agent_development, not user/R1/R2. The real model run
+saved in **38.578s**, synthetic positive in **10.796s**, both Vulkan. Deadline
+4 December (time unspecified), 17 November meeting at 18:00 and reference
+2025/7314 were correct. Respondents remained unspecified; the full page's
+qualified conversation audience and the synthetic explicit groups were retained.
+
+Remaining concrete limitation: both completed outputs cited a non-submission
+passage for their submission prose and abstained on feedback questions. The real
+summary also repeated the deadline. Original runs 16/17 remain intact; temporary
+inspection exports retain prose with explicit partial-review warnings. The final
+schema/adapter now rejects those submission citations; offline negative and
+positive controls pass. A fresh live generation after that final guard remains
+unexecuted: the combined continuation's maximum TWO calls is spent. Do not claim
+these retained outputs are fully accepted by the final adapter or send a third
+call. Durable lifetime allowance is **17/20 consumed**, never reset.
+
+Actual run directories: `runs/product/20261113T221213600826Z-93aec1aa` and
+`runs/product/20261113T221252541815Z-243a24d0`. No real raw text was committed.
+Model/runtime/catalogue pins and historical evidence stay unchanged. Final checks:
+179 Python tests, 9 controller checks and the documented demo pass. The old
+erroneous user run and both new run manifests still match their original hashes.
+Browser inventory reports both native
+pipe and browser host unavailable; new URL layout/clicks still need visual check.
+
+## Previous product checkpoint (preserved)
+
+# Verified generated-ID privacy fix, 13 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
 `http://127.0.0.1:8501` manually. Restart an older app instance for this fix.

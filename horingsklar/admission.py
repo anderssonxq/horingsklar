@@ -66,15 +66,8 @@ def privacy_backstop(packet, *, generated_packet_id=None):
         require(not any(re.search(p, value, re.I) for p in patterns), "privacy_pattern_flagged")
 
 
-def admit(packet, clock):
-    require(isinstance(packet, dict), "packet_must_be_object")
-    require(set(packet) == {"schema_version", "packet_id", "input_kind", "sources"}, "invalid_packet_fields")
-    require(type(packet["schema_version"]) is int and packet["schema_version"] == 1, "unsupported_schema")
-    require(packet["input_kind"] in ("SYNTHETIC", "REAL_EXCERPT"), "unsupported_input_kind")
-    require(isinstance(packet["packet_id"], str) and re.fullmatch(r"[a-z0-9_-]{1,64}", packet["packet_id"]), "invalid_packet_id")
-    require(len(canonical(packet)) <= MAX_PACKET_BYTES, "input_too_large")
-    require(isinstance(packet["sources"], list) and len(packet["sources"]) == 1, "exactly_one_source_supported")
-    source = packet["sources"][0]
+def validate_source(source,clock):
+    """Shared source bounds/hash checks, without manufacturing input/review kind."""
     require(isinstance(source, dict) and set(source) == SOURCE_KEYS, "invalid_source_fields")
     require(isinstance(source["source_id"], str) and re.fullmatch(r"[a-z0-9_-]{1,64}", source["source_id"]), "invalid_source_id")
     text = source["text"]
@@ -86,6 +79,20 @@ def admit(packet, clock):
     require(bounded_string(source["locator"]) and bounded_string(source["publisher"]), "missing_provenance")
     captured = iso_date(source["captured_on"])
     require(captured <= clock.date(), "provenance_after_reference_clock")
+    return source_digest
+
+
+def admit(packet, clock):
+    require(isinstance(packet, dict), "packet_must_be_object")
+    require(set(packet) == {"schema_version", "packet_id", "input_kind", "sources"}, "invalid_packet_fields")
+    require(type(packet["schema_version"]) is int and packet["schema_version"] == 1, "unsupported_schema")
+    require(packet["input_kind"] in ("SYNTHETIC", "REAL_EXCERPT"), "unsupported_input_kind")
+    require(isinstance(packet["packet_id"], str) and re.fullmatch(r"[a-z0-9_-]{1,64}", packet["packet_id"]), "invalid_packet_id")
+    require(len(canonical(packet)) <= MAX_PACKET_BYTES, "input_too_large")
+    require(isinstance(packet["sources"], list) and len(packet["sources"]) == 1, "exactly_one_source_supported")
+    source = packet["sources"][0]
+    source_digest=validate_source(source,clock)
+    captured=iso_date(source['captured_on'])
     privacy_backstop(packet, generated_packet_id="notice_" + source_digest[:16])
     if packet["input_kind"] == "SYNTHETIC":
         require(source["url"] is None and source["review"] is None, "synthetic_requires_null_url_and_review")

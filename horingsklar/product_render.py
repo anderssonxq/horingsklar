@@ -47,21 +47,39 @@ def markdown_card(packet,book,result,metadata=None):
     model=metadata.get('model',{}).get('model_name','Lokal modell')
     method=model+' · lokal modell' if result['model_calls'] else 'Deterministisk referanse · ingen modellkall'
     lines=['# Høringsklar – kontrollutkast','',f"## {safe(source['locator'])}",'',
-           '**Syntetisk utviklingseksempel – ikke en virkelig høring.**' if packet['input_kind']=='SYNTHETIC' else '**Reelt, manuelt gjennomgått utdrag. Registrerte bekreftelser er ikke uavhengig verifisert.**','',
+           '**Syntetisk utviklingseksempel – ikke en virkelig høring.**' if packet['input_kind']=='SYNTHETIC' else '**Offisiell kunngjøring med bekreftet personvernforhåndsvisning; ingen menneskelig rettighetsgjennomgang er attestert.**' if packet['input_kind']=='OFFICIAL_URL' else '**Reelt, manuelt gjennomgått utdrag. Registrerte bekreftelser er ikke uavhengig verifisert.**','',
            '**Status:** '+status+'.','Metode: '+safe(method)+'.',
-           'Alle opplysninger må kontrolleres av et menneske før bruk. Ingen automatisk publisering eller innsending.','',
-           '## Svarfrist',group(result['deadline']),'','## Møter og andre hendelser']
+           'Alle opplysninger må kontrolleres av et menneske før bruk. Ingen automatisk publisering eller innsending.','']
+    overview=result.get('overview',{})
+    for field,label,fallback in [('summary','Kort om høringen','Ingen kort omtale er laget fra denne teksten.'),
+                                 ('feedback_request','Hva bes det om innspill til?','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.'),
+                                 ('submission','Hvordan gir du innspill?','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')]:
+        lines+=['## '+label]
+        rows=overview.get(field,[])
+        if not rows:lines+=[fallback]
+        for index,row in enumerate(rows):
+            lines+=[safe(row['text'])+' '+links(row['evidence'])]
+            for warning in result.get('overview_review',{}).get('warnings',[]):
+                if warning['field']==field and warning['index']==index:lines+=['**Delvis oversikt – kildekontroll nødvendig:** '+safe(warning['message'])]
+        if field=='submission' and source.get('url'):lines+=['Offisielle svarinstruksjoner: <'+quote(source['url'],safe=':/%?=&')+'>']
+        lines+=['']
+    if packet['input_kind']=='OFFICIAL_URL':
+        lines+=['Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.','',
+                'Hentet: '+safe(packet['provenance']['retrieved_at'])+'.',
+                'Forhåndsvisningsbekreftelse: '+('agentens egen utviklingsgjennomgang' if packet['provenance']['privacy_confirmation']['actor']=='agent_development' else 'brukerens personvernbekreftelse')+'.','']
+    lines+=['## Svarfrist',group(result['deadline']),'','## Møter og andre hendelser']
     roles={'meeting':'Møte','site_visit':'Befaring','webinar':'Webinar','publication':'Publisering'}
     lines += [f"- {roles[e['role']]}: {group(e)}" for e in result['events']] or ['Ingen hendelsesdato valgt.']
     if result['publication_dates']:
         lines+=['','## Publiseringsdatoer']+[group(e) for e in result['publication_dates']]
-    lines+=['','## Målgruppe for høringssvar',safe(result['audience']['value'] or ('Ikke oppgitt' if result['audience']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['audience']['evidence']),
+    lines+=['','## Hvem inviteres til å svare?',safe(result['audience']['value'] or ('Ikke oppgitt' if result['audience']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['audience']['evidence']),
             '','## Deltakere på arrangement']
     lines += [safe(e['wording'])+' '+links([e['evidence']]) for e in result['event_audience']] or ['Ikke oppgitt.']
     lines+=['','## Saksreferanse',safe(result['case_reference']['value'] or ('Ikke oppgitt' if result['case_reference']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['case_reference']['evidence']),
             '','## Emnekategori',safe(result['subject']['label'] or 'Ingen støttet emnekategori valgt')+' '+links(result['subject']['evidence']),
             'Emnekatalogen er foreløpig og krever menneskelig gjennomgang.','','## Før du bruker kortet',
             '- Kontroller frist, målgruppe og alle kildebelegg mot kilden.',
+            '- Kildehenvisninger gir sporbarhet, ikke bevis for at modellens omskriving er riktig.',
             '- Manglende år og klokkeslett er ikke fylt inn. En valgt datorolle betyr ikke at datoen er fullstendig avklart.']
     if result['unassigned_dates']:
         lines+=['- Datoer med uavklart rolle: '+str(len(result['unassigned_dates']))+'. '+links(result['unassigned_dates'])]

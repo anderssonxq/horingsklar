@@ -1,232 +1,152 @@
-# Local working prototype (issue #2)
+# Høringsklar product: official URL → preview → overview
 
-The reusable notice ? Qwen3 ? validation ? Norwegian review-card workflow runs
-at `D:\Projects\horingsklar`. The verified old C: duplicate is removed. This
-product path is separate from preserved Task001/Task002 and their consumed
-historical journal. Work branch: `feature/working-prototype`, existing PR #3.
-
-## Launch and use
-
-The current interface recovers a running or completed analysis when the same
-browser tab refreshes. It restores input/method and reconnects to existing
-progress, cancellation, evidence and downloads without sending another analysis.
-Edits detach the old card. Only opaque IDs and a revision go into browser
-session storage; drafts stay in the current app process's memory. Closing that
-browser session or restarting the app ends automatic recovery. Admitted saved
-run files remain intact. An unavailable job or unacknowledged last edit is
-explained explicitly; uncertain delivery is never retried automatically.
-
-The model indicator checks actual process liveness/readiness on initialization,
-after job updates, failure and cancellation, on reconnect/focus and periodically.
-It distinguishes loading, loaded and not loaded, and shows unavailable status
-when the app cannot be reached.
-
-New saved Markdown cards and fresh downloads use the product renderer. They
-include Norwegian review/uncertainty wording, a neutrally labelled emnekategori,
-exact selected quotes with inline evidence anchors and separate deduplicated
-context. The file works without neighbouring JSON files. Downloading from an
-existing retained job renders a fresh export without modifying its original
-card, result, decision or manifest. Structured downloads remain available.
-
-In ordinary PowerShell:
+## Start and use
 
 ```powershell
 & "D:\Projects\horingsklar\start-horingsklar.cmd"
 ```
 
-Open `http://127.0.0.1:8501` manually. No browser opens automatically. The CMD
-launcher uses the recreated D: `.venv`; no execution-policy change is needed.
-Both launchers derive paths from their checkout. Temp files, extraction,
-downloads and package/model caches stay under the ignored D: project paths.
+Open `http://127.0.0.1:8501` manually. Restart an older running app to load new
+code. Reuse the existing D: environment and official Qwen3-8B Q4_K_M / llama.cpp
+b12110 Vulkan assets. No browser opens automatically; no new model is needed.
 
-Choose **Bibliotekplan**, confirm that the labelled example is synthetic, then
-click **Analyser h?ring** once. Inspect the deadline, separate meeting, audience,
-case reference and exact source links. Download Markdown or JSON. Select or edit
-a different notice for the next deliberate analysis. Edits clear the previous
-card. Model mode is the default. A successful model stays loaded across requests,
-with one slot, no conversation history and prompt reuse disabled.
+The main action is **Lenke til høringen → Hent høring**. The title, publisher,
+actual URL and retrieval time come from the fetch/extraction record. Read and
+edit the compact preview, remove any identifying personal data, confirm that
+specific preview, then click **Lag oversikt** once. An edit clears the
+confirmation and previous card. The same browser tab recovers fetch/analysis
+state and saved results without another inference; only opaque IDs/revisions
+are stored in browser session storage. Text/drafts stay in app memory, ending
+at app restart. Admitted runs remain private local files under ignored runs/.
 
-For a real excerpt, supply the actual public HTTPS source, publisher, capture
-and review dates, anonymous reviewer code, terms/rights basis and the five actual
-human confirmations. Do not paste personal data. Automatic pattern checks are
-only a limited backstop. The app never fetches the URL. Admitted excerpts remain
-in private local runs/downloads; rejected raw input is not retained.
+**Lim inn tekst i stedet / prøv et eksempel** is secondary. Original synthetic
+examples remain explicitly labelled. The historical manual REAL_EXCERPT route
+retains its real provenance requirements in that secondary area. The normal URL
+workflow has one privacy confirmation and no R1/R2, rights URL, reviewer dates
+or five attestations. Machine retrieval is not a human rights/provenance review.
 
-The separately labelled **Deterministisk referanse** makes no model calls and
-never substitutes for a model failure. Failure/cancellation shows no saved card.
-Stop interrupts only the owned runtime tree; a later deliberate analysis can
-start a fresh runtime. Root `STOP` and `HORINGSKLAR_STOP=1` are also supported.
-No automatic publication, submission or cloud inference exists.
+## Supported source and fetching bounds
 
-## Existing assets and fresh setup
+The authoritative policy is `config/official-sources.json`: public HTTPS HTML
+articles on the canonical Innlandet host under the consultation path. No host
+variant is assumed official merely because it has a similar name. The actual
+fv. 33 Skreia–Bilitt article structure was inspected before implementation.
 
-Reuse `.venv`, `model-assets/prototype` and `runtime-assets` already copied to D:.
-No new download or environment recreation is needed on this workstation.
-For a fresh checkout only:
+The small official_source module validates each redirect and final URL, rejects
+credentials/private destinations and unsupported URLs/types, resolves only
+public addresses and pins the connection IP while retaining normal TLS hostname
+verification. Query parameters are preserved. It limits response bytes, redirects
+and wall time. It makes one notice request plus permitted redirects, never
+crawls article links or downloads PDF/other attachments. HTTP errors, unsupported
+pages/encodings, oversized articles and context limits produce Norwegian errors
+with a paste/shorter-preview route; text is never silently truncated.
+
+Article extraction keeps paragraphs and qualifications. Navigation, identifiable
+contact/image-credit/byline blocks are omitted; email tokens are replaced with
+an explicit source-link marker. This is preprocessing, not anonymisation proof.
+The source preview and existing privacy backstop remain necessary. The result
+states: **Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.**
+Normal TLS/network protections stay on. A restricted agent sandbox may require
+an explicitly approved network command; the application reports fetch failures
+instead of bypassing restrictions.
+
+## Truthful input provenance
+
+Historical schema1 synthetic/real-excerpt packets and saved outputs stay intact.
+The new product URL packet is schema2 with input_kind OFFICIAL_URL, one source
+and review=null. It records the requested/actual URL, retrieval time, HTML and
+extracted-text hashes, extraction/policy versions, preprocessing, attachment
+count and attachments_analyzed=false. The preview hash, revision and limited
+privacy-confirmation scope are recorded. Agent development uses actor
+agent_development; normal app checkbox actions use actor user. Neither is a
+human gold annotation, rights review or fabricated legacy R1/R2 record.
+
+The server retains the actual fetch record and binds the preview ID to its
+browser session. A missing/foreign/stale preview or stale confirmation is
+rejected before inference. User-controlled text/title/source fields keep the
+privacy backstop; verified generated packet IDs retain the narrow hash-based
+exception. Root packet IDs and historical hashes are never rewritten.
+
+## One completion and versioned overview
+
+Product contract v5 / local-qwen3-overview-v2 uses the same completion for the
+existing structured selections and summary, feedback_request and submission
+arrays. Each narrative statement has bounded Norwegian text and 1–3 permitted
+passage IDs. There are at most 3 summary and 2 statements in each other field.
+Types, lengths, duplicate/unknown IDs and privacy patterns are checked in code.
+The complete measured prompt must fit 6144 tokens plus at most 2048 generated
+within the existing 8192 context. Literal quotes and context stay available;
+redundant copied values/full schema are omitted, never source candidates.
+Thinking off, sampling, pin verification and runtime accounting stay unchanged.
+
+Shared audience eligibility admits explicit respondents or attendees, including
+qualified/wrapped wording and sentences with dates. Pure deadlines, reference
+marking and bare event headings are ineligible in schema AND adapter. Empty
+selections remain possible. Submission citations must come from passages with
+explicit response instructions, not an introduction or deadline-only sentence.
+The adapter independently rejects unsupported selections; it never strips one
+and relabels the altered response as a successful abstention.
+
+Valid IDs do not establish paraphrase truth. Narrow date/reference citation
+checks can mark a retained narrative as a partial review draft with specific
+warnings. Such warnings retain the original text; they do not invent a corrected
+sentence. Empty question/submission extraction is described honestly and links
+to the official source. A rejected model response displays no accepted overview
+and never falls back silently to the deterministic baseline.
+
+HTML, standalone Markdown and structured JSON use the same overview/IDs. Facts,
+unknown years/times, separate audiences and exact quotes remain inspectable.
+Provisional category and runtime metadata sit below the useful overview/details.
+Historical cards/decisions/results are not rewritten to add new narrative.
+
+## Actual demonstration and precise remaining check
+
+The actual CMD-launched development app fetched the supported fv. 33 URL in
+0.422s, producing a 3268-character preview and counting 8 attachments without
+fetching them. The agent inspected the exact cleaned preview and bound its own
+recorded development confirmation to it; no human confirmation was fabricated.
+One real-page completion saved in 38.578s and one original positive synthetic
+completion in 10.796s, both on Vulkan with a persistent loaded model.
+
+The real deadline 4 December 2026 (time unspecified), meeting 17 November at 18:00
+and reference 2025/7314 were correct. Respondents stayed unknown. The full page's
+qualified conversation audience and both explicit synthetic audiences remained
+eligible. The original reported wrong audience output is preserved; both bad
+selections are rejected by the new policy offline.
+
+Both new responses attached submission prose to a non-submission passage and
+returned no extracted feedback questions. The real summary repeated the deadline
+with a valid date citation. Original runs 16/17 remain unchanged. Temporary
+inspection exports under tmp/url-reviewed-exports retain the original prose and
+explicit partial-review warnings. The final submission eligibility guard rejects
+both old choices in offline checks. **No fresh live generation after that final
+guard was run**: this combined continuation's two-request maximum is spent.
+The retained outputs are not claimed as fully valid final-adapter successes.
+
+The ONE original autonomous journal is 17/20 consumed; never reset it. Normal
+presentation use has no lifetime request cap. Full private runs:
+`runs/product/20261113T221213600826Z-93aec1aa` and
+`runs/product/20261113T221252541815Z-243a24d0`. Real raw data remains ignored.
+
+## Focused checks and visual limitation
 
 ```powershell
 Set-Location D:\Projects\horingsklar
-py -3.12 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-& .\.venv\Scripts\python.exe scripts/download_prototype.py
-```
-
-The official downloads are pinned in `config/prototype-model.json`:
-
-- Qwen/Qwen3-8B-GGUF, revision `7c41481f57cb95916b40956ab2f0b139b296d974`,
-  Q4_K_M, 5,027,783,488 bytes, SHA-256
-  `d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785`.
-- llama.cpp b12110, commit `cd959bae99ff4bed22bef2604f45241c09bbb8c8`, official
-  Windows x64 Vulkan archive; verified historical CPU archive is the bounded
-  fallback. Model/archive hashes, extracted member bytes, version and supported
-  flags are checked before execution/loading. Differing assets are preserved.
-- Thinking off, verified in the actual formatted prompt. Context 8192, measured
-  complete prompt at most 6144, generation at most 2048, seed 42, temperature 0.2,
-  at most 8 threads, one active request. Startup/preparation 120s each; generation
-  600s. No automatic completion retry or response repair.
-
-The RX 6950 XT was selected as Vulkan0. Native load logs confirm 37/37 layers
-on GPU, model buffer 4455.34 MiB, KV buffer 1152 MiB and compute buffer 112.01 MiB.
-The device API reports 16368 MiB total / 15569 MiB free; its free figure stayed
-unchanged in a second process while loaded, so do not treat it as a reliable
-post-load allocation measurement. See `evidence/product/vulkan-load.json`.
-CPU fallback was unnecessary for the successful product runs.
-
-## Actual retained product results
-
-Latest wording checks: **Sykkelveg · kompakte datoer og merkekrav** and
-**Miljøplan · kompakt dato uten år** are new original synthetic examples in the
-interface. Compact day/month spelling is admitted without changing source text,
-offsets or hashes; spaced/numeric/ISO forms still work. Explicit response-marking
-instructions, with optional quotes or a reference/number label, admit a case ID.
-Arbitrary bare numbers are not current references. Known cross-references remain
-visible to the model but are excluded from current-reference choices and rejected
-by the product adapter if returned. The model still selects an eligible ID or
-none; no current reference is filled into the result by a baseline.
-
-The actual HTTP model/validation/download path passed both examples on Vulkan:
-
-- Sykkelveg: deadline 9 December 2026 at 14:30, separate 23 November meeting at
-  18:15, current response-marking reference 2026/6421, distinct audiences;
-  **22.094s**, including startup. Run `runs/product/20261113T203907428354Z-8f8d6fc0`.
-- Miljøplan: “6.februar” retains missing year, absent time/audience, a separate
-  28 January 2027 webinar at 16:45 and current reference 2027/258; **10.953s**.
-  Run `runs/product/20261113T203929764075Z-1f409904`.
-
-Two preceding real model cards selected the older citation despite correct date
-extraction. They remain saved unchanged (requests 12/13) and are not counted as
-useful successes. Prompt clarification alone did not fix that observed mistake;
-the eligibility rule and adapter guard did. Requests 14/15 produced the useful
-cards above. The model, runtime, catalogue/hash and output field structure stay
-unchanged. Six wording regressions cover original spans, missing/invalid dates,
-reference variants, negative/bare controls and current/cross-reference selection;
-the HTTP regression exercises the new examples and exports without inference.
-All 166 Python tests and the documented demo pass, including the later admission fix.
-
-No admitted real excerpt with recorded human review was available. No real
-notice was relabelled synthetic or supplied with invented confirmations; real
-use remains behind the existing user review flow. These examples are development
-checks, not evidence of broad real-world accuracy. Restart an older app instance
-to load the new code and examples.
-
-Four distinct synthetic notices passed through the actual CMD launcher and
-HTTP analysis/poll/download routes on 13 November 2026:
-
-- Library: deadline 1 December 2026 at 14:00, separate 20 November meeting and
-  distinct consultation/event audiences; 22.469s including model startup.
-- Transport: differently worded 15 December deadline at 12:00, 25 November
-  webinar, current reference 2026/456 and separate attendees; 11.406s.
-- Missing information: ?20. desember? retains unknown year, unspecified time
-  and unspecified consultation audience; the meeting remains separate; 8.922s.
-- Unsupported subject: 10 January 2027 deadline, absent time and unknown subject
-  stay visible; 6.125s.
-
-The same loaded model handled the sequential HTTP inputs. Real decoding measured
-about 68?71 tokens/s. These are individual observations, not performance promises
-or a model-quality study. `evidence/product/samples.json` records clocks, engine
-fingerprints, token accounting, timings, original artifact hashes and the small
-byte-preserved cards/packets/decisions/results. Full local model runs remain under
-ignored `runs/product/`; logs under `runs/product-runtime/`.
-
-Three earlier real responses were rejected and retained: conflicting audience
-roles (twice) and a non-exclusion date with a reason. Prompt clarification and
-structural role/reason constraints address these observed failures; the strict
-validator still rejects them. ?V?r referanse? now yields an exact code-owned
-reference span. No rejected answer was repaired or relabelled as successful.
-
-The ONE durable autonomous allowance is **15/20 consumed** in
-`task-state/prototype-development`. Never reset it. Task001 remains permanently
-consumed and unchanged. Normal presentation launch has no lifetime request cap.
-Codex development must use `--development` or the live example runner.
-Every deliberate analysis action permits one completion. Polling, downloads and
-repeated action IDs were checked to send no new completion. A missing synthetic
-confirmation displayed an honest failure and consumed zero model requests.
-Focused artificial tests cover cancellation, timeout and persistence failures.
-
-## Reproduce checks
-
-Focused presentation checks (no model calls):
-
-```powershell
-& .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p 'test_product*.py' -v
+& .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p test_url_workflow.py -v
 node --test tests/product_ui.test.cjs
-```
-
-Node is needed only for the controller tests, not for launching the app. Those
-tests execute the shipped JavaScript with DOM/HTTP doubles and do not claim a
-visual browser test. HTTP regressions cover recovery/cancellation, stale draft
-ordering, server restart, process exit and new exports of recorded Qwen3 results.
-The actual CMD launcher/session/download routes also passed a baseline smoke
-check with zero model calls. Windows Computer Use could not connect to its
-native pipe, so a human still needs to check refresh/progress/cancellation,
-edited-input clearing, indicator wording, and downloaded Markdown visually.
-
-```powershell
-Set-Location D:\Projects\horingsklar
 & .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
-& .\.venv\Scripts\python.exe -X utf8 scripts/check_checkpoints.py B
 & .\.venv\Scripts\python.exe -X utf8 delivery/claude/run_demo.py
-# Deliberate new inference only, inside the REMAINING shared development budget:
-& .\.venv\Scripts\python.exe -X utf8 scripts/run_product_examples.py --live
-# A selected subset is checked against that subset, without a three-result exit rule:
-# ... scripts/run_product_examples.py --live --example transport
 ```
 
-166 unit tests pass, including runtime accounting, exact reference/cross-reference
-spans, observed invalid role combinations, action deduplication, sequential input,
-stop/timeout, save failures and exclusive Windows port binding. The combined
-checkpoint gate, both acceptance procedures, legacy semantic/contract diagnostics,
-v2 checks and teammate demo/evaluation/harness pass. Those checks are synthetic
-and do not add model calls. The teammate demo narrates historical Task001, not
-these new product successes. All 67 historical size/hash pins still match.
+Focused tests cover extraction/metadata, redirect/destination/stream limits,
+truthful provenance, confirmation edits, zero inference during fetch/refresh,
+bounded evidence-linked narrative, audience negatives/positives and submission
+citation rejection. HTML/Markdown/JSON review outputs are checked from recorded
+results without another completion. Node is only a development-check dependency.
 
-## Limits and visual checking
-
-The generated-ID privacy false positive is fixed. After validating the source
-text and its complete SHA-256, admission derives the expected `notice_` ID and
-exempts only an exactly matching root `packet_id` from the privacy scan. It does
-not rewrite the ID, source, hashes or historical outputs. A similar-looking ID,
-an ID from another source or a stale source hash does not receive that exception.
-Titles/locators, source text, publishers, URLs, rights/provenance descriptions and
-other user-controlled strings retain their existing checks. Generic privacy
-checks used for annotations receive no generated-ID exception.
-
-The exact no-final-newline synthetic reproducer producing
-`notice_ef90795482e8c93d` now passes normal form admission and the actual CMD/HTTP
-baseline route. Forged IDs and representative flagged source/metadata controls
-still fail. Rejected input is not saved. These checks make zero model calls;
-the original development allowance remains 15/20 consumed. Actual personal data
-must still be removed and reviewed; the pattern checks are only a backstop.
-
-All outputs are review drafts. One source, a limited provisional catalogue and
-bounded date/reference extraction are supported. Exact evidence does not prove
-the model chose the right role or that a notice was understood completely.
-Long/unsupported inputs can be rejected. Accuracy, benefit and performance across
-real notices are unvalidated; real provenance and rights require actual humans.
-The app is for one local workstation/user, not a hosted service.
-
-No Edge launch or failed browser automation was retried. The user previously
-confirmed the interface opens manually; this continuation exercised the actual
-CMD app and HTTP backend, not visual clicks. A final human visual check should
-select an example, inspect its source links, download a card, then edit the input
-and analyze again. No automated browser interaction is claimed.
+Browser inventory reported unavailable native pipe AND browser access host.
+No Edge launch was retried. The actual app/API and shipped controller were
+exercised; a human still needs to check new URL layout, preview edits,
+confirmation, refresh, progress/cancellation and rendered downloads visually.
+All results remain review drafts; source coverage and the provisional catalogue
+are limited. No model training/download, paid inference or publication occurred.

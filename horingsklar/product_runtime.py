@@ -242,6 +242,6 @@ def validate_response(response,request,props,slots):
                 and type(settings['n_predict']) is int and settings['n_predict']==2048
                 and type(settings['temperature']) in (int,float) and math.isclose(settings['temperature'],.2,abs_tol=1e-6)
                 and settings['samplers']==['temperature'],'sampling_mismatch')
-        require(isinstance(response['content'],str) and response['content'].isascii(),'invalid_model_payload')
-        return response['content'].encode('ascii')
+        require(isinstance(response['content'],str),'invalid_model_payload')
+        return response['content'].encode('utf-8')
     except (KeyError,IndexError,TypeError,ValueError,OverflowError) as exc:raise Failure('runtime_response_shape') from exc

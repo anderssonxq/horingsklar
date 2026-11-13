@@ -2,6 +2,7 @@
 const $=id=>document.getElementById(id);
 const sessionKey='horingsklar-session-v1';
 let session,examples=[],active=null,saved=null,pollTimer=null,draftTimer=null,recovering=false,modelRequest=0;
+let inputRoute='url',previewId=null,confirmedRevision=null,sourceDetails=null,fetching=false;
 function remember(){sessionStorage.setItem(sessionKey,JSON.stringify(session));}
 async function api(path,options={}){
   const r=await fetch(path,{...options,headers:{'X-Horingsklar-Token':TOKEN,'X-Horingsklar-Session':session.id,'Content-Type':'application/json',...(options.headers||{})}});
@@ -17,15 +18,23 @@ function connectionError(error){
   showError(error.status===403?'Appen kan ha startet på nytt. Oppdater siden for å koble til igjen. Ingen ny analyse er sendt.':'Mistet forbindelsen til appen. Koble til igjen for å hente status; ingen analyse sendes automatisk. '+error.message);
 }
 function kindFields(){
-  $('realFields').classList.toggle('hidden',$('kind').value!=='REAL_EXCERPT');
-  $('syntheticBox').classList.toggle('hidden',$('kind').value!=='SYNTHETIC');
+  $('realFields').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='REAL_EXCERPT');
+  $('syntheticBox').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='SYNTHETIC');
+  $('privacyBox').classList.toggle('hidden',inputRoute!=='url');
+  $('previewArea').classList.toggle('hidden',inputRoute==='url'&&!previewId);
+  $('sourceMeta').textContent=sourceDetails?sourceDetails.publisher+' · '+sourceDetails.source_url+' · Hentet '+sourceDetails.retrieved_at:'Manuelt innlagt tekst; ingen nettside er hentet.';
   $('characters').textContent=$('text').value.length+' / 20 000';
 }
 function form(){
   const review={};document.querySelectorAll('[data-review]').forEach(x=>review[x.dataset.review]=x.checked);
-  return {text:$('text').value,title:$('title').value||'Høring',kind:$('kind').value,synthetic_confirm:$('syntheticConfirm').checked,mode:$('mode').value,url:$('sourceUrl').value,publisher:$('publisher').value,captured_on:$('kind').value==='REAL_EXCERPT'?$('captured').value:null,terms_url:$('termsUrl').value,rights_basis:$('rightsBasis').value,reviewer_code:$('reviewer').value,reviewed_on:$('reviewed').value,review};
+  return {input_route:inputRoute,preview_id:previewId,fetch_url:$('noticeUrl').value,source_details:sourceDetails,
+    privacy_confirm:$('privacyConfirm').checked,confirmed_revision:confirmedRevision,
+    text:$('text').value,title:$('title').value||'Høring',kind:inputRoute==='url'?'OFFICIAL_URL':$('kind').value,synthetic_confirm:$('syntheticConfirm').checked,mode:$('mode').value,url:$('sourceUrl').value,publisher:$('publisher').value,captured_on:$('kind').value==='REAL_EXCERPT'?$('captured').value:null,terms_url:$('termsUrl').value,rights_basis:$('rightsBasis').value,reviewer_code:$('reviewer').value,reviewed_on:$('reviewed').value,review};
 }
 function restoreForm(value,example){
+  inputRoute=value.input_route||'manual';previewId=value.preview_id||null;sourceDetails=value.source_details||null;
+  confirmedRevision=value.confirmed_revision??null;$('privacyConfirm').checked=value.privacy_confirm===true;
+  $('noticeUrl').value=value.fetch_url||'';
   const fields={text:'text',title:'title',kind:'kind',mode:'mode',sourceUrl:'url',publisher:'publisher',captured:'captured_on',termsUrl:'terms_url',rightsBasis:'rights_basis',reviewer:'reviewer_code',reviewed:'reviewed_on'};
   for(const [id,key] of Object.entries(fields))$(id).value=value[key]||'';
   $('syntheticConfirm').checked=value.synthetic_confirm===true;
@@ -41,17 +50,28 @@ function edited(){
   clearTimeout(draftTimer);draftTimer=setTimeout(()=>saveDraft().catch(connectionError),150);
 }
 function changed(e){
-  if(active||recovering)return;
+  if(active||recovering||fetching)return;
+  if(e.target.id!=='privacyConfirm'){$('privacyConfirm').checked=false;confirmedRevision=null;}
+  if(e.target.id==='noticeUrl'&&inputRoute==='url'){previewId=null;sourceDetails=null;$('text').value='';$('title').value='';}
   if(e.target.id==='text')$('syntheticConfirm').checked=false;
-  kindFields();edited();
+  kindFields();edited();if(e.target.id==='privacyConfirm'&&$('privacyConfirm').checked)confirmedRevision=session.revision;
 }
 document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(e=>e.addEventListener('input',changed));
 $('kind').addEventListener('change',kindFields);
 $('example').addEventListener('change',()=>{
-  if(active||recovering)return;
+  if(active||recovering||fetching)return;
   const x=examples.find(x=>x.id===$('example').value);if(!x)return;
   restoreForm({...x,kind:'SYNTHETIC',synthetic_confirm:true,mode:$('mode').value},x.id);edited();
 });
+$('pasteText').onclick=()=>{if(active||fetching||recovering)return;restoreForm({input_route:'manual',kind:'REAL_EXCERPT',mode:'model'},'');edited();};
+$('fetchNotice').onclick=async()=>{
+  if(active||fetching||recovering||session.pending)return;
+  clearTimeout(draftTimer);clearCard();inputRoute='url';previewId=null;sourceDetails=null;
+  $('privacyConfirm').checked=false;confirmedRevision=null;session.revision++;remember();fetching=true;busy(true);kindFields();
+  $('progressMessage').textContent='Henter kunngjøringen …';
+  try{await api('/api/fetch',{method:'POST',body:JSON.stringify({url:$('noticeUrl').value,revision:session.revision})});await recover();}
+  catch(error){fetching=false;busy(false);showError(error.message);await refreshModel();}
+};
 async function refreshModel(){
   const request=++modelRequest;
   try{
@@ -95,7 +115,7 @@ async function recover(){
     if(restarted||state.revision<session.revision){
       // An edit not acknowledged before refresh must never reveal an old card.
       const uncertain=session.pending&&!restarted;
-      active=null;busy(uncertain);
+      active=null;fetching=false;busy(uncertain);
       if(restarted){session.revision=state.revision;session.pending=null;restoreForm({kind:'SYNTHETIC',mode:'model'},'');}
       remember();
       showError(restarted?'Appen er startet på nytt. Forrige analyse og tekst kan ikke gjenopprettes fra denne økten. Ingen ny analyse er sendt.':'Siste endring ble ikke bevart i appens minne. Det gamle kortet er skjult. Legg inn teksten på nytt; ingen analyse er sendt.');
@@ -104,6 +124,9 @@ async function recover(){
     }
     session.revision=state.revision;remember();
     if(state.form)restoreForm(state.form,state.example);
+    fetching=state.fetch?.status==='running';
+    if(fetching){busy(true);$('progressMessage').textContent=state.fetch.message;pollTimer=setTimeout(recover,400);return;}
+    if(state.fetch?.status==='failed'){busy(false);showError(state.fetch.message);return;}
     if(session.pending&&!state.job){
       busy(true);$('reconnect').classList.remove('hidden');
       showError('Sending av analysen er ikke bekreftet. Hent status igjen før du fortsetter. Ingen ny forespørsel sendes.');return;
@@ -115,9 +138,12 @@ async function recover(){
   finally{recovering=false;await refreshModel();}
 }
 $('analyse').onclick=async()=>{
-  if(active||recovering||session.pending)return;
+  if(active||recovering||fetching||session.pending)return;
+  if(inputRoute==='url'&&!previewId)return showError('Hent høringen og se over forhåndsvisningen først.');
+  if(inputRoute==='url'&&!$('privacyConfirm').checked)return showError('Se over teksten, fjern personopplysninger og bekreft den før analyse.');
   if(!$('text').value.trim())return showError('Legg inn en høringstekst først.');
-  clearCard();session.revision++;remember();busy(true);$('progressMessage').textContent='Klargjør analysen …';
+  clearCard();session.revision++;if(inputRoute==='url'&&$('privacyConfirm').checked)confirmedRevision=session.revision;
+  remember();busy(true);$('progressMessage').textContent='Klargjør analysen …';
   try{
     await saveDraft(); // Acknowledged revision clears any previous job association.
     session.pending=crypto.randomUUID();remember();
@@ -160,6 +186,6 @@ setInterval(()=>{if(!document.hidden)refreshModel();},3000);
   try{
     examples=await api('/api/examples');
     for(const x of examples){const option=document.createElement('option');option.value=x.id;option.textContent=x.title;$('example').append(option);}
-    await recover();
+    await recover();kindFields();
   }catch(error){connectionError(error);await refreshModel();}
 })();

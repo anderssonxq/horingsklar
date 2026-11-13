@@ -50,6 +50,9 @@ def main():
                     missing_year='missing_year' in result['deadline']['date']['reasons'],no_invented_time=result['deadline']['time']['value'] is None,
                     no_invented_audience=result['audience']['value'] is None,case_reference=result['case_reference']['value']=='2027/258',
                     webinar=any(e['role']=='webinar' and e['date']['value']=='2027-01-28' and e['time']['value']=='16:45' for e in result['events']))
+                elif example['id']=='overview-library':checks.update(summary=bool(result.get('overview',{}).get('summary')),
+                    deadline=result['deadline']['date']['value']=='2026-12-18',audience=result['audience']['value'] is not None,
+                    attendees=bool(result['event_audience']),case_reference=result['case_reference']['value']=='2026/963')
                 else:checks.update(unsupported_subject=result['subject']['value'] is None)
             outcomes.append({'example':example['id'],'run':answer['directory'],'metadata':answer['metadata'],
                 'checks':checks,'useful_card':answer['metadata']['status']=='saved' and bool(checks) and all(checks.values())})

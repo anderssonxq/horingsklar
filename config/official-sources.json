@@ -1,0 +1,10 @@
+{
+  "policy_version": "innlandet-html-1",
+  "publisher": "Innlandet fylkeskommune",
+  "hosts": ["innlandetfylke.no"],
+  "path_prefix": "/politikk/horinger/",
+  "max_bytes": 2000000,
+  "max_redirects": 3,
+  "timeout_seconds": 25,
+  "max_text_chars": 20000
+}

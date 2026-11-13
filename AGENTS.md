@@ -6,7 +6,19 @@
   environment, health and source-change checks passed; the verified C: duplicate
   was removed. See docs/RELOCATION.md and evidence/product/relocation.json.
   Reuse D: assets and never reset either budget. Autonomous development has
-  consumed 15/20 requests; preserve its durable journal across resumes.
+  consumed 17/20 requests; preserve its durable journal across resumes.
+
+- Current product priority: official Innlandet URL -> cleaned editable preview ->
+  Norwegian overview with the existing local completion. Supported HTTPS HTML
+  source policy is config/official-sources.json. Fetching is authorized; no crawl,
+  attachment downloads or security bypass. Normal URL input uses one exact-preview
+  privacy confirmation, not fabricated human rights/provenance reviews. New URL
+  packets have their own versioned machine provenance; preserve historical contracts.
+- The combined URL/audience continuation used its maximum TWO new completions
+  (requests 16/17). Do not send another development completion in that continuation.
+  Both retained narrative outputs had unsupported submission citations; current
+  schema/adapter reject those choices. A fresh live check of the final guard needs
+  a later explicit instruction; do not count the retained outputs as fully valid.
 
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.

@@ -16,6 +16,7 @@ import uuid
 from .common import PROJECT_ROOT,Failure,canonical,no_duplicates
 from .product import ProductService,RequestStop,user_error
 from .product_render import markdown_card
+from .official_source import fetch_notice
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -29,15 +30,48 @@ class LocalServer(ThreadingHTTPServer):
 
 
 class Application:
-    def __init__(self,service=None,development=False):
+    def __init__(self,service=None,development=False,fetcher=None):
         self.service=service or ProductService(development=development)
         self.token=secrets.token_hex(32);self.jobs={};self.actions={};self.lock=threading.Lock();self.active=None
         # Drafts live only in this process. The browser stores an opaque key/revision.
         self.sessions={};self.instance=uuid.uuid4().hex
+        self.previews={};self.fetcher=fetcher or fetch_notice
 
     def session(self,ident):
         if not ident or len(ident)>80 or not all(c.isalnum() or c=='-' for c in ident):raise Failure('invalid_form')
-        return self.sessions.setdefault(ident,{'revision':0,'form':None,'example':'','job_id':None})
+        return self.sessions.setdefault(ident,{'revision':0,'form':None,'example':'','job_id':None,'fetch':None})
+
+    def fetch(self,body,session_id):
+        revision=body.get('revision');url=body.get('url')
+        if type(revision) is not int or revision<1:raise Failure('invalid_form')
+        from .official_source import validate_url
+        validate_url(url)
+        from .admission import privacy_backstop
+        privacy_backstop(url)
+        RequestStop(root=self.service.root).check()
+        with self.lock:
+            session=self.session(session_id)
+            if revision<=session['revision']:raise Failure('stale_draft')
+            if self.active and self.jobs[self.active]['status']=='running':raise Failure('product_busy')
+            session.update(revision=revision,form={'input_route':'url','fetch_url':url},job_id=None,
+                           fetch={'status':'running','message':'Henter og avgrenser kunngjøringssiden …'})
+        def work():
+            try:
+                record=self.fetcher(url);RequestStop(root=self.service.root).check();ident=uuid.uuid4().hex
+                with self.lock:
+                    if session['revision']!=revision:return
+                    self.previews[ident]={'session':session_id,'record':record}
+                    session.update(form={'input_route':'url','kind':'OFFICIAL_URL','preview_id':ident,
+                        'fetch_url':url,'title':record['title'],'text':record['text'],'url':record['source_url'],
+                        'publisher':record['publisher'],'mode':'model','privacy_confirm':False,'confirmed_revision':None,
+                        'source_details':{k:record[k] for k in ('source_url','publisher','retrieved_at','preprocessing','attachments_analyzed')}},
+                        fetch={'status':'saved','message':'Kunngjøringen er hentet. Se over teksten før analyse.'})
+            except (Failure,OSError,ValueError,KeyError) as exc:
+                code=str(exc) if isinstance(exc,Failure) else 'source_fetch_failed'
+                with self.lock:
+                    if session['revision']==revision:session['fetch']={'status':'failed','message':user_error(code),'code':code}
+        threading.Thread(target=work,daemon=True).start()
+        return self.recover(session_id)
 
     def draft(self,ident,body):
         revision=body.get('revision');form=body.get('form');example=body.get('example','')
@@ -46,7 +80,7 @@ class Application:
         with self.lock:
             session=self.session(ident)
             if revision>session['revision']:
-                session.update(revision=revision,form=copy.deepcopy(form),example=example,job_id=None)
+                session.update(revision=revision,form=copy.deepcopy(form),example=example,job_id=None,fetch=None)
             return copy.deepcopy(session)
 
     def recover(self,ident):
@@ -69,6 +103,14 @@ class Application:
                 revision=body.get('revision')
                 if type(revision) is not int or revision<session['revision']:raise Failure('stale_draft')
             if self.active and self.jobs[self.active]['status']=='running':raise Failure('product_busy')
+            record=None
+            if form.get('kind')=='OFFICIAL_URL':
+                preview=self.previews.get(form.get('preview_id'))
+                if not preview or preview['session']!=session_id:raise Failure('url_preview_unavailable')
+                if form.get('privacy_confirm') is not True:raise Failure('preview_privacy_confirmation_required')
+                if form.get('confirmed_revision')!=revision:raise Failure('preview_confirmation_stale')
+                if session['revision']==revision and session['form']!=form:raise Failure('stale_draft')
+                record=copy.deepcopy(preview['record'])
             ident=uuid.uuid4().hex;event=threading.Event()
             job={'id':ident,'status':'running','message':'Klargjør analysen …','started':time.monotonic(),
                  'event':event,'answer':None,'form':copy.deepcopy(form)}
@@ -77,7 +119,10 @@ class Application:
                 session.update(revision=revision,form=copy.deepcopy(form),example=body.get('example',''),job_id=ident)
         def work():
             try:
-                answer=self.service.analyse(form,stop=RequestStop(event,self.service.root),progress=lambda text:job.update(message=text))
+                analysis_form=copy.deepcopy(form)
+                if record is not None:analysis_form['draft_revision']=revision
+                options={'source_record':record} if record is not None else {}
+                answer=self.service.analyse(analysis_form,stop=RequestStop(event,self.service.root),progress=lambda text:job.update(message=text),**options)
                 job.update(answer=answer,status=answer['metadata']['status'])
             except Exception:
                 job.update(status='failed',message='Kortet kunne ikke lagres. Ingen lagret suksess er rapportert.')
@@ -145,6 +190,7 @@ def make_handler(app):
                 body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
                 path=urlsplit(self.path).path
                 if path=='/api/session':return self.send(200,app.draft(self.headers.get('X-Horingsklar-Session'),body))
+                if path=='/api/fetch':return self.send(202,app.fetch(body,self.headers.get('X-Horingsklar-Session')))
                 if path=='/api/analyse':return self.send(202,app.public(app.begin(body,self.headers.get('X-Horingsklar-Session'))))
                 if path=='/api/shutdown':
                     for job in list(app.jobs.values()):job['event'].set()

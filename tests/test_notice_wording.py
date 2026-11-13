@@ -97,7 +97,8 @@ class NoticeWording(unittest.TestCase):
         self.assertEqual(schema['properties']['case_reference']['items']['enum'],[refs['current']])
         shown=json.loads(messages(packet,book,schema)[1]['content'])['candidates']
         self.assertIn(refs['cross_reference'],[c['id'] for c in shown])
-        payload={'temporal':{},'audience':[],'event_audience':[],'subject':None,'case_reference':[refs['cross_reference']]}
+        payload={'temporal':{},'audience':[],'event_audience':[],'subject':None,'case_reference':[refs['cross_reference']],
+                 'summary':[],'feedback_request':[],'submission':[]}
         with self.assertRaisesRegex(Failure,'product_cross_reference_not_current'):adapt(canonical(payload),book)
         payload['case_reference']=[];self.assertEqual(adapt(canonical(payload),book)['case_reference'],[])
         payload['case_reference']=[refs['current']];self.assertEqual(adapt(canonical(payload),book)['case_reference'],[refs['current']])

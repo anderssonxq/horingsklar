@@ -40,9 +40,11 @@ supersedes the earlier draft-PR requirement. The complete pending task is
 `reviews/d6f933e/`.
 
 Current issue#2 and the user's continuation authorize the reusable browser app,
-pinned Qwen3 local inference and private product branch/PR#3 updates. Relocation
+pinned Qwen3 local inference, bounded official Innlandet URL fetching and private
+product branch/PR#3 updates. Normal URL input records one exact-preview privacy
+confirmation and machine provenance, never fabricated R1/R2 or rights reviews. Relocation
 to D: is verified and the duplicate C: checkout is removed. Preserve both durable
-journals; autonomous development has consumed 15/20 requests. Presentation use
+journals; autonomous development has consumed 17/20 requests. Presentation use
 has no lifetime cap. See PRODUCT.md and STATUS.md for the active workflow.
 
 The following paragraph describes the historical Task001 migration instruction.
