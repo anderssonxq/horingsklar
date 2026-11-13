@@ -1,5 +1,15 @@
 # Høringsklar — lokal høringsassistent
 
+**Relocation in progress:** the requested home is `D:\Projects\horingsklar`.
+The downloads and push completed, and the user manually verified the interface.
+This session cannot write D:. Run the copy/verify helper and reopen Codex there
+as described in [relocation instructions](docs/RELOCATION.md) before live model
+work. After successful relocation, launch without opening a browser automatically:
+`& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
+`http://127.0.0.1:8501` manually. The source is preserved until destination checks
+pass and the new Codex workspace can perform cleanup. The checkpoint narrative
+below predates those host downloads; see current [status](docs/STATUS.md).
+
 Paste one reviewed Norwegian consultation excerpt, run a local model, and inspect
 a Norwegian review draft with separate deadline/events/audiences and exact source
 evidence. The reusable interface is implemented on `feature/working-prototype`;

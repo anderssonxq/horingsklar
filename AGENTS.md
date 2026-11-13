@@ -2,6 +2,12 @@
 
 ## Current product scope — GitHub issue #2, 13 November 2026
 
+- Relocation takes priority before live inference: move the complete working
+  checkout/assets/journals to D:\Projects\horingsklar. This session cannot write
+  D:; read docs/RELOCATION.md, use the user-operated helper, then reopen Codex at
+  D:. Do not delete C: until the copy/environment/health/source-change checks pass
+  and the destination session can actually work there. Never reset either budget.
+
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.
 - The user authorizes a reusable local browser UI, official Qwen3-8B Q4_K_M and

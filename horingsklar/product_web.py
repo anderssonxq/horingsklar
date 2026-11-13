@@ -119,6 +119,8 @@ def make_handler(app):
 
 
 def main():
+    from .local_storage import configure
+    configure()
     parser=argparse.ArgumentParser(description='Høringsklar – lokal høringsassistent')
     parser.add_argument('--port',type=int,default=8501)
     parser.add_argument('--development',action='store_true',help='Codex-only durable 20-request allowance; not presentation usage')

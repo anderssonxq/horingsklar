@@ -1,4 +1,39 @@
-# Current status — working prototype, issue #2, 13 November 2026
+# Current status — relocation pending, issue #2, 13 November 2026
+
+The user confirmed the manual interface works, completed the host fetch/downloads
+and pushed `0df5a2a3cae6ec43f650a7e31d888d4d4103ddca`. PR#3 is open/unmerged;
+its head was independently connector-verified at that SHA. The teammate ref
+`github/feature/demo-evaluation-pack` now exists locally at `a7fde610...`.
+Both Qwen3-8B Q4_K_M and b12110 Vulkan archive hashes were recomputed and match
+the existing pins. Earlier missing-download/fetch/PR blockers below are historical.
+
+The user requires moving the complete checkout/assets/state to
+`D:\Projects\horingsklar` **before** real inference. Source checkout was clean at
+the pushed checkpoint; no later work or unfinished Git operation was found.
+C: free was3,325,612,032 bytes, D: free1,169,209,004,032 bytes; destination absent.
+This Codex session's writable root is only `C:\Users\Brage`, excluding D:;
+escalation is disabled. No copy, destination venv or cleanup has been claimed.
+
+Høringsklar was gracefully stopped through its authenticated endpoint; it reported
+model not loaded, and the health endpoint subsequently refused connection. No
+unrelated processes were killed. The host-operated `scripts/relocate_project.py`
+copies/verifies everything, recreates the destination environment from existing
+Python/tzdata and checks destination health with no model/browser launch. It
+never deletes C:. Reopen Codex at D: after successful host copy, verify actual
+write access/source fingerprints and only then remove the verified C: duplicate.
+Exact command, safety rules and continuation: `docs/RELOCATION.md`.
+
+Three artificial copy/preservation tests and17 product/HTTP regressions pass.
+The health-check controller actually started/checked/cleaned an owned app process
+on C: as a focused helper check; this is not a D: relocation claim. Product temp,
+package/model caches now derive from the checkout under ignored `tmp/`. No real
+product request/reservation has occurred (0/20); Task001 remains consumed and
+unaltered. Pending: D: move/cleanup, ordinary teammate merge, live GPU/CPU model
+examples/timings, final product PR#3 update. No new PR or browser auto-opening.
+
+## Historical product checkpoint (before host follow-up)
+
+# Working prototype, issue #2, 13 November 2026
 
 Branch `feature/working-prototype`, based on preserved published application
 checkpoint `d0b748becb9fa1cbd3e51ef398d5156de54e6026`. No pre-existing Task003

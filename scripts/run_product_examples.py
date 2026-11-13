@@ -13,9 +13,11 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from horingsklar.common import read_json,write_json
 from horingsklar.product import ProductService
+from horingsklar.local_storage import configure
 
 
 def main():
+    configure(ROOT)
     parser=argparse.ArgumentParser();parser.add_argument('--live',action='store_true',required=True)
     parser.add_argument('--example',action='append');args=parser.parse_args()
     folder=ROOT/'runs'/('product-examples-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
