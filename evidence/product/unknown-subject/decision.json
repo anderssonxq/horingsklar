@@ -1,0 +1,29 @@
+{
+  "audience": [
+    "ev-9655a9f6905b8aadeff2b9b2"
+  ],
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "notice_af79a0a6894f1285",
+    "packet_sha256": "c821869d8c38aac99b0b6a0078b327373bc438df840ff71d7a9b0ac775066717",
+    "reference_clock": "2026-11-13T20:31:29.618839+01:00",
+    "source_sha256": {
+      "s1": "af79a0a6894f12850d2c699d01828c7811038272fec25b067846f410396fa958"
+    }
+  },
+  "case_reference": [
+    "ev-7e6c98162e1b125463916a47"
+  ],
+  "event_audience": [],
+  "method": "local-qwen3-prototype-v1",
+  "schema_version": 4,
+  "subject": null,
+  "temporal": [
+    {
+      "id": "ev-c1249a0eb66a74dc85428445",
+      "reason": null,
+      "role": "deadline"
+    }
+  ]
+}

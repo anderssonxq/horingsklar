@@ -22,7 +22,7 @@ CUES = {
     "site_visit": r"\bbefaring\b",
     "webinar": r"\bwebinar\b",
 }
-REFERENCE = re.compile(r"\b(?:saksnummer|saksnr\.?|saksreferanse|sak)\s*:?\s*(\d{2,4}/[A-Za-z0-9-]{1,20})(?![\w/-])", re.I)
+REFERENCE = re.compile(r"\b(?:saksnummer|saksnr\.?|saksreferanse|vår\s+referanse|sak)\s*:?\s*(\d{2,4}/[A-Za-z0-9-]{1,20})(?![\w/-])", re.I)
 CONSULT_AUDIENCE = re.compile(
     r"\b(?:høringsinstanser|målgruppe\s+for\s+høringen)\s*:|"
     r"\bhøringen\s+(?:er\s+)?(?:ikke\s+)?(?:rettet\s+mot|henvender\s+seg\s+til|åpen\s+for)|"

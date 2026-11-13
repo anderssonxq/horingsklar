@@ -40,8 +40,14 @@ def output_schema(book):
     def enum(items):
         values=list(items)
         return {'type':'string','enum':values} if values else {'not':{}}
-    temporal={c['id']:obj({'role':enum(v2.ROLES),'reason':{'anyOf':[{'type':'null'},{'const':'qualified_or_invalid'}]}})
-              for c in book['candidates'] if c['kind']=='date'}
+    temporal={}
+    for c in book['candidates']:
+        if c['kind']!='date':continue
+        choices=[obj({'role':enum(role for role in v2.ROLES if role!='excluded'),'reason':{'type':'null'}})]
+        invalid=any(reason in ('invalid_date','invalid_time') for part in ('date','time') for reason in c['value'][part]['reasons'])
+        if c['problem']=='qualified_date' or invalid:
+            choices.append(obj({'role':{'const':'excluded'},'reason':{'const':'qualified_or_invalid'}}))
+        temporal[c['id']]={'anyOf':choices}
     def selected(kind,maximum):
         ids=[c['id'] for c in book['candidates'] if c['kind']==kind]
         return {'type':'array','maxItems':maximum if ids else 0,'uniqueItems':True,
@@ -65,7 +71,19 @@ def messages(packet,book,schema):
         'audience: at most one passage explicitly naming who is invited to RESPOND, preserving qualifications. '
         'Empty [] when consultation audience is not explicitly stated. An open public event is NOT the '
         'consultation audience. event_audience: select event-attendee passages separately. '
+        'The same passage ID must NEVER occur in both audience and event_audience. '
+        'Read the quote itself, not merely its surrounding context: a sentence about who may attend '
+        'a meeting cannot support who is invited to submit a consultation response. '
+        'Prefer the shortest complete passage explicitly naming the relevant audience; preserve '
+        'all its qualifications. If only an event audience is stated, audience must be []. '
+        'event_audience must name PEOPLE or GROUPS who may attend. A date-only event announcement '
+        'does not name attendees and must not be selected as event_audience. '
+        'Norwegian examples: "Møtet er åpent for alle interesserte" describes event attendees only, '
+        'so select that passage ONLY in event_audience and leave audience empty unless a DIFFERENT '
+        'passage names consultation respondents. "Høringsinstanser: kommuner og organisasjoner" '
+        'names consultation respondents. "Vi ber kommuner om skriftlige merknader" does too. '
         'case_reference: select at most one CURRENT reference ID, not a cross-reference. '
+        'A notice\'s own "Saksnummer" or "Vår referanse" is its current case reference. '
         'subject: null if unsupported; otherwise one supplied subject ID and one of its allowed categories. '
         'Use only admitted IDs, do not invent/deduplicate/omit temporal IDs. Code resolves all factual '
         'values and calculations. Source quotations and context are provided literally. '

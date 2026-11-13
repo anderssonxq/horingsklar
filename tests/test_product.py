@@ -144,6 +144,28 @@ class Product(unittest.TestCase):
         for raw in (b'{"temporal":{},"temporal":{}}',b'{}'):
             with self.assertRaises(Failure):adapt(raw,self.book)
 
+    def test_transport_own_reference_and_cross_reference_keep_exact_spans(self):
+        example=read_json(ROOT/'examples/notices.json')[1]
+        form={**example,'kind':'SYNTHETIC','synthetic_confirm':True}
+        form['text']+='Se også vår referanse: 2025/111.\n'
+        packet=packet_from_form(form,self.clock);book=v2.ledger(packet,self.clock)
+        refs=[c for c in book['candidates'] if c['kind']=='reference']
+        self.assertEqual([(c['value'],c['hint']) for c in refs],
+                         [('2026/456','current'),('2025/111','cross_reference')])
+        for c in refs:self.assertEqual(form['text'][c['start']:c['end']],c['quote'])
+
+    def test_observed_live_role_conflicts_still_rejected(self):
+        model=FakeModel(self.root);model.prepare([],output_schema(self.book),None,self.root)
+        payload=json.loads(model.complete({},self.root)['content'])
+        ident=next(c['id'] for c in self.book['candidates'] if c['kind']=='passage')
+        payload['audience']=[ident];payload['event_audience']=[ident]
+        with self.assertRaisesRegex(Failure,'v2_conflicting_audience_roles'):
+            adapt(canonical(payload),self.book)
+        payload['audience']=[];payload['event_audience']=[]
+        next(iter(payload['temporal'].values()))['reason']='qualified_or_invalid'
+        with self.assertRaisesRegex(Failure,'v2_unexpected_reason'):
+            adapt(canonical(payload),self.book)
+
     def test_raw_input_limit_is_applied_before_newline_normalization(self):
         with self.assertRaisesRegex(Failure,'invalid_text_size'):
             packet_from_form({**self.form,'text':'\r\n'*10001},self.clock)

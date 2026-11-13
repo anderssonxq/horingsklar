@@ -1,0 +1,27 @@
+{
+  "verification": {
+    "source_changes": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "destination_mismatches": [],
+    "source_git_match": true,
+    "destination_git_match": true,
+    "destination_write": true,
+    "app_health": "ok",
+    "source_bytes": 5701322693,
+    "source_files": 17950,
+    "c_free_before_cleanup": 2902908928
+  },
+  "cleanup": {
+    "source": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "source_deleted": true,
+    "c_free_before": 2897125376,
+    "c_free_after": 8626622464,
+    "recovered_bytes": 5729497088
+  },
+  "historical_preservation_hashes_matched": 67,
+  "checkpoint_preserved": "99adae5e227955c9a078de074ad9fc0e963f1883",
+  "teammate_merged": "a7fde610312b7f6da6d3c8f8f9fe9a8c26dcd362"
+}

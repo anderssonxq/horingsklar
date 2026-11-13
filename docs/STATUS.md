@@ -1,3 +1,51 @@
+# Current status ? working local Qwen3 product, 13 November 2026
+
+Active checkout: `D:\Projects\horingsklar`, branch `feature/working-prototype`,
+existing PR #3 (leave open/unmerged). Launch:
+`& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then manually open
+`http://127.0.0.1:8501`. Model: official pinned Qwen3-8B Q4_K_M, thinking off,
+llama.cpp b12110, Vulkan0 RX 6950 XT. Native logs confirm 37/37 GPU layers;
+CPU fallback was unnecessary. Both model/runtime downloads were reused.
+
+Relocation is complete: D: write/import/pip/timezone/startup checks pass; all
+17,950 copied files match the receipt, accounting for the recreated environment.
+Two full source rechecks found no post-copy C: changes. Only the verified exact
+old checkout was deleted, recovering **5,729,497,088 bytes (5.34 GiB)**. C: free
+immediately afterwards: 8,626,622,464 bytes. Source receipt/inventories remain on
+D:. Checkpoint `99adae5e227955c9a078de074ad9fc0e963f1883` is an ancestor; the
+fetched delivery branch `a7fde610312b7f6da6d3c8f8f9fe9a8c26dcd362` was merged
+normally at `7275a95`, preserving all work and historical evidence.
+
+The actual CMD-launched development app produced four useful real model cards
+sequentially: library **22.469s** (includes startup), transport **11.406s**,
+missing-year/time/audience **8.922s**, unsupported subject **6.125s**. The final
+successful sample is the unsupported-subject notice; all saved clocks and output
+hashes are in `evidence/product/samples.json`. Downloads and repeated action IDs
+send no extra completion. A failed missing-confirmation action consumed zero.
+App/model process-tree cleanup passed. No browser was automatically opened.
+
+Observed model failures remain retained, never repaired/retried automatically.
+Clarified audience selection, structurally constrained valid date reason/role
+pairs, and added exact ?V?r referanse? extraction. A selected example runner now
+returns success when that selected set passes; unknown names fail before startup.
+
+Autonomous budget: **11/20 consumed**, durable original namespace unchanged.
+Presentation launch has no lifetime request cap. Task001 stays consumed; all 67
+historical preservation hashes match. No original Task001/002 evidence changed.
+145 unit tests pass; combined checkpoint gate, acceptance procedures, original
+semantic/contract diagnostics, v2 checks and teammate demo/evaluation/harness
+pass. No new model call is part of those checks.
+
+Remaining limits: no fresh visual browser interaction was automated after the
+previous Edge failures. The user had confirmed manual opening; final CMD/HTTP
+routes, sequential inputs and downloads were exercised here. A human visual
+check remains useful. This is a bounded review prototype, not proof of model
+accuracy on real notices; human review is always required. See PRODUCT.md.
+Remote synchronization must be checked against PR #3's head, not inferred
+from these local results.
+
+## Historical status entries (preserved)
+
 # Current status — relocation pending, issue #2, 13 November 2026
 
 The user confirmed the manual interface works, completed the host fetch/downloads

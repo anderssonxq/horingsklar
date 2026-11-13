@@ -20,12 +20,16 @@ def main():
     configure(ROOT)
     parser=argparse.ArgumentParser();parser.add_argument('--live',action='store_true',required=True)
     parser.add_argument('--example',action='append');args=parser.parse_args()
+    examples=read_json(ROOT/'examples/notices.json')
+    if args.example:
+        unknown=set(args.example)-{x['id'] for x in examples}
+        if unknown:parser.error('Unknown example: '+', '.join(sorted(unknown)))
+        examples=[x for x in examples if x['id'] in args.example]
     folder=ROOT/'runs'/('product-examples-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
     folder.mkdir(parents=True)
     service=ProductService(development=True);outcomes=[]
     try:
-        for example in read_json(ROOT/'examples/notices.json'):
-            if args.example and example['id'] not in args.example:continue
+        for example in examples:
             answer=service.analyse({**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'model'},progress=lambda text:print(text,flush=True))
             result=answer['result'];checks={}
             if result:
@@ -34,7 +38,8 @@ def main():
                 if example['id']=='library':checks.update(deadline=result['deadline']['date']['value']=='2026-12-01',
                     meeting=any(e['date']['value']=='2026-11-20' for e in result['events']),audience=result['audience']['state']=='known')
                 elif example['id']=='transport':checks.update(deadline=result['deadline']['date']['value']=='2026-12-15',
-                    category=result['subject']['value']=='transport')
+                    category=result['subject']['value']=='transport',case_reference=result['case_reference']['value']=='2026/456',
+                    event_audience=bool(result['event_audience']) and all('reisende' in e['wording'] for e in result['event_audience']))
                 elif example['id']=='uncertain':checks.update(no_invented_year=result['deadline']['date']['value'] is None,
                     no_invented_time=result['deadline']['time']['value'] is None,no_invented_audience=result['audience']['value'] is None)
                 else:checks.update(unsupported_subject=result['subject']['value'] is None)
@@ -46,7 +51,7 @@ def main():
             if answer['metadata']['failure_code'] in ('model_assets_missing','runtime_assets_missing','prototype_development_allowance_exhausted'):break
     finally:service.close()
     print('Saved product runs:',folder)
-    return 0 if len(outcomes)>=3 and sum(x['useful_card'] for x in outcomes)>=3 else 2
+    return 0 if len(outcomes)==len(examples) and all(x['useful_card'] for x in outcomes) else 2
 
 
 if __name__=='__main__':raise SystemExit(main())

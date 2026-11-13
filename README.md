@@ -1,30 +1,23 @@
 # Høringsklar — lokal høringsassistent
 
-**Relocation in progress:** the requested home is `D:\Projects\horingsklar`.
-The downloads and push completed, and the user manually verified the interface.
-This session cannot write D:. Run the copy/verify helper and reopen Codex there
-as described in [relocation instructions](docs/RELOCATION.md) before live model
-work. After successful relocation, launch without opening a browser automatically:
-`& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
-`http://127.0.0.1:8501` manually. The source is preserved until destination checks
-pass and the new Codex workspace can perform cleanup. The checkpoint narrative
-below predates those host downloads; see current [status](docs/STATUS.md).
-
 Paste one reviewed Norwegian consultation excerpt, run a local model, and inspect
 a Norwegian review draft with separate deadline/events/audiences and exact source
-evidence. The reusable interface is implemented on `feature/working-prototype`;
-**live Qwen3 execution is not yet verified because the required downloads are
-blocked in the development command environment**. This is not yet a claim of a
-completed live-model product. The explicit deterministic baseline works locally.
-
-From ordinary Windows PowerShell:
+evidence. The working checkout, environment, assets and journals now live at
+`D:\Projects\horingsklar`. Launch from ordinary PowerShell:
 
 ```powershell
-Set-Location C:\Users\Brage\Documents\horingsklar
+& "D:\Projects\horingsklar\start-horingsklar.cmd"
+```
+
+Open `http://127.0.0.1:8501` manually. No browser opens automatically. The existing
+D: environment and downloaded model/runtime are ready; reuse them. On a fresh
+checkout only, set up the pinned official assets first:
+
+```powershell
+Set-Location D:\Projects\horingsklar
 # Only if .venv is missing: py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 & .\.venv\Scripts\python.exe scripts/download_prototype.py
-.\start-horingsklar.cmd
 ```
 
 Open `http://127.0.0.1:8501`, choose **Bibliotekplan**, confirm the labelled text
@@ -33,6 +26,20 @@ the source links and download Markdown/JSON; select or edit another notice for
 the next deliberate analysis. The model stays loaded between successful runs.
 There is no lifetime20-request limit on presentation use. A separately labelled
 baseline never silently replaces a failed model response.
+
+Four distinct synthetic notices passed through the actual CMD-launched app,
+Qwen3 and strict validator into saved cards with working downloads: library
+22.469s (including startup), transport 11.406s, missing information 8.922s,
+unsupported subject 6.125s. The same model stayed loaded between inputs. The
+RX6950XT reports Vulkan0; a separate zero-completion load check confirms 37/37
+layers offloaded. [Genuine samples and timings](evidence/product/samples.json)
+retain the real outputs, including unknown year/time/audience and unknown subject.
+
+These are development checks, not a model-accuracy study. Cards can still be
+wrong or rejected and always require review. No new browser automation was
+performed after the earlier Edge failures; final HTTP routes were exercised,
+and a fresh manual visual check remains useful. The old verified duplicate was
+removed from C:, recovering 5,729,497,088 bytes (5.34 GiB).
 
 Setup pins official Qwen3-8B Q4_K_M (thinking off) and llama.cpp b12110 Windows
 Vulkan, with CPU fallback. Weights and binaries remain ignored. No cloud/paid

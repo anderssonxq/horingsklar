@@ -139,7 +139,7 @@ class LocalModel:
         key=secrets.token_hex(24);client=Loopback(port,key)
         argv=[str(exe),'--model',str(model),'--device',device,'--gpu-layers','99' if mode=='vulkan' else '0',
             '--threads','8','--threads-batch','8','--threads-http','1','--parallel','1','--ctx-size','8192',
-            '--no-warmup','--no-cache-prompt','--cache-ram','0','--no-cache-idle-slots','--cache-reuse','0',
+            '--no-warmup','--log-verbosity','4','--no-cache-prompt','--cache-ram','0','--no-cache-idle-slots','--cache-reuse','0',
             '--no-context-shift','--no-cont-batching','--host','127.0.0.1','--port',str(port),'--no-webui',
             '--slots','--jinja','--chat-template-kwargs','{"enable_thinking":false}',
             '--reasoning-budget','0','--api-key',key]

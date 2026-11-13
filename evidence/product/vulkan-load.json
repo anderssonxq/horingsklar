@@ -1,0 +1,21 @@
+{
+  "mode": "vulkan",
+  "device": "Vulkan0",
+  "logs": "D:\\Projects\\horingsklar\\runs\\product-runtime\\5792978d7fd44071affe527466abbeea",
+  "load_observations": [
+    "0.00.110.876 I cmn  common_param:   - Vulkan0 : AMD Radeon RX 6950 XT (16368 MiB, 15569 MiB free)",
+    "0.00.262.481 I common_memory_breakdown_print: |   - Vulkan0 (RX 6950 XT) | 16368 = 15569 + (5719 =  4455 +    1152 +     112) +       -4920 |",
+    "0.00.307.499 I llama_prepare_model_devices: using device Vulkan0 (AMD Radeon RX 6950 XT) (unknown id) - 15569 MiB free",
+    "0.00.949.110 I load_tensors: offloading output layer to GPU",
+    "0.00.949.115 I load_tensors: offloading 35 repeating layers to GPU",
+    "0.00.949.115 I load_tensors: offloaded 37/37 layers to GPU",
+    "0.00.949.119 I load_tensors:   CPU_Mapped model buffer size =   333.84 MiB",
+    "0.00.949.120 I load_tensors:      Vulkan0 model buffer size =  4455.34 MiB",
+    "0.02.134.028 I llama_context: Vulkan_Host  output buffer size =     0.58 MiB",
+    "0.02.305.570 I llama_kv_cache:    Vulkan0 KV buffer size =  1152.00 MiB",
+    "0.02.339.278 I sched_reserve:    Vulkan0 compute buffer size =   112.01 MiB",
+    "0.02.339.281 I sched_reserve: Vulkan_Host compute buffer size =    40.02 MiB"
+  ],
+  "devices_while_loaded": "Available devices:\n  Vulkan0: AMD Radeon RX 6950 XT (16368 MiB, 15569 MiB free)\n  Vulkan1: AMD Radeon(TM) Graphics (16212 MiB, 15401 MiB free)\n",
+  "model_requests": 0
+}

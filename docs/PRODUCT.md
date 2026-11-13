@@ -1,122 +1,144 @@
-# Local working-prototype path (issue #2)
+# Local working prototype (issue #2)
 
-This is the reusable product path, separate from the preserved Task001 one-shot
-experiment and Task002 offline reassessment. Work branch: `feature/working-prototype`.
-The app is implemented; actual Qwen3 execution remains blocked pending the host
-downloads described below. Baseline and artificial test results are not live Qwen results.
+The reusable notice ? Qwen3 ? validation ? Norwegian review-card workflow runs
+at `D:\Projects\horingsklar`. The verified old C: duplicate is removed. This
+product path is separate from preserved Task001/Task002 and their consumed
+historical journal. Work branch: `feature/working-prototype`, existing PR #3.
 
-## Windows setup and launch
+## Launch and use
 
-In ordinary PowerShell, from `C:\Users\Brage\Documents\horingsklar`:
+In ordinary PowerShell:
 
 ```powershell
-py -3.12 -m venv .venv # only if the project environment does not already exist
+& "D:\Projects\horingsklar\start-horingsklar.cmd"
+```
+
+Open `http://127.0.0.1:8501` manually. No browser opens automatically. The CMD
+launcher uses the recreated D: `.venv`; no execution-policy change is needed.
+Both launchers derive paths from their checkout. Temp files, extraction,
+downloads and package/model caches stay under the ignored D: project paths.
+
+Choose **Bibliotekplan**, confirm that the labelled example is synthetic, then
+click **Analyser h?ring** once. Inspect the deadline, separate meeting, audience,
+case reference and exact source links. Download Markdown or JSON. Select or edit
+a different notice for the next deliberate analysis. Edits clear the previous
+card. Model mode is the default. A successful model stays loaded across requests,
+with one slot, no conversation history and prompt reuse disabled.
+
+For a real excerpt, supply the actual public HTTPS source, publisher, capture
+and review dates, anonymous reviewer code, terms/rights basis and the five actual
+human confirmations. Do not paste personal data. Automatic pattern checks are
+only a limited backstop. The app never fetches the URL. Admitted excerpts remain
+in private local runs/downloads; rejected raw input is not retained.
+
+The separately labelled **Deterministisk referanse** makes no model calls and
+never substitutes for a model failure. Failure/cancellation shows no saved card.
+Stop interrupts only the owned runtime tree; a later deliberate analysis can
+start a fresh runtime. Root `STOP` and `HORINGSKLAR_STOP=1` are also supported.
+No automatic publication, submission or cloud inference exists.
+
+## Existing assets and fresh setup
+
+Reuse `.venv`, `model-assets/prototype` and `runtime-assets` already copied to D:.
+No new download or environment recreation is needed on this workstation.
+For a fresh checkout only:
+
+```powershell
+Set-Location D:\Projects\horingsklar
+py -3.12 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 & .\.venv\Scripts\python.exe scripts/download_prototype.py
-.\start-horingsklar.cmd
 ```
 
-The CMD launcher uses the project environment and prints `http://127.0.0.1:8501`.
-Open that URL manually in your normal browser. Neither launcher automatically
-opens Edge or another browser. An earlier startup check used `--open-browser`;
-the user reported Edge breakpoint errors, so automatic opening was removed.
-No browser/profile/driver settings were changed and no user browser was killed.
-It does not need PowerShell script execution permissions. A `.ps1` launcher and
-`scripts/setup-prototype.ps1` downloader are also supplied for hosts permitting
-scripts; do not change managed execution policies to run them. For no automatic
-browser opening, you can also run:
-
-```powershell
-& .\.venv\Scripts\python.exe -X utf8 -m horingsklar.product_web
-```
-
-No new web framework dependency is needed. The interface uses the standard
-library's loopback HTTP server and local HTML/CSS/JavaScript, without a CDN.
-`tzdata` remains the Windows timezone dependency. Downloading does not launch the
-runtime, reserve a completion or run a model. Downloads retain partials, resume
-only an exact range, verify pins and preserve differing existing files. Allow
-about 6 GB free disk for the weights/runtime. Weights/binaries stay ignored.
-
-## Use
-
-Select **Bibliotekplan**, inspect the labelled synthetic text, confirm that it is
-synthetic, and click **Analyser høring** once. Default mode is the actual local
-model, not the deterministic baseline. Inspect the deadline, separate meeting,
-audience, exact source links and review warnings. Download Markdown or JSON.
-Then choose another example or paste/edit a different notice and confirm its
-input kind. Edits clear the previous result. Downloading/opening evidence does
-not send another completion. Cancellation interrupts the owned runtime; a later
-deliberate request starts a fresh runtime. A successful model stays loaded across
-requests, with prompt caching/context history reuse disabled.
-
-For a real excerpt, select that input kind and supply the actual public HTTPS
-source, publisher, capture date, reviewer/date, terms and rights basis. Confirm
-the five human checks yourself. Do not paste personal data. Automatic pattern
-checks are only a limited backstop, and the program never fetches that URL.
-Admitted real runs and downloaded JSON contain the excerpt; keep them private.
-Rejected input text is not saved. All outputs remain review drafts.
-
-The separately labelled **Deterministisk referanse** needs no model. It is useful
-for checking the UI while downloads are pending, but is never an automatic
-fallback and may miss differently worded deadlines. Model failures show no
-successful card. Optional diagnostics identify the failure and run metadata.
-
-## Pinned execution and bounds
-
-`config/prototype-model.json` records official URLs, revision, size and SHA-256:
+The official downloads are pinned in `config/prototype-model.json`:
 
 - Qwen/Qwen3-8B-GGUF, revision `7c41481f57cb95916b40956ab2f0b139b296d974`,
-  `Qwen3-8B-Q4_K_M.gguf`, 5,027,783,488 bytes.
-- llama.cpp b12110, source `cd959bae99ff4bed22bef2604f45241c09bbb8c8`;
-  official Windows x64 Vulkan preferred for RX6950XT, verified CPU archive fallback.
-- One bounded Vulkan startup attempt, then the same model on CPU. No drivers,
-  source build, substitute small model, paid service or cloud inference.
-- Thinking explicitly disabled by template kwargs and checked in the actual
-  formatted prompt. Native `/completion` receives the exact counted token IDs.
-- Context 8192, measured complete prompt at most 6144, generation at most2048,
-  seed42, temperature0.2, at most8 threads, one slot, one active request.
-- Startup/preparation each bounded120s, generation600s. Stop button, root `STOP`
-  file and `HORINGSKLAR_STOP=1` are checked while waiting and between stages.
-  Cleanup terminates only the process tree assigned to this app's Windows job.
+  Q4_K_M, 5,027,783,488 bytes, SHA-256
+  `d98cdcbd03e17ce47681435b5150e34c1417f50b5c0019dd560e4882c5745785`.
+- llama.cpp b12110, commit `cd959bae99ff4bed22bef2604f45241c09bbb8c8`, official
+  Windows x64 Vulkan archive; verified historical CPU archive is the bounded
+  fallback. Model/archive hashes, extracted member bytes, version and supported
+  flags are checked before execution/loading. Differing assets are preserved.
+- Thinking off, verified in the actual formatted prompt. Context 8192, measured
+  complete prompt at most 6144, generation at most 2048, seed 42, temperature 0.2,
+  at most 8 threads, one active request. Startup/preparation 120s each; generation
+  600s. No automatic completion retry or response repair.
 
-The model sees exact quotes/contexts and all evidence candidates, with required
-date-ID object keys. It selects roles and support, while code resolves facts,
-unknowns, calendar calculations and rendering. Unsupported subjects remain
-unknown. Duplicate JSON keys, unsupported IDs, incomplete coverage, runtime
-accounting/sampling inconsistencies, actual prompt-cache reuse and truncation
-are rejected. Slot-history `tokens_cached` is not confused with actual reuse
-`timings.cache_n`. Actual context comes from `/props` and the bound slot.
+The RX 6950 XT was selected as Vulkan0. Native load logs confirm 37/37 layers
+on GPU, model buffer 4455.34 MiB, KV buffer 1152 MiB and compute buffer 112.01 MiB.
+The device API reports 16368 MiB total / 15569 MiB free; its free figure stayed
+unchanged in a second process while loaded, so do not treat it as a reliable
+post-load allocation measurement. See `evidence/product/vulkan-load.json`.
+CPU fallback was unnecessary for the successful product runs.
 
-Each deliberate action gets one completion, never an automatic retry. The app's
-ordinary launch has **no lifetime request cap**. Autonomous development must use
-`--development` or `scripts/run_product_examples.py --live`: they share ONE
-durable20-request allowance in `task-state/prototype-development`, consuming
-exclusive reservations before dispatch, including failures/uncertain delivery.
-Do not delete/reset it. Task001's historical consumed journal is never reused.
+## Actual retained product results
 
-## Checks and artifacts
+Four distinct synthetic notices passed through the actual CMD launcher and
+HTTP analysis/poll/download routes on 13 November 2026:
+
+- Library: deadline 1 December 2026 at 14:00, separate 20 November meeting and
+  distinct consultation/event audiences; 22.469s including model startup.
+- Transport: differently worded 15 December deadline at 12:00, 25 November
+  webinar, current reference 2026/456 and separate attendees; 11.406s.
+- Missing information: ?20. desember? retains unknown year, unspecified time
+  and unspecified consultation audience; the meeting remains separate; 8.922s.
+- Unsupported subject: 10 January 2027 deadline, absent time and unknown subject
+  stay visible; 6.125s.
+
+The same loaded model handled the sequential HTTP inputs. Real decoding measured
+about 68?71 tokens/s. These are individual observations, not performance promises
+or a model-quality study. `evidence/product/samples.json` records clocks, engine
+fingerprints, token accounting, timings, original artifact hashes and the small
+byte-preserved cards/packets/decisions/results. Full local model runs remain under
+ignored `runs/product/`; logs under `runs/product-runtime/`.
+
+Three earlier real responses were rejected and retained: conflicting audience
+roles (twice) and a non-exclusion date with a reason. Prompt clarification and
+structural role/reason constraints address these observed failures; the strict
+validator still rejects them. ?V?r referanse? now yields an exact code-owned
+reference span. No rejected answer was repaired or relabelled as successful.
+
+The ONE durable autonomous allowance is **11/20 consumed** in
+`task-state/prototype-development`. Never reset it. Task001 remains permanently
+consumed and unchanged. Normal presentation launch has no lifetime request cap.
+Codex development must use `--development` or the live example runner.
+Every deliberate analysis action permits one completion. Polling, downloads and
+repeated action IDs were checked to send no new completion. A missing synthetic
+confirmation displayed an honest failure and consumed zero model requests.
+Focused artificial tests cover cancellation, timeout and persistence failures.
+
+## Reproduce checks
 
 ```powershell
-& .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -p 'test_product*.py' -v
+Set-Location D:\Projects\horingsklar
+& .\.venv\Scripts\python.exe -X utf8 -m unittest discover -s tests -v
 & .\.venv\Scripts\python.exe -X utf8 scripts/check_checkpoints.py B
-# Only after verified assets, inside the remaining shared development allowance:
+& .\.venv\Scripts\python.exe -X utf8 delivery/claude/run_demo.py
+# Deliberate new inference only, inside the REMAINING shared development budget:
 & .\.venv\Scripts\python.exe -X utf8 scripts/run_product_examples.py --live
+# A selected subset is checked against that subset, without a three-result exit rule:
+# ... scripts/run_product_examples.py --live --example transport
 ```
 
-The first commands use offline/artificial tests, no real inference. Product
-runs save admitted packet, ledger, prompt/schema, exact runtime/token evidence,
-raw response before validation, decision/result/card, metadata and manifest in
-`runs/product/<unique-id>/`. Failures retain honest bounded evidence and no
-displayed success. Runtime logs are under `runs/product-runtime/` (private,
-ignored). Tests/mocks are explicitly artificial. No genuine product-model sample
-has yet been produced in this environment. HTTP smoke observations are in
-`runs/product-http-smoke.json`; existing gate logs retain their actual commands.
+145 unit tests pass, including runtime accounting, exact reference/cross-reference
+spans, observed invalid role combinations, action deduplication, sequential input,
+stop/timeout, save failures and exclusive Windows port binding. The combined
+checkpoint gate, both acceptance procedures, legacy semantic/contract diagnostics,
+v2 checks and teammate demo/evaluation/harness pass. Those checks are synthetic
+and do not add model calls. The teammate demo narrates historical Task001, not
+these new product successes. All 67 historical size/hash pins still match.
 
-The implementation machine reports32 GB RAM, Ryzen7 7700X (16 logical CPUs),
-and about14 GB free disk. GPU offload/free VRAM cannot be claimed before the
-official Vulkan binary reports the device and successfully loads these weights.
-The app is local-only and intended for one workstation/user, not a hosted service.
-One source, limited catalogue/ledger coverage, manually reviewed input only;
-model accuracy, speed benefit and user benefit remain unvalidated. Human browser
-interaction and at least three distinct live-model cards remain required before
-claiming product completion. No historical results or annotations are relabelled.
+## Limits and visual checking
+
+All outputs are review drafts. One source, a limited provisional catalogue and
+bounded date/reference extraction are supported. Exact evidence does not prove
+the model chose the right role or that a notice was understood completely.
+Long/unsupported inputs can be rejected. Accuracy, benefit and performance across
+real notices are unvalidated; real provenance and rights require actual humans.
+The app is for one local workstation/user, not a hosted service.
+
+No Edge launch or failed browser automation was retried. The user previously
+confirmed the interface opens manually; this continuation exercised the actual
+CMD app and HTTP backend, not visual clicks. A final human visual check should
+select an example, inspect its source links, download a card, then edit the input
+and analyze again. No automated browser interaction is claimed.

@@ -1,0 +1,39 @@
+{
+  "audience": [
+    "ev-0631a95d68441d8efc15d1fc"
+  ],
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "notice_eb81614ca55cf084",
+    "packet_sha256": "44ed0f9d88d0f9e9a198c626bfe44e49151e21705692be97915e6cb209705619",
+    "reference_clock": "2026-11-13T20:31:08.655586+01:00",
+    "source_sha256": {
+      "s1": "eb81614ca55cf08408fd700afed3cb04bb7d1db18347c9e50578a3ae3f38ff9a"
+    }
+  },
+  "case_reference": [
+    "ev-46635c68b2d2adbf5c8941f7"
+  ],
+  "event_audience": [
+    "ev-5093c4c4894b1672bd8088bc"
+  ],
+  "method": "local-qwen3-prototype-v1",
+  "schema_version": 4,
+  "subject": {
+    "category": "transport",
+    "id": "ev-12ca3d176c12ef43feecf3c7"
+  },
+  "temporal": [
+    {
+      "id": "ev-467c91ef6c3e1f98e77402ea",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-171de420ffd63233bd83868d",
+      "reason": null,
+      "role": "webinar"
+    }
+  ]
+}

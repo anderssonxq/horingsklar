@@ -1,0 +1,106 @@
+{
+  "audience": {
+    "evidence": [
+      "ev-0631a95d68441d8efc15d1fc"
+    ],
+    "state": "known",
+    "value": "Vi ber kommuner og organisasjoner i Innlandet om skriftlige merknader."
+  },
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "notice_eb81614ca55cf084",
+    "packet_sha256": "44ed0f9d88d0f9e9a198c626bfe44e49151e21705692be97915e6cb209705619",
+    "reference_clock": "2026-11-13T20:31:08.655586+01:00",
+    "source_sha256": {
+      "s1": "eb81614ca55cf08408fd700afed3cb04bb7d1db18347c9e50578a3ae3f38ff9a"
+    }
+  },
+  "case_reference": {
+    "evidence": [
+      "ev-46635c68b2d2adbf5c8941f7"
+    ],
+    "state": "known",
+    "value": "2026/456"
+  },
+  "deadline": {
+    "calendar": {
+      "days": 32,
+      "instant": "2026-12-15T11:00:00+00:00",
+      "status": "future"
+    },
+    "date": {
+      "reasons": [],
+      "state": "known",
+      "value": "2026-12-15"
+    },
+    "evidence": [
+      "ev-467c91ef6c3e1f98e77402ea"
+    ],
+    "time": {
+      "reasons": [],
+      "state": "known",
+      "value": "12:00"
+    }
+  },
+  "draft_only": true,
+  "event_audience": [
+    {
+      "evidence": "ev-5093c4c4894b1672bd8088bc",
+      "wording": "Webinaret er åpent for alle reisende."
+    }
+  ],
+  "events": [
+    {
+      "calendar": {
+        "days": 12,
+        "instant": "2026-11-25T16:30:00+00:00",
+        "status": "future"
+      },
+      "date": {
+        "reasons": [],
+        "state": "known",
+        "value": "2026-11-25"
+      },
+      "evidence": [
+        "ev-171de420ffd63233bd83868d"
+      ],
+      "role": "webinar",
+      "time": {
+        "reasons": [],
+        "state": "known",
+        "value": "17:30"
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "method": "local-qwen3-prototype-v1",
+  "model_calls": 1,
+  "packet_id": "notice_eb81614ca55cf084",
+  "publication_dates": [],
+  "reference_clock": "2026-11-13T20:31:08.655586+01:00",
+  "schema_version": 4,
+  "semantic_correctness_proven": false,
+  "status": "ready_for_review",
+  "subject": {
+    "evidence": [
+      "ev-12ca3d176c12ef43feecf3c7"
+    ],
+    "label": "Samferdsel",
+    "state": "known",
+    "value": "transport"
+  },
+  "temporal_dispositions": [
+    {
+      "id": "ev-467c91ef6c3e1f98e77402ea",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-171de420ffd63233bd83868d",
+      "reason": null,
+      "role": "webinar"
+    }
+  ],
+  "unassigned_dates": []
+}

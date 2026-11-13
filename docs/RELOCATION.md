@@ -1,5 +1,25 @@
 # Relocation handoff: C: to D:
 
+## Completed at destination, 13 November 2026
+
+Codex reopened at `D:\Projects\horingsklar` and proved write access, Python 3.12.14,
+tzdata 2026.5, project imports, dependency health and actual app startup. All 17,950
+source files (5,701,322,693 logical bytes), Git refs/status and both journals
+matched the copy receipt. The recreated environment was checked against the
+original preserved under `tmp/relocation/copied-venv`. No later C: changes were
+found, including an immediate full hash recheck before cleanup.
+
+The exact verified old checkout `C:\Users\Brage\Documents\horingsklar` was removed
+with native PowerShell `Remove-Item -LiteralPath`, after permission for its
+sandbox-protected `.git` files. No parent or unrelated data was removed. Measured
+C: free space went from 2,897,125,376 to 8,626,622,464 bytes: **5,729,497,088 bytes
+(5.34 GiB) recovered**. Drive free space can subsequently vary with other activity.
+Receipt: `evidence/product/relocation.json`; full local inventories remain under
+`tmp/relocation/`. The original checkpoint 99adae5 and the teammate branch are
+preserved as ancestors. Model work continued at D:; see PRODUCT.md and STATUS.md.
+
+## Historical copy handoff (preserved)
+
 Requested destination: `D:\Projects\horingsklar`. The current Codex session has
 write permission only under `C:\Users\Brage`; D: is outside its writable roots,
 and sandbox escalation is disabled. No workaround, permission/profile change or
@@ -17,7 +37,7 @@ archives, partials, runs and journals. Existing differing files are preserved.
 It compares every file's size/SHA-256 and Git HEAD/refs/remotes/status, detects
 source changes, rechecks model/runtime pins, archives the copied nonportable venv
 under `tmp/relocation/copied-venv`, and creates a fresh `.venv` using the original
-Python3.12.14 base. It reuses the installed tzdata2026.5 package and its metadata
+Python 3.12.14 base. It reuses the installed tzdata 2026.5 package and its metadata
 byte-for-byte, runs `pip check`, imports the destination project/timezone, and
 checks the actual app on an OS-selected port. That health check sends no analysis,
 loads no model, opens no browser, and cleans up its private Windows process job.

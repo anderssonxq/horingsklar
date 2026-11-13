@@ -2,11 +2,11 @@
 
 ## Current product scope — GitHub issue #2, 13 November 2026
 
-- Relocation takes priority before live inference: move the complete working
-  checkout/assets/journals to D:\Projects\horingsklar. This session cannot write
-  D:; read docs/RELOCATION.md, use the user-operated helper, then reopen Codex at
-  D:. Do not delete C: until the copy/environment/health/source-change checks pass
-  and the destination session can actually work there. Never reset either budget.
+- Active checkout/assets/journals: D:\Projects\horingsklar. Relocation, D: writes,
+  environment, health and source-change checks passed; the verified C: duplicate
+  was removed. See docs/RELOCATION.md and evidence/product/relocation.json.
+  Reuse D: assets and never reset either budget. Autonomous development has
+  consumed 11/20 requests; preserve its durable journal across resumes.
 
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.
