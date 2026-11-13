@@ -94,6 +94,41 @@ CPU fallback was unnecessary for the successful product runs.
 
 ## Actual retained product results
 
+Latest wording checks: **Sykkelveg · kompakte datoer og merkekrav** and
+**Miljøplan · kompakt dato uten år** are new original synthetic examples in the
+interface. Compact day/month spelling is admitted without changing source text,
+offsets or hashes; spaced/numeric/ISO forms still work. Explicit response-marking
+instructions, with optional quotes or a reference/number label, admit a case ID.
+Arbitrary bare numbers are not current references. Known cross-references remain
+visible to the model but are excluded from current-reference choices and rejected
+by the product adapter if returned. The model still selects an eligible ID or
+none; no current reference is filled into the result by a baseline.
+
+The actual HTTP model/validation/download path passed both examples on Vulkan:
+
+- Sykkelveg: deadline 9 December 2026 at 14:30, separate 23 November meeting at
+  18:15, current response-marking reference 2026/6421, distinct audiences;
+  **22.094s**, including startup. Run `runs/product/20261113T203907428354Z-8f8d6fc0`.
+- Miljøplan: “6.februar” retains missing year, absent time/audience, a separate
+  28 January 2027 webinar at 16:45 and current reference 2027/258; **10.953s**.
+  Run `runs/product/20261113T203929764075Z-1f409904`.
+
+Two preceding real model cards selected the older citation despite correct date
+extraction. They remain saved unchanged (requests 12/13) and are not counted as
+useful successes. Prompt clarification alone did not fix that observed mistake;
+the eligibility rule and adapter guard did. Requests 14/15 produced the useful
+cards above. The model, runtime, catalogue/hash and output field structure stay
+unchanged. Six wording regressions cover original spans, missing/invalid dates,
+reference variants, negative/bare controls and current/cross-reference selection;
+the HTTP regression exercises the new examples and exports without inference.
+All 159 Python tests and the documented demo pass.
+
+No admitted real excerpt with recorded human review was available. No real
+notice was relabelled synthetic or supplied with invented confirmations; real
+use remains behind the existing user review flow. These examples are development
+checks, not evidence of broad real-world accuracy. Restart an older app instance
+to load the new code and examples.
+
 Four distinct synthetic notices passed through the actual CMD launcher and
 HTTP analysis/poll/download routes on 13 November 2026:
 
@@ -119,7 +154,7 @@ structural role/reason constraints address these observed failures; the strict
 validator still rejects them. ?V?r referanse? now yields an exact code-owned
 reference span. No rejected answer was repaired or relabelled as successful.
 
-The ONE durable autonomous allowance is **11/20 consumed** in
+The ONE durable autonomous allowance is **15/20 consumed** in
 `task-state/prototype-development`. Never reset it. Task001 remains permanently
 consumed and unchanged. Normal presentation launch has no lifetime request cap.
 Codex development must use `--development` or the live example runner.
@@ -157,7 +192,7 @@ Set-Location D:\Projects\horingsklar
 # ... scripts/run_product_examples.py --live --example transport
 ```
 
-152 unit tests pass, including runtime accounting, exact reference/cross-reference
+159 unit tests pass, including runtime accounting, exact reference/cross-reference
 spans, observed invalid role combinations, action deduplication, sequential input,
 stop/timeout, save failures and exclusive Windows port binding. The combined
 checkpoint gate, both acceptance procedures, legacy semantic/contract diagnostics,
@@ -166,6 +201,13 @@ and do not add model calls. The teammate demo narrates historical Task001, not
 these new product successes. All 67 historical size/hash pins still match.
 
 ## Limits and visual checking
+
+An existing unrelated admission limitation surfaced in synthetic controls: the
+privacy backstop also scans a generated hash-based packet ID. An eight-digit run
+in that ID can falsely trigger its phone-number check even when the text is
+nonpersonal. This task leaves that guard unchanged. Parser unit controls use
+explicit synthetic packet IDs; the two delivered UI examples passed the normal
+admission path. Actual personal data must still be removed and reviewed.
 
 All outputs are review drafts. One source, a limited provisional catalogue and
 bounded date/reference extraction are supported. Exact evidence does not prove

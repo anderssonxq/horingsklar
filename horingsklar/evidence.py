@@ -12,7 +12,7 @@ MONTHS = {m: i for i, m in enumerate(
 MONTH_PATTERN = "|".join(MONTHS)
 DATE_RE = re.compile(
     rf"(?<![\w\d])(?:(?P<iso>\d{{4}}-\d{{2}}-\d{{2}})|"
-    rf"(?P<day>\d{{1,2}})\.?\s+(?P<month>{MONTH_PATTERN})(?:\s+(?P<year>\d{{4}}))?|"
+    rf"(?P<day>\d{{1,2}})(?:\.\s*|\s+)(?P<month>{MONTH_PATTERN})(?:\s+(?P<year>\d{{4}}))?|"
     r"(?P<nday>\d{1,2})\.(?P<nmonth>\d{1,2})\.(?P<nyear>\d{4})?)"
     r"(?!\w)(?:,?\s+(?:kl\.?|klokken)\s*(?P<hour>\d{1,2})[.:](?P<minute>\d{2}))?", re.I)
 CUES = {
@@ -22,7 +22,16 @@ CUES = {
     "site_visit": r"\bbefaring\b",
     "webinar": r"\bwebinar\b",
 }
-REFERENCE = re.compile(r"\b(?:saksnummer|saksnr\.?|saksreferanse|vår\s+referanse|sak)\s*:?\s*(\d{2,4}/[A-Za-z0-9-]{1,20})(?![\w/-])", re.I)
+REFERENCE_LABEL = r"(?:saksnummer|saksnr\.?|saksreferanse|vår\s+referanse|sak)"
+RESPONSE_TERM = r"(?:hørings)?(?:innspill(?:et|ene)?|merknad(?:en|er|ene)?|uttalelse(?:r|n|ne)?|svar(?:et|ene)?)\b"
+RESPONSE_LIST = rf"{RESPONSE_TERM}(?:(?:\s*,\s*|\s+(?:og|eller)\s+){RESPONSE_TERM})*"
+RESPONSE_MARKING = (
+    rf"(?:{RESPONSE_LIST}\s+(?:(?:skal|må|bør)\s+)?merkes|"
+    rf"merk\s+(?:(?:ditt|deres)\s+)?{RESPONSE_LIST})\s+med\s+"
+    rf"(?:(?:{REFERENCE_LABEL}|referanse|nummer)\s*:?\s*)?")
+REFERENCE = re.compile(
+    rf"\b(?:{REFERENCE_LABEL}|(?P<marking>{RESPONSE_MARKING}))\s*:?\s*"
+    r"(?:[«“\"']\s*)?(?P<number>\d{2,4}/[A-Za-z0-9-]{1,20})(?![\w/-])(?:\s*[»”\"'])?", re.I)
 CONSULT_AUDIENCE = re.compile(
     r"\b(?:høringsinstanser|målgruppe\s+for\s+høringen)\s*:|"
     r"\bhøringen\s+(?:er\s+)?(?:ikke\s+)?(?:rettet\s+mot|henvender\s+seg\s+til|åpen\s+for)|"
@@ -51,6 +60,8 @@ def qualified_date(line, match, cue_start):
 def reference_role(line, match):
     lo, _ = clause_bounds(line, match.start(), match.end())
     prefix = line[lo:match.start()]
+    if match['marking'] and re.search(r"\b(?:i|fra|for)\s+(?:den\s+)?(?:tidligere|forrige)\s+(?:høring(?:en)?|sak(?:en)?)\b", prefix, re.I):
+        return "cross_reference"
     return "cross_reference" if re.search(r"\b(?:se\s+(?:også\s+)?(?:vedtaket\s+i\s+)?|jf\.?\s*|jamfør\s+|henvisning\s+til\s+|tidligere\s+)$", prefix, re.I) else "current"
 
 
@@ -129,7 +140,9 @@ def build_ledger(packet):
                 problem = "qualified_date"
             add("date", lo + match.start(), lo + match.end(), context_start, hi, value, role, problem)
         for match in REFERENCE.finditer(line):
-            add("reference", lo + match.start(), lo + match.end(), lo, hi, match[1], reference_role(line, match))
+            # A negated imperative is not an instruction to use that reference.
+            if match['marking'] and re.search(r"\bikke\s+$", line[:match.start()], re.I):continue
+            add("reference", lo + match.start(), lo + match.end(), lo, hi, match['number'], reference_role(line, match))
         consult = CONSULT_AUDIENCE.search(line)
         event = EVENT_AUDIENCE.search(line)
         if (consult or event) and lo >= audience_consumed_until:

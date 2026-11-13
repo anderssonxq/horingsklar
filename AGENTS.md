@@ -6,7 +6,7 @@
   environment, health and source-change checks passed; the verified C: duplicate
   was removed. See docs/RELOCATION.md and evidence/product/relocation.json.
   Reuse D: assets and never reset either budget. Autonomous development has
-  consumed 11/20 requests; preserve its durable journal across resumes.
+  consumed 15/20 requests; preserve its durable journal across resumes.
 
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.

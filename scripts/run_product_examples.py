@@ -42,6 +42,14 @@ def main():
                     event_audience=bool(result['event_audience']) and all('reisende' in e['wording'] for e in result['event_audience']))
                 elif example['id']=='uncertain':checks.update(no_invented_year=result['deadline']['date']['value'] is None,
                     no_invented_time=result['deadline']['time']['value'] is None,no_invented_audience=result['audience']['value'] is None)
+                elif example['id']=='compact-road':checks.update(deadline=result['deadline']['date']['value']=='2026-12-09',
+                    deadline_time=result['deadline']['time']['value']=='14:30',case_reference=result['case_reference']['value']=='2026/6421',
+                    meeting=any(e['role']=='meeting' and e['date']['value']=='2026-11-23' and e['time']['value']=='18:15' for e in result['events']),
+                    separate_audiences=bool(result['audience']['value']) and bool(result['event_audience']))
+                elif example['id']=='compact-uncertain':checks.update(no_invented_year=result['deadline']['date']['value'] is None,
+                    missing_year='missing_year' in result['deadline']['date']['reasons'],no_invented_time=result['deadline']['time']['value'] is None,
+                    no_invented_audience=result['audience']['value'] is None,case_reference=result['case_reference']['value']=='2027/258',
+                    webinar=any(e['role']=='webinar' and e['date']['value']=='2027-01-28' and e['time']['value']=='16:45' for e in result['events']))
                 else:checks.update(unsupported_subject=result['subject']['value'] is None)
             outcomes.append({'example':example['id'],'run':answer['directory'],'metadata':answer['metadata'],
                 'checks':checks,'useful_card':answer['metadata']['status']=='saved' and bool(checks) and all(checks.values())})

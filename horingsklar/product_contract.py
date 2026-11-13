@@ -49,7 +49,11 @@ def output_schema(book):
             choices.append(obj({'role':{'const':'excluded'},'reason':{'const':'qualified_or_invalid'}}))
         temporal[c['id']]={'anyOf':choices}
     def selected(kind,maximum):
-        ids=[c['id'] for c in book['candidates'] if c['kind']==kind]
+        # Explicit "Se også"/"jf." citations remain visible in the prompt, but
+        # cannot support the current response reference. The model still chooses
+        # one eligible reference (or none); no result is filled in by the parser.
+        ids=[c['id'] for c in book['candidates'] if c['kind']==kind
+             and not (kind=='reference' and c['hint']=='cross_reference')]
         return {'type':'array','maxItems':maximum if ids else 0,'uniqueItems':True,
                 'items':enum(ids) if ids else {'type':'string'}}
     topics=[obj({'id':{'const':c['id']},'category':enum(c['value'])}) for c in book['candidates'] if c['kind']=='subject']
@@ -84,6 +88,11 @@ def messages(packet,book,schema):
         'names consultation respondents. "Vi ber kommuner om skriftlige merknader" does too. '
         'case_reference: select at most one CURRENT reference ID, not a cross-reference. '
         'A notice\'s own "Saksnummer" or "Vår referanse" is its current case reference. '
+        'An explicit instruction "Innspill og merknader merkes med ..." or "Merk høringssvaret med ..." '
+        'also identifies the CURRENT response-marking reference, even without the word saksnummer. '
+        '"Se også", "jf." and "jamfør" introduce cross-references to other cases, not the reference '
+        'to use for this response. Do not select those instead of an explicit response-marking reference. '
+        'If only cross-references are stated, case_reference must be []. '
         'subject: null if unsupported; otherwise one supplied subject ID and one of its allowed categories. '
         'Use only admitted IDs, do not invent/deduplicate/omit temporal IDs. Code resolves all factual '
         'values and calculations. Source quotations and context are provided literally. '
@@ -122,4 +131,6 @@ def adapt(raw,book):
     proposal={**payload,'temporal':rows,'schema_version':VERSION,'method':MODEL_METHOD,'binding':book['binding']}
     try:v2.validate_proposal(book,proposal,version=VERSION,methods=(MODEL_METHOD,))
     except (TypeError,ValueError,KeyError) as exc:raise Failure('invalid_model_proposal') from exc
+    refs={c['id']:c for c in book['candidates'] if c['kind']=='reference'}
+    require(all(refs[ident]['hint']!='cross_reference' for ident in proposal['case_reference']),'product_cross_reference_not_current')
     return proposal

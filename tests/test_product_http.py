@@ -155,3 +155,33 @@ class ProductHTTP(unittest.TestCase):
         self.assertNotIn('Uavklarte datoer: 0',download);self.assertNotIn('(ledger.json)',download)
         self.assertNotIn('needs_review',download);self.assertIn('Eksakt støttesitat',download)
         self.assertEqual((folder/'card.md').read_bytes(),historical);self.assertEqual(self.model.calls,0)
+
+    def test_original_compact_examples_reach_the_app_ledger_and_exports(self):
+        with self.request('/api/examples') as r:examples=json.load(r)
+        for example in (x for x in examples if x['id'] in ('compact-road','compact-uncertain')):
+            with self.subTest(example=example['id']):
+                form={**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'baseline'}
+                with self.request('/api/analyse',{'action_id':example['id'],'form':form}) as r:job=json.load(r)
+                deadline=time.monotonic()+3
+                while job['status']=='running' and time.monotonic()<deadline:
+                    time.sleep(.01)
+                    with self.request('/api/jobs/'+job['id']) as r:job=json.load(r)
+                self.assertEqual(job['status'],'saved')
+                with self.request('/api/jobs/'+job['id']+'/json') as r:data=json.load(r)
+                self.assertEqual(data['packet']['sources'][0]['text'],example['text'])
+                self.assertEqual(data['result']['model_calls'],0)
+                if example['id']=='compact-road':
+                    self.assertEqual(data['result']['deadline']['date']['value'],'2026-12-09')
+                    self.assertEqual(data['result']['deadline']['time']['value'],'14:30')
+                    self.assertEqual(data['result']['events'][0]['date']['value'],'2026-11-23')
+                    self.assertEqual(data['result']['case_reference']['value'],'2026/6421')
+                else:
+                    self.assertIsNone(data['result']['deadline']['date']['value'])
+                    self.assertIn('missing_year',data['result']['deadline']['date']['reasons'])
+                    self.assertEqual(data['result']['case_reference']['value'],'2027/258')
+                for c in data['ledger']['candidates']:
+                    self.assertEqual(example['text'][c['start']:c['end']],c['quote'])
+                with self.request('/api/jobs/'+job['id']+'/markdown') as r:card=r.read().decode('utf-8')
+                self.assertIn('Eksakt støttesitat',card)
+                self.assertIn('merkes med' if example['id']=='compact-road' else 'Merk høringssvaret',card)
+        self.assertEqual(self.model.calls,0)

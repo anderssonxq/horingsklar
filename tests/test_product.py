@@ -132,7 +132,7 @@ class Product(unittest.TestCase):
 
     def test_unknown_subject_stays_null_and_absent_year_time_remain_unknown(self):
         examples=read_json(ROOT/'examples/notices.json')
-        for item in examples[2:]:
+        for item in (x for x in examples if x['id'] in ('uncertain','unknown-subject')):
             packet=packet_from_form({**item,'kind':'SYNTHETIC','synthetic_confirm':True},self.clock)
             book=v2.ledger(packet,self.clock);schema=output_schema(book)
             if item['id']=='unknown-subject':self.assertEqual(schema['properties']['subject'],{'anyOf':[{'type':'null'}]})

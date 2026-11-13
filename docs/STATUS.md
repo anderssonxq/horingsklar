@@ -1,4 +1,49 @@
-# Current status — refresh recovery and standalone cards, 13 November 2026
+# Current status — compact dates and response marking, 13 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
+`http://127.0.0.1:8501` manually. Restart an older running app for the changes.
+Continue `feature/working-prototype` and existing PR #3, open/unmerged.
+The Qwen3-8B Q4_K_M model, llama.cpp b12110, Vulkan runtime and catalogue/hash
+are unchanged.
+
+Dates such as `17.november 2026 klokken 18.00` now produce exact date/time
+candidates without rewriting the text. Invalid dates and missing years remain
+unknown; spaced/numeric/ISO formats are preserved. Explicit response-marking
+instructions such as “Innspill og merknader merkes med «…»” and “Merk
+høringssvaret med …” now produce reference candidates. Bare numbers do not.
+Current and cited references retain separate roles. Known cross-references stay
+visible to the model but cannot be selected as the current response reference;
+the adapter also rejects that selection. The model chooses an eligible ID or
+none, with no baseline substitution or fabricated result.
+
+Two new original synthetic examples passed actual HTTP → Qwen3 → validation →
+card/download workflows on Vulkan: compact-road **22.094s** including startup,
+compact-uncertain **10.953s** with year/time/audience kept unknown. The first has
+deadline 9 December at 14:30, separate 23 November meeting at 18:15 and reference
+2026/6421; the second has reference 2027/258 and a separate webinar. Runs:
+`runs/product/20261113T203907428354Z-8f8d6fc0` and
+`runs/product/20261113T203929764075Z-1f409904`.
+
+Two earlier saved cards chose an older citation; retained requests 12/13 are not
+useful successes. Prompt guidance alone was insufficient; reference eligibility
+and the adapter guard address that observed failure. The ONE durable allowance
+is now **15/20 consumed**, including all four new calls. Task001 stays consumed;
+historical outputs/journals are preserved.
+
+159 Python tests and the documented demo pass, including six wording regressions
+and the new HTTP path check. No admitted real excerpt with recorded human review
+was available; no confirmations were invented. Real excerpts still require the
+existing user review flow. No browser interaction was repeated; earlier visual
+checks remain a separate human task.
+
+Remaining concrete limitation: the existing privacy backstop can falsely reject
+nonpersonal text when its generated packet ID contains eight consecutive digits.
+This unrelated guard is unchanged; both delivered examples passed normal
+admission. Synthetic successes do not establish broad real-notice accuracy.
+
+## Previous product checkpoint (preserved)
+
+# Refresh recovery and standalone cards, 13 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then manually open
 `http://127.0.0.1:8501`. Restart an older running app to load the new code.

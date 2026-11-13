@@ -40,6 +40,13 @@ review cards: readable uncertainty, exact supporting quotes, separate shared
 context and no dependencies on adjacent JSON files. Historical saved outputs
 remain unchanged. Restart an older running app to load these code changes.
 
+Norwegian dates such as `17.november 2026 klokken 18.00` now work without
+rewriting the pasted text. Explicit response-marking wording such as
+`Innspill og merknader merkes med «2026/6421»` also supplies a case-reference
+candidate. Known “Se også”/“jf.” citations cannot be selected as the current
+response reference. Try the new labelled **Sykkelveg** and **Miljøplan** examples;
+both passed actual Qwen3 inference, including the example with a missing year.
+
 Four distinct synthetic notices passed through the actual CMD-launched app,
 Qwen3 and strict validator into saved cards with working downloads: library
 22.469s (including startup), transport 11.406s, missing information 8.922s,
