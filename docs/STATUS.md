@@ -1,4 +1,19 @@
-# Current status — PDF planning-reference admission, 14 November 2026
+# Current status — offline width retrieval repair, 14 November 2026
+
+Second PC checkout: C:\Users\brage\horingsklar, feature/working-prototype.
+Narrow compound matching plus soft existing-heading weighting moves the exact
+planned-width passage from rank 7 to rank 1. Existing width stays first for the
+explicit existing-width question. Six other fixed control rankings are unchanged.
+All 241 Python tests and the documented demo pass; exact original retrieval was
+reproduced from both saved runs. Full comparison: docs/PDF-RETRIEVAL-WIDTH.md.
+No model completions; original saved failure, PDFs and journals are preserved.
+The speed-caveat retrieval miss remains unresolved; no model-accuracy improvement
+is claimed. One separately authorized model retest is justified, not performed.
+PR #3 must remain open/unmerged, with the repository private.
+
+## Previous checkpoint (preserved)
+
+# PDF planning-reference admission, 14 November 2026
 
 PDF page text now accepts a standalone `PLAN-ID:` header with a year-prefixed
 eight-digit reference (1900–2099), ending the line or followed by `SAKSNUMMER:`.

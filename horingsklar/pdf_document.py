@@ -88,19 +88,44 @@ def verify_quote(document,passage):
             'original_page':page.get('original_page'),'start':a,'end':b,'quote':page['text'][a:b]}
 
 
+def retrieval_tokens(text):
+    # Narrow Norwegian terminology equivalence, not arbitrary compound splitting.
+    return ['bredde' if word=='vegbredde' else word for word in tokens(text)]
+
+
+def condition_weight(question,quote):
+    """Soft preference only for explicit proposed questions / existing headings.
+
+    Mixed headings and ambiguous questions retain their score. This is not a
+    semantic classifier, an evidence filter, or proof that a proposal is current.
+    """
+    query=set(tokens(question))
+    proposed=bool(query & {'planlagt','planlagte','foreslått','foreslåtte'})
+    existing=bool(query & {'eksisterende','dagens','nåværende'})
+    headings={line.strip().casefold() for line in quote.splitlines()}
+    return .8 if proposed and not existing and 'eksisterende situasjon' in headings and not any(
+        line.startswith('virkninger av ') for line in headings) else 1.
+
+
 def retrieve(document,question):
-    query=Counter(tokens(question));rows=document['passages'];n=len(rows)
-    terms=[Counter(p['retrieval_text'].split()) for p in rows];lengths=[sum(t.values()) for t in terms];avg=sum(lengths)/max(n,1)
+    query=Counter(retrieval_tokens(question));rows=document['passages'];n=len(rows)
+    # Derive terms from immutable quotations so already loaded/saved indexes get
+    # the same matching as new documents. Never rewrite their retrieval_text.
+    terms=[Counter(retrieval_tokens(p['quote'])) for p in rows];lengths=[sum(t.values()) for t in terms];avg=sum(lengths)/max(n,1)
     df={w:sum(w in row for row in terms) for w in query};ranked=[]
     for p,tf,length in zip(rows,terms,lengths):
         score=sum(math.log(1+(n-df[w]+.5)/(df[w]+.5))*tf[w]*2.5/(tf[w]+1.5*(.25+.75*length/max(avg,1))) for w in query if tf[w])
+        score*=condition_weight(question,p['quote'])
         if score>0:ranked.append((score,p))
     ranked.sort(key=lambda x:(-x[0],x[1]['page'],x[1]['start']))
     selected=[];chars=0
     for score,p in ranked:
         if len(selected)>=POLICY['max_passages']:break
         if chars+len(p['quote'])>POLICY['max_context_chars']:continue
-        selected.append({**p,'bm25_score':round(score,6)});chars+=len(p['quote'])
+        weight=condition_weight(question,p['quote'])
+        selected.append({**p,'bm25_score':round(score/weight,6),
+            'retrieval_score':round(score,6),'condition_weight':weight,
+            'retrieval_method':'BM25/width-alias/existing-heading-0.8-v1'});chars+=len(p['quote'])
     return selected
 
 

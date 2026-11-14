@@ -1,0 +1,17 @@
+{
+  "python_tests": 241,
+  "result": "passed",
+  "new_retrieval_tests": 8,
+  "existing_pdf_tests": 15,
+  "documented_demo": "passed",
+  "model_completion_requests": 0,
+  "preserved_original_files": 72,
+  "changed_original_files": 0,
+  "comparison_sha256": "b46e4e79b93fa63cb48d44720252ae28618c661118b64a1ebdf2973d5a56103b",
+  "full_suite_log_sha256": "c30028d91af31739f2bb8188c9d31a2b64bb11925816a03eec850a2cf37c59f2",
+  "demo_log_sha256": "0de2b37611511f835ea491441631729c7357678d8d5a7cd9f2bbf9bcf2c3928d",
+  "agent_prepared": true,
+  "human_gold": false,
+  "limits_unchanged": true,
+  "limitations": "Offline retrieval evidence only; no model-answer accuracy claim. Source documents, reviews, old runs and journals remain local and unchanged."
+}

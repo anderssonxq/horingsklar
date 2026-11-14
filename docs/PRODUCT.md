@@ -1,5 +1,11 @@
 # Høringsklar product: official URL → preview → overview
 
+PDF retrieval now includes narrow `vegbredde`/`bredde` matching and a soft
+preference away from explicit existing-condition headings for explicitly proposed
+questions. Limits, source spans and model configuration are unchanged. This is
+an offline retrieval repair, not demonstrated improved model-answer accuracy.
+See [comparison and limitations](PDF-RETRIEVAL-WIDTH.md).
+
 ## Start and use
 
 The separate **Spør ett PDF-dokument** section below the notice card accepts one
