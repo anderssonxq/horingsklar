@@ -46,7 +46,7 @@ class ProductExport(unittest.TestCase):
         exported=markdown_card(packet,book,result)
         deadline=next(c for c in book['candidates'] if c['id'] in result['deadline']['evidence'])
         section=exported.split(f'<a id="{deadline["id"]}"></a>',1)[1].split('<a id=',1)[0]
-        quote=section.split('**Eksakt støttesitat:**',1)[1].split('<details>',1)[0]
+        quote=section.split('Eksakt sitat:',1)[1].split('</details>',1)[0]
         self.assertIn(safe(deadline['quote']),quote);self.assertNotIn('Saksnummer',quote)
         first_line=packet['sources'][0]['text'].splitlines()[0]
         self.assertIn(first_line,exported)

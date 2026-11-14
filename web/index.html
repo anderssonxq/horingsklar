@@ -1,17 +1,22 @@
 <!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Høringsklar · oversikt over høringen</title><link rel="stylesheet" href="/app.css"></head><body>
-<header><div class="brand"><span>H</span>Høringsklar</div><div class="local">Lokalt · kildebasert · kontrollutkast</div></header>
+<header><div class="brand"><span>H</span>Høringsklar</div><div class="local">Lokalt<span class="tagline-detail"> · kildebasert</span> · kontrollutkast</div></header>
 <main><div class="intro"><h1>Få oversikt over høringen.</h1><p>Lim inn en høringslenke, se over teksten og få en kort oversikt med svarfrist, innspill og kilder.</p></div>
-<div id="layout" class="layout"><section class="panel"><h2>Fra kunngjøring til oversikt</h2>
-<label for="noticeUrl">Lenke til høringen</label><input id="noticeUrl" type="url" placeholder="https://innlandetfylke.no/politikk/horinger/…" autocomplete="url" aria-describedby="supportedSource">
-<p id="supportedSource" class="helper">Støtter konkrete HTML-kunngjøringer fra Innlandet fylkeskommune.</p>
+<div id="layout" class="layout"><section class="panel" aria-label="Valgt høring">
+<div id="inputSummary" class="hidden"><h2>Valgt høring</h2><p id="inputSummaryTitle"></p><div class="actions"><button id="editInput" class="secondary" type="button">Endre</button><button id="newHearing" class="secondary" type="button">Ny høring</button></div></div>
+<div id="inputEditor"><h2>Fra kunngjøring til oversikt</h2>
+<label for="noticeUrl">Lenke til høringen</label><input id="noticeUrl" type="url" placeholder="Lim inn lenken til høringen her" autocomplete="url" aria-describedby="supportedSource">
+<p id="supportedSource" class="helper">Lim inn lenken til én høring fra Innlandet fylkeskommune. Oversiktssiden og PDF-lenker støttes ikke.</p>
+<p class="helper">Teksten analyseres lokalt på denne maskinen. Kunngjøringen hentes fra nettsiden over internett.</p>
+<p class="helper">Leser kunngjøringssiden, ikke PDF-vedlegg.</p>
 <button id="useUrl" class="secondary hidden" type="button">Bruk lenke i stedet</button>
 <button id="fetchNotice" class="primary" type="button">Hent høring</button>
+<div class="actions"><button id="tryExample" class="secondary" type="button">Prøv et eksempel</button></div>
 <div id="previewArea" class="hidden">
-<div class="status-row"><h3>Klar for gjennomgang</h3><button id="expandPreview" type="button" class="secondary" aria-expanded="false">Bruk full bredde</button></div>
+<div class="status-row"><h3>Klar for gjennomgang</h3><button id="expandPreview" type="button" class="secondary" aria-expanded="false">Utvid tekstfeltet</button></div>
 <label for="title">Tittel</label><input id="title" maxlength="300">
 <label for="text">Se over og rediger teksten</label><textarea id="text" maxlength="20000" aria-describedby="redactionInfo privacyNotice" placeholder="Kunngjøringsteksten vises her …"></textarea>
-<p id="redactionInfo" class="helper">Se over teksten og fjern eventuelle identifiserende personopplysninger.</p><p id="characters" class="counter">0 / 20 000</p>
+<p id="redactionInfo" class="helper"></p><p id="characters" class="counter">0 av 20 000 tegn</p>
 <details><summary>Kilde og henting</summary><p id="sourceMeta" class="helper"></p></details>
 </div>
 <details id="secondary"><summary>Lim inn tekst i stedet / prøv et eksempel</summary>
@@ -36,15 +41,16 @@
 </details>
 
 <details><summary>Analysemetode</summary><p id="modelName" class="helper">Modellstatus hentes …</p><label for="mode">Metode</label><select id="mode"><option value="model">Lokal Qwen3-modell</option><option value="baseline">Deterministisk referanse · ingen modell</option></select><p class="helper">Analysen bruker inntil to lokale forespørsler: opplysninger og sammendrag. Henting, visning og nedlasting bruker ingen modell.</p></details>
-<p id="privacyNotice" class="helper hidden">Når du velger «Bekreft teksten og lag oversikt», bekrefter du at du har sett over akkurat dette utdraget og fjernet identifiserende personopplysninger. Bekreftelsen gjelder denne tekstversjonen.</p>
-<button id="analyse" class="primary hidden" type="button" aria-describedby="privacyNotice">Bekreft teksten og lag oversikt</button>
+<p id="privacyNotice" class="helper hidden">Når du fortsetter, bekrefter du at du har kontrollert denne tekstversjonen for identifiserende personopplysninger og fjernet slike opplysninger.</p>
+<button id="analyse" class="primary hidden" type="button" aria-describedby="privacyNotice">Bekreft og lag oversikt</button>
+</div>
 </section>
-<section aria-label="Oversikt og status"><div class="right-head"><h2>Oversikten din</h2></div>
+<section aria-label="Oversikt og status"><div class="right-head"><h2 id="resultHeading" tabindex="-1">Oversikten din</h2></div>
 <div id="progress" class="progress hidden" role="status" aria-live="polite"><strong id="progressMessage">Klargjør …</strong>
 <ol id="progressSteps"><li id="step-fetch">Henter kunngjøringen</li><li id="step-review">Klar for gjennomgang</li><li id="step-prepare">Klargjør analyse</li><li id="step-facts">Leser og velger opplysninger</li><li id="step-summary">Skriver sammendrag</li><li id="step-save">Kontrollerer og lagrer</li></ol>
 <div class="status-row"><span id="elapsed" class="helper">0 sekunder</span><button id="cancel" class="secondary" type="button">Avbryt</button></div></div>
 <div id="error" class="error hidden" role="alert"></div><a id="listingLink" class="hidden" href="https://innlandetfylke.no/politikk/horinger/" target="_blank" rel="noopener noreferrer">Åpne den offisielle oversiktssiden</a>
-<div id="empty" class="empty"><h3>En oversikt du kan kontrollere</h3><p>Hent en kunngjøring og se over teksten. Kortet samler forslaget, svarfristen, hendelser og kildegrunnlaget.</p></div>
+<div id="empty" class="empty"><h3>En oversikt du kan kontrollere</h3><ul><li>Svarfrist og møter</li><li>Hvordan du gir innspill</li><li>Kilder du kan åpne og kontrollere</li></ul></div>
 <button id="reconnect" class="secondary hidden" type="button">Gjenopprett forbindelsen</button>
 <div id="card"></div><div id="downloads" class="actions hidden"><button id="downloadMd" class="secondary" type="button">Last ned kort (.md)</button><button id="downloadJson" class="secondary" type="button">Last ned resultat og kilder (.json)</button></div>
 <details id="diagnostics" class="hidden"><summary>Analysemetode og feildetaljer</summary><pre id="diagnosticText"></pre></details>

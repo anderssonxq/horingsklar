@@ -17,9 +17,14 @@ Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
 2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk
    kildeadresse og hentetid fylles inn automatisk. Fjern eventuelle
    identifiserende personopplysninger.
-3. Velg **Bekreft teksten og lag oversikt** én gang. Handlingen bekrefter
+3. Velg **Bekreft og lag oversikt** én gang. Handlingen bekrefter
    gjennomgangen av akkurat denne tekstversjonen. Les omtalen, fristen og de
    nummererte kildebeleggene. Last ned Markdown, JSON eller en kalenderfil (.ics).
+
+**Prøv et eksempel** åpner de eksisterende syntetiske eksemplene uten å starte
+analyse. Etter en ferdig analyse blir inputfeltet kompakt: **Endre** åpner det
+igjen, mens **Ny høring** starter med blankt URL-felt. Manglende opplysninger og
+sitater som ikke kan brukes som aktuelle forespørsler/tilbud forklares separat.
 
 Støttet eksempel: [fv. 33 Skreia–Bilitt](https://innlandetfylke.no/politikk/horinger/horing-fv-33-skreia-bilitt-i-ostre-toten-kommune.82893.aspx).
 

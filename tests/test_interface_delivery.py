@@ -15,7 +15,7 @@ from horingsklar.common import canonical,reference_clock,Failure
 from horingsklar.product_contract import packet_from_form
 from horingsklar.product import ProductService,card_html
 from horingsklar.product_render import markdown_card
-from horingsklar.presentation import view,source_ids
+from horingsklar.presentation import view,source_ids,source_uses,fragment_context,SUBMISSION_MISSING,field_notes
 from horingsklar.presentation_time import display_clock,next_event
 from horingsklar.calendar_export import export_calendar,entries
 from horingsklar.product_web import Application,LocalServer,make_handler,LISTING_URL
@@ -74,8 +74,47 @@ class InterfacePresentation(unittest.TestCase):
         for rendered in (h,m):
             self.assertIn('Ikke hentet ut fra kunngjøringen',rendered);self.assertIn('Må avklares',rendered)
             self.assertNotIn('<h3>Hva bes det om innspill til?</h3>',rendered)
-            self.assertIn('Denne avgrensede kontrollen',rendered)
+            self.assertIn('Appen kunne ikke avgjøre om dette er en aktuell forespørsel om innspill.',rendered)
         self.assertEqual(r['current_field_assessment']['states']['feedback_request'],'unresolved')
+
+    def test_submission_fallback_is_always_present_once_with_appropriate_source(self):
+        for official in (True,False):
+            p,b,r=fixture()
+            if not official:p['sources'][0]['url']=None
+            h=card_html(p,b,r,'ARTIFICIAL',0,NOW);m=markdown_card(p,b,r,display_clock=NOW)
+            for text in (h,m):
+                self.assertIn('Hvordan gir du innspill?',text);self.assertEqual(text.count(SUBMISSION_MISSING),1)
+                self.assertIn('Sjekk før du bruker oversikten',text);self.assertIn('Informasjonen kan likevel være til stede i kilden.',text)
+                self.assertNotIn('svarinstruksjoner;',text)
+            if official:self.assertIn('Se kunngjøringen',h)
+            else:
+                self.assertIn('data-source="complete-excerpt"',h);self.assertIn('Se originalteksten',m)
+                self.assertIn('id="complete-excerpt"',m)
+
+    def test_source_uses_context_span_and_technical_details_match_stored_evidence(self):
+        p,b,r=fixture();before=canonical(r);cs={c['id']:c for c in b['candidates']};i=r['deadline']['evidence'][0];c=cs[i]
+        parts=fragment_context(c);self.assertEqual(''.join(parts),c['context']);self.assertEqual(parts[1],c['quote'])
+        self.assertEqual(parts[0],c['context'][:c['start']-c['context_start']]);self.assertIn('Svarfrist',source_uses(r)[i])
+        h=card_html(p,b,r,'ARTIFICIAL',0,NOW);m=markdown_card(p,b,r,display_clock=NOW)
+        self.assertIn('Svarfrist: <mark>'+c['quote']+'</mark>.',h)
+        from horingsklar.render import safe
+        self.assertIn(safe(parts[0])+'**'+safe(parts[1])+'**'+safe(parts[2]),m)
+        for text in (h,m):self.assertIn('Tekniske detaljer',text);self.assertIn(' · Svarfrist',text)
+        bad=copy.deepcopy(c);bad['context_start']+=1;self.assertIsNone(fragment_context(bad))
+        self.assertEqual(canonical(r),before)
+
+    def test_withheld_and_unresolved_notes_use_derived_reasons_without_changing_states(self):
+        p,b,r=fixture();i=r['summary_sources'][0]
+        for field,reason,decision,phrase in [('feedback_request','historical_receipt','withhold','Sitatet gjelder tidligere mottatte innspill.'),
+                ('individual_conversations','explicitly_unavailable','withhold','Sitatet sier at bestilling ikke er mulig.'),
+                ('individual_conversations','wording_unresolved','unresolved','Appen kunne ikke avgjøre om dette er et aktuelt tilbud.')]:
+            r['current_field_assessment']={'states':{field:'unresolved'}}
+            r['current_field_source_information']=[{'field':field,'reason':reason,'decision':decision,'evidence':[i],'text':b['candidates'][0]['quote']}]
+            before=canonical(r);h=card_html(p,b,r,'ARTIFICIAL',0,NOW);m=markdown_card(p,b,r,display_clock=NOW)
+            for text in (h,m):
+                self.assertIn(phrase,text);self.assertIn(('Ikke brukt som aktuell forespørsel' if field=='feedback_request' else 'Ikke brukt som aktuelt tilbud') if decision=='withhold' else 'Må avklares',text)
+            if decision=='withhold':self.assertNotIn('Må avklares',h);self.assertNotIn('Aktuelt tilbud om samtale',h)
+            self.assertEqual(field_notes(r)[0]['decision'],decision);self.assertEqual(canonical(r),before)
 
     def test_missing_year_and_unclear_time_have_no_calendar_action(self):
         p,b,r=fixture();r['deadline']['date']={'state':'unclear','value':None,'reasons':['missing_year']}

@@ -13,12 +13,12 @@ b12110 Vulkan assets. No browser opens automatically; no new model is needed.
 The main action is **Lenke til høringen → Hent høring**. The title, publisher,
 actual URL and retrieval time come from the fetch/extraction record. Read and
 edit the large preview (with optional full width), remove identifying personal
-data, then click **Bekreft teksten og lag oversikt** once. This explicit click
+data, then click **Bekreft og lag oversikt** once. This explicit click
 records the exact preview hash/revision and action; there is no separate URL
 privacy checkbox. An edit clears the
 confirmation and previous card. The same browser tab recovers fetch/analysis
 state and saved results without another inference; only opaque IDs/revisions
-are stored in browser session storage. Text/drafts stay in app memory, ending
+and presentation flags are stored in browser session storage. Text/drafts stay in app memory, ending
 at app restart. Admitted runs remain private local files under ignored runs/.
 
 **Lim inn tekst i stedet / prøv et eksempel** is secondary. Original synthetic
@@ -258,6 +258,30 @@ presentation use has no lifetime request cap. Full private runs:
 `runs/product/20261113T221252541815Z-243a24d0`. Real raw data remains ignored.
 
 ## Card display and calendar downloads
+
+The start screen explains a single Innlandet notice URL, PDF/listing boundaries,
+internet retrieval and local analysis separately. Prøv et eksempel is a visible
+secondary action that opens existing selection without analysing. Preview stays
+open even with zero redactions, with host/character/redaction counts, detailed
+preprocessing under source details, and user-controlled width expansion.
+
+Only a newly completed analysis collapses input and focuses/scrolls the result
+heading once. Endre reopens the preserved input; actual edits invalidate the old
+result/confirmation. Ny høring clears incompatible state through draft revisions.
+Opaque per-result presentation flags preserve reopening across refresh. Passive
+recovery leaves focused saved-result input enabled and ignores a stale response
+if an edit changes its revision; it cannot overwrite that edit or repeat focus.
+
+Source headings list actual field uses, including withheld/unresolved uses.
+Short spans show stored sentence context by default with the exact recorded span
+highlighted, never located by word overlap. IDs/offsets live in Tekniske detaljer.
+Summary support remains a shared source group. Missing submission extraction has
+one dedicated fallback, linking the official URL or the supplied original text.
+Other gaps appear in Sjekk før du bruker oversikten. Existing reason codes explain
+withheld and genuinely unresolved wording separately, without changing JSON
+assessment decisions/states. New Markdown uses the same wording/context; old
+exports are preserved. Mobile calendar buttons are full width, say Last ned
+kalenderfil, have distinct accessible names, and label date-only all-day markers.
 
 The card puts title/source, one draft statement and attachment scope first,
 then deadline/next upcoming event, summary, practical information, compact

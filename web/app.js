@@ -1,10 +1,20 @@
-/* Browser storage contains only opaque session/action IDs and a revision, never text. */
+/* Browser storage contains opaque IDs, revisions and presentation flags, never source text. */
 const $=id=>document.getElementById(id);
 const sessionKey='horingsklar-session-v1';
 let session,examples=[],active=null,saved=null,pollTimer=null,draftTimer=null,recovering=false,modelRequest=0;
 let inputRoute='url',previewId=null,confirmedRevision=null,sourceDetails=null,fetching=false;
 let previewConfirmed=false,busyState=false;
+const presentationKey='horingsklar-presentation-v1';
+let completionCandidate=null,presentation={job:null,collapsed:false},passiveRecovery=false;
 function remember(){sessionStorage.setItem(sessionKey,JSON.stringify(session));}
+function rememberPresentation(){sessionStorage.setItem(presentationKey,JSON.stringify({...presentation,session:session.id,instance:session.instance}));}
+function collapseInput(value){
+  presentation.collapsed=value;$('inputEditor').classList.toggle('hidden',value);$('inputSummary').classList.toggle('hidden',!value);
+  $('inputSummaryTitle').textContent=$('title').value||'Valgt høring';
+  $('layout').classList.toggle('preview-wide',!value&&$('expandPreview').getAttribute('aria-expanded')==='true');
+  rememberPresentation();
+}
+function routeLocked(){return active||fetching||recovering||busyState||session.pending;}
 async function api(path,options={}){
   const r=await fetch(path,{...options,headers:{'X-Horingsklar-Token':TOKEN,'X-Horingsklar-Session':session.id,'Content-Type':'application/json',...(options.headers||{})}});
   const data=(r.headers.get('content-type')||'').includes('application/json')?await r.json():await r.text();
@@ -27,11 +37,15 @@ function kindFields(){
   $('previewArea').classList.toggle('hidden',inputRoute==='url'&&!previewId);
   $('fetchNotice').classList.toggle('hidden',inputRoute!=='url'||!!previewId);
   $('analyse').classList.toggle('hidden',inputRoute==='url'&&!previewId);
-  $('analyse').textContent=inputRoute==='url'?'Bekreft teksten og lag oversikt':'Lag oversikt';
-  $('sourceMeta').textContent=sourceDetails?sourceDetails.publisher+' · '+sourceDetails.source_url+' · Hentet '+sourceDetails.retrieved_at:'Manuelt innlagt tekst; ingen nettside er hentet.';
-  $('characters').textContent=$('text').value.length+' / 20 000';
+  $('analyse').textContent=inputRoute==='url'?'Bekreft og lag oversikt':'Lag oversikt';
+  const length=$('text').value.length;
+  $('characters').textContent=length+' av 20 000 tegn';
   const counts=sourceDetails?.preprocessing;
-  $('redactionInfo').textContent=counts?`${counts.excluded_blocks} tekstblokker utelatt, ${counts.email_addresses} e-postadresser erstattet. Plassholderne er beholdt. Kontroller teksten selv.`:'Se over teksten og fjern eventuelle identifiserende personopplysninger.';
+  const email=counts?.email_addresses;
+  const redactions=email===0?'Ingen e-postadresser skjult':email===1?'1 e-postadresse skjult':email>1?email+' e-postadresser skjult':'';
+  const host=sourceDetails?.source_url?.replace(/^https:\/\//,'').split(/[/?#]/)[0];
+  $('redactionInfo').textContent=(host?'Hentet fra '+host:inputRoute==='manual'&&$('kind').value==='SYNTHETIC'?'Syntetisk eksempel':'Manuelt innlagt tekst')+' · '+length+' tegn'+(redactions?' · '+redactions:'');
+  $('sourceMeta').textContent=sourceDetails?sourceDetails.publisher+' · '+sourceDetails.source_url+' · Hentet '+sourceDetails.retrieved_at+(counts?' · Utelatte tekstblokker: '+counts.excluded_blocks+' · Skjulte e-postadresser: '+email:''):'Manuelt innlagt tekst; ingen nettside er hentet.';
 }
 function form(){
   const review={};document.querySelectorAll('[data-review]').forEach(x=>review[x.dataset.review]=x.checked);
@@ -54,11 +68,12 @@ async function saveDraft(){
   return api('/api/session',{method:'POST',body:JSON.stringify({revision:session.revision,form:form(),example:$('example').value})});
 }
 function edited(){
+  completionCandidate=null;presentation.job=null;collapseInput(false);
   clearCard();session.revision++;session.pending=null;remember();
   clearTimeout(draftTimer);draftTimer=setTimeout(()=>saveDraft().catch(connectionError),150);
 }
 function changed(e){
-  if(active||recovering||fetching)return;
+  if(active||fetching||(recovering&&!passiveRecovery))return;
   previewConfirmed=false;confirmedRevision=null;
   if(e.target.id==='noticeUrl'&&inputRoute==='url'){previewId=null;sourceDetails=null;$('text').value='';$('title').value='';$('sourceUrl').value='';$('publisher').value='';}
   if(e.target.id==='text')$('syntheticConfirm').checked=false;
@@ -66,6 +81,14 @@ function changed(e){
 }
 document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(e=>e.addEventListener('input',changed));
 $('kind').addEventListener('change',kindFields);
+$('tryExample').onclick=()=>{if(routeLocked())return;$('secondary').open=true;$('example').focus();};
+$('editInput').onclick=()=>{if(routeLocked())return;collapseInput(false);$(previewId||inputRoute==='manual'?'text':'noticeUrl').focus();};
+$('newHearing').onclick=()=>{
+  if(routeLocked())return;
+  restoreForm({input_route:'url',kind:'SYNTHETIC',mode:'model'},'');
+  $('expandPreview').setAttribute('aria-expanded','false');$('expandPreview').textContent='Utvid tekstfeltet';
+  edited();$('noticeUrl').focus();
+};
 $('example').addEventListener('change',()=>{
   if(active||recovering||fetching||busyState||session.pending)return;
   const x=examples.find(x=>x.id===$('example').value);if(!x)return;
@@ -85,7 +108,7 @@ $('fetchNotice').onclick=async()=>{
   try{await api('/api/fetch',{method:'POST',body:JSON.stringify({url:$('noticeUrl').value,revision:session.revision})});await recover();}
   catch(error){fetching=false;busy(false);showError(error.message,error.code);await refreshModel();}
 };
-$('expandPreview').onclick=()=>{const expanded=$('expandPreview').getAttribute('aria-expanded')!=='true';$('expandPreview').setAttribute('aria-expanded',String(expanded));$('layout').classList.toggle('preview-wide',expanded);$('expandPreview').textContent=expanded?'Bruk vanlig bredde':'Bruk full bredde';};
+$('expandPreview').onclick=()=>{const expanded=$('expandPreview').getAttribute('aria-expanded')!=='true';$('expandPreview').setAttribute('aria-expanded',String(expanded));$('layout').classList.toggle('preview-wide',expanded);$('expandPreview').textContent=expanded?'Tilbake til vanlig visning':'Utvid tekstfeltet';};
 async function refreshModel(){
   const request=++modelRequest;
   try{
@@ -103,11 +126,17 @@ async function refreshModel(){
 function present(job){
   setStep(job.stage||'prepare');
   $('progressMessage').textContent=job.message;$('elapsed').textContent=job.elapsed.toFixed(1)+' sekunder';
-  if(job.status==='running'){active=job.id;busy(true);return;}
+  if(job.status==='running'){completionCandidate=job.id;active=job.id;busy(true);return;}
   active=null;busy(false);
   $('diagnosticText').textContent=JSON.stringify(job.metadata||{status:job.status},null,2);$('diagnostics').classList.toggle('hidden',job.status==='saved');
   if(job.status==='saved'){
-    $('empty').classList.add('hidden');$('card').innerHTML=job.card_html;saved=job.id;$('downloads').classList.remove('hidden');
+    $('empty').classList.add('hidden');
+    if(saved!==job.id||!$('card').contains?.(document.activeElement))$('card').innerHTML=job.card_html;
+    saved=job.id;$('downloads').classList.remove('hidden');
+    if(completionCandidate===job.id&&presentation.job!==job.id){
+      presentation.job=job.id;collapseInput(true);
+      $('resultHeading').focus({preventScroll:true});$('resultHeading').scrollIntoView({block:'start'});
+    }else if(presentation.job===job.id)collapseInput(presentation.collapsed);
   }else showError(job.message);
 }
 async function poll(){
@@ -121,12 +150,17 @@ async function poll(){
   }catch(error){connectionError(error);await refreshModel();}
 }
 async function recover(){
-  if(recovering)return;recovering=true;clearTimeout(pollTimer);clearTimeout(draftTimer);busy(true);
+  if(recovering)return;
+  const revision=session.revision;passiveRecovery=saved!==null&&!active&&!fetching;
+  recovering=true;clearTimeout(pollTimer);clearTimeout(draftTimer);if(!passiveRecovery)busy(true);
   try{
     const state=await api('/api/session');
-    clearCard();$('reconnect').classList.add('hidden');
+    if(passiveRecovery&&session.revision!==revision&&state.instance===session.instance)return;
     const restarted=session.instance&&session.instance!==state.instance;
+    if(restarted||state.revision!==session.revision||state.job?.status!=='saved'||state.job.id!==saved)clearCard();
+    $('reconnect').classList.add('hidden');
     session.instance=state.instance;
+    if(restarted){presentation={job:null,collapsed:false};completionCandidate=null;collapseInput(false);}
     if(restarted||state.revision<session.revision){
       // An edit not acknowledged before refresh must never reveal an old card.
       const uncertain=session.pending&&!restarted;
@@ -150,7 +184,7 @@ async function recover(){
     if(state.job){present(state.job);if(active)pollTimer=setTimeout(poll,0);}
     else{active=null;busy(false);}
   }catch(error){connectionError(error);}
-  finally{recovering=false;await refreshModel();}
+  finally{recovering=false;passiveRecovery=false;await refreshModel();}
 }
 $('analyse').onclick=async()=>{
   if(active||recovering||fetching||session.pending)return;
@@ -162,7 +196,7 @@ $('analyse').onclick=async()=>{
     await saveDraft(); // Acknowledged revision clears any previous job association.
     session.pending=crypto.randomUUID();remember();
     const job=await api('/api/analyse',{method:'POST',body:JSON.stringify({action_id:session.pending,revision:session.revision,example:$('example').value,form:form()})});
-    session.pending=null;remember();present(job);await refreshModel();if(active)poll();
+    session.pending=null;remember();completionCandidate=job.id;present(job);await refreshModel();if(active)poll();
   }catch(error){
     // Unknown delivery is recovered by GET, never by retrying this POST.
     if(error.status===400||error.status===409){session.pending=null;remember();}
@@ -190,7 +224,7 @@ $('downloadMd').onclick=()=>download('markdown','horingsklar-kontrollutkast.md')
 $('downloadJson').onclick=()=>download('json','horingsklar-resultat.json');
 $('card').addEventListener('click',event=>{
   const link=event.target.closest?.('[data-source]');
-  if(link){const quote=$(link.dataset.source);if(!quote)return;event.preventDefault();let parent=quote.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}quote.focus();quote.scrollIntoView({block:'start'});return;}
+  if(link){const quote=$(link.dataset.source);if(!quote)return;event.preventDefault();let parent=quote;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}quote.focus();quote.scrollIntoView({block:'start'});return;}
   const button=event.target.closest?.('[data-calendar]');if(button)download('calendar/'+button.dataset.calendar,'horingsklar-'+button.dataset.calendar+'.ics');
 });
 async function refreshSavedCard(){
@@ -212,6 +246,8 @@ setInterval(()=>{if(!document.hidden)refreshSavedCard();},60000);
     session=JSON.parse(sessionStorage.getItem(sessionKey)||'null');
     if(!session||typeof session.id!=='string'||!Number.isSafeInteger(session.revision))session={id:crypto.randomUUID(),revision:0,instance:null,pending:null};
     remember();
+    const stored=JSON.parse(sessionStorage.getItem(presentationKey)||'null');
+    if(stored?.session===session.id&&stored.instance===session.instance)presentation={job:stored.job,collapsed:stored.collapsed===true};
   }catch(error){showError('Nettleseren må tillate øktlagring av en tilfeldig nøkkel. '+error.message);return;}
   try{
     examples=await api('/api/examples');

@@ -6,11 +6,66 @@ from urllib.parse import quote as uri_quote
 from .product_render import component_text
 from .presentation_time import display_clock,relative,next_event,ROLES
 from .calendar_export import entries,calendar_start
-from .current_mentions import FIELD_LABELS,REASONS
+from .current_mentions import FIELD_LABELS
 from .render import safe
 
 SCOPE='Basert på kunngjøringen. Vedlegg er ikke analysert.'
 DRAFT='Utkast – kontroller opplysningene mot kilden før bruk.'
+SUBMISSION_MISSING='Svarinstruksjoner ble ikke hentet ut. Se kunngjøringen for hvordan du sender inn.'
+REVIEW_TITLE='Sjekk før du bruker oversikten'
+MISSING_NOTE='Informasjonen kan likevel være til stede i kilden.'
+NOTE_REASONS={
+    'historical_receipt':'Sitatet gjelder tidligere mottatte innspill.',
+    'historical_request_or_offer':'Sitatet omtaler en tidligere forespørsel eller mulighet.',
+    'explicitly_unavailable':'Sitatet sier at bestilling ikke er mulig.',
+    'negated_request':'Sitatet avviser forespørselen om innspill.',
+    'hypothetical':'Sitatet gjelder en hypotetisk mulighet eller et fremtidig vedtak.',
+    'conflicting_clauses':'Sitatet gir motstridende opplysninger om tilgjengeligheten.',
+}
+
+
+def field_notes(result):
+    """Presentation of existing decisions, without changing the assessment states."""
+    notes=[]
+    for row in result.get('current_field_source_information',[]):
+        field=row['field'];decision=row.get('decision')
+        if not decision:
+            decision=next((d['decision'] for d in result.get('current_field_assessment',{}).get('decisions',[])
+                           if d['field']==field and d['evidence']==row['evidence']),None)
+        # Older saved source-information rows did not always copy the decision.
+        if not decision:decision='withhold' if row['reason'] in NOTE_REASONS and row['reason']!='conflicting_clauses' else 'unresolved'
+        meaning='en aktuell forespørsel om innspill' if field=='feedback_request' else 'et aktuelt tilbud'
+        reason=NOTE_REASONS.get(row['reason'],'Appen kunne ikke avgjøre om dette er '+meaning+'.')
+        notes.append({**row,'decision':decision,'explanation':reason,
+                      'label':FIELD_LABELS[field]+' · '+('Ikke brukt som aktuell forespørsel' if field=='feedback_request' else 'Ikke brukt som aktuelt tilbud') if decision=='withhold' else FIELD_LABELS[field]+' · Må avklares'})
+    return notes
+
+
+def source_uses(result):
+    uses={i:[] for i in source_ids(result)}
+    def add(ids,label):
+        for i in ids:
+            if label not in uses[i]:uses[i].append(label)
+    for key,label in [('deadline','Svarfrist'),('audience','Hvem inviteres til å svare'),('case_reference','Saksreferanse'),('subject','Emnekategori')]:add(result[key]['evidence'],label)
+    for key in ('events','publication_dates'):
+        for row in result[key]:add(row['evidence'],ROLES.get(row['role'],'Publisering'))
+    for row in result['event_audience']:add([row['evidence']],'Møtedeltakere')
+    add(summary_basis(result),'Kildegrunnlag for sammendraget')
+    for key,label in [('submission','Svarinstruksjoner'),('feedback_request','Aktuell forespørsel om innspill')]:
+        for row in result.get('overview',{}).get(key,[]):add(row['evidence'],label)
+    for row in result.get('individual_conversations',[]):add(row['evidence'],'Aktuelt tilbud om samtale')
+    for row in field_notes(result):add(row['evidence'],row['label'])
+    for row in result.get('secondary_information',[]):add(row['evidence'],'Annen kildeinformasjon')
+    add(result['unassigned_dates'],'Dato som må avklares')
+    return uses
+
+
+def fragment_context(candidate):
+    """Use recorded context positions, never a text search or guessed match."""
+    c=candidate;offset=c['start']-c.get('context_start',c['start'])
+    if c['context']==c['quote'] or c['kind']=='passage' and len(c['quote'].split())>5:return None
+    if offset<0 or c['end']-c['start']!=len(c['quote']) or c['context'][offset:offset+len(c['quote'])]!=c['quote']:return None
+    return c['context'][:offset],c['quote'],c['context'][offset+len(c['quote']):]
 
 def source_ids(result):
     ids=set()
@@ -38,11 +93,12 @@ def gaps(result):
     if not overview.get('summary'):missing.append(('sammendrag',[]))
     for field,label in [('feedback_request','tema for innspill'),('individual_conversations','tilbud om individuelle samtaler')]:
         rows=overview.get(field,[]) if field=='feedback_request' else result.get(field,[])
+        source_info=[row for row in result.get('current_field_source_information',[]) if row['field']==field]
+        if source_info and not rows:continue  # Separate withheld/unresolved explanations below.
         if not rows and states.get(field)=='unresolved':
             ids=[i for row in result.get('current_field_source_information',[]) if row['field']==field for i in row['evidence']]
             unclear.append((label,ids))
         elif not rows and field=='feedback_request':missing.append((label,[]))
-    if not overview.get('submission'):missing.append(('svarinstruksjoner',[]))
     for key,label in [('audience','hvem som inviteres til å svare'),('case_reference','saksreferanse')]:
         if result[key]['value'] is None:add(label,result[key]['state'],result[key]['evidence'])
     if result['events'] and not result['event_audience']:missing.append(('møtedeltakere',[]))
@@ -67,7 +123,7 @@ def summary_basis(result):
 def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
     esc=lambda v:html.escape(str(v),quote=True)
     data=view(packet,book,result,clock);now=display_clock(datetime.fromisoformat(data['reference_clock']))
-    cs={c['id']:c for c in book['candidates']};numbers={r['id']:r['number'] for r in data['sources']};selected=source_ids(result)
+    cs={c['id']:c for c in book['candidates']};numbers={r['id']:r['number'] for r in data['sources']};selected=source_ids(result);uses=source_uses(result)
     def refs(ids,repeated=False):
         ids=list(dict.fromkeys(ids))
         link=lambda i:'<a class="source-link" data-source="'+esc(i)+'" href="#'+esc(i)+'" aria-label="Vis sitat '+str(numbers[i])+'">['+str(numbers[i])+']</a>'
@@ -82,8 +138,9 @@ def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
         out+=refs(group['evidence'],repeated=True)
         if key in calendar:
             all_day=not hasattr(calendar_start(group),'hour')
-            label='Last ned '+('frist' if deadline else 'hendelse')+' (.ics'+(' – heldagsmarkør' if all_day else '')+')'
-            out+='<button type="button" class="secondary calendar-download" data-calendar="'+key+'" aria-label="'+esc(label+' '+component_text(group['date'],'date'))+'">'+esc(label)+'</button>'
+            label='Last ned kalenderfil for '+('svarfrist' if deadline else ROLES.get(group.get('role'),'hendelse').lower())+' '+component_text(group['date'],'date')
+            if all_day:out+='<p class="calendar-note">Heldagsmarkør – klokkeslett ikke oppgitt</p>'
+            out+='<button type="button" class="secondary calendar-download" data-calendar="'+key+'" aria-label="'+esc(label)+'">Last ned kalenderfil</button>'
         return out
     source=packet['sources'][0];overview=result.get('overview',{});meta=metadata or {}
     out=['<article class="review-card"><h2>'+esc(source['locator'])+'</h2>']
@@ -103,13 +160,21 @@ def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
         out+=['<p class="summary-basis">Kildegrunnlag for sammendraget '+refs(summary_basis(result))+'</p></section>']
     for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request','Hva bes det om innspill til?')]:
         if overview.get(field):out+=['<section class="fact"><h3>'+label+'</h3>'+''.join('<p>'+esc(r['text'])+' '+refs(r['evidence'])+'</p>' for r in overview[field])+'</section>']
+        elif field=='submission':
+            link='<a href="'+esc(source['url'])+'" target="_blank" rel="noopener noreferrer">Se kunngjøringen</a>' if source.get('url') else '<a href="#complete-excerpt" data-source="complete-excerpt">Se originalteksten</a>'
+            out+=['<section class="fact"><h3>'+label+'</h3><p>'+SUBMISSION_MISSING+'</p><p>'+link+'</p></section>']
     for key,label in [('audience','Hvem inviteres til å svare?'),('case_reference','Saksreferanse')]:
         if result[key]['value']:out+=['<section class="fact"><h3>'+label+'</h3><div>'+esc(result[key]['value'])+' '+refs(result[key]['evidence'],repeated=True)+'</div></section>']
     for key,label in [('event_audience','Møtedeltakere'),('individual_conversations','Individuelle samtaler')]:
         if result.get(key):out+=['<section class="fact"><h3>'+label+'</h3>'+''.join('<p>'+esc(r.get('text',r.get('wording')))+' '+refs(r['evidence'] if isinstance(r['evidence'],list) else [r['evidence']])+'</p>' for r in result[key])+'</section>']
     missing,unclear=gaps(result)
+    notes=field_notes(result)
+    if missing or unclear or notes:out+=['<section class="review-check"><h3>'+REVIEW_TITLE+'</h3>']
     for rows,label in [(missing,'Ikke hentet ut fra kunngjøringen'),(unclear,'Må avklares')]:
-        if rows:out+=['<p class="gap '+('unclear' if rows is unclear else '')+'"><strong>'+label+':</strong> '+ '; '.join(esc(text)+(' '+refs(ids) if ids else '') for text,ids in rows)+'.</p>']
+        if rows:
+            out+=['<p><strong>'+label+'</strong>'+(' – '+MISSING_NOTE if rows is missing else '')+'</p><ul>'+''.join('<li>'+esc(text)+(' '+refs(ids) if ids else '')+'</li>' for text,ids in rows)+'</ul>']
+    for row in notes:out+=['<p><strong>'+esc(row['label'])+':</strong> '+esc(row['explanation'])+' '+refs(row['evidence'])+'</p>']
+    if missing or unclear or notes:out+=['</section>']
     warnings=[w for w in result.get('overview_review',{}).get('warnings',[]) if w['code']!='summary_repeats_date']
     for w in warnings:out+=['<p class="specific-warning">Kildekontroll nødvendig: '+esc(w['message'])+'</p>']
     others=[(i,e) for i,e in enumerate(result['events']) if i!=nxt]
@@ -119,13 +184,17 @@ def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
         for e in result['publication_dates']:out+=['<section><h4>Publisering</h4>'+date_block(e)+'</section>']
         out+=['</details>']
     out+=['<details id="sources"><summary>Kilder og utdrag</summary><p>'+esc(source['publisher'])+'</p>']
-    for row in result.get('current_field_source_information',[]):out+=['<p class="source-information"><strong>'+esc(FIELD_LABELS[row['field']])+':</strong> '+esc(REASONS[row['reason']])+' '+refs(row['evidence'])+'</p>']
+    for row in notes:out+=['<p class="source-information"><strong>'+esc(row['label'])+':</strong> '+esc(row['explanation'])+' '+refs(row['evidence'])+'</p>']
     for row in result.get('secondary_information',[]):out+=['<p>'+esc(row['text'])+' '+refs(row['evidence'])+'</p>']
     for ident in sorted(selected,key=lambda i:numbers[i]):
-        c=cs[ident];out+=['<section id="'+esc(ident)+'" class="quote" tabindex="-1"><h4>Kilde '+str(numbers[ident])+'</h4><blockquote>'+esc(c['quote'])+'</blockquote>']
-        if c['context']!=c['quote']:out+=['<details><summary>Vis sammenheng</summary><pre>'+esc(c['context'])+'</pre></details>']
-        out+=['<small>Tegn '+str(c['start'])+'–'+str(c['end'])+' · '+esc(ident)+'</small></section>']
-    out+=['<details id="complete-excerpt"><summary>Hele den rensede teksten</summary><pre>'+esc(source['text'])+'</pre></details></details>',
+        c=cs[ident];context=fragment_context(c)
+        out+=['<section id="'+esc(ident)+'" class="quote" tabindex="-1"><h4>Kilde '+str(numbers[ident])+' · '+esc(' · '.join(uses[ident]) or 'Annen kildeinformasjon')+'</h4>']
+        if context:out+=['<p class="source-context-label">Sammenheng fra kilden. Markert tekst er det eksakte sitatet.</p><blockquote class="quote-context">'+esc(context[0])+'<mark>'+esc(context[1])+'</mark>'+esc(context[2])+'</blockquote>']
+        else:
+            out+=['<blockquote>'+esc(c['quote'])+'</blockquote>']
+            if c['context']!=c['quote']:out+=['<details><summary>Vis sammenheng</summary><pre>'+esc(c['context'])+'</pre></details>']
+        out+=['<details><summary>Tekniske detaljer</summary><p>Tegn '+str(c['start'])+'–'+str(c['end'])+' · '+esc(ident)+'</p><p>Eksakt sitat:</p><blockquote>'+esc(c['quote'])+'</blockquote></details></section>']
+    out+=['<details id="complete-excerpt" tabindex="-1"><summary>Hele den rensede teksten</summary><pre>'+esc(source['text'])+'</pre></details></details>',
           '<details id="analysis-method"><summary>Analysemetode</summary><p>'+esc(method)+' · '+f'{elapsed:.3f} sekunder'+'</p><p>Inntil to lokale modellforespørsler: opplysninger og sammendrag.</p>',
           '<p>Datooversikt beregnet '+esc(data['reference_clock'])+' (Europe/Oslo). Opprinnelig analyse: '+esc(result['reference_clock'])+'.</p>']
     if not result['subject']['label']:out+=['<p>Ingen støttet emnekategori valgt.</p>']
@@ -136,13 +205,17 @@ def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
 
 def markdown_card(packet,book,result,metadata=None,clock=None):
     data=view(packet,book,result,clock);now=display_clock(datetime.fromisoformat(data['reference_clock']))
-    cs={c['id']:c for c in book['candidates']};numbers={r['id']:r['number'] for r in data['sources']};source=packet['sources'][0]
+    cs={c['id']:c for c in book['candidates']};numbers={r['id']:r['number'] for r in data['sources']};source=packet['sources'][0];uses=source_uses(result)
     def refs(ids,repeated=False):
         ids=list(dict.fromkeys(ids))
         link=lambda i:f'[{numbers[i]}](#{i})'
         if repeated and len(ids)>1:return link(ids[0])+'\n\n<details><summary>Flere kildepassasjer ('+str(len(ids)-1)+')</summary>\n\n'+' '.join(link(i) for i in ids[1:])+'\n\n</details>\n'
         return ' '.join(link(i) for i in sorted(ids,key=lambda i:numbers[i]))
-    def group(g,deadline=False):return safe(component_text(g['date'],'date'))+' · '+safe(component_text(g['time'],'time'))+' · '+safe(relative(g,now,deadline))+' '+refs(g['evidence'],repeated=True)
+    def group(g,deadline=False):
+        parts=[component_text(g['date'],'date'),component_text(g['time'],'time'),relative(g,now,deadline)]
+        content=' · '.join(safe(p) for p in parts if p)+' '+refs(g['evidence'],repeated=True)
+        if calendar_start(g) is not None and not hasattr(calendar_start(g),'hour') and (deadline or g.get('role') in ROLES):content+='\n\nHeldagsmarkør – klokkeslett ikke oppgitt'
+        return content
     lines=['# '+safe(source['locator']),'']
     if source.get('url'):lines+=['[Åpne kunngjøringen](<'+uri_quote(source['url'],safe=':/%?=&')+'>)','']
     lines+=[('Syntetisk eksempel. ' if packet['input_kind']=='SYNTHETIC' else '')+DRAFT,'', '**'+SCOPE+'**','']
@@ -158,25 +231,40 @@ def markdown_card(packet,book,result,metadata=None,clock=None):
         lines += ['Kildegrunnlag for sammendraget '+refs(summary_basis(result)),'']
     for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request','Hva bes det om innspill til?')]:
         if overview.get(field):lines+=['## '+label]+[safe(r['text'])+' '+refs(r['evidence']) for r in overview[field]]+['']
+        elif field=='submission':
+            link='[Se kunngjøringen](<'+uri_quote(source['url'],safe=':/%?=&')+'>)' if source.get('url') else '[Se originalteksten](#complete-excerpt)'
+            lines+=['## '+label,SUBMISSION_MISSING,'',link,'']
     for field,label in [('audience','Hvem inviteres til å svare?'),('case_reference','Saksreferanse')]:
         if result[field]['value']:lines+=['## '+label,safe(result[field]['value'])+' '+refs(result[field]['evidence'],repeated=True),'']
     for field,label in [('event_audience','Møtedeltakere'),('individual_conversations','Individuelle samtaler')]:
         if result.get(field):lines+=['## '+label]+[safe(r.get('text',r.get('wording')))+' '+refs(r['evidence'] if isinstance(r['evidence'],list) else [r['evidence']]) for r in result[field]]+['']
-    for rows,label in zip(gaps(result),('Ikke hentet ut fra kunngjøringen','Må avklares')):
-        if rows:lines+=['**'+label+':** '+'; '.join(safe(t)+(' '+refs(ids) if ids else '') for t,ids in rows)+'.','']
+    missing,unclear=gaps(result);notes=field_notes(result)
+    if missing or unclear or notes:lines+=['## '+REVIEW_TITLE,'']
+    for rows,label in [(missing,'Ikke hentet ut fra kunngjøringen'),(unclear,'Må avklares')]:
+        if rows:
+            lines+=['**'+label+'**'+(' – '+MISSING_NOTE if rows is missing else ''),'']
+            lines+=['- '+safe(t)+(' '+refs(ids) if ids else '') for t,ids in rows]+['']
+    for row in notes:lines+=['**'+row['label']+':** '+row['explanation']+' '+refs(row['evidence']),'']
     for w in result.get('overview_review',{}).get('warnings',[]):
         if w['code']!='summary_repeats_date':lines+=['Kildekontroll nødvendig: '+safe(w['message']),'']
     other=[e for i,e in enumerate(result['events']) if i!=nxt]+result['publication_dates']
     if other:lines+=['## Andre datoer og hendelser']+[safe(ROLES.get(e.get('role'),'Publisering'))+': '+group(e) for e in other]+['']
     lines+=['## Kilder og utdrag','Utgiver: '+safe(source['publisher'])+'.','']
-    for row in result.get('current_field_source_information',[]):lines += [FIELD_LABELS[row['field']]+': '+REASONS[row['reason']]+' '+refs(row['evidence']),'']
+    for row in notes:lines += [row['label']+': '+row['explanation']+' '+refs(row['evidence']),'']
     for row in result.get('secondary_information',[]):lines += [safe(row['text'])+' '+refs(row['evidence']),'']
     for row in data['sources']:
-        c=cs[row['id']];lines+=['<a id="'+row['id']+'"></a>','','### Kilde '+str(row['number']),'**Eksakt støttesitat:**','']
-        lines += ['> '+safe(line) for line in c['quote'].splitlines()]
-        if c['context']!=c['quote']:lines+=['','<details><summary>Sammenheng</summary>','']+['> '+safe(line) for line in c['context'].splitlines()]+['','</details>']
-        lines+=['','Tegn '+str(c['start'])+'–'+str(c['end'])+' · `'+c['id']+'`.','']
-    lines+=['<details><summary>Hele den rensede teksten</summary>','', '<pre>'+html.escape(source['text'])+'</pre>','','</details>','','## Analysemetode',
+        c=cs[row['id']];context=fragment_context(c)
+        lines+=['<a id="'+row['id']+'"></a>','','### Kilde '+str(row['number'])+' · '+safe(' · '.join(uses[row['id']]) or 'Annen kildeinformasjon'),'']
+        if context:
+            lines+=['Sammenheng fra kilden. Markert tekst er det eksakte sitatet.','']
+            marked=safe(context[0])+'**'+safe(context[1])+'**'+safe(context[2])
+            lines+=['> '+line for line in marked.splitlines()]
+        else:
+            lines+=['**Eksakt støttesitat:**','']+['> '+safe(line) for line in c['quote'].splitlines()]
+            if c['context']!=c['quote']:lines+=['','<details><summary>Sammenheng</summary>','']+['> '+safe(line) for line in c['context'].splitlines()]+['','</details>']
+        lines+=['','<details><summary>Tekniske detaljer</summary>','','Tegn '+str(c['start'])+'–'+str(c['end'])+' · `'+c['id']+'`.','','Eksakt sitat:','']
+        lines+=['> '+safe(line) for line in c['quote'].splitlines()]+['','</details>','']
+    lines+=['<a id="complete-excerpt"></a>','', '<details><summary>Hele den rensede teksten</summary>','', '<pre>'+html.escape(source['text'])+'</pre>','','</details>','','## Analysemetode',
             safe((metadata or {}).get('model',{}).get('model_name','Lokal modell') if result['model_calls'] else 'Deterministisk referanse · ingen modellkall'),
             'Datooversikt beregnet '+safe(data['reference_clock'])+' (Europe/Oslo).',
             'Opprinnelig analyse: '+safe(result['reference_clock'])+'.',

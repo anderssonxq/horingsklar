@@ -1,4 +1,34 @@
-# Current status — clearer cards and calendar downloads, 14 November 2026
+# Current status — input/result usability, 14 November 2026
+
+The start screen now explains URL/PDF limits, internet retrieval vs local
+analysis, expected outputs and visible example selection. Preview has readable
+source/count wording, correct zero/singular/plural redactions, explicit character
+limit, shorter confirmation and user-controlled expansion. Exact confirmation
+hash/revision handling and the return-to-URL fix remain.
+
+New completion collapses preserved input with Endre/Ny høring and focuses the
+result once. Reopening survives refresh/passive GETs. Saved-result recovery no
+longer disables focused input, and cannot overwrite an edit made during the GET.
+Sources show their actual uses and stored sentence context with exact span
+highlighting; technical IDs/offsets are collapsed. Submission fallback is always
+available, with official-source or original-text links. Review gaps distinguish
+missing extraction, withheld wording and genuinely unresolved interpretation in
+HTML/new Markdown; underlying assessment states and historical exports stay intact.
+Mobile calendar buttons/tap targets are clearer; calendar semantics are unchanged.
+
+Checks: **218 Python tests**, **20 controller checks**, documented demo, and Edge
+desktop/mobile interactions with synthetic HTTP/display fixtures and deliberate
+no-model baseline saves. Confirmed exact privacy binding, completion focus once,
+reopen/new hearing, refresh/passive updates/edit races, source/context navigation,
+no-URL fallback and missing/withheld/unresolved wording. Representative inspected
+PNGs and fixture notes: `tmp/ui-feedback/usability/`. No fresh model output or
+model-accuracy claim: **zero new generations**, journal **32**. Prompts, extraction,
+downstream decisions, runtime and request handling remain unchanged. Physical
+projector and screen-reader use are not verified. App: **http://127.0.0.1:59002**.
+
+## Previous checkpoint (preserved)
+
+# Clearer cards and calendar downloads, 14 November 2026
 
 Navigation follow-up: manual/example input now offers **Bruk lenke i stedet**.
 It clears incompatible text, preview/confirmation and result through the existing

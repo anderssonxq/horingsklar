@@ -42,17 +42,18 @@ async function browser(server,storage=new Map()){
   function element(id){
     if(!nodes.has(id)){
       const classes=new Set(['downloads','progress','error','diagnostics','realFields','reconnect'].includes(id)?['hidden']:[]);
-      nodes.set(id,{id,value:'',checked:false,disabled:false,textContent:'',innerHTML:'',dataset:{},listeners:{},
+      nodes.set(id,{id,value:'',checked:false,_disabled:false,get disabled(){return this._disabled;},set disabled(value){this._disabled=value;if(value&&document.activeElement===this)document.activeElement=null;},textContent:'',innerHTML:'',dataset:{},listeners:{},
         attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},getAttribute(k){return this.attributes[k]??null;},
         classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,force)=>{if(force??!classes.has(x))classes.add(x);else classes.delete(x);}},
-        addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){},focus(){this.focused=true;}});
+        addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){},focus(){this.focused=true;this.focuses=(this.focuses||0)+1;document.activeElement=this;},scrollIntoView(){this.scrolls=(this.scrolls||0)+1;},
+        contains(node){while(node){if(node===this)return true;node=node.parentElement;}return false;}});
     }
     return nodes.get(id);
   }
-  const panel=['noticeUrl','useUrl','fetchNotice','expandPreview','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
+  const panel=['noticeUrl','useUrl','fetchNotice','expandPreview','pasteText','tryExample','editInput','newHearing','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
   element('kind').value='SYNTHETIC';element('mode').value='model';
   const reviews=['privacy','rights','excerpt_boundary','official_source','input_route'].map(k=>{const e=element(k);e.dataset.review=k;panel.push(e);return e;});
-  const document={hidden:false,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
+  const document={hidden:false,activeElement:null,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
   const context=vm.createContext({TOKEN:'test',document,sessionStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
     crypto:{randomUUID:()=> 'opaque-'+Math.random().toString(16).slice(2)},fetch:server.fetch.bind(server),
     window:{addEventListener:(k,fn)=>events[k]=fn},
@@ -77,9 +78,9 @@ test('refresh restores running input, progress, cancellation and saved card with
   assert.match(refreshed.element('modelName').textContent,/lastet og klar/);
   const completed=await browser(server,first.storage);assert.match(completed.element('card').innerHTML,/Saved library/);
   await completed.element('downloadMd').onclick();await completed.element('downloadJson').onclick();assert.equal(server.posts,1);
-  for(const raw of first.storage.values()){
+  for(const [key,raw] of first.storage){
     assert.equal(raw.includes(example.text),false);assert.equal(raw.includes(example.title),false);
-    assert.deepEqual(Object.keys(JSON.parse(raw)).sort(),['id','instance','pending','revision']);
+    assert.deepEqual(Object.keys(JSON.parse(raw)).sort(),key==='horingsklar-session-v1'?['id','instance','pending','revision']:['collapsed','instance','job','session']);
   }
 });
 
@@ -167,8 +168,8 @@ test('URL flow uses a single explicit confirmation action and invalidates it on 
     source_details:{publisher:'Innlandet fylkeskommune',source_url:b.element('noticeUrl').value,retrieved_at:'2026-11-13T12:00:00Z',preprocessing:{excluded_blocks:2,email_addresses:1}}};
   await refreshed.tick(400);assert.equal(refreshed.element('text').value,'Et gjennomgått utdrag\n\nNy paragraf.');
   assert.equal(refreshed.element('fetchNotice').classList.contains('hidden'),true);
-  assert.equal(refreshed.element('analyse').textContent,'Bekreft teksten og lag oversikt');
-  assert.match(refreshed.element('redactionInfo').textContent,/2 tekstblokker/);
+  assert.equal(refreshed.element('analyse').textContent,'Bekreft og lag oversikt');
+  assert.match(refreshed.element('sourceMeta').textContent,/Utelatte tekstblokker: 2/);
   assert.equal(refreshed.run('previewConfirmed'),false);assert.equal(server.posts,0);
   await refreshed.element('analyse').onclick();await flush();assert.equal(server.posts,1);
   assert.equal(server.state.form.privacy_confirm,true);assert.equal(server.state.form.confirmed_revision,server.state.revision);
@@ -261,4 +262,55 @@ test('input route controls preserve active, fetching, recovery, busy and unknown
     assert.equal(b.run('inputRoute'),'url');assert.equal(b.run('previewId'),'keep');assert.equal(b.run('session.revision'),revision);
     b.run(guard+'=null');
   }
+});
+
+test('visible example control only opens selection; preview wording handles zero, singular and plural',async()=>{
+  const server=new Server(),b=await browser(server);b.element('tryExample').onclick();
+  assert.equal(b.element('secondary').open,true);assert.equal(b.element('example').focused,true);assert.equal(server.posts,0);assert.equal(server.fetches,0);
+  for(const [count,wording] of [[0,'Ingen e-postadresser skjult'],[1,'1 e-postadresse skjult'],[2,'2 e-postadresser skjult']]){
+    b.run(`restoreForm({input_route:'url',preview_id:'p',text:'ABC',source_details:{source_url:'https://innlandetfylke.no/test',preprocessing:{email_addresses:${count},excluded_blocks:0}}},'')`);
+    assert.equal(b.element('previewArea').classList.contains('hidden'),false);
+    assert.equal(b.element('redactionInfo').textContent,'Hentet fra innlandetfylke.no · 3 tegn · '+wording);
+    assert.equal(b.element('characters').textContent,'3 av 20 000 tegn');assert.equal(b.element('layout').classList.contains('preview-wide'),false);
+  }
+  assert.equal(server.posts,0);assert.equal(server.fetches,0);
+});
+
+test('completion collapses and focuses once; reopening, passive GETs and refresh do not repeat it',async()=>{
+  const server=new Server();let b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.state.job=server.job('saved');await b.tick(400);
+  assert.equal(b.element('inputEditor').classList.contains('hidden'),true);
+  assert.equal(b.element('resultHeading').focuses,1);assert.equal(b.element('resultHeading').scrolls,1);
+  b=await browser(server,b.storage);assert.equal(b.element('inputEditor').classList.contains('hidden'),true);assert.equal(b.element('resultHeading').focuses,undefined);
+  b.element('editInput').onclick();assert.equal(b.element('text').value,example.text);assert.equal(b.element('inputEditor').classList.contains('hidden'),false);
+  const focused=b.context.document.activeElement;
+  await b.run('present('+JSON.stringify(server.state.job)+')');await b.run('refreshSavedCard()');await b.run('recover()');
+  assert.equal(b.element('inputEditor').classList.contains('hidden'),false);assert.equal(b.context.document.activeElement,focused);
+  assert.equal(b.element('resultHeading').focuses,undefined);
+  b=await browser(server,b.storage);assert.equal(b.element('inputEditor').classList.contains('hidden'),false);assert.equal(b.element('resultHeading').focuses,undefined);
+  b.element('newHearing').onclick();await b.tick(150);
+  assert.equal(b.element('text').value,'');assert.equal(b.run('previewConfirmed'),false);assert.equal(b.run('previewId'),null);
+  assert.equal(b.element('card').innerHTML,'');assert.equal(b.element('fetchNotice').classList.contains('hidden'),false);assert.equal(b.element('noticeUrl').focused,true);
+  assert.equal(server.posts,1);assert.equal(server.fetches,0);assert.equal(server.state.form.input_route,'url');
+});
+
+test('a fast saved response completes once and actual edits invalidate the result after reopening',async()=>{
+  const server=new Server(),fetch=server.fetch.bind(server);
+  server.fetch=async(url,options)=>{const r=await fetch(url,options);if(url==='/api/analyse'){server.state.job=server.job('saved');return {...r,json:async()=>clone(server.state.job)};}return r;};
+  const b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  assert.equal(b.element('resultHeading').focuses,1);b.element('editInput').onclick();
+  b.element('text').value+=' edited';b.run("changed({target:$('text')})");await b.tick(150);
+  assert.equal(b.element('card').innerHTML,'');assert.equal(b.run('previewConfirmed'),false);assert.equal(server.state.job,null);assert.equal(server.posts,1);
+});
+
+test('an edit during passive recovery keeps focus and cannot be overwritten by the older response',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.state.job=server.job('saved');await b.tick(400);b.element('editInput').onclick();
+  const original=b.context.fetch;let release;
+  b.context.fetch=(url,options)=>url==='/api/session'&&!options?.method?new Promise(resolve=>release=()=>original(url,options).then(resolve)):original(url,options);
+  const recovery=b.run('recover()');await flush();
+  b.element('text').value='Edited while recovering';b.run("changed({target:$('text')})");
+  release();await recovery;await b.tick(150);
+  assert.equal(b.context.document.activeElement,b.element('text'));assert.equal(b.element('text').value,'Edited while recovering');
+  assert.equal(b.element('card').innerHTML,'');assert.equal(server.state.form.text,'Edited while recovering');assert.equal(server.posts,1);
 });
