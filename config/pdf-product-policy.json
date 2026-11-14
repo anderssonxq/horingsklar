@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "contract": "pdf-answer-1",
+  "authorization": "Explicit user instruction: first usable reviewed local-PDF question feature",
+  "max_completions_per_question": 1,
+  "automatic_retries": false,
+  "max_file_bytes": 8000000,
+  "max_pages": 80,
+  "max_page_chars": 60000,
+  "max_total_chars": 400000,
+  "max_stream_bytes": 2000000,
+  "extraction_seconds": 25,
+  "max_question_chars": 600,
+  "max_passages": 6,
+  "max_context_chars": 7000
+}

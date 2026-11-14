@@ -1,0 +1,134 @@
+"""Reviewed single-file PDF admission, exact source spans and bounded BM25."""
+from collections import Counter
+from datetime import datetime,timezone
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+from .common import PROJECT_ROOT,Failure,canonical,sha,text_hash
+from .admission import require,privacy_backstop,bounded_string
+
+POLICY=json.loads((PROJECT_ROOT/'config/pdf-product-policy.json').read_bytes())
+# Explicit general Norwegian retrieval aliases; no held-out-answer tuning.
+SYNONYMS=[('innspill','merknader','uttalelser'),('sykkelparkering','sykkelstativ'),('adkomst','tilgang')]
+STOPWORDS=set('hva hvilken hvilke hvordan hvorfor hvor når er var det de den et en ei til for og i på av om som ved med skal kan vil jeg du vi å'.split())
+
+
+def tokens(text):
+    words=re.findall(r'[a-zæøå0-9]+',unicodedata.normalize('NFKC',text).casefold())
+    aliases={word:group[0] for group in SYNONYMS for word in group}
+    return [aliases.get(w,w) for w in words if w not in STOPWORDS]
+
+
+def passage_id(document_hash,page,start,end,quote):
+    return 'p'+str(page)+'_'+sha(canonical([document_hash,page,start,end,text_hash(quote)]))[:20]
+
+
+def passages(document):
+    result=[]
+    for page in document['pages']:
+        if not page['readable']:continue
+        text=page['text'];start=0
+        while start<len(text):
+            end=min(start+1100,len(text))
+            if end<len(text):
+                boundaries=[m.end() for m in re.finditer(r'[.!?]\s|\n',text[start:end]) if m.end()>400]
+                if boundaries:end=start+boundaries[-1]
+            a=start+len(text[start:end])-len(text[start:end].lstrip());b=end-len(text[start:end])+len(text[start:end].rstrip())
+            if a<b:
+                quote=text[a:b]
+                result.append({'id':passage_id(document['sha256'],page['number'],a,b,quote),'document_sha256':document['sha256'],
+                    'page':page['number'],'start':a,'end':b,'quote':quote,
+                    'retrieval_text':' '.join(tokens(quote))})
+            if end==len(text):break
+            # Overlap one complete previous sentence/line, retaining conditions at chunk edges.
+            previous=list(re.finditer(r'[.!?]\s|\n',text[start:end]))
+            next_start=start+previous[-2].end() if len(previous)>1 else end
+            start=next_start if next_start>start else end
+    return result
+
+
+def verify_quote(document,passage):
+    require(passage['document_sha256']==document['sha256'],'pdf_quote_binding')
+    number=passage['page'];require(type(number) is int and 1<=number<=len(document['pages']),'pdf_quote_binding')
+    page=document['pages'][number-1];a=passage['start'];b=passage['end']
+    require(page['number']==number and type(a) is int and type(b) is int and 0<=a<b<=len(page['text']),'pdf_quote_binding')
+    require(page['text'][a:b]==passage['quote'] and passage['id']==passage_id(document['sha256'],number,a,b,passage['quote']),'pdf_quote_binding')
+    return {'id':passage['id'],'document_sha256':document['sha256'],'page':number,'printed_label':page['printed_label'],
+            'original_page':page.get('original_page'),'start':a,'end':b,'quote':page['text'][a:b]}
+
+
+def retrieve(document,question):
+    query=Counter(tokens(question));rows=document['passages'];n=len(rows)
+    terms=[Counter(p['retrieval_text'].split()) for p in rows];lengths=[sum(t.values()) for t in terms];avg=sum(lengths)/max(n,1)
+    df={w:sum(w in row for row in terms) for w in query};ranked=[]
+    for p,tf,length in zip(rows,terms,lengths):
+        score=sum(math.log(1+(n-df[w]+.5)/(df[w]+.5))*tf[w]*2.5/(tf[w]+1.5*(.25+.75*length/max(avg,1))) for w in query if tf[w])
+        if score>0:ranked.append((score,p))
+    ranked.sort(key=lambda x:(-x[0],x[1]['page'],x[1]['start']))
+    selected=[];chars=0
+    for score,p in ranked:
+        if len(selected)>=POLICY['max_passages']:break
+        if chars+len(p['quote'])>POLICY['max_context_chars']:continue
+        selected.append({**p,'bm25_score':round(score,6)});chars+=len(p['quote'])
+    return selected
+
+
+def review_spec(form,development=False,synthetic=False):
+    if synthetic:return {'kind':'original_project_synthetic','human_review':None}
+    require(not development and form.get('review_confirm') is True,'pdf_review_required')
+    coverage=form.get('coverage','').strip();mapping=form.get('original_pages','').strip()
+    require(len(coverage)<=500 and len(mapping)<=500,'pdf_review_invalid')
+    require(not form.get('is_excerpt') or bool(coverage),'pdf_excerpt_coverage_required')
+    privacy_backstop([form.get('filename',''),coverage,mapping])
+    require(not mapping or re.fullmatch(r'[1-9]\d*(?:\s*,\s*[1-9]\d*)*',mapping),'pdf_page_mapping_invalid')
+    return {'kind':'reviewed_local_file','human_review':{'actor':'user','confirmed_at':datetime.now(timezone.utc).isoformat(),
+        'scope':'selected_file_privacy_rights_and_coverage','is_excerpt':form.get('is_excerpt') is True,'coverage':coverage,
+        'original_pages':[int(x) for x in mapping.split(',')] if mapping else None}}
+
+
+def admit_pdf(raw,filename,review,root,stop):
+    require(isinstance(raw,bytes) and 0<len(raw)<=POLICY['max_file_bytes'],'pdf_file_limit')
+    require(bounded_string(filename,200) and '/' not in filename and '\\' not in filename and filename.lower().endswith('.pdf'),'pdf_filename')
+    privacy_backstop(filename);stop.check()
+    temp=root/'tmp/pdf-intake';temp.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=temp) as folder:
+        folder=Path(folder);source=folder/'input.pdf';output=folder/'extracted.json';source.write_bytes(raw)
+        flags={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
+        process=subprocess.Popen([sys.executable,'-m','horingsklar.pdf_extract',str(source),str(output)],cwd=PROJECT_ROOT,
+            stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,**flags)
+        started=time.monotonic()
+        try:
+            while process.poll() is None:
+                stop.check();require(time.monotonic()-started<POLICY['extraction_seconds'],'pdf_extraction_timeout');time.sleep(.03)
+            require(output.is_file() and output.stat().st_size<3_000_000,'pdf_invalid')
+            data=json.loads(output.read_bytes());require('error' not in data,data.get('error','pdf_invalid'))
+        finally:
+            if process.poll() is None:process.kill()
+            process.wait(timeout=5)
+        stop.check()
+        # All extracted text and user-controlled PDF metadata remain under the privacy backstop.
+        privacy_backstop([filename,data['metadata'],[p['text'] for p in data['pages']],[p['printed_label'] for p in data['pages']]])
+        mapping=(review.get('human_review') or {}).get('original_pages')
+        require(mapping is None or len(mapping)==len(data['pages']),'pdf_page_mapping_invalid')
+        for i,page in enumerate(data['pages']):page['original_page']=mapping[i] if mapping else None
+        digest=sha(raw)
+        if review.get('human_review'):review['human_review']['document_sha256']=digest
+        document={'schema_version':1,'id':'pdf_'+digest[:32],'sha256':digest,'filename':filename,
+            'bytes':len(raw),'extracted_at':datetime.now(timezone.utc).isoformat(),'review':review,**data}
+        document['passages']=passages(document)
+        require(document['passages'],'pdf_no_readable_text')
+        destination=root/'runs/pdf-documents'/document['id'];destination.mkdir(parents=True,exist_ok=True)
+        # Same bytes may be selected with a different explicit coverage review; keep both records.
+        import uuid
+        destination=destination/uuid.uuid4().hex;destination.mkdir()
+        (destination/'document.pdf').write_bytes(raw);(destination/'document.json').write_bytes(canonical(document))
+        document['directory']=str(destination)
+        return document

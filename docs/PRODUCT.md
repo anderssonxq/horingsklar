@@ -2,6 +2,14 @@
 
 ## Start and use
 
+The separate **Spør ett PDF-dokument** section below the notice card accepts one
+reviewed local text PDF. **Prøv syntetisk PDF → Hva vil du finne ut? → Spør valgt
+PDF** runs the included original synthetic example without asserting human review.
+For a real file, select it under **Velg en gjennomgått lokal PDF**, describe excerpt
+coverage/original physical page mapping if applicable, explicitly confirm the
+actual privacy/rights/coverage review, then load it and ask a question. No remote
+PDF downloader or automatic attachment ingestion is provided.
+
 ```powershell
 & "D:\Projects\horingsklar\start-horingsklar.cmd"
 ```
@@ -28,6 +36,66 @@ workflow has one privacy confirmation and no R1/R2, rights URL, reviewer dates
 or five attestations. Machine retrieval is not a human rights/provenance review.
 
 ## Supported source and fetching bounds
+
+PDF support is local and separate from this HTML fetch policy. Existing fetched
+attachment URLs appear as unread links; no attachment is downloaded automatically.
+
+## Local PDF contract and limits
+
+`pdf-answer-1` extracts original text independently for each physical page with
+pypdf 7.1.0 in a cancellable child process. The selected file's SHA-256, extraction
+metadata, raw page text, printed page labels and exact passage offsets are retained.
+Quotation offsets refer to Python Unicode code points within that original page
+text. Normalized BM25 text is stored separately. Each code-resolved quotation is
+checked against the selected document hash, physical page, span and passage ID.
+UI labels use **PDF-side N**, not inferred printed numbering. Optional original
+page mappings are explicitly user-supplied and distinguished from physical pages.
+
+Bounds in `config/pdf-product-policy.json`: 8 MB, 80 pages, 25-second extraction,
+60,000 characters per page / 400,000 total, bounded decoded streams, questions up
+to 600 characters and at most six retrieved passages / 7,000 source characters.
+The complete request is tokenized by the existing runtime and must fit 6,144 input
+tokens; token-only preparation may remove low-ranked passages before any completion.
+That fitting step is not a generation retry. BM25 k1=1.5/b=0.75 and the small
+explicit Norwegian alias list are visible in `pdf_document.py`; no embeddings,
+OCR, query-rewriting model, multi-document or table/map interpretation is added.
+Wholly unreadable documents are rejected. Mixed unreadable/image pages are
+disclosed; even readable pages do not imply that visual content was interpreted.
+
+One explicit question can send at most one local completion, using the existing
+Qwen/Vulkan process and shared ProductService lock. The response contains short
+answer points with IDs; code attaches exact stored excerpts. Lack of support uses
+the fixed insufficient-support message, never a claim about absence from the whole
+PDF. Citation binding proves source identity, not paraphrase truth; answers remain
+review drafts. Cancellation, timeout, unknown-send preservation and duplicate-action
+guards apply. PDF jobs/sessions are separate from notice-card fields; question edits
+hide old answers, and refresh does not resubmit. JSON answer download and same-origin
+PDF links use no completions. `#page=N` targets physical pages in supporting viewers;
+visible numbers remain usable if a viewer ignores the fragment.
+
+Development request intents use the existing append-only journal with
+`stage=pdf_answer`, `request_contract=pdf-answer-1` and one-completion authorization.
+The old 20-request header, all earlier records, Task001/002 and notice prompts stay
+unchanged. A real selected file requires an explicit user's review confirmation,
+bound to its SHA; it is not a manufactured R1/R2 record. The included synthetic
+fixture has its own authorship/hash manifest and `human_review=null`.
+
+Regenerate the original synthetic fixture only deliberately, with development
+dependencies installed (`requirements-pdf-dev.txt`), using
+`python -m scripts.make_synthetic_pdf`. Rendering/visual checking uses pypdfium2;
+it is not an application extraction/OCR dependency. Private uploads, questions,
+raw responses, runtime files and live screenshots remain ignored under runs/tmp.
+
+The retained three actual synthetic Qwen/Vulkan answers were inspected: a proposed
+120 m² reading room and purpose on physical PDF-side 2 (printed 1), an unsupported
+cost question with the exact insufficient-support response, and booking/adult
+accompaniment/scope conditions on physical PDF-side 3 (printed 2). Service times:
+17.672s including startup, 0.891s and 3.656s. They were not regenerated on resume.
+No real planning PDF has been admitted/reviewed. In particular, the fv. 33 plan
+still requires a person's privacy/rights/coverage review, removing identifying
+material through a reviewed excerpt and supplying original-page mapping if known.
+
+## Existing official HTML retrieval
 
 The exact listing URL `https://innlandetfylke.no/politikk/horinger/` gets a
 specific instruction to open a notice, plus an official listing link. It is

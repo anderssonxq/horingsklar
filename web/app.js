@@ -30,6 +30,7 @@ function connectionError(error){
   showError(error.status===403?'Appen kan ha startet på nytt. Oppdater siden for å koble til igjen. Ingen ny analyse er sendt.':'Mistet forbindelsen til appen. Koble til igjen for å hente status; ingen analyse sendes automatisk. '+error.message);
 }
 function kindFields(){
+  window.updateUnreadAttachments?.(sourceDetails?.attachments||[]);
   $('useUrl').classList.toggle('hidden',inputRoute==='url');
   $('realFields').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='REAL_EXCERPT');
   $('syntheticBox').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='SYNTHETIC');

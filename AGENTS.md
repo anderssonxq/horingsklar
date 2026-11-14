@@ -1,5 +1,22 @@
 # Høringsklar constraints
 
+## Current local-PDF extension — explicit user authorization, 14 November 2026
+
+- Keep the completed notice UI/pipeline. The separate document section accepts
+  one reviewed local text PDF, or the original project synthetic PDF. Do not
+  automatically fetch/ingest attachments, the fv. 33 plan, or private material.
+  Never manufacture human review; the synthetic fixture has human_review=null.
+- PDF questions use BM25 and at most ONE completion per explicit question, under
+  the existing shared service/model lock. No generation during extraction,
+  retrieval, source opening, refresh or download; no automatic retries.
+- PDF requests have contract pdf-answer-1 / stage pdf_answer, with append-only
+  tracking under the existing current policy. Preserve all prior journal bytes,
+  historical Task001/002 limits and original raw answers. Do not relabel PDF
+  requests as notice facts/summary. config/pdf-product-policy.json owns PDF bounds.
+- Preserve physical PDF-side N, printed page labels, raw extracted page text,
+  hashes and exact source offsets. Images/scans/OCR, table/map reasoning,
+  embeddings and multi-PDF retrieval remain outside this first feature.
+
 ## Current product scope — GitHub issue #2, 13 November 2026
 
 - Active checkout/assets/journals: D:\Projects\horingsklar. Relocation, D: writes,

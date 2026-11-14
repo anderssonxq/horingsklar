@@ -51,6 +51,13 @@ Two sequential requests per deliberate action are authorized; no automatic retry
 or reclassification as user action. Historical experiment limits stay unchanged.
 See PRODUCT.md and STATUS.md for the active workflow.
 
+The explicit local-PDF extension adds one reviewed local file and one completion
+per deliberate question. Its versioned pdf_answer stage shares the existing
+generation guard/runtime and append-only current journal, without changing the
+old allowance header or historical experiments. Extraction/retrieval/viewing/
+downloads never generate. Original synthetic input is allowed; real documents
+require actual privacy/rights/coverage review. Remote PDF fetching is not added.
+
 The following paragraph describes the historical Task001 migration instruction.
 The prompt file authorizes migration first and explicitly says to stop after it.
 The subsequent Qwen task is not performed as part of migration. Attempt states

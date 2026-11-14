@@ -43,6 +43,8 @@ class Application:
         self.sessions={};self.instance=uuid.uuid4().hex
         self.previews={};self.fetcher=fetcher or fetch_notice
         self.fetch_events={}
+        from .pdf_web import PdfFeature
+        self.pdf=PdfFeature(self)
 
     def session(self,ident):
         if not ident or len(ident)>80 or not all(c.isalnum() or c=='-' for c in ident):raise Failure('invalid_form')
@@ -74,7 +76,7 @@ class Application:
                     session.update(form={'input_route':'url','kind':'OFFICIAL_URL','preview_id':ident,
                         'fetch_url':url,'title':record['title'],'text':record['text'],'url':record['source_url'],
                         'publisher':record['publisher'],'mode':'model','privacy_confirm':False,'confirmed_revision':None,
-                        'source_details':{k:record[k] for k in ('source_url','publisher','retrieved_at','preprocessing','attachments_analyzed')}},
+                        'source_details':{**{k:record[k] for k in ('source_url','publisher','retrieved_at','preprocessing','attachments_analyzed')},'attachments':record['attachments']}},
                         fetch={'status':'saved','stage':'review','message':'Klar for gjennomgang'})
             except (Failure,OSError,ValueError,KeyError) as exc:
                 code=str(exc) if isinstance(exc,Failure) else 'source_fetch_failed'
@@ -151,6 +153,7 @@ class Application:
         return job
 
     def public(self,job):
+        if job.get('kind','').startswith('pdf_'):return self.pdf.public(job)
         answer=job['answer'];meta=answer['metadata'] if answer else None
         card=None;display=None
         if answer and job['status']=='saved':
@@ -187,7 +190,19 @@ def make_handler(app):
             if path=='/health':return self.send(200,{'status':'ok','app':'Høringsklar'})
             if path=='/app.js':return self.send(200,(PROJECT_ROOT/'web/app.js').read_bytes(),'text/javascript; charset=utf-8')
             if path=='/app.css':return self.send(200,(PROJECT_ROOT/'web/app.css').read_bytes(),'text/css; charset=utf-8')
+            if path=='/pdf.js':return self.send(200,(PROJECT_ROOT/'web/pdf.js').read_bytes(),'text/javascript; charset=utf-8')
+            if path=='/examples/synthetic-library.pdf':return self.send(200,(PROJECT_ROOT/'examples/pdf/synthetic-library.pdf').read_bytes(),'application/pdf')
+            if path.startswith('/pdf/'):
+                parts=path.split('/');doc=app.pdf.viewer.get(parts[2]) if len(parts)==4 and parts[3]=='document.pdf' else None
+                if doc:
+                    raw=(Path(doc['directory'])/'document.pdf').read_bytes()
+                    from .common import sha
+                    if sha(raw)==doc['sha256']:return self.send(200,raw,'application/pdf')
+                return self.send(404,{'error':'PDF-en er ikke tilgjengelig i denne økten.'})
             if not self.authenticated():return self.send(403,{'error':'Åpne appen på den lokale startadressen.'})
+            if path=='/api/pdf/session':
+                try:return self.send(200,app.pdf.recover(self.headers.get('X-Horingsklar-Session')))
+                except Failure:return self.send(400,{'error':'Ugyldig nettleserøkt.'})
             if path=='/api/session':
                 try:return self.send(200,app.recover(self.headers.get('X-Horingsklar-Session')))
                 except Failure:return self.send(400,{'error':'Ugyldig nettleserøkt.'})
@@ -197,6 +212,12 @@ def make_handler(app):
             parts=path.split('/')
             if len(parts)>=4 and parts[1:3]==['api','jobs'] and parts[3] in app.jobs:
                 job=app.jobs[parts[3]]
+                if job.get('kind','').startswith('pdf_'):
+                    if job['owner']!=self.headers.get('X-Horingsklar-Session'):return self.send(404,{'error':'Ukjent PDF-handling.'})
+                    if len(parts)==4:return self.send(200,app.pdf.public(job))
+                    if len(parts)==5 and parts[4]=='json' and job['status']=='saved' and job.get('answer'):
+                        return self.send(200,job['answer'])
+                    return self.send(404,{'error':'PDF-resultatet er ikke tilgjengelig.'})
                 if len(parts)==4:return self.send(200,app.public(job))
                 if len(parts)==5 and job['status']=='saved':
                     folder=Path(job['answer']['directory'])
@@ -222,10 +243,12 @@ def make_handler(app):
             if origin and origin not in ('http://127.0.0.1:'+str(self.server.server_port),'http://localhost:'+str(self.server.server_port)):
                 return self.send(403,{'error':'Ugyldig opprinnelse.'})
             try:
-                length=int(self.headers.get('Content-Length','0'))
-                if not 0<length<=65536:raise Failure('input_too_large')
-                body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
                 path=urlsplit(self.path).path
+                length=int(self.headers.get('Content-Length','0'))
+                if not 0<length<=(11_000_000 if path=='/api/pdf/upload' else 65536):raise Failure('input_too_large')
+                body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
+                if path in ('/api/pdf/upload','/api/pdf/ask'):
+                    return self.send(202,app.pdf.public(app.pdf.begin(body,self.headers.get('X-Horingsklar-Session'),upload=path.endswith('upload'))))
                 if path=='/api/session':return self.send(200,app.draft(self.headers.get('X-Horingsklar-Session'),body))
                 if path=='/api/fetch':return self.send(202,app.fetch(body,self.headers.get('X-Horingsklar-Session')))
                 if path=='/api/cancel-fetch':return self.send(200,app.cancel_fetch(self.headers.get('X-Horingsklar-Session')))
@@ -236,11 +259,15 @@ def make_handler(app):
                     return self.send(200,{'shutdown_requested':True})
                 if path.startswith('/api/cancel/'):
                     ident=path.rsplit('/',1)[-1]
-                    if ident in app.jobs:app.jobs[ident]['event'].set();return self.send(200,{'cancel_requested':True})
+                    if ident in app.jobs:
+                        job=app.jobs[ident]
+                        if job.get('kind','').startswith('pdf_') and job['owner']!=self.headers.get('X-Horingsklar-Session'):return self.send(404,{'error':'Ukjent PDF-handling.'})
+                        job['event'].set();return self.send(200,{'cancel_requested':True})
                 return self.send(404,{'error':'Ukjent handling.'})
             except (Failure,ValueError,TypeError,KeyError) as exc:
                 code=str(exc) if isinstance(exc,Failure) else 'invalid_form'
-                return self.send(409 if code=='product_busy' else 400,{'error':user_error(code),'code':code})
+                from .pdf_web import ERRORS as PDF_ERRORS
+                return self.send(409 if code=='product_busy' else 400,{'error':PDF_ERRORS.get(code,user_error(code)),'code':code})
     return Handler
 
 

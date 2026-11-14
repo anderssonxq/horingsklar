@@ -11,3 +11,4 @@ evidence/task001/** -text
 diagnostics/llama-b12110/** -text
 evidence/task002/** -text
 evidence/product/** -text
+*.pdf binary

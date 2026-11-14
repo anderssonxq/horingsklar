@@ -48,7 +48,7 @@ class CurrentDevelopmentJournal:
         with path.open('xb') as f:f.write(canonical(value));f.flush();os.fsync(f.fileno())
 
     def intent(self,run_id,stage):
-        require(stage in ('facts','summary'),'development_policy_invalid')
+        require(stage in ('facts','summary','pdf_answer'),'development_policy_invalid')
         self.directory.mkdir(parents=True,exist_ok=True)
         activation=self.directory/'policy.json'
         try:self.append(activation,self.policy)
@@ -57,6 +57,7 @@ class CurrentDevelopmentJournal:
         while True:
             record={'policy_id':self.policy['policy_id'],'number':number,'run_id':run_id,'stage':stage,
                     'state':'send_intent','origin':'autonomous_development','recorded_at':datetime.now(timezone.utc).isoformat()}
+            if stage=='pdf_answer':record.update(request_contract='pdf-answer-1',max_completions_per_question=1)
             try:self.append(self.directory/f'request-{number:06d}.intent.json',record);return record
             except FileExistsError:number+=1
 

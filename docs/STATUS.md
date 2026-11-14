@@ -1,4 +1,49 @@
-# Current status — input/result usability, 14 November 2026
+# Current status — first local PDF questions, 14 November 2026
+
+The browser now supports one reviewed local text PDF, or the included original
+synthetic-library.pdf, in a separate document-answer section. Per-page extraction,
+document SHA, printed/physical page distinction, exact quote offsets, BM25 and
+bounded token preparation lead to at most one local completion per explicit
+question. Code attaches verified exact excerpts labelled PDF-side N. The notice
+card remains separate; known attachment links are unread links only. Existing UI,
+notice prompts, runtime, calendar exports and downstream assessment are preserved.
+
+Actual retained Qwen3/Vulkan results, run once each: proposal/120 m² reading room
+and purpose supported by physical PDF-side 2 (printed 1), **17.672s** including
+startup; unsupported cost returned the required insufficient-support message,
+**0.891s**; workshop booking/adult-accompaniment/scope conditions supported by
+physical PDF-side 3 (printed 2), **3.656s**. The first answer awkwardly includes
+some heading wording, but its claims are supported. These are synthetic live
+demonstrations, not evidence of general model accuracy or a real-document review.
+
+Retained runs: `runs/pdf-questions/20261114T133555678802Z-748a4934`,
+`20261114T133613765773Z-06502562`, `20261114T133615161109Z-c1ea9905`.
+Raw responses/results and screenshots under `tmp/pdf-live-current` are preserved.
+Resume re-resolved their original payloads and checked every quote/page binding;
+all 60 retained run files and all 58 prior journal files were unchanged. Exactly
+three new requests (33–35), stage **pdf_answer**: journal count **35**, with no
+regeneration on resume and no reset/reclassification of earlier attempts.
+
+Checks: **228 Python tests** passed in the retained current-source run; a fresh
+**20 notice-controller checks** and documented demo pass. Focused PDF checks cover
+hash/page/span binding, scanned/mixed/encrypted input, bounds, explicit review,
+excerpt mappings, context fitting, insufficient support, cancellation, single
+generation and session/double-action guards. Real Edge live checks covered three
+questions, double click, running refresh, downloads and mobile source navigation.
+Resume Edge checks blocked PDF-question POSTs: notice baseline save/download/
+refresh, PDF selection, review guard, retained-answer rendering, original PDF
+route, edited-question refresh and desktop/mobile keyboard navigation all pass.
+
+No real PDF was eligible with a completed human review. The fv. 33 plan was not
+ingested. A person must review any real selected file/excerpt for identifying
+material (including visual/metadata content), rights and coverage before use.
+Limits: one local PDF, 8 MB/80 pages; no OCR, embeddings, remote PDF download,
+multi-PDF or map/table reasoning. Extraction/retrieval can miss material and
+citations alone do not establish semantic correctness. App: **http://127.0.0.1:59002**.
+
+## Previous checkpoint (preserved)
+
+# Input/result usability, 14 November 2026
 
 The start screen now explains URL/PDF limits, internet retrieval vs local
 analysis, expected outputs and visible example selection. Preview has readable

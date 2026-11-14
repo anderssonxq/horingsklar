@@ -74,20 +74,20 @@ class ProductService:
         self.root=root;self.model=model or LocalModel(root);self.development=development
         self.lock=threading.Lock();self.allowance=CurrentDevelopmentJournal(root)
 
-    def completion(self,stage,chat,schema,validator,out,stop,progress,meta,run_id):
+    def completion(self,stage,chat,schema,validator,out,stop,progress,meta,run_id,prepared=None):
         out.mkdir(parents=True,exist_ok=True)
         item={'stage':stage,'status':'preparing','requests_sent':0,'requests_completed':0};meta.setdefault('stages',[]).append(item)
         intent=None;started=None
         try:
             write_artifact(out/'schema.json',schema);write_artifact(out/'messages.json',chat)
-            request=wait_for(lambda:self.model.prepare(chat,schema,stop,out),120,stop,self.model.close)
+            request=prepared if prepared is not None else wait_for(lambda:self.model.prepare(chat,schema,stop,out),120,stop,self.model.close)
             item['prompt_tokens']=len(request['prompt']);meta.update(prompt_tokens=len(request['prompt']),model=self.model.info)
             stop.check()
             if self.development:
                 intent=self.allowance.intent(run_id,stage);write_artifact(out/'development-reservation.json',intent)
-            write_artifact(out/'request-intent.json',{'stage':stage,'run_id':run_id,'origin':meta['origin'],'policy':'two-sequential-local-requests'})
+            write_artifact(out/'request-intent.json',{'stage':stage,'run_id':run_id,'origin':meta['origin'],'policy':'one-local-request-per-pdf-question' if stage=='pdf_answer' else 'two-sequential-local-requests'})
             meta['model_calls']+=1;item.update(status='sent_or_unknown',requests_sent=None)
-            started=time.monotonic();progress('Modellen velger fakta og kildetekst …' if stage=='facts' else 'Modellen skriver kort omtale fra valgt kildetekst …')
+            started=time.monotonic();progress('Modellen svarer fra valgt PDF-tekst …' if stage=='pdf_answer' else 'Modellen velger fakta og kildetekst …' if stage=='facts' else 'Modellen skriver kort omtale fra valgt kildetekst …')
             response=wait_for(lambda:self.model.complete(request,out),600,stop,self.model.close)
             item.update(requests_sent=1,requests_completed=1);meta['requests_completed']+=1
             if intent:self.allowance.event(intent,'completed')

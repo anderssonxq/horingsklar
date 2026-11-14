@@ -13,6 +13,19 @@ Start fra vanlig PowerShell (start en eldre app på nytt for å laste endringene
 Åpne `http://127.0.0.1:8501` manuelt. Ingen nettleser åpnes automatisk.
 Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
 
+**Spør ett PDF-dokument** ligger under høringsoversikten. Velg **Prøv syntetisk
+PDF**, skriv under **Hva vil du finne ut?**, og velg **Spør valgt PDF** én gang.
+Svaret har eksakte støttesitater og lenker merket **PDF-side N** (fysiske sider;
+trykte sidemerker vises separat). Høringsoversiktens felter endres ikke av svaret.
+
+For egen fil: åpne **Velg en gjennomgått lokal PDF**, velg én tekst-PDF og bekreft
+bare en faktisk gjennomgang av hele valgt fil for persondata, bruksrett og
+avgrensning. Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
+bekreftelse settes automatisk. Maks. 8 MB / 80 sider; ingen OCR, kart- eller
+tabellresonnering. PDF-er hentes ikke fra nettet. Innlasting, gjenoppfrisking,
+sideåpning og JSON-nedlasting bruker ingen fullføring; ett spørsmål bruker høyst én.
+Ved nytt miljø: installer `requirements.txt` i prosjektets virtuelle miljø.
+
 1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
 2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk
    kildeadresse og hentetid fylles inn automatisk. Fjern eventuelle

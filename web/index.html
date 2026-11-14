@@ -6,7 +6,7 @@
 <div id="inputSummary" class="hidden"><h2>Valgt høring</h2><p id="inputSummaryTitle"></p><div class="actions"><button id="editInput" class="secondary" type="button">Endre</button><button id="newHearing" class="secondary" type="button">Ny høring</button></div></div>
 <div id="inputEditor"><h2>Fra kunngjøring til oversikt</h2>
 <label for="noticeUrl">Lenke til høringen</label><input id="noticeUrl" type="url" placeholder="Lim inn lenken til høringen her" autocomplete="url" aria-describedby="supportedSource">
-<p id="supportedSource" class="helper">Lim inn lenken til én høring fra Innlandet fylkeskommune. Oversiktssiden og PDF-lenker støttes ikke.</p>
+<p id="supportedSource" class="helper">Lim inn lenken til én høring fra Innlandet fylkeskommune. Oversiktssiden og PDF-lenker kan ikke hentes her. Lokale PDF-er velges i dokumentdelen.</p>
 <p class="helper">Teksten analyseres lokalt på denne maskinen. Kunngjøringen hentes fra nettsiden over internett.</p>
 <p class="helper">Leser kunngjøringssiden, ikke PDF-vedlegg.</p>
 <button id="useUrl" class="secondary hidden" type="button">Bruk lenke i stedet</button>
@@ -54,5 +54,28 @@
 <button id="reconnect" class="secondary hidden" type="button">Gjenopprett forbindelsen</button>
 <div id="card"></div><div id="downloads" class="actions hidden"><button id="downloadMd" class="secondary" type="button">Last ned kort (.md)</button><button id="downloadJson" class="secondary" type="button">Last ned resultat og kilder (.json)</button></div>
 <details id="diagnostics" class="hidden"><summary>Analysemetode og feildetaljer</summary><pre id="diagnosticText"></pre></details>
-</section></div></main><footer>Lokal behandling. Ingen automatisk innsending eller publisering.</footer>
-<script>const TOKEN='__APP_TOKEN__';</script><script src="/app.js" defer></script></body></html>
+</section></div>
+<section id="pdfSection" class="document-section" aria-labelledby="pdfHeading">
+<h2 id="pdfHeading">Spør ett PDF-dokument</h2>
+<p>PDF-svaret bruker bare valgt fil. Det endrer ikke høringsoversiktens frist, målgruppe eller andre felt. Andre vedlegg er ikke lest.</p>
+<p class="helper">Velg en lokal, gjennomgått tekst-PDF (maks. 8 MB / 80 sider). Kun maskinuttrukket tekst brukes: ingen OCR, karttolking eller tabellresonnering. PDF-tekst behandles lokalt.</p>
+<div id="pdfAttachments" class="hidden"><h3>Lenkede vedlegg · ikke lest</h3><ul id="pdfAttachmentLinks"></ul></div>
+<div class="pdf-layout"><div>
+<button id="pdfExample" class="secondary" type="button">Prøv syntetisk PDF</button> <a href="/examples/synthetic-library.pdf" target="_blank" rel="noopener">Åpne eksempel-PDF</a>
+<details id="pdfLocal"><summary>Velg en gjennomgått lokal PDF</summary>
+<label for="pdfFile">Én tekstbasert PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<label class="checkbox"><input id="pdfIsExcerpt" type="checkbox">Filen er et gjennomgått utdrag av et større dokument.</label>
+<label for="pdfCoverage">Hva dekker utdraget? (påkrevd for utdrag)</label><input id="pdfCoverage" maxlength="500">
+<label for="pdfOriginalPages">Opprinnelige PDF-sider, hvis kjent</label><input id="pdfOriginalPages" maxlength="500" placeholder="Én per side i valgt fil, f.eks. 12,13,15">
+<label class="checkbox"><input id="pdfReviewed" type="checkbox">Jeg har faktisk gjennomgått hele den valgte filen, inkludert bilder og kildeopplysninger, for identifiserende persondata, bruksrett og riktig avgrensning.</label>
+<button id="pdfUpload" class="secondary" type="button">Les inn gjennomgått PDF</button>
+<p class="helper">Ingen bekreftelse settes automatisk. Velg et allerede gjennomgått utdrag dersom originalen inneholder identifiserende materiale.</p></details>
+<div id="pdfDocument" class="hidden"><h3 id="pdfDocumentName"></h3><p id="pdfCoverageInfo"></p><p id="pdfUnreadable" class="specific-warning hidden"></p><a id="pdfOpen" target="_blank" rel="noopener">Åpne valgt PDF</a><details><summary>Tekst som er hentet ut · kontroller dekningen</summary><div id="pdfPages"></div></details><details><summary>Dokumentidentitet og gjennomgang</summary><pre id="pdfIdentity"></pre></details></div>
+</div><div>
+<label for="pdfQuestion">Hva vil du finne ut?</label><textarea id="pdfQuestion" maxlength="600" rows="3" placeholder="Still ett spørsmål om teksten i valgt PDF"></textarea>
+<button id="pdfAsk" class="primary" type="button" disabled>Spør valgt PDF</button>
+<div id="pdfProgress" class="progress hidden" role="status" aria-live="polite"><p id="pdfProgressText"></p><p id="pdfElapsed"></p><button id="pdfCancel" class="secondary" type="button">Avbryt PDF-handlingen</button></div>
+<p id="pdfError" class="error hidden" role="alert"></p><button id="pdfReconnect" class="secondary hidden" type="button">Hent PDF-status igjen</button>
+<div id="pdfAnswer" tabindex="-1" aria-label="Svar fra valgt PDF"></div><button id="pdfDownload" class="secondary hidden" type="button">Last ned PDF-svar og kildebelegg (.json)</button>
+</div></div></section></main><footer>Lokal behandling. Ingen automatisk innsending eller publisering.</footer>
+<script>const TOKEN='__APP_TOKEN__';</script><script src="/app.js" defer></script><script src="/pdf.js" defer></script></body></html>

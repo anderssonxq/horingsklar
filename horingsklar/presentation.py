@@ -9,7 +9,7 @@ from .calendar_export import entries,calendar_start
 from .current_mentions import FIELD_LABELS
 from .render import safe
 
-SCOPE='Basert på kunngjøringen. Vedlegg er ikke analysert.'
+SCOPE='Oversikten er basert på kunngjøringen. Vedlegg er ikke brukt i oversikten.'
 DRAFT='Utkast – kontroller opplysningene mot kilden før bruk.'
 SUBMISSION_MISSING='Svarinstruksjoner ble ikke hentet ut. Se kunngjøringen for hvordan du sender inn.'
 REVIEW_TITLE='Sjekk før du bruker oversikten'
