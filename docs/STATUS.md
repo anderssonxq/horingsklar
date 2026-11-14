@@ -1,4 +1,54 @@
-# Current status — downstream request/offer mitigation, 14 November 2026
+# Current status — clearer cards and calendar downloads, 14 November 2026
+
+The URL workflow now has one primary action at a time: Hent høring, then a large
+editable preview and Bekreft teksten og lag oversikt. That explicit click records
+the exact revision/hash and confirmation action. Edits/replacement/URL changes
+invalidate confirmation; app restart defaults to blank URL input. Full-width
+preview, preprocessing counts/placeholders and specific listing-page guidance
+are available. Fetch/analysis recovery, deduplication and cancellation remain.
+
+Cards put title/source, one draft statement and attachment scope before deadline,
+next upcoming event, summary and practical information. Ordinary missing fields
+and withheld/unresolved fields have separate compact lines. Numbered references
+open/focus exact quotations; summary references retain the actual grouped source
+basis. Sources, complete cleaned text and withheld reasons share Kilder og utdrag.
+Model/runtime/time/diagnostics are under Analysemetode. Markdown/JSON remain
+visible, complete and standalone; old results/exports are never rewritten.
+
+Current Europe/Oslo display clocks drive relative dates independently of the
+saved analysis clock, without inference. Publication/past events are not next
+events. Eligible .ics downloads use explicit all-day markers for date-only
+values or correct UTC instants for unambiguous Oslo times. Missing/ambiguous
+dates/times produce no entry. No invented cutoff, end time/duration, invitation
+or external-calendar action. Identity stays stable across repeated exports.
+
+Checked: **214 Python tests**, **13 controller checks**, documented demo, actual
+HTTP/Markdown/JSON and independent icalendar parsing of seven exported markers
+plus the browser download. Focused cases cover missing/unclear/withheld fields,
+missing years/times, passed dates, summer/winter/DST, escaping/folding, source
+navigation and GET-only refresh/download. Models, prompts, two-stage analysis,
+downstream assessment and policy are unchanged: **zero new generations**, journal
+still **32**. All 76 original negative/positive run files checked byte-identical.
+
+The standard browser-control kernel still fails (assets path, os error 3), but
+installed Edge worked through a temporary Playwright-core profile. Screenshots
+were inspected at desktop 1440x1000, narrow 390x844 and projector-format 1920x1080,
+without horizontal overflow. Saved complete/withheld/missing/missing-year/past
+cards, keyboard quote focus, downloads, synthetic URL fetch/preview, explicit
+confirmation/edit invalidation, draft refresh, offline/online reconnection and
+fetch cancellation were exercised. Measured main text contrast: **6.59–12.63:1**.
+Model-stage loading/cancellation is covered by controlled backend/controller
+checks; no fresh live generation was used for this interface change. Physical
+projector, screen-reader and third-party calendar import behavior remain untested.
+
+Only the recorded Høringsklar-owned app was restarted. The current presentation
+app is healthy at **http://127.0.0.1:59002**; Qwen is available to load on deliberate
+analysis. Future launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`
+(default http://127.0.0.1:8501). PR #3 remains open/unmerged, auto-merge off.
+
+## Previous checkpoint (preserved)
+
+# Downstream request/offer mitigation, 14 November 2026
 
 A bounded clause/context assessment now runs after model selection, before selected
 passages enter current feedback_request / individual_conversations fields. It

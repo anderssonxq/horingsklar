@@ -14,11 +14,12 @@ Start fra vanlig PowerShell (start en eldre app på nytt for å laste endringene
 Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
 
 1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
-2. Se over den korte, redigerbare forhåndsvisningen. Tittel, utgiver, faktisk
+2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk
    kildeadresse og hentetid fylles inn automatisk. Fjern eventuelle
-   personopplysninger og bekreft bare denne gjennomgangen.
-3. Velg **Lag oversikt** én gang. Les omtalen, fristen og kildebeleggene; åpne
-   offisielle svarinstruksjoner og last ned Markdown eller JSON ved behov.
+   identifiserende personopplysninger.
+3. Velg **Bekreft teksten og lag oversikt** én gang. Handlingen bekrefter
+   gjennomgangen av akkurat denne tekstversjonen. Les omtalen, fristen og de
+   nummererte kildebeleggene. Last ned Markdown, JSON eller en kalenderfil (.ics).
 
 Støttet eksempel: [fv. 33 Skreia–Bilitt](https://innlandetfylke.no/politikk/horinger/horing-fv-33-skreia-bilitt-i-ostre-toten-kommune.82893.aspx).
 
@@ -64,9 +65,17 @@ er uendret. Se [aktuell status](docs/STATUS.md). Ingen gamle resultater er omskr
 Omtale med kilde-ID er ikke bevist sann. Modellen kan avstå fra å hente ut
 spørsmål; da vises en ærlig henvisning til kunngjøringen. Fraværende år, tid og
 målgruppe skal forbli ukjent. Ingen automatisk baseline erstatter modellfeil.
-Nettleserautomatisering kunne ikke initialiseres; faktisk app/HTTP, generert HTML,
-nedlastinger og kontrollerlogikk ble testet. En menneskelig visuell sjekk av
-URL-flyt, redigering, bekreftelse, oppdatering/fremdrift og nedlastinger gjenstår.
+Kortet prioriterer svarfrist og neste kommende hendelse. Norske datoer suppleres
+med relative dager beregnet fra en aktuell Europe/Oslo-klokke, synlig under
+**Analysemetode**. Kalenderfilene er nedlastinger: manglende klokkeslett gir en
+merket heldagsmarkør, aldri en oppdiktet frist kl. 23:59. Manglende/uklare datoer
+gir ingen kalenderoppføring. Ingen ekstern kalenderkonto endres.
+
+Installert Edge er visuelt og funksjonelt kontrollert i hodeløs modus på desktop,
+smal skjerm og projektorformat med lagrede resultater og syntetisk URL-henting.
+Tastaturstyrte kildehenvisninger, nedlastinger, redigering/bekreftelse,
+gjenoppkobling og avbrutt henting er kontrollert uten nye modellkall. Fysisk
+projektor, skjermleser og import i eksterne kalenderprogrammer er ikke kontrollert.
 
 Oppsett, kontrakter, kontroller og begrensninger: [PRODUCT.md](docs/PRODUCT.md).
 Ingen nye modellnedlastinger, trening, katalogendringer eller betalt inferens.

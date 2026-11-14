@@ -22,6 +22,7 @@ class Server{
       data=this.state;
     }else if(url==='/api/fetch'){
       this.fetches++;this.state={...this.state,revision:body.revision,job:null,fetch:{status:'running',message:'Henter kunngjøringen'},form:{input_route:'url',fetch_url:body.url}};data=this.state;
+    }else if(url==='/api/cancel-fetch'){this.state.fetch={status:'cancelled',message:'Hentingen er avbrutt.'};data={cancel_requested:true};
     }else if(url==='/api/analyse'){
       this.posts++;this.state={...this.state,revision:body.revision,form:body.form,example:body.example,job:this.job('running')};data=this.state.job;
       if(this.lostResponse){this.lostResponse=false;throw Error('response lost after delivery');}
@@ -29,6 +30,7 @@ class Server{
     else if(url==='/api/jobs/job-one')data=this.state.job;
     else if(url.endsWith('/markdown'))data='# Kontrollutkast';
     else if(url.endsWith('/json'))data={result:{draft_only:true}};
+    else if(url.includes('/calendar/'))data='BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n';
     else throw Error('unexpected '+url);
     return {ok:true,status:200,headers:{get:()=>typeof data==='string'?'text/markdown':'application/json'},json:async()=>clone(data),text:async()=>data};
   }
@@ -41,12 +43,13 @@ async function browser(server,storage=new Map()){
     if(!nodes.has(id)){
       const classes=new Set(['downloads','progress','error','diagnostics','realFields','reconnect'].includes(id)?['hidden']:[]);
       nodes.set(id,{id,value:'',checked:false,disabled:false,textContent:'',innerHTML:'',dataset:{},listeners:{},
+        attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},getAttribute(k){return this.attributes[k]??null;},
         classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,force)=>{if(force??!classes.has(x))classes.add(x);else classes.delete(x);}},
         addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){}});
     }
     return nodes.get(id);
   }
-  const panel=['noticeUrl','fetchNotice','privacyConfirm','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
+  const panel=['noticeUrl','fetchNotice','expandPreview','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
   element('kind').value='SYNTHETIC';element('mode').value='model';
   const reviews=['privacy','rights','excerpt_boundary','official_source','input_route'].map(k=>{const e=element(k);e.dataset.review=k;panel.push(e);return e;});
   const document={hidden:false,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
@@ -151,40 +154,67 @@ test('failure refreshes loaded state and a late older status response is ignored
   assert.match(b.element('modelName').textContent,/lastes ved neste analyse/);assert.equal(server.posts,1);
 });
 
-test('URL fetch and refresh never analyse; confirmation is cleared by preview edits',async()=>{
+test('URL flow uses a single explicit confirmation action and invalidates it on edits',async()=>{
   const server=new Server(),b=await browser(server);
+  assert.equal(b.element('fetchNotice').classList.contains('hidden'),false);
+  assert.equal(b.element('analyse').classList.contains('hidden'),true);
   b.element('noticeUrl').value='https://innlandetfylke.no/politikk/horinger/test.aspx';
   await b.element('fetchNotice').onclick();assert.equal(server.fetches,1);assert.equal(server.posts,0);
-  const refreshed=await browser(server,b.storage);assert.equal(server.fetches,1);assert.equal(server.posts,0);
+  assert.equal(b.element('empty').classList.contains('hidden'),true);assert.equal(b.element('step-fetch').getAttribute('aria-current'),'step');
+  const refreshed=await browser(server,b.storage);
   server.state.fetch={status:'saved'};server.state.form={input_route:'url',preview_id:'preview-one',kind:'OFFICIAL_URL',
-    title:'Offisiell test',text:'Et gjennomgått utdrag',mode:'model',fetch_url:b.element('noticeUrl').value,
-    source_details:{publisher:'Innlandet fylkeskommune',source_url:b.element('noticeUrl').value,retrieved_at:'2026-11-13T12:00:00Z'}};
-  await refreshed.tick(400);assert.equal(refreshed.element('text').value,'Et gjennomgått utdrag');
-  await refreshed.element('analyse').onclick();assert.equal(server.posts,0);
-  refreshed.element('privacyConfirm').checked=true;refreshed.run("changed({target:$('privacyConfirm')})");await refreshed.tick(150);
-  assert.equal(server.state.form.privacy_confirm,true);
-  assert.equal(server.state.form.confirmed_revision,server.state.revision);
-  refreshed.element('text').value='Endret utdrag';refreshed.run("changed({target:$('text')})");
-  assert.equal(refreshed.element('privacyConfirm').checked,false);
-  await refreshed.element('analyse').onclick();assert.equal(server.posts,0);
-  refreshed.element('privacyConfirm').checked=true;refreshed.run("changed({target:$('privacyConfirm')})");await refreshed.tick(150);
-  await refreshed.element('analyse').onclick();assert.equal(server.posts,1);assert.equal(server.fetches,1);
-  for(const value of b.storage.values())assert.equal(value.includes('Endret utdrag'),false);
+    title:'Offisiell test',text:'Et gjennomgått utdrag\n\nNy paragraf.',mode:'model',fetch_url:b.element('noticeUrl').value,
+    source_details:{publisher:'Innlandet fylkeskommune',source_url:b.element('noticeUrl').value,retrieved_at:'2026-11-13T12:00:00Z',preprocessing:{excluded_blocks:2,email_addresses:1}}};
+  await refreshed.tick(400);assert.equal(refreshed.element('text').value,'Et gjennomgått utdrag\n\nNy paragraf.');
+  assert.equal(refreshed.element('fetchNotice').classList.contains('hidden'),true);
+  assert.equal(refreshed.element('analyse').textContent,'Bekreft teksten og lag oversikt');
+  assert.match(refreshed.element('redactionInfo').textContent,/2 tekstblokker/);
+  assert.equal(refreshed.run('previewConfirmed'),false);assert.equal(server.posts,0);
+  await refreshed.element('analyse').onclick();await flush();assert.equal(server.posts,1);
+  assert.equal(server.state.form.privacy_confirm,true);assert.equal(server.state.form.confirmed_revision,server.state.revision);
+  assert.equal(server.state.form.confirmation_action,'confirm_preview_and_analyse');
+  server.state.job=server.job('saved');await refreshed.tick(400);
+  refreshed.element('text').value='Endret utdrag';refreshed.run("changed({target:$('text')})");await refreshed.tick(150);
+  assert.equal(server.state.form.privacy_confirm,false);assert.equal(server.state.form.confirmed_revision,null);
+  assert.equal(refreshed.element('card').innerHTML,'');assert.equal(server.posts,1);
+  refreshed.element('noticeUrl').value='https://innlandetfylke.no/changed';refreshed.run("changed({target:$('noticeUrl')})");
+  assert.equal(refreshed.run('previewId'),null);assert.equal(refreshed.element('text').value,'');
+  assert.equal(refreshed.element('analyse').classList.contains('hidden'),true);
 });
 
-test('restart resets a confirmed URL preview to empty URL input without a new request',async()=>{
+test('restart resets an old confirmed URL preview without restoring confirmation',async()=>{
   const server=new Server(),b=await browser(server);
   server.state={...server.state,revision:2,form:{input_route:'url',preview_id:'old-preview',kind:'OFFICIAL_URL',
-    text:'Old private preview',title:'Old title',fetch_url:'https://innlandetfylke.no/old',
-    privacy_confirm:true,confirmed_revision:2,source_details:{publisher:'Old publisher',source_url:'old',retrieved_at:'old'},mode:'model'}};
-  await b.run('recover()');assert.equal(b.element('privacyConfirm').checked,true);
-  server.state={revision:0,form:null,example:'',job:null,instance:'server-two'};
-  await b.run('recover()');
+    text:'Old preview',privacy_confirm:true,confirmed_revision:2,mode:'model'}};
+  await b.run('recover()');assert.equal(b.run('previewConfirmed'),false);
+  server.state={revision:0,form:null,example:'',job:null,instance:'server-two'};await b.run('recover()');
   assert.equal(b.run('inputRoute'),'url');assert.equal(b.run('previewId'),null);assert.equal(b.run('confirmedRevision'),null);
-  assert.equal(b.run('sourceDetails'),null);assert.equal(b.element('noticeUrl').value,'');
-  assert.equal(b.element('text').value,'');assert.equal(b.element('privacyConfirm').checked,false);
-  assert.equal(b.element('previewArea').classList.contains('hidden'),true);
+  assert.equal(b.element('text').value,'');assert.equal(b.element('analyse').classList.contains('hidden'),true);
   await b.element('analyse').onclick();assert.equal(server.posts,0);assert.equal(server.fetches,0);
-  const refreshed=await browser(server,b.storage);
-  assert.equal(refreshed.run('inputRoute'),'url');assert.equal(refreshed.element('privacyConfirm').checked,false);
+});
+
+test('fetch cancellation, full-width preview and actual backend step state do not generate',async()=>{
+  const server=new Server(),b=await browser(server);b.element('noticeUrl').value='https://innlandetfylke.no/test';
+  await b.element('fetchNotice').onclick();assert.equal(b.element('cancel').disabled,false);
+  await b.element('cancel').onclick();assert.match(b.element('error').textContent,/avbrutt/);assert.equal(server.posts,0);
+  b.element('expandPreview').onclick();assert.equal(b.element('layout').classList.contains('preview-wide'),true);
+  assert.equal(b.element('expandPreview').getAttribute('aria-expanded'),'true');
+  server.state.job={...server.job('running'),stage:'summary'};await b.run('present('+JSON.stringify(server.state.job)+')');
+  assert.equal(b.element('step-summary').getAttribute('aria-current'),'step');assert.equal(b.element('empty').classList.contains('hidden'),true);
+});
+
+test('numbered source activation opens ancestor details and focuses the exact quotation',async()=>{
+  const server=new Server(),b=await browser(server);let focused=false,scrolled=false,prevented=false;
+  const source=b.element('quote-one'),outer={tagName:'DETAILS',open:false,parentElement:null};
+  source.parentElement={tagName:'SECTION',parentElement:outer};source.focus=()=>focused=true;source.scrollIntoView=()=>scrolled=true;
+  const target={closest:q=>q==='[data-source]'?{dataset:{source:'quote-one'}}:null};
+  b.element('card').listeners.click[0]({target,preventDefault:()=>prevented=true});
+  assert.equal(outer.open,true);assert.equal(focused,true);assert.equal(scrolled,true);assert.equal(prevented,true);assert.equal(server.posts,0);
+});
+
+test('calendar download and display refresh are GET-only',async()=>{
+  const server=new Server(),b=await browser(server);await b.select();await b.element('analyse').onclick();await flush();
+  server.state.job=server.job('saved');await b.tick(400);const count=server.posts;
+  await b.run("download('calendar/deadline','deadline.ics')");b.intervals[1]();await flush();
+  assert.equal(server.posts,count);assert.match(b.element('card').innerHTML,/Saved library/);
 });

@@ -90,8 +90,8 @@ class SplitProduct(unittest.TestCase):
         result=resolve_proposal(book,adapt(canonical(payload),book),clock)
         for rendered in (card_html(packet,book,result,'ARTIFICIAL',.1),markdown_card(packet,book,result)):
             self.assertIn('Det er ikke mulig å reservere',rendered)
-            self.assertIn('Ikke avklart som et aktuelt tilbud om samtale.',rendered)
-            self.assertIn('ikke brukt som aktuell forespørsel eller tilbud',rendered)
+            self.assertIn('Må avklares',rendered)
+            self.assertIn('tilbud om individuelle samtaler',rendered)
             self.assertNotIn('Bestilles særskilt',rendered)
 
     def test_abstention_saves_card_without_dispatching_summary_and_prompt_explains_support(self):
@@ -168,7 +168,7 @@ class SplitProduct(unittest.TestCase):
         original=list(result['deadline']['evidence']);self.assertGreater(len(original),1)
         html=card_html(packet,book,result,'ARTIFICIAL',.1);md=markdown_card(packet,book,result)
         for rendered in (html,md):
-            self.assertIn('Individuelle samtaler',rendered);self.assertIn('Annen informasjon fra kilden',rendered)
+            self.assertIn('Individuelle samtaler',rendered);self.assertIn('Kilder og utdrag',rendered)
             self.assertIn('Flere kildepassasjer',rendered);self.assertIn('18. desember 2026',rendered.replace('\\.','.'))
             self.assertTrue(all(i in rendered for i in original))
         self.assertEqual(result['deadline']['date']['value'],'2026-12-18')

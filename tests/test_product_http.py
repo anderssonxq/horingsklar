@@ -34,7 +34,7 @@ class ProductHTTP(unittest.TestCase):
 
     def test_startup_analysis_poll_evidence_and_downloads_do_not_generate_twice(self):
         with self.request('/',token=False) as r:page=r.read().decode()
-        self.assertIn('Lag oversikt',page);self.assertIn(self.app.token,page)
+        self.assertIn('Bekreft teksten og lag oversikt',page);self.assertIn(self.app.token,page)
         with self.request('/api/examples') as r:example=json.load(r)[0]
         body={'action_id':'http-click','form':{**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'model'}}
         with self.request('/api/analyse',body) as r:job=json.load(r)

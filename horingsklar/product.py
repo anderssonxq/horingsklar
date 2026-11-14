@@ -1,6 +1,5 @@
 """Reusable notice -> local model -> validated, saved Norwegian review card."""
 from datetime import datetime,timezone
-import html
 import os
 from pathlib import Path
 import threading
@@ -14,8 +13,7 @@ from .product_budget import CurrentDevelopmentJournal
 from .product_selection import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form,resolve_proposal,SUMMARY_SCHEMA,summary_messages,attach_summary
 from .product_runtime import LocalModel,validate_response,wait_for
 from .v2_io import write_artifact
-from .product_render import markdown_card,component_text
-from .current_mentions import FIELD_LABELS,FALLBACKS,REASONS
+from .product_render import markdown_card
 
 
 class RequestStop:
@@ -25,6 +23,7 @@ class RequestStop:
 
 
 ERRORS={
+    'source_listing_page':'Dette er oversiktssiden. Åpne en høring og lim inn lenken til den konkrete kunngjøringen.',
     'product_unsupported_audience_evidence':'Modellen valgte et sitat som ikke støtter en målgruppe. Ingen godkjent oversikt er laget. Se kilden og de tekniske detaljene.',
     'overview_submission_evidence':'Modellens svarinstruksjoner viser til et sitat uten leveringsinstruksjon. Ingen godkjent oversikt er laget. Bruk den offisielle kilden.',
     'overview_statement_evidence':'Modellens omtale mangler gyldige kildebelegg. Ingen godkjent oversikt er laget.',
@@ -65,82 +64,9 @@ ERRORS={
 def user_error(code):return ERRORS.get(code,'Analysen kunne ikke godkjennes. Ingen faktakort er laget fra dette svaret. Se detaljer eller start en ny, bevisst analyse.')
 
 
-def card_html(packet,book,result,method,elapsed):
-    esc=lambda x:html.escape(str(x),quote=True)
-    evidence={c['id']:c for c in book['candidates']}
-    selected=set()
-    def links(ids,repeated=True):
-        selected.update(ids)
-        if not ids:return ''
-        link=lambda i:'<a class="source-link" href="#'+esc(i)+'">Vis kilde</a>'
-        if not repeated:return ' '.join(link(i) for i in ids)
-        return link(ids[0])+('<details class="more-evidence"><summary>Flere kildepassasjer ('+str(len(ids)-1)+')</summary>'+ ' '.join(link(i) for i in ids[1:])+'</details>' if len(ids)>1 else '')
-    def date_text(part):
-        if part['value']:return esc(component_text(part,'date') if len(part['value'])==10 else part['value'])
-        if 'missing_year' in part.get('reasons',[]):return 'År mangler i teksten'
-        return 'Ikke oppgitt' if part['state']=='unspecified' else 'Uklart – må kontrolleres'
-    def group(g):
-        return '<span>'+date_text(g['date'])+'</span><small>'+('kl. '+date_text(g['time']) if g['time']['value'] else 'Klokkeslett ikke oppgitt' if g['time']['state']=='unspecified' else 'Uklart klokkeslett')+'</small>'+links(g['evidence'])
-    def scalar(field,label):
-        value=result[field]['label'] if field=='subject' else result[field]['value']
-        absent='Ingen støttet emnekategori valgt' if field=='subject' else ('Ikke oppgitt' if result[field]['state']=='unspecified' else 'Uklart – må kontrolleres')
-        return '<section class="fact"><h3>'+label+'</h3><p>'+esc(value or absent)+'</p>'+links(result[field]['evidence'])+'</section>'
-    overview=result.get('overview',{})
-    current_states=result.get('current_field_assessment',{}).get('states',{})
-    narrative_warnings=result.get('overview_review',{}).get('warnings',[])
-    def statements(field,fallback):
-        rows=overview.get(field,[])
-        return ''.join('<p>'+esc(row['text'])+'</p>'+links(row['evidence'],repeated=False)+''.join(
-            '<p class="error">Kildekontroll nødvendig: '+esc(w['message'])+'</p>' for w in narrative_warnings if w['field']==field and w['index']==index)
-            for index,row in enumerate(rows)) or '<p>'+fallback+'</p>'
-    source=packet['sources'][0]
-    source_link='<p><a href="'+esc(source['url'])+'" target="_blank" rel="noopener noreferrer">Åpne offisiell kilde og svarinstruksjoner</a></p>' if source.get('url') else ''
-    r=['<article class="review-card"><div class="card-top"><span class="eyebrow">KONTROLLUTKAST</span><span class="badge">Menneskelig gjennomgang kreves</span></div>',
-       '<h2>'+esc(packet['sources'][0]['locator'])+'</h2>',
-       '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Offisiell kunngjøring · bekreftet forhåndsvisning' if packet['input_kind']=='OFFICIAL_URL' else 'Reelt, bruker-gjennomgått utdrag')+f' · {elapsed:.1f} sekunder</p>',
-       '<section><h3>Kort om høringen</h3>'+('<p class="helper">Kildeutdrag – modellomtale kunne ikke lages. Gyldige fakta er beholdt.</p>' if result.get('summary_status')=='source_excerpt' else '')+statements('summary','Ingen kort omtale er laget fra denne teksten.')+'</section>',
-       '<p class="error">Delvis oversikt: omtalen har konkrete kildebegrensninger som må kontrolleres. Modellens opprinnelige tekst er beholdt.</p>' if narrative_warnings else '',
-       '<section class="fact"><h3>Hva bes det om innspill til?</h3>'+statements('feedback_request',FALLBACKS['feedback_request'] if current_states.get('feedback_request')=='unresolved' else 'Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.')+source_link+'</section>',
-       '<section class="deadline"><h3>Svarfrist</h3>'+group(result['deadline'])+'</section>',
-       scalar('audience','Hvem inviteres til å svare?'),
-       '<section class="fact"><h3>Hvordan gir du innspill?</h3>'+statements('submission','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')+source_link+'</section>',
-       '<p class="helper">Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.</p>' if packet['input_kind']=='OFFICIAL_URL' else '',
-       '<section class="fact"><h3>Møter og informasjon</h3>']
-    roles={'meeting':'Møte','site_visit':'Befaring','webinar':'Webinar','publication':'Publisering'}
-    if not result['events']:r.append('<p>Ingen entydig hendelsesdato valgt.</p>')
-    for event in result['events']:r.append('<div class="event"><b>'+roles[event['role']]+'</b>'+group(event)+'</div>')
-    r.append('</section><section class="fact"><h3>Deltakere på arrangement</h3>')
-    if not result['event_audience']:r.append('<p>Ikke oppgitt.</p>')
-    for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+'</p>'+links([attendee['evidence']]))
-    r.append('</section>')
-    if result.get('individual_conversations') or current_states.get('individual_conversations')=='unresolved':
-        content=''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result.get('individual_conversations',[]))
-        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>'+('Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.' if content else FALLBACKS['individual_conversations'])+'</p>'+content+'</section>')
-    if result.get('current_field_source_information'):
-        r.append('<section class="fact"><h3>Modellvalgt kildeinformasjon – ikke brukt som aktuell forespørsel eller tilbud</h3>'+''.join(
-            '<h4>'+esc(FIELD_LABELS[x['field']])+'</h4><p>'+esc(REASONS[x['reason']])+'</p><blockquote>'+esc(x['text'])+'</blockquote>'+links(x['evidence'])
-            for x in result['current_field_source_information'])+'</section>')
-    warnings=['Utkast. Kontroller opplysningene og støttesitatene før bruk.']
-    if result['unassigned_dates']:warnings.append('Én eller flere datoer har uavklart rolle. Se kildeteksten.')
-    if result['publication_dates']:
-        r.append('<details><summary>Publiseringsdatoer</summary>')
-        for event in result['publication_dates']:r.append('<div>'+group(event)+'</div>')
-        r.append('</details>')
-    r.append('<div class="warnings"><h3>Før du bruker kortet</h3><ul>'+''.join('<li>'+esc(w)+'</li>' for w in warnings)+'</ul></div>')
-    if result.get('secondary_information'):r.append('<details><summary>Annen informasjon fra kilden</summary>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['secondary_information'])+'</details>')
-    r.append('<details class="evidence"><summary>Kilde og detaljer · eksakte passasjer</summary>'+source_link+
-             '<p>'+esc(source['publisher'])+' · '+esc(source['captured_on'])+'</p>'+scalar('case_reference','Saksreferanse')+scalar('subject','Foreløpig emnekategori')+
-             '<p class="helper">'+esc(method)+'</p>')
-    if packet['input_kind']=='OFFICIAL_URL':
-        p=packet['provenance'];actor=p['privacy_confirmation']['actor']
-        r.append('<p class="helper">Hentet '+esc(p['retrieved_at'])+' · '+
-                 ('Agentens egen utviklingsgjennomgang av forhåndsvisningen.' if actor=='agent_development' else 'Brukerens personvernbekreftelse av forhåndsvisningen.')+'</p>')
-    # Every selected fact links to an actual exact candidate quote/context.
-    for ident in sorted(selected,key=lambda i:evidence[i]['start']):
-        c=evidence[ident]
-        r.append('<section id="'+esc(ident)+'" class="quote"><blockquote>'+esc(c['quote'])+'</blockquote><details><summary>Sammenheng i kilden</summary><pre>'+esc(c['context'])+'</pre></details></section>')
-    r.append('</details><details><summary>Hele utdraget</summary><pre>'+esc(packet['sources'][0]['text'])+'</pre></details></article>')
-    return ''.join(r)
+def card_html(packet,book,result,method,elapsed,display_clock=None,metadata=None):
+    from .presentation import html_card
+    return html_card(packet,book,result,method,elapsed,display_clock,metadata)
 
 
 class ProductService:
@@ -220,9 +146,9 @@ class ProductService:
             meta['validation_status']='summary_source_excerpt' if result.get('summary_status')=='source_excerpt' else 'draft_checks_passed_not_semantic_proof'
             if result.get('current_field_source_information'):meta['current_field_review']='model_selections_withheld_or_unresolved'
             if 'current_field_assessment' in result:write_artifact(out/'field-assessment.json',result['current_field_assessment'])
-            stop.check();write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
+            stop.check();progress('Kontrollerer og lagrer …');write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
             markdown=markdown_card(packet,book,result,meta)
-            card=card_html(packet,book,result,label,time.monotonic()-start)
+            card=card_html(packet,book,result,label,time.monotonic()-start,metadata=meta)
             write_artifact(out/'card.md',markdown.encode('utf-8'),raw=True)
             write_artifact(out/'card.html',card.encode('utf-8'),raw=True)
             stop.check();meta['status']='saved'

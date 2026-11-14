@@ -3,16 +3,18 @@ const $=id=>document.getElementById(id);
 const sessionKey='horingsklar-session-v1';
 let session,examples=[],active=null,saved=null,pollTimer=null,draftTimer=null,recovering=false,modelRequest=0;
 let inputRoute='url',previewId=null,confirmedRevision=null,sourceDetails=null,fetching=false;
+let previewConfirmed=false,busyState=false;
 function remember(){sessionStorage.setItem(sessionKey,JSON.stringify(session));}
 async function api(path,options={}){
   const r=await fetch(path,{...options,headers:{'X-Horingsklar-Token':TOKEN,'X-Horingsklar-Session':session.id,'Content-Type':'application/json',...(options.headers||{})}});
   const data=(r.headers.get('content-type')||'').includes('application/json')?await r.json():await r.text();
-  if(!r.ok){const error=Error(data.error||'Den lokale forespørselen feilet.');error.status=r.status;throw error;}
+  if(!r.ok){const error=Error(data.error||'Den lokale forespørselen feilet.');error.status=r.status;error.code=data.code;throw error;}
   return data;
 }
-function clearCard(){saved=null;$('card').innerHTML='';$('downloads').classList.add('hidden');$('diagnostics').classList.add('hidden');$('empty').classList.remove('hidden');$('error').classList.add('hidden');}
-function busy(value){document.querySelectorAll('.panel input,.panel textarea,.panel select,.panel button').forEach(e=>e.disabled=value);$('progress').classList.toggle('hidden',!value);$('cancel').disabled=!active;}
-function showError(message){$('error').textContent=message;$('error').classList.remove('hidden');}
+function clearCard(){saved=null;$('card').innerHTML='';$('downloads').classList.add('hidden');$('diagnostics').classList.add('hidden');$('empty').classList.toggle('hidden',busyState);$('error').classList.add('hidden');$('listingLink').classList.add('hidden');}
+function busy(value){busyState=value;document.querySelectorAll('.panel input,.panel textarea,.panel select,.panel button').forEach(e=>e.disabled=value);$('progress').classList.toggle('hidden',!value);$('empty').classList.toggle('hidden',value||saved!==null);$('cancel').disabled=!active&&!fetching;}
+function setStep(stage){for(const key of ['fetch','review','prepare','facts','summary','save']){const node=$('step-'+key);if(key===stage)node.setAttribute('aria-current','step');else node.removeAttribute('aria-current');}}
+function showError(message,code){$('error').textContent=message;$('error').classList.remove('hidden');$('listingLink').classList.toggle('hidden',code!=='source_listing_page');}
 function connectionError(error){
   $('reconnect').classList.remove('hidden');
   showError(error.status===403?'Appen kan ha startet på nytt. Oppdater siden for å koble til igjen. Ingen ny analyse er sendt.':'Mistet forbindelsen til appen. Koble til igjen for å hente status; ingen analyse sendes automatisk. '+error.message);
@@ -20,20 +22,25 @@ function connectionError(error){
 function kindFields(){
   $('realFields').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='REAL_EXCERPT');
   $('syntheticBox').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='SYNTHETIC');
-  $('privacyBox').classList.toggle('hidden',inputRoute!=='url');
+  $('privacyNotice').classList.toggle('hidden',inputRoute!=='url'||!previewId);
   $('previewArea').classList.toggle('hidden',inputRoute==='url'&&!previewId);
+  $('fetchNotice').classList.toggle('hidden',inputRoute!=='url'||!!previewId);
+  $('analyse').classList.toggle('hidden',inputRoute==='url'&&!previewId);
+  $('analyse').textContent=inputRoute==='url'?'Bekreft teksten og lag oversikt':'Lag oversikt';
   $('sourceMeta').textContent=sourceDetails?sourceDetails.publisher+' · '+sourceDetails.source_url+' · Hentet '+sourceDetails.retrieved_at:'Manuelt innlagt tekst; ingen nettside er hentet.';
   $('characters').textContent=$('text').value.length+' / 20 000';
+  const counts=sourceDetails?.preprocessing;
+  $('redactionInfo').textContent=counts?`${counts.excluded_blocks} tekstblokker utelatt, ${counts.email_addresses} e-postadresser erstattet. Plassholderne er beholdt. Kontroller teksten selv.`:'Se over teksten og fjern eventuelle identifiserende personopplysninger.';
 }
 function form(){
   const review={};document.querySelectorAll('[data-review]').forEach(x=>review[x.dataset.review]=x.checked);
   return {input_route:inputRoute,preview_id:previewId,fetch_url:$('noticeUrl').value,source_details:sourceDetails,
-    privacy_confirm:$('privacyConfirm').checked,confirmed_revision:confirmedRevision,
+    privacy_confirm:previewConfirmed,confirmed_revision:confirmedRevision,confirmation_action:previewConfirmed?'confirm_preview_and_analyse':null,
     text:$('text').value,title:$('title').value||'Høring',kind:inputRoute==='url'?'OFFICIAL_URL':$('kind').value,synthetic_confirm:$('syntheticConfirm').checked,mode:$('mode').value,url:$('sourceUrl').value,publisher:$('publisher').value,captured_on:$('kind').value==='REAL_EXCERPT'?$('captured').value:null,terms_url:$('termsUrl').value,rights_basis:$('rightsBasis').value,reviewer_code:$('reviewer').value,reviewed_on:$('reviewed').value,review};
 }
 function restoreForm(value,example){
   inputRoute=value.input_route||'manual';previewId=value.preview_id||null;sourceDetails=value.source_details||null;
-  confirmedRevision=value.confirmed_revision??null;$('privacyConfirm').checked=value.privacy_confirm===true;
+  confirmedRevision=null;previewConfirmed=false;
   $('noticeUrl').value=value.fetch_url||'';
   const fields={text:'text',title:'title',kind:'kind',mode:'mode',sourceUrl:'url',publisher:'publisher',captured:'captured_on',termsUrl:'terms_url',rightsBasis:'rights_basis',reviewer:'reviewer_code',reviewed:'reviewed_on'};
   for(const [id,key] of Object.entries(fields))$(id).value=value[key]||'';
@@ -51,10 +58,10 @@ function edited(){
 }
 function changed(e){
   if(active||recovering||fetching)return;
-  if(e.target.id!=='privacyConfirm'){$('privacyConfirm').checked=false;confirmedRevision=null;}
-  if(e.target.id==='noticeUrl'&&inputRoute==='url'){previewId=null;sourceDetails=null;$('text').value='';$('title').value='';}
+  previewConfirmed=false;confirmedRevision=null;
+  if(e.target.id==='noticeUrl'&&inputRoute==='url'){previewId=null;sourceDetails=null;$('text').value='';$('title').value='';$('sourceUrl').value='';$('publisher').value='';}
   if(e.target.id==='text')$('syntheticConfirm').checked=false;
-  kindFields();edited();if(e.target.id==='privacyConfirm'&&$('privacyConfirm').checked)confirmedRevision=session.revision;
+  kindFields();edited();
 }
 document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(e=>e.addEventListener('input',changed));
 $('kind').addEventListener('change',kindFields);
@@ -67,11 +74,12 @@ $('pasteText').onclick=()=>{if(active||fetching||recovering)return;restoreForm({
 $('fetchNotice').onclick=async()=>{
   if(active||fetching||recovering||session.pending)return;
   clearTimeout(draftTimer);clearCard();inputRoute='url';previewId=null;sourceDetails=null;
-  $('privacyConfirm').checked=false;confirmedRevision=null;session.revision++;remember();fetching=true;busy(true);kindFields();
+  previewConfirmed=false;confirmedRevision=null;session.revision++;remember();fetching=true;busy(true);kindFields();setStep('fetch');
   $('progressMessage').textContent='Henter kunngjøringen …';
   try{await api('/api/fetch',{method:'POST',body:JSON.stringify({url:$('noticeUrl').value,revision:session.revision})});await recover();}
-  catch(error){fetching=false;busy(false);showError(error.message);await refreshModel();}
+  catch(error){fetching=false;busy(false);showError(error.message,error.code);await refreshModel();}
 };
+$('expandPreview').onclick=()=>{const expanded=$('expandPreview').getAttribute('aria-expanded')!=='true';$('expandPreview').setAttribute('aria-expanded',String(expanded));$('layout').classList.toggle('preview-wide',expanded);$('expandPreview').textContent=expanded?'Bruk vanlig bredde':'Bruk full bredde';};
 async function refreshModel(){
   const request=++modelRequest;
   try{
@@ -87,10 +95,11 @@ async function refreshModel(){
   }
 }
 function present(job){
+  setStep(job.stage||'prepare');
   $('progressMessage').textContent=job.message;$('elapsed').textContent=job.elapsed.toFixed(1)+' sekunder';
   if(job.status==='running'){active=job.id;busy(true);return;}
   active=null;busy(false);
-  $('diagnosticText').textContent=JSON.stringify(job.metadata||{status:job.status},null,2);$('diagnostics').classList.remove('hidden');
+  $('diagnosticText').textContent=JSON.stringify(job.metadata||{status:job.status},null,2);$('diagnostics').classList.toggle('hidden',job.status==='saved');
   if(job.status==='saved'){
     $('empty').classList.add('hidden');$('card').innerHTML=job.card_html;saved=job.id;$('downloads').classList.remove('hidden');
   }else showError(job.message);
@@ -124,9 +133,9 @@ async function recover(){
     }
     session.revision=state.revision;remember();
     if(state.form)restoreForm(state.form,state.example);
-    fetching=state.fetch?.status==='running';
+    fetching=state.fetch?.status==='running';setStep(fetching?'fetch':'review');
     if(fetching){busy(true);$('progressMessage').textContent=state.fetch.message;pollTimer=setTimeout(recover,400);return;}
-    if(state.fetch?.status==='failed'){busy(false);showError(state.fetch.message);return;}
+    if(state.fetch?.status==='failed'||state.fetch?.status==='cancelled'){busy(false);showError(state.fetch.message);return;}
     if(session.pending&&!state.job){
       busy(true);$('reconnect').classList.remove('hidden');
       showError('Sending av analysen er ikke bekreftet. Hent status igjen før du fortsetter. Ingen ny forespørsel sendes.');return;
@@ -140,10 +149,9 @@ async function recover(){
 $('analyse').onclick=async()=>{
   if(active||recovering||fetching||session.pending)return;
   if(inputRoute==='url'&&!previewId)return showError('Hent høringen og se over forhåndsvisningen først.');
-  if(inputRoute==='url'&&!$('privacyConfirm').checked)return showError('Se over teksten, fjern personopplysninger og bekreft den før analyse.');
   if(!$('text').value.trim())return showError('Legg inn en høringstekst først.');
-  clearCard();session.revision++;if(inputRoute==='url'&&$('privacyConfirm').checked)confirmedRevision=session.revision;
-  remember();busy(true);$('progressMessage').textContent='Klargjør analysen …';
+  clearCard();session.revision++;if(inputRoute==='url'){previewConfirmed=true;confirmedRevision=session.revision;}
+  remember();busy(true);setStep('prepare');$('progressMessage').textContent='Klargjør analysen …';
   try{
     await saveDraft(); // Acknowledged revision clears any previous job association.
     session.pending=crypto.randomUUID();remember();
@@ -157,6 +165,7 @@ $('analyse').onclick=async()=>{
   }
 };
 $('cancel').onclick=async()=>{
+  if(fetching){try{await api('/api/cancel-fetch',{method:'POST',body:'{}'});fetching=false;busy(false);await recover();}catch(error){connectionError(error);}return;}
   if(!active)return;$('cancel').disabled=true;
   try{await api('/api/cancel/'+active,{method:'POST',body:'{}'});$('progressMessage').textContent='Avbryter og stopper eget modellarbeid …';}
   catch(error){connectionError(error);}
@@ -167,15 +176,30 @@ async function download(kind,filename){
   if(!saved)return;
   try{
     const data=await api('/api/jobs/'+saved+'/'+kind),content=typeof data==='string'?data:JSON.stringify(data,null,2);
-    const u=URL.createObjectURL(new Blob([content],{type:kind==='json'?'application/json':'text/markdown;charset=utf-8'}));
+    const u=URL.createObjectURL(new Blob([content],{type:kind==='json'?'application/json':kind.startsWith('calendar/')?'text/calendar;charset=utf-8':'text/markdown;charset=utf-8'}));
     const a=document.createElement('a');a.href=u;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
   }catch(error){connectionError(error);}
 }
 $('downloadMd').onclick=()=>download('markdown','horingsklar-kontrollutkast.md');
 $('downloadJson').onclick=()=>download('json','horingsklar-resultat.json');
+$('card').addEventListener('click',event=>{
+  const link=event.target.closest?.('[data-source]');
+  if(link){const quote=$(link.dataset.source);if(!quote)return;event.preventDefault();let parent=quote.parentElement;while(parent){if(parent.tagName==='DETAILS')parent.open=true;parent=parent.parentElement;}quote.focus();quote.scrollIntoView({block:'start'});return;}
+  const button=event.target.closest?.('[data-calendar]');if(button)download('calendar/'+button.dataset.calendar,'horingsklar-'+button.dataset.calendar+'.ics');
+});
+async function refreshSavedCard(){
+  if(!saved||active||fetching||recovering)return;
+  if($('card').contains?.(document.activeElement))return;
+  const id=saved,revision=session.revision;
+  try{const job=await api('/api/jobs/'+id);if(saved!==id||session.revision!==revision)return;
+    const open=[...($('card').querySelectorAll?.('details[open][id]')||[])].map(x=>x.id);
+    $('card').innerHTML=job.card_html;for(const key of open){const node=$(key);if(node)node.open=true;}
+  }catch(error){connectionError(error);}
+}
 window.addEventListener('online',recover);
-window.addEventListener('focus',()=>{refreshModel();if(!$('reconnect').classList.contains('hidden'))recover();});
+window.addEventListener('focus',()=>{refreshModel();if(!$('reconnect').classList.contains('hidden'))recover();else refreshSavedCard();});
 setInterval(()=>{if(!document.hidden)refreshModel();},3000);
+setInterval(()=>{if(!document.hidden)refreshSavedCard();},60000);
 (async()=>{
   busy(true);
   try{

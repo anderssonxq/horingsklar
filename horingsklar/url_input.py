@@ -13,6 +13,7 @@ def packet_from_preview(form,clock,record,actor):
     require(type(form.get('confirmed_revision')) is int and form['confirmed_revision']==form.get('draft_revision'),
             'preview_confirmation_stale')
     require(actor in ('user','agent_development'),'invalid_confirmation_actor')
+    require(form.get('confirmation_action','legacy_preview_confirmation') in ('legacy_preview_confirmation','confirm_preview_and_analyse'),'invalid_confirmation_action')
     text=form.get('text');require(isinstance(text,str),'invalid_form')
     digest=text_hash(text);validate_url(record['source_url']);validate_url(record['requested_url'])
     require(record['policy_version']==POLICY['policy_version'] and record['publisher']==POLICY['publisher']
@@ -31,6 +32,7 @@ def packet_from_preview(form,clock,record,actor):
     packet['provenance']['attachment_count']=len(record['attachments'])
     packet['provenance'].update(preview_sha256=digest,edited=digest!=record['extracted_sha256'],
         privacy_confirmation={'actor':actor,'scope':'exact_preview_no_identifying_personal_data',
+                              'action':form.get('confirmation_action','legacy_preview_confirmation'),
                               'preview_sha256':digest,'revision':form['draft_revision'],
                               'confirmed_at':datetime.now(timezone.utc).isoformat()})
     require(len(canonical(packet))<=MAX_PACKET_BYTES,'input_too_large')

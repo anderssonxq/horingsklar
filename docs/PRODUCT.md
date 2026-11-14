@@ -12,8 +12,10 @@ b12110 Vulkan assets. No browser opens automatically; no new model is needed.
 
 The main action is **Lenke til høringen → Hent høring**. The title, publisher,
 actual URL and retrieval time come from the fetch/extraction record. Read and
-edit the compact preview, remove any identifying personal data, confirm that
-specific preview, then click **Lag oversikt** once. An edit clears the
+edit the large preview (with optional full width), remove identifying personal
+data, then click **Bekreft teksten og lag oversikt** once. This explicit click
+records the exact preview hash/revision and action; there is no separate URL
+privacy checkbox. An edit clears the
 confirmation and previous card. The same browser tab recovers fetch/analysis
 state and saved results without another inference; only opaque IDs/revisions
 are stored in browser session storage. Text/drafts stay in app memory, ending
@@ -26,6 +28,10 @@ workflow has one privacy confirmation and no R1/R2, rights URL, reviewer dates
 or five attestations. Machine retrieval is not a human rights/provenance review.
 
 ## Supported source and fetching bounds
+
+The exact listing URL `https://innlandetfylke.no/politikk/horinger/` gets a
+specific instruction to open a notice, plus an official listing link. It is
+handled separately before the unchanged article-fetch policy; no picker/crawl.
 
 The authoritative policy is `config/official-sources.json`: public HTTPS HTML
 articles on the canonical Innlandet host under the consultation path. No host
@@ -45,7 +51,7 @@ Article extraction keeps paragraphs and qualifications. Navigation, identifiable
 contact/image-credit/byline blocks are omitted; email tokens are replaced with
 an explicit source-link marker. This is preprocessing, not anonymisation proof.
 The source preview and existing privacy backstop remain necessary. The result
-states: **Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.**
+states: **Basert på kunngjøringen. Vedlegg er ikke analysert.**
 Normal TLS/network protections stay on. A restricted agent sandbox may require
 an explicitly approved network command; the application reports fetch failures
 instead of bypassing restrictions.
@@ -58,7 +64,7 @@ and review=null. It records the requested/actual URL, retrieval time, HTML and
 extracted-text hashes, extraction/policy versions, preprocessing, attachment
 count and attachments_analyzed=false. The preview hash, revision and limited
 privacy-confirmation scope are recorded. Agent development uses actor
-agent_development; normal app checkbox actions use actor user. Neither is a
+agent_development; normal explicit app confirmation actions use actor user. Neither is a
 human gold annotation, rights review or fabricated legacy R1/R2 record.
 
 The server retains the actual fetch record and binds the preview ID to its
@@ -251,7 +257,52 @@ presentation use has no lifetime request cap. Full private runs:
 `runs/product/20261113T221213600826Z-93aec1aa` and
 `runs/product/20261113T221252541815Z-243a24d0`. Real raw data remains ignored.
 
-## Focused checks and visual limitation
+## Card display and calendar downloads
+
+The card puts title/source, one draft statement and attachment scope first,
+then deadline/next upcoming event, summary, practical information, compact
+missing/unclear lines, sources and analysis method. Missing extraction and
+withheld/unresolved information stay separate and never imply source absence.
+The existing downstream assessment, model, prompts and two-stage requests are
+unchanged. Ordinary empty headings are omitted. Technical runtime information
+is under Analysemetode, including specific diagnostics when needed.
+
+Stable numbered references are assigned in source-span order. Individual facts
+retain a primary quote and expandable additional occurrences. Summary references
+show the complete stored group; no clause-level support mapping is invented.
+References open and focus exact quotes, with keyboard activation and wider
+context. Kilder og utdrag also contains withheld reasons, secondary information
+and the complete cleaned text. Markdown uses corresponding numbers, anchors,
+quotes/context and full text without adjacent-file dependencies. JSON preserves
+the original result, ISO dates, proposal and evidence; derived `display` data is
+separate. Historical exports are never overwritten.
+
+Live display calculations use an explicit current Europe/Oslo clock, shown
+under Analysemetode and in JSON display.reference_clock. The original analysis
+clock remains. Saved cards recalculate on GET/refresh, focus and once per visible
+minute (deferred while interacting with the card), with no model calls.
+Only future/current-day relevant meeting/befaring/webinar dates qualify as the
+next event; publication and past events stay in other dates. Missing years and
+times remain unknown. A date-only deadline remains I dag throughout that date;
+there is no invented 23:59 cutoff.
+
+Eligible calendar buttons download RFC 5545 .ics files. Date-only values are
+explicit transparent all-day markers. Unambiguous Europe/Oslo times convert to
+UTC, respecting summer/winter time. Missing/ambiguous dates or times, including
+DST gaps/folds, have no calendar entry. No DTEND/DURATION, invitation, attendee
+or external-account action is added. Calendar clients may render their own
+default marker duration; no actual meeting duration is claimed. UID is stable
+for repeated exports of the same record; DTSTAMP uses its original clock. TEXT
+escaping, UTF-8 octet folding and CRLF follow
+[RFC 5545](https://www.rfc-editor.org/info/rfc5545/). Source/title and relevant
+time/scope uncertainty travel with the file. Exports are not calendar imports.
+
+Loading shows actual fetch/facts/summary/save backend states with an
+indeterminate active step. Empty-state copy is hidden while running. Fetch
+cancellation prevents a late preview from being published; existing analysis
+cancellation, duplicate-action and unknown-delivery safeguards remain.
+
+## Focused checks and browser inspection
 
 ```powershell
 Set-Location D:\Projects\horingsklar
@@ -267,10 +318,17 @@ bounded evidence-linked narrative, audience negatives/positives and submission
 citation rejection. HTML/Markdown/JSON review outputs are checked from recorded
 results without another completion. Node is only a development-check dependency.
 
-The latest computer-use and browser controls failed initialization with
-"failed to write kernel assets ... path specified ... os error 3". No Edge
-launch was retried. The actual app/API and shipped controller were
-exercised; a human still needs to check new URL layout, preview edits,
-confirmation, refresh, progress/cancellation and rendered downloads visually.
+The standard browser-control kernel still fails initialization (assets path,
+os error 3). An alternative using installed Edge, a temporary profile and
+Playwright-core succeeded. Saved results and an original synthetic HTML fetch
+fixture were served through the real app/controller; inference was prohibited.
+Screenshots were inspected at 1440x1000, 390x844 and 1920x1080, without horizontal
+overflow. Keyboard quote focus, all downloads, listing guidance, full-width
+editing, explicit confirmation/revision invalidation, refresh, offline/online
+recovery and fetching/cancellation were exercised. Representative normal text
+contrast measured 6.59:1–12.63:1. An independent icalendar parser accepted actual
+downloaded and generated markers. Actual running model-stage rendering is
+covered by controlled controller checks, without fresh inference. Physical
+projector, screen-reader and third-party calendar import behavior remain untested.
 All results remain review drafts; source coverage and the provisional catalogue
 are limited. No model training/download, paid inference or publication occurred.

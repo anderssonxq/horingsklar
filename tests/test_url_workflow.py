@@ -226,8 +226,8 @@ class AudienceOverview(unittest.TestCase):
         self.assertTrue(result['partial_review_draft']);self.assertEqual(result['status'],'needs_review')
         self.assertEqual(result['overview']['summary'][0]['text'],text)
         self.assertEqual(result['overview_review']['warnings'][0]['code'],'narrative_date_not_in_cited_passage')
-        self.assertIn('Delvis oversikt',card_html(packet,book,result,'ARTIFICIAL',.01))
-        self.assertIn('Delvis oversikt',markdown_card(packet,book,result))
+        self.assertIn('Kildekontroll nødvendig',card_html(packet,book,result,'ARTIFICIAL',.01))
+        self.assertIn('Kildekontroll nødvendig',markdown_card(packet,book,result))
         proposal['summary']=[];proposal['submission']=[{'basis':basis,'text':'Innspill merkes med «2026/215».','evidence':[ident]}]
         result=resolve_proposal(book,adapt(canonical(proposal),book),CLOCK)
         self.assertEqual(result['overview_review']['warnings'][0]['code'],'narrative_reference_not_in_cited_passage')

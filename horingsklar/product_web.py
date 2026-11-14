@@ -17,6 +17,12 @@ from .common import PROJECT_ROOT,Failure,canonical,no_duplicates
 from .product import ProductService,RequestStop,user_error
 from .product_render import markdown_card
 from .official_source import fetch_notice
+from .product import card_html
+from .presentation import view
+from .calendar_export import export_calendar
+from .presentation_time import display_clock
+
+LISTING_URL='https://innlandetfylke.no/politikk/horinger/'
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -36,6 +42,7 @@ class Application:
         # Drafts live only in this process. The browser stores an opaque key/revision.
         self.sessions={};self.instance=uuid.uuid4().hex
         self.previews={};self.fetcher=fetcher or fetch_notice
+        self.fetch_events={}
 
     def session(self,ident):
         if not ident or len(ident)>80 or not all(c.isalnum() or c=='-' for c in ident):raise Failure('invalid_form')
@@ -44,6 +51,7 @@ class Application:
     def fetch(self,body,session_id):
         revision=body.get('revision');url=body.get('url')
         if type(revision) is not int or revision<1:raise Failure('invalid_form')
+        if url==LISTING_URL:raise Failure('source_listing_page')
         from .official_source import validate_url
         validate_url(url)
         from .admission import privacy_backstop
@@ -53,25 +61,34 @@ class Application:
             session=self.session(session_id)
             if revision<=session['revision']:raise Failure('stale_draft')
             if self.active and self.jobs[self.active]['status']=='running':raise Failure('product_busy')
+            if session_id in self.fetch_events:self.fetch_events[session_id].set()
+            event=threading.Event();self.fetch_events[session_id]=event
             session.update(revision=revision,form={'input_route':'url','fetch_url':url},job_id=None,
-                           fetch={'status':'running','message':'Henter og avgrenser kunngjøringssiden …'})
+                           fetch={'status':'running','stage':'fetch','message':'Henter kunngjøringen …'})
         def work():
             try:
-                record=self.fetcher(url);RequestStop(root=self.service.root).check();ident=uuid.uuid4().hex
+                record=self.fetcher(url);RequestStop(event,self.service.root).check();ident=uuid.uuid4().hex
                 with self.lock:
-                    if session['revision']!=revision:return
+                    if event.is_set() or session['revision']!=revision:return
                     self.previews[ident]={'session':session_id,'record':record}
                     session.update(form={'input_route':'url','kind':'OFFICIAL_URL','preview_id':ident,
                         'fetch_url':url,'title':record['title'],'text':record['text'],'url':record['source_url'],
                         'publisher':record['publisher'],'mode':'model','privacy_confirm':False,'confirmed_revision':None,
                         'source_details':{k:record[k] for k in ('source_url','publisher','retrieved_at','preprocessing','attachments_analyzed')}},
-                        fetch={'status':'saved','message':'Kunngjøringen er hentet. Se over teksten før analyse.'})
+                        fetch={'status':'saved','stage':'review','message':'Klar for gjennomgang'})
             except (Failure,OSError,ValueError,KeyError) as exc:
                 code=str(exc) if isinstance(exc,Failure) else 'source_fetch_failed'
                 with self.lock:
-                    if session['revision']==revision:session['fetch']={'status':'failed','message':user_error(code),'code':code}
+                    if session['revision']==revision:session['fetch']={'status':'cancelled' if event.is_set() else 'failed','message':user_error(code),'code':code}
         threading.Thread(target=work,daemon=True).start()
         return self.recover(session_id)
+
+    def cancel_fetch(self,ident):
+        with self.lock:
+            if ident in self.fetch_events:self.fetch_events[ident].set()
+            session=self.session(ident)
+            if session.get('fetch',{} ) and session['fetch']['status']=='running':session['fetch']={'status':'cancelled','message':'Hentingen er avbrutt.'}
+        return {'cancel_requested':True}
 
     def draft(self,ident,body):
         revision=body.get('revision');form=body.get('form');example=body.get('example','')
@@ -80,6 +97,7 @@ class Application:
         with self.lock:
             session=self.session(ident)
             if revision>session['revision']:
+                if ident in self.fetch_events:self.fetch_events[ident].set()
                 session.update(revision=revision,form=copy.deepcopy(form),example=example,job_id=None,fetch=None)
             return copy.deepcopy(session)
 
@@ -112,17 +130,20 @@ class Application:
                 if session['revision']==revision and session['form']!=form:raise Failure('stale_draft')
                 record=copy.deepcopy(preview['record'])
             ident=uuid.uuid4().hex;event=threading.Event()
-            job={'id':ident,'status':'running','message':'Klargjør analysen …','started':time.monotonic(),
+            job={'id':ident,'status':'running','stage':'prepare','message':'Klargjør analysen …','started':time.monotonic(),
                  'event':event,'answer':None,'form':copy.deepcopy(form)}
             self.jobs[ident]=job;self.actions[key]=ident;self.active=ident
             if session is not None:
                 session.update(revision=revision,form=copy.deepcopy(form),example=body.get('example',''),job_id=ident)
         def work():
+            def progress(message):
+                stage='facts' if message.startswith('Modellen velger') else 'summary' if message.startswith('Modellen skriver') else 'save' if message.startswith('Kontrollerer og lagrer') else 'prepare'
+                job.update(message=message,stage=stage)
             try:
                 analysis_form=copy.deepcopy(form)
                 if record is not None:analysis_form['draft_revision']=revision
                 options={'source_record':record} if record is not None else {}
-                answer=self.service.analyse(analysis_form,stop=RequestStop(event,self.service.root),progress=lambda text:job.update(message=text),**options)
+                answer=self.service.analyse(analysis_form,stop=RequestStop(event,self.service.root),progress=progress,**options)
                 job.update(answer=answer,status=answer['metadata']['status'])
             except Exception:
                 job.update(status='failed',message='Kortet kunne ikke lagres. Ingen lagret suksess er rapportert.')
@@ -131,9 +152,16 @@ class Application:
 
     def public(self,job):
         answer=job['answer'];meta=answer['metadata'] if answer else None
+        card=None;display=None
+        if answer and job['status']=='saved':
+            folder=Path(answer['directory']);packet=json.loads((folder/'packet.json').read_bytes());book=json.loads((folder/'ledger.json').read_bytes())
+            now=display_clock();display=view(packet,book,answer['result'],now)
+            method=meta.get('model',{}).get('model_name',meta['method']) if meta['model_calls'] else 'Deterministisk referanse · ingen modellkall'
+            card=card_html(packet,book,answer['result'],method,meta['elapsed_seconds'],display_clock=now,metadata=meta)
         return {'id':job['id'],'status':job['status'],'message':job['message'],
+            'stage':job.get('stage'),'display':display,
             'elapsed':round(time.monotonic()-job['started'],1) if not meta else meta['elapsed_seconds'],
-            'card_html':answer['card_html'] if answer and job['status']=='saved' else None,
+            'card_html':card,
             'metadata':meta,'result':answer['result'] if answer else None}
 
 
@@ -158,6 +186,7 @@ def make_handler(app):
                 return self.send(200,raw.encode(),'text/html; charset=utf-8')
             if path=='/health':return self.send(200,{'status':'ok','app':'Høringsklar'})
             if path=='/app.js':return self.send(200,(PROJECT_ROOT/'web/app.js').read_bytes(),'text/javascript; charset=utf-8')
+            if path=='/app.css':return self.send(200,(PROJECT_ROOT/'web/app.css').read_bytes(),'text/css; charset=utf-8')
             if not self.authenticated():return self.send(403,{'error':'Åpne appen på den lokale startadressen.'})
             if path=='/api/session':
                 try:return self.send(200,app.recover(self.headers.get('X-Horingsklar-Session')))
@@ -177,7 +206,15 @@ def make_handler(app):
                         return self.send(200,markdown_card(data['packet'],data['ledger'],data['result'],data['metadata']).encode('utf-8'),'text/markdown; charset=utf-8')
                     if parts[4]=='json':
                         names=('packet','ledger','decision','result','metadata')
-                        return self.send(200,{k:json.loads((folder/(k+'.json')).read_bytes()) for k in names})
+                        data={k:json.loads((folder/(k+'.json')).read_bytes()) for k in names}
+                        data['display']=view(data['packet'],data['ledger'],data['result'])
+                        return self.send(200,data)
+                if len(parts)==6 and parts[4]=='calendar' and job['status']=='saved':
+                    folder=Path(job['answer']['directory'])
+                    data={k:json.loads((folder/(k+'.json')).read_bytes()) for k in ('packet','result')}
+                    try:content=export_calendar(data['packet'],data['result'],parts[5])
+                    except Failure:return self.send(400,{'error':'Dato eller klokkeslett er ikke entydig nok for kalendereksport.'})
+                    return self.send(200,content,'text/calendar; charset=utf-8')
             return self.send(404,{'error':'Fant ikke det lagrede kortet.'})
         def do_POST(self):
             if not self.authenticated():return self.send(403,{'error':'Ugyldig lokal forespørsel.'})
@@ -191,6 +228,7 @@ def make_handler(app):
                 path=urlsplit(self.path).path
                 if path=='/api/session':return self.send(200,app.draft(self.headers.get('X-Horingsklar-Session'),body))
                 if path=='/api/fetch':return self.send(202,app.fetch(body,self.headers.get('X-Horingsklar-Session')))
+                if path=='/api/cancel-fetch':return self.send(200,app.cancel_fetch(self.headers.get('X-Horingsklar-Session')))
                 if path=='/api/analyse':return self.send(202,app.public(app.begin(body,self.headers.get('X-Horingsklar-Session'))))
                 if path=='/api/shutdown':
                     for job in list(app.jobs.values()):job['event'].set()

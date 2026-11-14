@@ -30,10 +30,11 @@ class ProductExport(unittest.TestCase):
                 self.assertNotIn('Uavklarte datoer: 0',exported)
                 self.assertNotRegex(exported,r'\]\((?:ledger|metadata|packet|decision|result)\.json\)')
                 byid={c['id']:c for c in book['candidates']}
-                for ident in re.findall(r'\[Kildebelegg\]\(#([^)]*)\)',exported):
+                references=re.findall(r'\[\d+\]\(#([^)]*)\)',exported);self.assertTrue(references)
+                for ident in references:
                     self.assertIn(f'<a id="{ident}"></a>',exported)
                     for line in byid[ident]['quote'].splitlines():self.assertIn('> '+safe(line),exported)
-                self.assertIn('menneske før bruk',exported)
+                self.assertEqual(exported.count('Utkast – kontroller opplysningene mot kilden før bruk.'),1)
                 if name=='uncertain':
                     self.assertIn('År mangler i teksten',exported);self.assertIn('Klokkeslett ikke oppgitt',exported)
                 if name=='unknown-subject':
@@ -48,7 +49,7 @@ class ProductExport(unittest.TestCase):
         quote=section.split('**Eksakt støttesitat:**',1)[1].split('<details>',1)[0]
         self.assertIn(safe(deadline['quote']),quote);self.assertNotIn('Saksnummer',quote)
         first_line=packet['sources'][0]['text'].splitlines()[0]
-        self.assertEqual(exported.count('> '+safe(first_line)),1)
+        self.assertIn(first_line,exported)
         altered=copy.deepcopy(book)
         next(c for c in altered['candidates'] if c['id']==deadline['id'])['quote']='<script>alert(1)</script>'
         self.assertNotIn('<script>',markdown_card(packet,altered,result))

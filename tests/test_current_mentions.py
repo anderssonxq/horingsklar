@@ -87,8 +87,8 @@ class CurrentMentions(unittest.TestCase):
         self.assertEqual(result['current_field_assessment']['states']['individual_conversations'],'unresolved')
         self.assertEqual(result['current_field_source_information'][0]['text'],text)
         for rendered in (card_html(packet,book,result,'ARTIFICIAL',.1),markdown_card(packet,book,result)):
-            self.assertIn('Ikke avklart som et aktuelt tilbud',rendered)
-            self.assertIn('Modellvalgt kildeinformasjon',rendered);self.assertIn(selected,rendered)
+            self.assertIn('Må avklares',rendered)
+            self.assertIn('tilbud om individuelle samtaler',rendered);self.assertIn(selected,rendered)
         self.assertEqual(result['deadline']['date']['value'],'2026-12-18')
 
     def test_service_saves_unchanged_model_selection_and_separate_derived_decision(self):
