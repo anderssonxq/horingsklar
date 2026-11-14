@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch,Mock
 import urllib.request
@@ -135,6 +136,36 @@ class InterfaceHTTP(unittest.TestCase):
             self.assertIn('text/calendar',response.headers['Content-Type']);self.assertIn(b'VALUE=DATE',response.read())
         with self.assertRaises(urllib.error.HTTPError):self.request('/api/jobs/saved/calendar/unknown')
         self.assertEqual(self.model.calls,0);self.assertEqual((self.out/'result.json').read_bytes(),self.original)
+
+    def test_return_to_url_draft_clears_old_job_and_only_explicit_fetch_supplies_preview(self):
+        from test_url_workflow import record
+        self.app.fetcher=Mock(return_value=record())
+        revision=0
+        for kind in ('SYNTHETIC','REAL_EXCERPT'):
+            with self.subTest(kind=kind):
+                revision+=1
+                manual={'input_route':'manual','kind':kind,'text':'SYNTHETIC – original manual navigation fixture.',
+                        'preview_id':'old-preview','privacy_confirm':True,'confirmed_revision':revision}
+                with self.request('/api/session',{'revision':revision,'form':manual}):pass
+                self.app.sessions['ui-tab']['job_id']='saved'
+                revision+=1
+                clean={'input_route':'url','fetch_url':URL,'text':'','title':'','preview_id':None,
+                       'source_details':None,'privacy_confirm':False,'confirmed_revision':None}
+                with self.request('/api/session',{'revision':revision,'form':clean,'example':''}):pass
+                with self.request('/api/session') as response:state=json.load(response)
+                self.assertEqual(state['form'],clean);self.assertIsNone(state['job']);self.assertIsNone(state['fetch'])
+                self.assertEqual(self.app.fetcher.call_count,0 if kind=='SYNTHETIC' else 1)
+                revision+=1
+                with self.request('/api/fetch',{'revision':revision,'url':URL}):pass
+                end=time.monotonic()+3
+                while True:
+                    with self.request('/api/session') as response:state=json.load(response)
+                    if state['fetch']['status']!='running' or time.monotonic()>end:break
+                    time.sleep(.01)
+                self.assertEqual(state['fetch']['status'],'saved');self.assertIsNone(state['job'])
+                self.assertEqual(state['form']['text'],record()['text']);self.assertNotEqual(state['form']['preview_id'],'old-preview')
+                self.assertFalse(state['form']['privacy_confirm']);self.assertIsNone(state['form']['confirmed_revision'])
+        self.assertEqual(self.app.fetcher.call_count,2);self.assertEqual(self.model.calls,0)
     def test_listing_input_is_a_useful_error_without_fetching_or_changing_article_policy(self):
         self.app.fetcher=Mock()
         with self.assertRaises(urllib.error.HTTPError) as err:self.request('/api/fetch',{'url':LISTING_URL,'revision':1})

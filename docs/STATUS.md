@@ -1,5 +1,13 @@
 # Current status — clearer cards and calendar downloads, 14 November 2026
 
+Navigation follow-up: manual/example input now offers **Bruk lenke i stedet**.
+It clears incompatible text, preview/confirmation and result through the existing
+draft revision, focuses the URL field and never fetches/analyses by itself.
+Both return-to-URL → explicit fetch → new-preview paths and route/preview refresh
+passed controller, real HTTP fixture and Edge keyboard checks. Busy/recovery/
+pending-action guards remain. **215 Python tests**, **16 controller checks** and
+the documented demo pass; no new model generation (journal still 32).
+
 The URL workflow now has one primary action at a time: Hent høring, then a large
 editable preview and Bekreft teksten og lag oversikt. That explicit click records
 the exact revision/hash and confirmation action. Edits/replacement/URL changes

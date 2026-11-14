@@ -45,11 +45,11 @@ async function browser(server,storage=new Map()){
       nodes.set(id,{id,value:'',checked:false,disabled:false,textContent:'',innerHTML:'',dataset:{},listeners:{},
         attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];},getAttribute(k){return this.attributes[k]??null;},
         classList:{add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,force)=>{if(force??!classes.has(x))classes.add(x);else classes.delete(x);}},
-        addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){}});
+        addEventListener(type,fn){(this.listeners[type]??=[]).push(fn);},append(){},click(){},focus(){this.focused=true;}});
     }
     return nodes.get(id);
   }
-  const panel=['noticeUrl','fetchNotice','expandPreview','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
+  const panel=['noticeUrl','useUrl','fetchNotice','expandPreview','pasteText','example','title','text','kind','syntheticConfirm','sourceUrl','publisher','captured','termsUrl','rightsBasis','reviewer','reviewed','mode','analyse'].map(element);
   element('kind').value='SYNTHETIC';element('mode').value='model';
   const reviews=['privacy','rights','excerpt_boundary','official_source','input_route'].map(k=>{const e=element(k);e.dataset.review=k;panel.push(e);return e;});
   const document={hidden:false,getElementById:element,createElement:()=>({click(){}}),querySelectorAll:q=>q==='[data-review]'?reviews:q.includes('button')?panel:panel.filter(x=>x.id!=='analyse')};
@@ -217,4 +217,48 @@ test('calendar download and display refresh are GET-only',async()=>{
   server.state.job=server.job('saved');await b.tick(400);const count=server.posts;
   await b.run("download('calendar/deadline','deadline.ics')");b.intervals[1]();await flush();
   assert.equal(server.posts,count);assert.match(b.element('card').innerHTML,/Saved library/);
+});
+
+for(const route of ['synthetic example','manual text'])test(route+' returns to URL, survives refresh and explicitly fetches a fresh preview',async()=>{
+  const server=new Server();let b=await browser(server);
+  if(route==='synthetic example')await b.select();
+  else{b.element('pasteText').onclick();b.element('text').value='Old manually pasted text';b.run("changed({target:$('text')})");}
+  await b.tick(150);b=await browser(server,b.storage);
+  assert.equal(b.run('inputRoute'),'manual');assert.equal(b.element('useUrl').classList.contains('hidden'),false);
+  assert.equal(b.element('fetchNotice').classList.contains('hidden'),true);
+  // Simulate a previously displayed result and incompatible preview/confirmation.
+  b.run("saved='old-result';previewId='old-preview';sourceDetails={publisher:'Old source'};previewConfirmed=true;confirmedRevision=session.revision");
+  b.element('card').innerHTML='Old result';b.element('noticeUrl').value='https://innlandetfylke.no/politikk/horinger/test.aspx';
+  const oldRevision=b.run('session.revision');b.element('useUrl').onclick();
+  assert.equal(b.run('session.revision'),oldRevision+1);assert.equal(b.element('noticeUrl').focused,true);
+  assert.equal(b.run('inputRoute'),'url');assert.equal(b.run('previewId'),null);assert.equal(b.run('sourceDetails'),null);
+  assert.equal(b.run('previewConfirmed'),false);assert.equal(b.run('confirmedRevision'),null);
+  assert.equal(b.element('text').value,'');assert.equal(b.element('title').value,'');assert.equal(b.element('example').value,'');
+  assert.equal(b.element('syntheticConfirm').checked,false);assert.equal(b.element('card').innerHTML,'');
+  assert.equal(b.element('fetchNotice').classList.contains('hidden'),false);assert.equal(b.element('analyse').classList.contains('hidden'),true);
+  assert.equal(server.fetches,0);assert.equal(server.posts,0);
+  await b.tick(150);b=await browser(server,b.storage);
+  assert.equal(b.run('inputRoute'),'url');assert.equal(b.element('text').value,'');assert.equal(b.run('previewConfirmed'),false);
+  assert.equal(b.element('fetchNotice').classList.contains('hidden'),false);
+  await b.element('fetchNotice').onclick();assert.equal(server.fetches,1);assert.equal(server.posts,0);
+  server.state.fetch={status:'saved'};server.state.form={input_route:'url',preview_id:'fresh-preview',kind:'OFFICIAL_URL',
+    title:'Fetched title',text:'Fresh fetched paragraphs\n\nWith qualifications.',fetch_url:b.element('noticeUrl').value,mode:'model',privacy_confirm:false,confirmed_revision:null};
+  await b.tick(400);
+  assert.equal(b.run('previewId'),'fresh-preview');assert.equal(b.element('text').value,server.state.form.text);
+  assert.equal(b.element('fetchNotice').classList.contains('hidden'),true);assert.equal(b.element('analyse').classList.contains('hidden'),false);
+  b=await browser(server,b.storage);assert.equal(b.run('previewConfirmed'),false);assert.equal(b.run('confirmedRevision'),null);
+  assert.equal(b.element('text').value,server.state.form.text);assert.equal(server.posts,0);assert.equal(server.fetches,1);
+});
+
+test('input route controls preserve active, fetching, recovery, busy and unknown-delivery guards',async()=>{
+  const b=await browser(new Server());
+  for(const guard of ['active','fetching','recovering','busyState','session.pending']){
+    b.run("restoreForm({input_route:'manual',text:'Keep this draft',kind:'REAL_EXCERPT',mode:'model'},'')");
+    const revision=b.run('session.revision');b.run(guard+"='blocked'");
+    b.element('useUrl').onclick();assert.equal(b.run('inputRoute'),'manual');assert.equal(b.element('text').value,'Keep this draft');
+    b.run("restoreForm({input_route:'url',text:'Keep this preview',preview_id:'keep',mode:'model'},'')");
+    b.element('pasteText').onclick();await b.select();
+    assert.equal(b.run('inputRoute'),'url');assert.equal(b.run('previewId'),'keep');assert.equal(b.run('session.revision'),revision);
+    b.run(guard+'=null');
+  }
 });

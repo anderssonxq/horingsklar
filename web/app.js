@@ -20,6 +20,7 @@ function connectionError(error){
   showError(error.status===403?'Appen kan ha startet på nytt. Oppdater siden for å koble til igjen. Ingen ny analyse er sendt.':'Mistet forbindelsen til appen. Koble til igjen for å hente status; ingen analyse sendes automatisk. '+error.message);
 }
 function kindFields(){
+  $('useUrl').classList.toggle('hidden',inputRoute==='url');
   $('realFields').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='REAL_EXCERPT');
   $('syntheticBox').classList.toggle('hidden',inputRoute==='url'||$('kind').value!=='SYNTHETIC');
   $('privacyNotice').classList.toggle('hidden',inputRoute!=='url'||!previewId);
@@ -66,11 +67,16 @@ function changed(e){
 document.querySelectorAll('.panel input,.panel textarea,.panel select').forEach(e=>e.addEventListener('input',changed));
 $('kind').addEventListener('change',kindFields);
 $('example').addEventListener('change',()=>{
-  if(active||recovering||fetching)return;
+  if(active||recovering||fetching||busyState||session.pending)return;
   const x=examples.find(x=>x.id===$('example').value);if(!x)return;
   restoreForm({...x,kind:'SYNTHETIC',synthetic_confirm:true,mode:$('mode').value},x.id);edited();
 });
-$('pasteText').onclick=()=>{if(active||fetching||recovering)return;restoreForm({input_route:'manual',kind:'REAL_EXCERPT',mode:'model'},'');edited();};
+$('pasteText').onclick=()=>{if(active||fetching||recovering||busyState||session.pending)return;restoreForm({input_route:'manual',kind:'REAL_EXCERPT',mode:'model'},'');edited();};
+$('useUrl').onclick=()=>{
+  if(active||fetching||recovering||busyState||session.pending)return;
+  restoreForm({input_route:'url',fetch_url:$('noticeUrl').value,kind:'SYNTHETIC',mode:$('mode').value},'');
+  edited();$('noticeUrl').focus();
+};
 $('fetchNotice').onclick=async()=>{
   if(active||fetching||recovering||session.pending)return;
   clearTimeout(draftTimer);clearCard();inputRoute='url';previewId=null;sourceDetails=null;
