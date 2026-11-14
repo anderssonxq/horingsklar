@@ -90,7 +90,8 @@ class SplitProduct(unittest.TestCase):
         result=resolve_proposal(book,adapt(canonical(payload),book),clock)
         for rendered in (card_html(packet,book,result,'ARTIFICIAL',.1),markdown_card(packet,book,result)):
             self.assertIn('Det er ikke mulig å reservere',rendered)
-            self.assertIn('Kildens opplysninger og eventuelle vilkår følger nedenfor.',rendered)
+            self.assertIn('Ikke avklart som et aktuelt tilbud om samtale.',rendered)
+            self.assertIn('ikke brukt som aktuell forespørsel eller tilbud',rendered)
             self.assertNotIn('Bestilles særskilt',rendered)
 
     def test_abstention_saves_card_without_dispatching_summary_and_prompt_explains_support(self):

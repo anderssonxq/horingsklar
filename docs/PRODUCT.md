@@ -81,8 +81,29 @@ requests/offers must be distinguished from historical, negated, hypothetical or
 merely descriptive mentions, preserving qualifications on genuine offers/requests.
 Feedback candidates are not excluded merely for containing "ikke". HTML and
 Markdown introduce conversation quotations neutrally, without adding booking
-availability. This v10 correction was checked mechanically; the live observations
-below predate it and were replayed offline, without a new completion.
+availability. A subsequent live negative case still selected historical feedback
+and unavailable booking despite abstention being possible; its original output
+remains incorrect and unchanged.
+
+The downstream current-mentions-1 assessment now gates only feedback_request and
+individual_conversations. Direct current wording/qualifications is retained;
+clear historical, unavailable or hypothetical relationships are withheld. Unknown,
+descriptive or conflicting scope is unresolved. It reads local clauses and their
+supplied context, not an entire-passage blacklist for "ikke", "hvis" or past tense.
+The model proposal remains intact; result.current_field_assessment and a separate
+field-assessment.json record derived decisions, reasons and source clause spans.
+Non-promoted passages remain as clearly labelled source information with evidence
+links; unresolved does not mean the source contains no relevant information.
+
+The original negative/positive saved responses were replayed into new ignored
+product-replays directories, preserving all original files. Negative current
+fields are empty with separately retained historical/unavailable information;
+the positive request/qualified offer and both summaries/deadlines remain. The
+fv. 33 general request remains too. This is a product mitigation, not improved
+model accuracy. No model, prompt/schema, runtime or development-policy changes,
+and no new generation. Direct-pattern coverage is deliberately limited; indirect
+language and complex references still require source review.
+The checker does not discover relevant passages omitted by the model.
 
 The second request receives ONLY the selected literal passages and writes 1–2
 short Norwegian sentences. It does not choose hashed IDs or reproduce quotations.

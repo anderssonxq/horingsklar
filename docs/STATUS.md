@@ -1,4 +1,55 @@
-# Current status — one-shot live selection check, 14 November 2026
+# Current status — downstream request/offer mitigation, 14 November 2026
+
+A bounded clause/context assessment now runs after model selection, before selected
+passages enter current feedback_request / individual_conversations fields. It
+retains direct current requests/offers with their full qualifications, withholds
+clear historical receipt/unavailability/hypothetical offers, and uses unresolved
+source information for unclear, descriptive or conflicting wording. It does not
+blanket-reject "ikke", "hvis" or past tense. No other factual fields are assessed.
+
+The original model proposal stays unchanged. Derived decisions, reasons, source
+clause spans/context and field states are separate in result JSON and
+field-assessment.json. Withheld/unresolved selections stay as exact, clearly
+labelled source information in HTML/Markdown/JSON. Empty current fields say
+"Ikke avklart", not that the source contains no relevant information. This is a
+product mitigation of model errors, not evidence of correct model selection.
+
+Offline replay of the actual unchanged saved negative response now withholds
+historical feedback and unavailable booking (historical_receipt /
+explicitly_unavailable). Proposal summary, deadline and other valid fields match
+the original. The saved positive response retains the actual request AND complete
+qualified offer; it is not all-empty. The earlier fv. 33 general plan-comments
+request and landowner offer also remain under the same downstream assessment.
+
+New replay exports, unchanged raw requests/responses/proposals, separate derived
+assessments and replay metadata are under ignored
+`runs/product-replays/current-fields-20261114T020335Z-2d105b35/negative` and
+`.../positive`. Original negative/positive files remain byte-identical. Their
+schema, messages and summary inputs match the current unmodified model-facing
+functions. No prompt, model, runtime or development-policy change; **zero new
+generations**, journal still **32**.
+
+Checks: **202 Python tests**, **10 controller checks**, documented demo pass.
+Focused original synthetic controls cover different negated booking/receipt
+wording, mixed historical/current requests, qualified offers, unrelated negatives
+and past events, governing future conditions, context-bound fragments, conflicting
+clauses and unresolved descriptive wording. Actual replayed HTML visible text,
+Markdown, JSON, source spans and standalone anchors were inspected.
+
+Coverage is intentionally limited to recognised direct wording and clause
+relationships. Indirect references, complex scope/co-reference and unfamiliar
+forms require review; the assessment is not a general Norwegian semantic parser.
+It assesses selected passages and does not recover requests/offers the model omitted.
+No new live model-accuracy claim is made. Visual controls still fail initialization
+(kernel-assets path error, os error 3). Only the recorded Høringsklar-owned app was
+restarted through its authenticated shutdown endpoint. The repaired presentation
+app is healthy at **http://127.0.0.1:61107** for this session's browser check.
+Standard future launch remains `& "D:\Projects\horingsklar\start-horingsklar.cmd"`.
+PR #3 remains open/unmerged.
+
+## Previous checkpoint (preserved)
+
+# One-shot live selection check, 14 November 2026
 
 Code checked: 0c8ad0c3087ce4eea8ff8b1d5e70e9eaf7fa7e99, current product service
 via actual app HTTP, Qwen3-8B Q4_K_M / Vulkan. Two clearly labelled original

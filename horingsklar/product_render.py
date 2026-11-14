@@ -3,6 +3,7 @@ from datetime import date
 from urllib.parse import quote
 
 from .render import safe
+from .current_mentions import FIELD_LABELS,FALLBACKS,REASONS as CURRENT_REASONS
 
 MONTHS=('januar','februar','mars','april','mai','juni','juli','august','september','oktober','november','desember')
 REASONS={
@@ -54,6 +55,7 @@ def markdown_card(packet,book,result,metadata=None):
            '**Status:** '+status+'.','Metode: '+safe(method)+'.',
            'Alle opplysninger må kontrolleres av et menneske før bruk. Ingen automatisk publisering eller innsending.','']
     overview=result.get('overview',{})
+    current_states=result.get('current_field_assessment',{}).get('states',{})
     for field,label,fallback in [('summary','Kort om høringen','Ingen kort omtale er laget fra denne teksten.'),
                                  ('feedback_request','Hva bes det om innspill til?','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.'),
                                  ('submission','Hvordan gir du innspill?','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')]:
@@ -61,7 +63,7 @@ def markdown_card(packet,book,result,metadata=None):
         if field=='summary' and result.get('summary_status')=='source_excerpt':
             lines+=['**Kildeutdrag – modellomtale kunne ikke lages. Gyldige fakta er beholdt.**']
         rows=overview.get(field,[])
-        if not rows:lines+=[fallback]
+        if not rows:lines+=[FALLBACKS[field] if current_states.get(field)=='unresolved' else fallback]
         for index,row in enumerate(rows):
             lines+=[safe(row['text'])+' '+links(row['evidence'],repeated=False)]
             for warning in result.get('overview_review',{}).get('warnings',[]):
@@ -80,9 +82,14 @@ def markdown_card(packet,book,result,metadata=None):
     lines+=['','## Hvem inviteres til å svare?',safe(result['audience']['value'] or ('Ikke oppgitt' if result['audience']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['audience']['evidence']),
             '','## Deltakere på arrangement']
     lines += [safe(e['wording'])+' '+links([e['evidence']]) for e in result['event_audience']] or ['Ikke oppgitt.']
-    if result.get('individual_conversations'):
-        lines+=['','## Individuelle samtaler','Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.']
-        lines += [safe(x['text'])+' '+links(x['evidence']) for x in result['individual_conversations']]
+    if result.get('individual_conversations') or current_states.get('individual_conversations')=='unresolved':
+        rows=result.get('individual_conversations',[])
+        lines+=['','## Individuelle samtaler','Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.' if rows else FALLBACKS['individual_conversations']]
+        lines += [safe(x['text'])+' '+links(x['evidence']) for x in rows]
+    if result.get('current_field_source_information'):
+        lines+=['','## Modellvalgt kildeinformasjon – ikke brukt som aktuell forespørsel eller tilbud','']
+        for row in result['current_field_source_information']:
+            lines+=['### '+FIELD_LABELS[row['field']],CURRENT_REASONS[row['reason']],safe(row['text'])+' '+links(row['evidence']),'']
     if result.get('secondary_information'):
         lines+=['','<details><summary>Annen informasjon fra kilden</summary>','']
         lines += [safe(x['text'])+' '+links(x['evidence']) for x in result['secondary_information']]

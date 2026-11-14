@@ -106,6 +106,8 @@ def resolve_proposal(book,p,clock):
         c=candidates[p['audience'][0]]
         if c['problem']=='negative_or_mixed_audience' and re.search(r'\b(?:unntatt|bortsett fra|med unntak)\b',c['quote'],re.I):
             result['audience'].update(state='known',value=c['value'])
+    from .current_mentions import apply_assessment
+    apply_assessment(book,p,result)
     return result
 
 

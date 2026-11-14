@@ -15,6 +15,7 @@ from .product_selection import MODEL_METHOD,VERSION,adapt,messages,output_schema
 from .product_runtime import LocalModel,validate_response,wait_for
 from .v2_io import write_artifact
 from .product_render import markdown_card,component_text
+from .current_mentions import FIELD_LABELS,FALLBACKS,REASONS
 
 
 class RequestStop:
@@ -85,6 +86,7 @@ def card_html(packet,book,result,method,elapsed):
         absent='Ingen støttet emnekategori valgt' if field=='subject' else ('Ikke oppgitt' if result[field]['state']=='unspecified' else 'Uklart – må kontrolleres')
         return '<section class="fact"><h3>'+label+'</h3><p>'+esc(value or absent)+'</p>'+links(result[field]['evidence'])+'</section>'
     overview=result.get('overview',{})
+    current_states=result.get('current_field_assessment',{}).get('states',{})
     narrative_warnings=result.get('overview_review',{}).get('warnings',[])
     def statements(field,fallback):
         rows=overview.get(field,[])
@@ -98,7 +100,7 @@ def card_html(packet,book,result,method,elapsed):
        '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Offisiell kunngjøring · bekreftet forhåndsvisning' if packet['input_kind']=='OFFICIAL_URL' else 'Reelt, bruker-gjennomgått utdrag')+f' · {elapsed:.1f} sekunder</p>',
        '<section><h3>Kort om høringen</h3>'+('<p class="helper">Kildeutdrag – modellomtale kunne ikke lages. Gyldige fakta er beholdt.</p>' if result.get('summary_status')=='source_excerpt' else '')+statements('summary','Ingen kort omtale er laget fra denne teksten.')+'</section>',
        '<p class="error">Delvis oversikt: omtalen har konkrete kildebegrensninger som må kontrolleres. Modellens opprinnelige tekst er beholdt.</p>' if narrative_warnings else '',
-       '<section class="fact"><h3>Hva bes det om innspill til?</h3>'+statements('feedback_request','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.')+source_link+'</section>',
+       '<section class="fact"><h3>Hva bes det om innspill til?</h3>'+statements('feedback_request',FALLBACKS['feedback_request'] if current_states.get('feedback_request')=='unresolved' else 'Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.')+source_link+'</section>',
        '<section class="deadline"><h3>Svarfrist</h3>'+group(result['deadline'])+'</section>',
        scalar('audience','Hvem inviteres til å svare?'),
        '<section class="fact"><h3>Hvordan gir du innspill?</h3>'+statements('submission','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')+source_link+'</section>',
@@ -111,8 +113,13 @@ def card_html(packet,book,result,method,elapsed):
     if not result['event_audience']:r.append('<p>Ikke oppgitt.</p>')
     for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+'</p>'+links([attendee['evidence']]))
     r.append('</section>')
-    if result.get('individual_conversations'):
-        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.</p>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['individual_conversations'])+'</section>')
+    if result.get('individual_conversations') or current_states.get('individual_conversations')=='unresolved':
+        content=''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result.get('individual_conversations',[]))
+        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>'+('Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.' if content else FALLBACKS['individual_conversations'])+'</p>'+content+'</section>')
+    if result.get('current_field_source_information'):
+        r.append('<section class="fact"><h3>Modellvalgt kildeinformasjon – ikke brukt som aktuell forespørsel eller tilbud</h3>'+''.join(
+            '<h4>'+esc(FIELD_LABELS[x['field']])+'</h4><p>'+esc(REASONS[x['reason']])+'</p><blockquote>'+esc(x['text'])+'</blockquote>'+links(x['evidence'])
+            for x in result['current_field_source_information'])+'</section>')
     warnings=['Utkast. Kontroller opplysningene og støttesitatene før bruk.']
     if result['unassigned_dates']:warnings.append('Én eller flere datoer har uavklart rolle. Se kildeteksten.')
     if result['publication_dates']:
@@ -211,6 +218,8 @@ class ProductService:
                 result['model_calls']=meta['model_calls']
                 label=self.model.name+' · lokal modell'
             meta['validation_status']='summary_source_excerpt' if result.get('summary_status')=='source_excerpt' else 'draft_checks_passed_not_semantic_proof'
+            if result.get('current_field_source_information'):meta['current_field_review']='model_selections_withheld_or_unresolved'
+            if 'current_field_assessment' in result:write_artifact(out/'field-assessment.json',result['current_field_assessment'])
             stop.check();write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
             markdown=markdown_card(packet,book,result,meta)
             card=card_html(packet,book,result,label,time.monotonic()-start)
