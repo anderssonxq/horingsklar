@@ -14,7 +14,8 @@ from unittest.mock import patch
 from pypdf import PdfReader,PdfWriter
 from horingsklar.common import PROJECT_ROOT,Failure,canonical,sha
 from horingsklar.pdf_extract import extract
-from horingsklar.pdf_document import admit_pdf,review_spec,retrieve,verify_quote,POLICY,tokens
+from horingsklar.pdf_document import admit_pdf,review_spec,retrieve,verify_quote,POLICY,tokens,pdf_privacy_backstop,passages
+from horingsklar.admission import privacy_backstop
 from horingsklar.pdf_answer import resolve,answer,INSUFFICIENT,messages
 from horingsklar.product import ProductService,RequestStop
 from horingsklar.product_web import Application,LocalServer,make_handler
@@ -22,6 +23,62 @@ from horingsklar.product_budget import CurrentDevelopmentJournal
 from test_product import FakeModel
 
 FILE=PROJECT_ROOT/'examples/pdf/synthetic-library.pdf'
+
+
+class PdfPlanningPrivacy(unittest.TestCase):
+    """Original synthetic text controls for the guard used by PDF admission."""
+    def data(self,text,metadata=None):
+        return {'metadata':metadata or {},'pages':[{'number':1,'printed_label':'1','text':text,'readable':True}]}
+
+    def test_clearly_labelled_year_prefixed_plan_references_only_in_pdf_page_text(self):
+        for header in ['PLAN-ID: 20250002 SAKSNUMMER: xxxx','Plan-ID: 20180473',
+                       '  PLAN-ID : 19991234\r\n','PLAN-ID: 20310017\tSAKSNUMMER: xx/yy']:
+            with self.subTest(header=header):
+                # Reproduce the ordinary guard's false positive, without
+                # changing notice admission or treating this as human review.
+                with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):privacy_backstop(header)
+                data=self.data(header+'\nOriginal syntetisk bestemmelse om et grøntområde.')
+                before=copy.deepcopy(data);pdf_privacy_backstop(data);self.assertEqual(data,before)
+
+    def test_other_numbers_email_and_flagged_content_on_same_page_still_fail(self):
+        header='PLAN-ID: 20180473 SAKSNUMMER: xxxx\n'
+        for flagged in ['91234567','22887766','20 25 00 02','+47 91234567','12345678901',
+                        'syntetisk@example.test','Kontaktperson','telefon']:
+            for text in [header+flagged,flagged+'\n'+header,header.rstrip()+' '+flagged]:
+                with self.subTest(text=text),self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):
+                    pdf_privacy_backstop(self.data(text))
+
+    def test_ambiguous_numeric_text_or_header_shapes_remain_conservative(self):
+        for text in ['20250002','Referanse: 20180473','SAKSNUMMER: 20180473',
+                     'Planen viser PLAN-ID: 20180473','PLAN-ID: 91234567','PLAN-ID: 18001234',
+                     'PLAN-ID: 20180473111','PLAN-ID: 20180473 eller 20310017',
+                     'PLAN-ID: 20180473/2','PLAN-ID: 20180473 SAKSNUMMER: 20310017']:
+            with self.subTest(text=text),self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):
+                pdf_privacy_backstop(self.data(text))
+
+    def test_metadata_printed_labels_filename_and_review_are_not_exempt(self):
+        header='PLAN-ID: 20250002 SAKSNUMMER: xxxx'
+        for value in [header,'91234567','syntetisk@example.test','Kontaktperson']:
+            with self.subTest(metadata=value),self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):
+                pdf_privacy_backstop(self.data(header,{'/Title':value}))
+        data=self.data(header);data['pages'][0]['printed_label']='20180473'
+        with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):pdf_privacy_backstop(data)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):
+                admit_pdf(FILE.read_bytes(),'PLAN-ID 20180473.pdf',review_spec({},synthetic=True),root,RequestStop(root=root))
+        with self.assertRaisesRegex(Failure,'pdf_review_required'):review_spec({'filename':'plan.pdf'})
+
+    def test_original_text_passages_offsets_hash_and_page_binding_are_unchanged(self):
+        data=self.data('PLAN-ID: 20310017 SAKSNUMMER: xxxx\nOriginal syntetisk planbestemmelse.\n')
+        data['pages'].append({'number':2,'printed_label':'7','text':'Et grøntområde skal beholdes.','readable':True})
+        data['sha256']=sha(b'original synthetic control');before=copy.deepcopy(data)
+        expected=passages(data);pdf_privacy_backstop(data)
+        self.assertEqual(data,before);self.assertEqual(passages(data),expected)
+        for row in expected:
+            quote=verify_quote(data,row)
+            self.assertEqual(quote['quote'],before['pages'][quote['page']-1]['text'][quote['start']:quote['end']])
+        self.assertIn('20310017',expected[0]['quote'])
 
 
 class PdfModel(FakeModel):

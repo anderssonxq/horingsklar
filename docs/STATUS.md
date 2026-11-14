@@ -1,4 +1,26 @@
-# Current status — first local PDF questions, 14 November 2026
+# Current status — PDF planning-reference admission, 14 November 2026
+
+PDF page text now accepts a standalone `PLAN-ID:` header with a year-prefixed
+eight-digit reference (1900–2099), ending the line or followed by `SAKSNUMMER:`.
+Only its numeric span is exempted in a temporary validation copy. Original PDF
+bytes, text, hashes, passage IDs, offsets and page bindings are preserved. Other
+numbers on the same page, emails, flagged wording, filenames, printed labels and
+all metadata retain the ordinary privacy guard. Notice admission and explicit
+human review are unchanged. Ambiguous text and other identifier formats remain
+conservatively blocked; recognising a label does not verify public provenance.
+
+Checks: **233 Python tests**, including five new synthetic planning-reference
+controls, **20 controller checks**, and the documented demo pass. Controls
+reproduce the original guard failure, accept different labelled references,
+reject genuine phone numbers elsewhere on the same page, ambiguous numbers and
+flagged metadata, and verify unchanged source/quotation bindings and review
+requirements. No fresh model generation, no real-document admission and no
+human-review record were made. Development journal remains **35**. The user's
+four reviewed-excerpt answers and all earlier saved results were left untouched.
+
+## Previous checkpoint (preserved)
+
+# First local PDF questions, 14 November 2026
 
 The browser now supports one reviewed local text PDF, or the included original
 synthetic-library.pdf, in a separate document-answer section. Per-page extraction,

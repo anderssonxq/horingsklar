@@ -80,6 +80,17 @@ unchanged. A real selected file requires an explicit user's review confirmation,
 bound to its SHA; it is not a manufactured R1/R2 record. The included synthetic
 fixture has its own authorship/hash manifest and `human_review=null`.
 
+PDF admission recognises a narrow page-text header form: `PLAN-ID:` followed by
+an eight-digit reference beginning with a year in 1900–2099, ending the line or
+followed by `SAKSNUMMER:`. Case and horizontal spacing around the colon may vary.
+Only that numeric span is exempted in a temporary privacy-check copy; original
+PDF bytes, extracted text and quote positions remain unchanged. Other numbers,
+emails, flagged wording, filenames, printed page labels and all metadata still
+receive the ordinary check. Unlabelled references, other identifier formats and
+ambiguous prose can still be rejected. This does not verify public provenance,
+replace the person's review, or alter notice admission. Do not remove a public
+identifier from the original PDF to work around a rejection.
+
 Regenerate the original synthetic fixture only deliberately, with development
 dependencies installed (`requirements-pdf-dev.txt`), using
 `python -m scripts.make_synthetic_pdf`. Rendering/visual checking uses pypdfium2;
@@ -91,7 +102,8 @@ The retained three actual synthetic Qwen/Vulkan answers were inspected: a propos
 cost question with the exact insufficient-support response, and booking/adult
 accompaniment/scope conditions on physical PDF-side 3 (printed 2). Service times:
 17.672s including startup, 0.891s and 3.656s. They were not regenerated on resume.
-No real planning PDF has been admitted/reviewed. In particular, the fv. 33 plan
+At the initial feature delivery, no real planning PDF had been admitted/reviewed.
+In particular, the complete fv. 33 plan
 still requires a person's privacy/rights/coverage review, removing identifying
 material through a reviewed excerpt and supplying original-page mapping if known.
 

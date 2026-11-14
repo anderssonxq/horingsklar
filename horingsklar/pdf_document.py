@@ -20,6 +20,29 @@ POLICY=json.loads((PROJECT_ROOT/'config/pdf-product-policy.json').read_bytes())
 SYNONYMS=[('innspill','merknader','uttalelser'),('sykkelparkering','sykkelstativ'),('adkomst','tilgang')]
 STOPWORDS=set('hva hvilken hvilke hvordan hvorfor hvor når er var det de den et en ei til for og i på av om som ved med skal kan vil jeg du vi å'.split())
 
+# A standalone header field, not a general exemption for numbers or case IDs.
+# Accept only year-prefixed eight-digit plan references (1900–2099), followed
+# by the end of the line or the explicitly labelled next header field.
+_PLAN_HEADER=re.compile(
+    r'^[ \t]*PLAN-ID[ \t]*:[ \t]*(?P<identifier>(?:19|20)[0-9]{6})'
+    r'(?=[ \t]*(?:\r?$|SAKSNUMMER[ \t]*:))',re.I|re.M)
+
+
+def pdf_privacy_backstop(data):
+    """Check PDF extraction without changing any retained text or source spans.
+
+    Only the numeric span of a clearly labelled page-header PLAN-ID is treated
+    as a planning reference in a temporary validation copy. Metadata and printed
+    labels receive the ordinary guard, even if they contain the same wording.
+    This syntactic exception establishes neither public provenance nor review.
+    """
+    privacy_backstop([data['metadata'],[p['printed_label'] for p in data['pages']]])
+    for page in data['pages']:
+        def validation_header(match):
+            prefix=match.group(0)[:match.start('identifier')-match.start()]
+            return prefix+'x'*len(match.group('identifier'))
+        privacy_backstop(_PLAN_HEADER.sub(validation_header,page['text']))
+
 
 def tokens(text):
     words=re.findall(r'[a-zæøå0-9]+',unicodedata.normalize('NFKC',text).casefold())
@@ -114,8 +137,9 @@ def admit_pdf(raw,filename,review,root,stop):
             if process.poll() is None:process.kill()
             process.wait(timeout=5)
         stop.check()
-        # All extracted text and user-controlled PDF metadata remain under the privacy backstop.
-        privacy_backstop([filename,data['metadata'],[p['text'] for p in data['pages']],[p['printed_label'] for p in data['pages']]])
+        # Filename was checked above. Only page-header planning references have
+        # a scoped exception; all other text/metadata retain the ordinary guard.
+        pdf_privacy_backstop(data)
         mapping=(review.get('human_review') or {}).get('original_pages')
         require(mapping is None or len(mapping)==len(data['pages']),'pdf_page_mapping_invalid')
         for i,page in enumerate(data['pages']):page['original_page']=mapping[i] if mapping else None
