@@ -81,7 +81,7 @@ def markdown_card(packet,book,result,metadata=None):
             '','## Deltakere på arrangement']
     lines += [safe(e['wording'])+' '+links([e['evidence']]) for e in result['event_audience']] or ['Ikke oppgitt.']
     if result.get('individual_conversations'):
-        lines+=['','## Individuelle samtaler','Bestilles særskilt; dette angir ikke deltakere på det offentlige møtet.']
+        lines+=['','## Individuelle samtaler','Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.']
         lines += [safe(x['text'])+' '+links(x['evidence']) for x in result['individual_conversations']]
     if result.get('secondary_information'):
         lines+=['','<details><summary>Annen informasjon fra kilden</summary>','']

@@ -1,4 +1,29 @@
-# Current status — two-stage source-supported overview, 14 November 2026
+# Current status — passage-selection abstention, 14 November 2026
+
+Contract v10 permits empty summary/feedback/conversation selections in schema AND
+adapter even when keyword candidates exist. Candidates are explicitly not proof;
+the prompt distinguishes current requests/offers from historical, negated,
+hypothetical and descriptive mentions while retaining legitimate qualifications.
+The blanket feedback "ikke" exclusion is removed. HTML/Markdown use neutral
+conversation-source wording and never add "Bestilles særskilt".
+
+193 Python tests, 10 controller checks and the documented demo pass. Focused
+original synthetic controls exercise both reported negative examples through the
+actual adapter, positive general comments requests, live conversation offers,
+unrelated negative wording and qualified offers. An application-service double
+check saves an abstaining card without dispatching a summary. Forced negative
+selection render checks confirm that booking availability is not invented.
+
+Actual model: **zero new completions**. Existing fv. 33/library recorded responses
+still validate and render under the new adapter in offline replay; this is not a
+fresh model-selection success. Durable attempt count remains 28. Model/runtime,
+two-stage design, fallback, dates, source links, policy and historical records are
+unchanged. Launch remains `& "D:\Projects\horingsklar\start-horingsklar.cmd"`;
+restart an older app and open `http://127.0.0.1:8501`. PR #3 stays open/unmerged.
+
+## Previous checkpoint (preserved)
+
+# Two-stage source-supported overview, 14 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`; open
 `http://127.0.0.1:8501`, restarting an older instance. Branch

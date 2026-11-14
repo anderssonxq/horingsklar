@@ -112,7 +112,7 @@ def card_html(packet,book,result,method,elapsed):
     for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+'</p>'+links([attendee['evidence']]))
     r.append('</section>')
     if result.get('individual_conversations'):
-        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>Bestilles særskilt; dette angir ikke deltakere på det offentlige møtet.</p>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['individual_conversations'])+'</section>')
+        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>Kildens opplysninger og eventuelle vilkår følger nedenfor. Dette angir ikke deltakere på det offentlige møtet.</p>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['individual_conversations'])+'</section>')
     warnings=['Utkast. Kontroller opplysningene og støttesitatene før bruk.']
     if result['unassigned_dates']:warnings.append('Én eller flere datoer har uavklart rolle. Se kildeteksten.')
     if result['publication_dates']:

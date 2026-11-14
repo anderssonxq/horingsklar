@@ -69,13 +69,20 @@ exception. Root packet IDs and historical hashes are never rewritten.
 
 ## Current two-stage product contract
 
-Contract v9 / local-qwen3-two-stage-v1 uses two sequential local requests within
+Contract v10 / local-qwen3-two-stage-v1 uses two sequential local requests within
 one deliberate analysis action. The first selects existing structured decisions,
 up to four relevant proposal/purpose passages, exact feedback/submission wording,
 and separately bookable conversations. Shared eligibility is used by prompt,
 schema and adapter. General requests for comments count without a question list.
 Conservative lexical eligibility can abstain on unfamiliar wording; missing
 extraction never proves the source contains no instructions or requests.
+All passage-selection lists permit [] even when keyword candidates exist. Current
+requests/offers must be distinguished from historical, negated, hypothetical or
+merely descriptive mentions, preserving qualifications on genuine offers/requests.
+Feedback candidates are not excluded merely for containing "ikke". HTML and
+Markdown introduce conversation quotations neutrally, without adding booking
+availability. This v10 correction was checked mechanically; the live observations
+below predate it and were replayed offline, without a new completion.
 
 The second request receives ONLY the selected literal passages and writes 1–2
 short Norwegian sentences. It does not choose hashed IDs or reproduce quotations.

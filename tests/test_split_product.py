@@ -29,10 +29,85 @@ class SplitModel(FakeModel):
         data=json.loads(self.messages[1]['content'])
         ident=next(c['id'] for c in data['candidates'] if c['kind']=='passage' and c['quote'].startswith('Planen'))
         value['summary_passages']=[ident]
+        # These positive-control choices are explicit simulated selections;
+        # schema minimums must never make them mandatory.
+        for key in ('feedback_passages','conversation_passages'):
+            value[key]=self.schema['properties'][key]['items'].get('enum',[])[:1]
         for row in value['temporal'].values():row['role']='deadline'
         response['content']=json.dumps(value);return response
 
 class SplitProduct(unittest.TestCase):
+    @staticmethod
+    def empty_selection(book):
+        return {'temporal':{c['id']:{'role':'unresolved','reason':None} for c in book['candidates'] if c['kind']=='date'},
+                'audience':[],'event_audience':[],'case_reference':[],'subject':None,
+                'summary_passages':[],'feedback_passages':[],'submission_passages':[],'conversation_passages':[]}
+
+    def test_keyword_candidates_allow_empty_selections_through_actual_adapter(self):
+        controls=[('conversation_passages','conversation','Det er ikke mulig å reservere tidspunkt for egen samtale.'),
+                  ('feedback_passages','feedback','Vi mottok innspill til planforslaget i forrige runde.'),
+                  ('conversation_passages','conversation','Hvis ordningen vedtas, vil det bli mulig å reservere tidspunkt for egen samtale.'),
+                  ('feedback_passages','feedback','Dersom planen blir sendt på høring, vil vi be om innspill til tiltakene.'),
+                  ('conversation_passages','conversation','Rapporten beskriver hvordan man kunne reservere tidspunkt for egen samtale i fjor.'),
+                  ('summary_passages','summary','Det gamle forslaget er omtalt som et eksempel, ikke som et nytt forslag.')]
+        clock=reference_clock(CLOCK)
+        for field,key,text in controls:
+            with self.subTest(text=text):
+                packet=packet_from_form({**FORM,'text':'SYNTHETIC – original utviklingstekst.\n\n'+text},clock)
+                book=v2.ledger(packet,clock);self.assertTrue(selection_evidence(book)[key])
+                spec=output_schema(book)['properties'][field]
+                self.assertEqual(spec['minItems'],0);self.assertGreater(spec['maxItems'],0)
+                p=adapt(canonical(self.empty_selection(book)),book)
+                self.assertEqual(p[field],[])
+                result=resolve_proposal(book,p,clock)
+                self.assertEqual(result['individual_conversations'],[])
+                self.assertEqual(result['overview']['feedback_request'],[])
+                self.assertEqual(result['summary_sources'],[])
+
+    def test_positive_requests_and_offers_keep_unrelated_negative_qualifications(self):
+        controls=[('feedback_passages','Frist for å komme med innspill og merknader til planforslaget er 18. desember 2026.'),
+                  ('feedback_passages','Vi ber om innspill til planforslaget, også om tiltak som ikke omtales særskilt.'),
+                  ('conversation_passages','Berørte leietakere kan reservere tidspunkt for egen samtale.'),
+                  ('conversation_passages','Hvis du ikke kan delta på møtet, kan du reservere tidspunkt for egen samtale.'),
+                  ('conversation_passages','Berørte leietakere kan reservere tidspunkt for egen samtale, men det er ikke nødvendig å bestille gruppemøtet.')]
+        clock=reference_clock(CLOCK)
+        for field,text in controls:
+            with self.subTest(text=text):
+                packet=packet_from_form({**FORM,'text':'SYNTHETIC – original utviklingstekst.\n\n'+text},clock)
+                book=v2.ledger(packet,clock);candidate=next(c for c in book['candidates'] if c['kind']=='passage' and c['quote']==text)
+                payload=self.empty_selection(book);payload[field]=[candidate['id']]
+                p=adapt(canonical(payload),book);result=resolve_proposal(book,p,clock)
+                rows=result['overview']['feedback_request'] if field=='feedback_passages' else result['individual_conversations']
+                self.assertEqual(rows[0]['text'],text);self.assertEqual(rows[0]['evidence'],[candidate['id']])
+                self.assertEqual(packet['sources'][0]['text'][candidate['start']:candidate['end']],text)
+                for rendered in (card_html(packet,book,result,'ARTIFICIAL',.1),markdown_card(packet,book,result)):
+                    self.assertIn(candidate['id'],rendered);self.assertNotIn('Bestilles særskilt',rendered)
+
+    def test_negative_selected_quote_never_gains_affirmative_booking_guidance(self):
+        text='Det er ikke mulig å reservere tidspunkt for egen samtale.';clock=reference_clock(CLOCK)
+        packet=packet_from_form({**FORM,'text':'SYNTHETIC – original utviklingstekst.\n\n'+text},clock);book=v2.ledger(packet,clock)
+        payload=self.empty_selection(book);payload['conversation_passages']=selection_evidence(book)['conversation'][:1]
+        result=resolve_proposal(book,adapt(canonical(payload),book),clock)
+        for rendered in (card_html(packet,book,result,'ARTIFICIAL',.1),markdown_card(packet,book,result)):
+            self.assertIn('Det er ikke mulig å reservere',rendered)
+            self.assertIn('Kildens opplysninger og eventuelle vilkår følger nedenfor.',rendered)
+            self.assertNotIn('Bestilles særskilt',rendered)
+
+    def test_abstention_saves_card_without_dispatching_summary_and_prompt_explains_support(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);model=FakeModel(root)
+            form={**FORM,'text':FORM['text']+'\n\nDet er ikke mulig å reservere tidspunkt for egen samtale.\n\nVi mottok innspill til planforslaget i forrige runde.'}
+            answer=ProductService(root,model,True).analyse(form,CLOCK)
+            self.assertEqual(answer['metadata']['status'],'saved');self.assertEqual(model.calls,1)
+            self.assertEqual(answer['result']['individual_conversations'],[])
+            self.assertEqual(answer['result']['overview']['feedback_request'],[])
+            self.assertEqual(answer['result']['summary_sources'],[])
+            self.assertNotIn('Bestilles særskilt',answer['card_html'])
+            self.assertNotIn('## Individuelle samtaler',(Path(answer['directory'])/'card.md').read_text(encoding='utf-8'))
+            system=model.messages[0]['content']
+            for phrase in ('not proof','CURRENT','historical','negated','hypothetical/conditional','descriptive','qualifications','"ikke"'):
+                self.assertIn(phrase,system)
+
     def test_policy_successor_preserves_old_header_attempts_and_records_both_stages(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);old=DevelopmentAllowance(root)

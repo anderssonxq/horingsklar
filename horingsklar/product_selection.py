@@ -9,11 +9,12 @@ from .catalogue import CATALOGUE
 from .evidence import DATE_RE
 from .v2 import parts
 
-VERSION=9
+VERSION=10
 MODEL_METHOD='local-qwen3-two-stage-v1'
 
 
 def selection_evidence(book):
+    """Possible evidence, not proof of a current request/offer; abstention is valid."""
     eligible=eligible_evidence(book)
     passages=[c for c in book['candidates'] if c['kind']=='passage']
     eligible['summary']=[c['id'] for c in passages if c['id'] in eligible['summary'] and re.search(
@@ -22,8 +23,7 @@ def selection_evidence(book):
         and re.search(r'\b(?:samtale|veiledning|møtetid)\b',c['quote'],re.I)]
     eligible['event_audience']=[i for i in eligible['event_audience'] if i not in eligible['conversation']]
     eligible['feedback']=[c['id'] for c in passages if re.search(r'\b(?:innspill|merknader|høringssvar|uttalelser|synspunkter)\b',c['quote'],re.I)
-        and re.search(r'\b(?:innspill|merknader|høringssvar|uttalelser|synspunkter)\s+(?:til|om|på)\b|\bber\b.+\bom\b.+\b(?:innspill|merknader|uttalelser)\b',c['quote'],re.I)
-        and not re.search(r'\b(?:ingen|ikke)\b',c['quote'],re.I)]
+        and re.search(r'\b(?:innspill|merknader|høringssvar|uttalelser|synspunkter)\s+(?:til|om|på)\b|\bber\b.+\bom\b.+\b(?:innspill|merknader|uttalelser)\b',c['quote'],re.I)]
     return eligible
 
 
@@ -35,7 +35,7 @@ def output_schema(book):
     schema['properties']['event_audience']['maxItems']=128 if eligible['event_audience'] else 0
     for field,ids,maximum in [('summary_passages',eligible['summary'],4),('feedback_passages',eligible['feedback'],1),('submission_passages',eligible['submission'],2),('conversation_passages',eligible['conversation'],2)]:
         schema['properties'][field]={'type':'array','maxItems':maximum if ids else 0,'uniqueItems':True,
-                                     'minItems':1 if ids and field in ('summary_passages','feedback_passages','conversation_passages') else 0,
+                                     'minItems':0,
                                      'items':{'type':'string','enum':ids} if ids else {'type':'string'}}
     schema['required']=list(schema['properties']);return schema
 
@@ -55,11 +55,16 @@ def messages(packet,book,schema):
         'audience: at most one eligible passage naming respondents. event_audience: eligible people/groups attending events, separate from respondents; '
         'no ID in both. Empty lists when absent. Preserve qualifications. case_reference: current response-marking reference only, not Se også/jf. '
         'subject: null or supplied subject ID and allowed category. '
-        'summary_passages: select 1-4 substantive passages explaining the proposal AND its purpose/benefit; prefer the detailed purpose and concrete changes '
+        'Eligible lists are keyword candidates, not proof of field support. Every passage-selection field allows [] even when candidates exist. '
+        'Distinguish a CURRENT request or offer from historical, negated, hypothetical/conditional or merely descriptive mentions. '
+        'A conditional possibility alone is not a current offer; preserve qualifications attached to a genuine current request or offer. '
+        'Do not reject a passage just because it contains "ikke": read what is negated and retain unrelated negative wording. '
+        'summary_passages: select up to 4 substantive passages explaining the current proposal AND its purpose/benefit; prefer the detailed purpose and concrete changes '
         'over an introductory deadline. No headings, contact information or procedural dates. [] if insufficient. '
-        'feedback_passages: select explicit requests for comments/topics, even without a question mark; [] when not extracted. '
+        'feedback_passages: select explicit CURRENT requests for comments/topics, even without a question mark; historical receipt of comments is not a request. [] when unsupported. '
         'A general request for comments on the plan proposal counts; do not invent specific questions. '
-        'conversation_passages: bookable individual conversations, separate from the dated public meeting and its attendees. '
+        'conversation_passages: explicit CURRENT offers of bookable individual conversations, separate from the dated public meeting and its attendees. '
+        'A statement that booking is not possible does not offer a conversation; use []. '
         'submission_passages: eligible explicit delivery/marking instructions. Use eligible IDs, never infer destinations. '
         'All selections must be supported by the literal quote. /no_think')
     data={'contexts':contexts,'candidates':candidates,'eligible_evidence':selection_evidence(book),
@@ -74,7 +79,6 @@ def adapt(raw,book):
     for field,ids,maximum in [('summary_passages',set(eligible['summary']),4),('feedback_passages',set(eligible['feedback']),1),('submission_passages',set(eligible['submission']),2),('conversation_passages',set(eligible['conversation']),2)]:
         require(isinstance(p[field],list) and len(p[field])<=maximum and all(isinstance(i,str) and i in ids for i in p[field])
                 and len(set(p[field]))==len(p[field]),'product_passage_selection')
-        if ids and field in ('summary_passages','feedback_passages','conversation_passages'):require(bool(p[field]),'product_passage_selection')
     require(isinstance(p['temporal'],dict) and set(p['temporal'])=={c['id'] for c in book['candidates'] if c['kind']=='date'},'product_temporal_coverage')
     temporal=[]
     for ident,choice in p['temporal'].items():
