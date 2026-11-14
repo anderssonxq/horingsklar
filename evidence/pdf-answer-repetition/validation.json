@@ -1,0 +1,13 @@
+{
+  "agent_prepared": true,
+  "independent_human_evaluation": false,
+  "focused_pdf_tests": 29,
+  "full_python_tests": 247,
+  "test_result": "passed",
+  "documented_demo": "passed",
+  "offline_saved_run_replays": 3,
+  "original_files_preserved": 97,
+  "new_model_completions": 0,
+  "prompt_retrieval_model_configuration_changed": false,
+  "renderer": "Existing renderAnswer executed in offline DOM double; not live browser evidence"
+}

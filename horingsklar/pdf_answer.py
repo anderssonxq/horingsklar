@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import time
 import uuid
+import unicodedata
 from .common import Failure,canonical,no_duplicates,sha
 from .admission import require,privacy_backstop,bounded_string
 from .product_runtime import wait_for
@@ -31,6 +32,25 @@ def messages(question,rows):
         'passages':[{'id':r['id'],'pdf_page':r['page'],'text':r['quote']} for r in rows]},ensure_ascii=False)}]
 
 
+def deduplicate_points(points):
+    """Merge only equal NFC/whitespace-normalized text, never substrings.
+
+    Keep the first wording and the union of verified citations. Do not infer
+    semantic equivalence or discard qualifications, numbers or punctuation.
+    """
+    unique=[];seen={};removed=[]
+    for index,point in enumerate(points):
+        key=' '.join(unicodedata.normalize('NFC',point['text']).split())
+        if key not in seen:
+            seen[key]=(len(unique),index)
+            unique.append({'text':point['text'],'evidence':list(point['evidence'])})
+        else:
+            target,original=seen[key]
+            unique[target]['evidence']=list(dict.fromkeys(unique[target]['evidence']+point['evidence']))
+            removed.append({'original_index':index,'retained_original_index':original})
+    return unique,{'version':'exact-duplicate-points-1','removed_duplicates':removed}
+
+
 def resolve(raw,document,rows):
     value=json.loads(raw.decode('utf-8'),object_pairs_hook=no_duplicates)
     require(isinstance(value,dict) and set(value)=={'points'} and isinstance(value['points'],list) and len(value['points'])<=3,'pdf_answer_shape')
@@ -42,8 +62,13 @@ def resolve(raw,document,rows):
         privacy_backstop(point['text'])
         for ident in ids:citations[ident]=verify_quote(document,allowed[ident])
         points.append({'text':point['text'],'evidence':ids})
+    # Validate every original point/citation before deduplication; malformed
+    # duplicates must never bypass admission. Original model wording stays visible
+    # in audit data as well as in the immutable raw response and payload.
+    normalized,normalization=deduplicate_points(points)
     return {'schema_version':1,'contract':'pdf-answer-1','document_id':document['id'],'document_sha256':document['sha256'],
-        'points':points,'citations':list(citations.values()),'insufficient_support':not points,
+        'points':normalized,'original_points':points,'point_normalization':normalization,
+        'citations':list(citations.values()),'insufficient_support':not points,
         'message':INSUFFICIENT if not points else None,'draft_only':True,'semantic_correctness_proven':False}
 
 

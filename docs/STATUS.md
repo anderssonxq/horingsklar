@@ -1,4 +1,20 @@
-# Current status — offline width retrieval repair, 14 November 2026
+# Current status — PDF exact duplicate points, 14 November 2026
+
+Preserved user-operated retest `20261114T182045040319Z-31fe414e` used updated
+retrieval and cited planned width on excerpt 1 / original 4. Its raw Qwen response
+already contains three overlapping points, including an exact duplicate. Parsing
+and rendering preserve those; citation binding correctly creates one source entry.
+New resolution merges exact NFC/whitespace-equal points only, retaining all
+citations, original_points and a versioned normalization audit. Offline replay
+renders two points, preserving the longer curvature statement; semantic overlap
+remains. Old runs/results are not rewritten. No prompt/retrieval/model changes.
+29 focused PDF tests, 247 full Python tests and documented demo pass; all 97
+pre-task evidence fingerprints unchanged. Zero new completions. White-paper
+observations and limitations: docs/PDF-ANSWER-REPETITION.md. PR #3 stays open/private.
+
+## Previous checkpoint (preserved)
+
+# Offline width retrieval repair, 14 November 2026
 
 Second PC checkout: C:\Users\brage\horingsklar, feature/working-prototype.
 Narrow compound matching plus soft existing-heading weighting moves the exact

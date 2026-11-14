@@ -6,6 +6,12 @@ questions. Limits, source spans and model configuration are unchanged. This is
 an offline retrieval repair, not demonstrated improved model-answer accuracy.
 See [comparison and limitations](PDF-RETRIEVAL-WIDTH.md).
 
+New PDF answers merge only exact duplicate points after Unicode/whitespace
+normalization, keeping all cited sources and original points for audit. Distinct
+facts and overlapping longer points remain separate. Existing saved answers are
+unchanged. [Observed retest and repetition audit](PDF-ANSWER-REPETITION.md) separates
+the user's successful width retest from automatic checks and offline replay.
+
 ## Start and use
 
 The separate **Spør ett PDF-dokument** section below the notice card accepts one
