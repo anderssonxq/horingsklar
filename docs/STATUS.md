@@ -1,4 +1,48 @@
-# Current status — bounded explicit-clause retrieval, 14 November 2026
+# Current status — saved demonstration readiness, 14 November 2026
+
+The completed user-operated two-part retest is available at
+`runs/pdf-questions/20261114T192918446489Z-37fb4925`: **153.686 seconds on the
+laptop CPU**, one request. The actual raw response/payload and saved final answer
+include realignment rationale (excerpt 5 / original 17, plus summary 1 / 4) and
+the speed-limit-compliance assumption/risk of higher speeds (excerpt 11 / original
+23). Saved retrieval/request passages agree; exact quotations bind to PDF SHA
+`0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706`.
+Earlier failure `20261114T183518099793Z-09493fe6` (166.237 seconds) has no speed
+passage in its request and omits the warning. Neither answer was regenerated.
+Repair/handoff checkpoint: `f750954141505a34402296b9e7c2f4faf9c5d29d`;
+the request format itself does not record Git SHA. This controlled development
+case is successful, not a general model-accuracy claim. Its short rationale still
+omits the farmland disadvantage present in the source quote.
+
+`python -m horingsklar.saved_demo --port 59003` provides a separate read-only
+loopback viewer: real saved fv. 33 notice, width failure/retest, speed failure/
+retest, and the already saved offline duplicate-removal replay. Every view is
+labelled **Lagret demonstrasjonsresultat – ikke ny analyse.** Source PDFs are
+selected by exact hash/pinned document record, ignoring old C: paths and similar
+filenames. Notice dates use an explicitly historical clock. Source links,
+Markdown/JSON and eligible calendar downloads use no completion or source fetch.
+Raw runtime metadata is not exposed. The normal app/workflow is unchanged.
+
+See [DEMO-GUIDE.md](DEMO-GUIDE.md) for all launch/open commands, live versus saved
+storyline, source checking, fallbacks and remaining desktop/projector rehearsal.
+The university's live workflow requirement remains; saved views are backups.
+No real completion was made in readiness work. Desktop journal remains 35 and
+all original evidence is preserved. GPU loading/inference still needs an actual
+rehearsal; laptop CPU timings are not GPU measurements.
+
+Readiness checks: **264 Python tests**, **20 notice-controller checks**, and the
+documented demo pass. Actual Edge inspected all six saved pages, keyboard quote
+focus, matching PDF-page links, JSON/Markdown and historical calendar downloads,
+refresh and desktop/390px layout. All six desktop views and notice/speed-answer
+mobile screenshots were visually reviewed; the main app's initial/example/return-to-URL flow was also
+checked without analysis. No external request or model/fetch action was made.
+Read-only HTTP server stop/restart is checked in temporary fixtures; main-app
+restart recovery is covered by the existing controller tests. No main-app
+restart was needed, and no actual main-app restart is claimed for this task.
+
+## Previous checkpoint (preserved)
+
+# Bounded explicit-clause retrieval, 14 November 2026
 
 The preserved two-part realignment/speed failure is reproduced against the
 unchanged f674bf7 whole-question BM25 baseline. Speed remains global rank 8, but

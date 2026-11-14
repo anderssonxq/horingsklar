@@ -130,8 +130,25 @@ unchanged. Original model attempts/results remain evidence, not retries.
 & .\.venv\Scripts\python.exe -B -X utf8 delivery/claude/run_demo.py
 ```
 
-No app restart was performed. The recorded running app still predates this
-change and the exact-duplicate answer normalization. A separate authorized
-restart is required before one user-operated controlled retest. Such a single
-retest is justified to observe both requested parts and qualifications; offline
-coverage alone does not predict what Qwen will answer.
+At the original offline-repair checkpoint no app restart or retest had been
+performed. That historical stopping condition was subsequently completed.
+
+## Completed user-operated retest
+
+After repair/checkpoint `f750954141505a34402296b9e7c2f4faf9c5d29d`, the user ran
+`20261114T192918446489Z-37fb4925` once: 153.686 seconds total, 137.090 seconds
+generation, **laptop CPU**, one completion. The received handoff was verified
+at that exact Git checkpoint; the PDF request record itself has no Git-SHA field.
+The saved request contains the rationale at context position 1 and the speed
+passage at position 4. Raw response content equals the retained payload; its
+points equal the saved original/final answer. The answer contains both requested
+parts, citing excerpt 5 / original 17 (also summary 1 / 4) and excerpt 11 /
+original 23. Quotes match the original retained document hash and page spans.
+
+The earlier `20261114T183518099793Z-09493fe6` request lacks the speed passage and
+its answer omits that qualification. Both originals remain unchanged. No new
+generation or rerun of the experiments was performed during demonstration
+readiness. This observed success establishes coverage/use for this development
+case, not general accuracy. The brief rationale still does not state the
+farmland disadvantage present in its quote. See [DEMO-GUIDE.md](DEMO-GUIDE.md)
+for clearly labelled saved comparisons and the outstanding live GPU rehearsal.

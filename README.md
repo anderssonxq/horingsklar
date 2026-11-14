@@ -13,6 +13,12 @@ Start fra vanlig PowerShell (start en eldre app på nytt for å laste endringene
 Åpne `http://127.0.0.1:8501` manuelt. Ingen nettleser åpnes automatisk.
 Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
 
+For demonstrasjon: [operatørguide og lagrede reserveeksempler](docs/DEMO-GUIDE.md).
+`python -m horingsklar.saved_demo --port 59003` åpner en separat, skrivebeskyttet
+lokal visning av utvalgte tidligere svar. Alle er merket som lagret resultat;
+visning sender ingen modellforespørsel eller kildehenting. Universitetets krav
+om en live arbeidsflyt må demonstreres separat.
+
 **Spør ett PDF-dokument** ligger under høringsoversikten. Velg **Prøv syntetisk
 PDF**, skriv under **Hva vil du finne ut?**, og velg **Spør valgt PDF** én gang.
 Svaret har eksakte støttesitater og lenker merket **PDF-side N** (fysiske sider;

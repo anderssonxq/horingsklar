@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "note": "Curated local-only saved demonstrations. Private artifacts are not included in Git. No model calls or source fetches.",
+  "examples": [
+    {
+      "id": "notice",
+      "kind": "notice",
+      "run": "20261114T130524711824Z-ca6dcf9b",
+      "title": "Fv. 33 – lagret høringsoversikt",
+      "note": "Virkelig kunngjøring, hentet og analysert 14. november 2026. Manglende innspillsuttrekk i dette lagrede svaret er ikke bevis på fravær av en forespørsel i kilden. Vedlegg er ikke analysert.",
+      "result_sha256": "49c4f2c486cf9273d69fc6f3ccda8875138f6ae1cf4e0c8398ad1d3b6efdc578"
+    },
+    {
+      "id": "width-before",
+      "kind": "pdf",
+      "run": "20261114T174551378212Z-f33cc145",
+      "title": "Vegbredde – opprinnelig feil",
+      "note": "Svaret bruker eksisterende bredde når spørsmålet gjelder planlagt bredde. Gyldige sitater alene oppdager ikke denne feilen.",
+      "result_sha256": "5f63109af1ae631bd2d35da2b86b38635c7a92dcb3bd3637973edcfe7e340999",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "document_record_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7"
+    },
+    {
+      "id": "width-after",
+      "kind": "pdf",
+      "run": "20261114T182045040319Z-31fe414e",
+      "title": "Vegbredde – vellykket retest",
+      "note": "Svaret finner planlagt bredde. Det opprinnelige lagrede svaret har gjentatte punkter; disse er bevart.",
+      "result_sha256": "b63c9b4d70d384998116784b7b783b6f7e0806d88edfe0958f0954b179d76554",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "document_record_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7"
+    },
+    {
+      "id": "speed-before",
+      "kind": "pdf",
+      "run": "20261114T183518099793Z-09493fe6",
+      "title": "Kort omlegging og fart – ufullstendig svar",
+      "note": "Begrunnelsen er med, men forbeholdet om fart mangler. Dette er en bevart feil, ikke et fullstendig svar.",
+      "result_sha256": "50f1290b5d56815c2164699b625653ecaafd0215a0d1eea487f73394eaad49a0",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "document_record_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7"
+    },
+    {
+      "id": "speed-after",
+      "kind": "pdf",
+      "run": "20261114T192918446489Z-37fb4925",
+      "title": "Kort omlegging og fart – vellykket retest",
+      "note": "Den faktiske retesten har både begrunnelse og fartsforbehold. Kjørt på laptop-CPU, ikke GPU-måling. Kort begrunnelse gjengir ikke hele jordvernulempe som finnes i sitatet.",
+      "result_sha256": "b226d4a52d9886cba4cb967d486387cdde53a9759220fd85f1eb8d5d9a50bb6b",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "document_record_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7"
+    },
+    {
+      "id": "width-replay",
+      "kind": "pdf",
+      "run": "20261114T182045040319Z-31fe414e",
+      "title": "Vegbredde – lagret frakoblet duplikatfjerning",
+      "note": "Allerede lagret kodegjenspilling: tre opprinnelige punkter blir to, uten ny modellkjøring. Overlappende, ulike formuleringer beholdes.",
+      "result_sha256": "b63c9b4d70d384998116784b7b783b6f7e0806d88edfe0958f0954b179d76554",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "document_record_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7",
+      "offline_replay": "tmp/pdf-dedup-replay/20261114T182045040319Z-31fe414e-after.json",
+      "replay_sha256": "a5b97c0b0b6222a230e638e0b95d38dcb05331abbfa0c450e798dcd958ebf1fc"
+    }
+  ]
+}

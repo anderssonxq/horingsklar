@@ -3,14 +3,16 @@
 For narrowly recognized explicit multi-part PDF questions, retrieval now reserves
 bounded per-clause coverage before filling from the whole-question BM25 ranking.
 The six-passage/7000-character limits remain. Quotes, conditions, negations and
-ordinary conjunctions conservatively retain whole-question retrieval. This is
-offline coverage evidence, not improved model-answer accuracy; see
+ordinary conjunctions conservatively retain whole-question retrieval. The later
+user-operated retest `20261114T192918446489Z-37fb4925` answered both requested
+parts with excerpt 5/11 support; this is one controlled development success,
+not general model accuracy. See [current status](STATUS.md) and
 [multi-part comparison and limits](PDF-MULTIPART-RETRIEVAL.md).
 
 PDF retrieval now includes narrow `vegbredde`/`bredde` matching and a soft
 preference away from explicit existing-condition headings for explicitly proposed
 questions. Limits, source spans and model configuration are unchanged. This is
-an offline retrieval repair, not demonstrated improved model-answer accuracy.
+supported by the successful planned-width user retest, not a general accuracy estimate.
 See [comparison and limitations](PDF-RETRIEVAL-WIDTH.md).
 
 New PDF answers merge only exact duplicate points after Unicode/whitespace
@@ -20,6 +22,12 @@ unchanged. [Observed retest and repetition audit](PDF-ANSWER-REPETITION.md) sepa
 the user's successful width retest from automatic checks and offline replay.
 
 ## Start and use
+
+For clearly labelled saved backups/comparisons, use the separate read-only
+`python -m horingsklar.saved_demo --port 59003` viewer. It resolves retained PDFs
+by their original hashes, leaves results unchanged and makes no source/model
+requests. [The demonstration guide](DEMO-GUIDE.md) lists exact saved URLs and
+the required live workflow; saved examples must not be presented as new analysis.
 
 The separate **Spør ett PDF-dokument** section below the notice card accepts one
 reviewed local text PDF. **Prøv syntetisk PDF → Hva vil du finne ut? → Spør valgt
