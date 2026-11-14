@@ -44,9 +44,12 @@ pinned Qwen3 local inference, bounded official Innlandet URL fetching and privat
 product branch/PR#3 updates. Normal URL input records one exact-preview privacy
 confirmation and machine provenance, never fabricated R1/R2 or rights reviews. Relocation
 to D: is verified and the duplicate C: checkout is removed. Preserve both durable
-journals; autonomous development has consumed 20/20 requests. No autonomous
-completion requests remain; never relabel a development check as user action. Presentation use
-has no lifetime cap. See PRODUCT.md and STATUS.md for the active workflow.
+journals. The 14 November user instruction removed the product lifetime cap via
+config/product-development-policy.json, preserving the old 20-request header and
+records. New attempts append under policy-v2 with separate facts/summary stages.
+Two sequential requests per deliberate action are authorized; no automatic retry
+or reclassification as user action. Historical experiment limits stay unchanged.
+See PRODUCT.md and STATUS.md for the active workflow.
 
 The following paragraph describes the historical Task001 migration instruction.
 The prompt file authorizes migration first and explicitly says to stop after it.

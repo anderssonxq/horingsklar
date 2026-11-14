@@ -41,16 +41,25 @@ og ugyldiggjør personvernbekreftelsen. Nettleseren lagrer bare en tilfeldig nø
 og revisjon; teksten ligger i appminnet. En omstart av appen avslutter denne
 øktgjenopprettingen. Lagrede analyser forblir lokale og ignoreres av Git.
 
-Siste faktiske kjøring med kontrakt v7 hentet fv. 33-siden på **0.406s** og lagret
-et delvis kontrollutkast på **50.438s**, inkludert modelloppstart; selve genereringen
-tok **41.281s**. Frist, møte, saksreferanse, målgruppe og svarinstruksjoner hadde
-riktig kildegrunnlag. **Første setning i omtalen viser fortsatt til et for snevert
-sitat:** tilgjengelighet og trafikksikkerhet står i en annen passasje enn den
-modellen valgte. Resten av omtalen har støtte, men gjentar også fristen. Ingen
-nærmere spørsmål ble hentet ut. Dette er ikke en fullt kildeunderbygget suksess.
-Alle opprinnelige resultater er bevart. Utviklingsjournalen er **20/20 brukt**;
-ingen flere autonome modellkall er gjort eller tilgjengelige. Se
-[kort aktuell status](docs/STATUS.md) for den konkrete gjenstående begrensningen.
+Analysen bruker nå to korte, sekvensielle lokale forespørsler: først fakta og
+relevante kildepassasjer, deretter en norsk omtale fra bare de valgte passasjene.
+Kode legger ved det faktiske kildegrunnlaget. Hvis omtalen svikter, beholdes
+gyldige fakta med et tydelig merket kildeutdrag. Ingen automatisk ny forespørsel.
+
+Fv. 33 ble hentet på **0.422s** og analysert på **44.266s**, inkludert oppstart.
+Omtalen beskriver vegbredde, kurvatur, grøfter og sideterreng med kildegrunnlag.
+Et annet, tydelig syntetisk bibliotekeksempel tok **10.500s**. Frist, møter,
+saksreferanse, innspill og svarinstruksjoner ble kontrollert mot tekstene.
+Generelle innspill til planforslaget krever ingen egen spørsmålsliste. Individuelle
+samtaler vises adskilt fra offentlige møter; andre begrensninger ligger i detaljer.
+Gjentakelser av samme faktum har ett hovedbelegg og flere forekomster som kan åpnes.
+En ren gjentakelse av den validerte fristen i omtalen utelates som redigering,
+med original modelltekst og redigeringsgrunn bevart i JSON. Det er ingen kildefeil.
+
+Brukerens instruksjon 14. november fjernet levetidskvoten for produktutvikling.
+[Gjeldende policy](config/product-development-policy.json) og append-only sporing
+bevarer den gamle kvoteheaderen og alle 20 forsøk. Historiske eksperimentgrenser
+er uendret. Se [aktuell status](docs/STATUS.md). Ingen gamle resultater er omskrevet.
 
 Omtale med kilde-ID er ikke bevist sann. Modellen kan avstå fra å hente ut
 spørsmål; da vises en ærlig henvisning til kunngjøringen. Fraværende år, tid og

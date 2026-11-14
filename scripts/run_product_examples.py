@@ -1,7 +1,7 @@
 """Run the actual reusable product path once per labelled synthetic notice.
 
-Requires explicit --live; every actual completion consumes the ONE persistent
-issue#2 development allowance, not the presentation user's lifetime usage.
+Requires explicit --live; every facts/summary completion appends to the current
+issue#2 development journal. The historical capped allowance stays unchanged.
 No automatic retry, response repair or deterministic substitution.
 """
 import argparse
@@ -33,7 +33,7 @@ def main():
             answer=service.analyse({**example,'kind':'SYNTHETIC','synthetic_confirm':True,'mode':'model'},progress=lambda text:print(text,flush=True))
             result=answer['result'];checks={}
             if result:
-                checks={'real_model':result['model_calls']==1,'source_linked':bool(result['deadline']['evidence']),
+                checks={'real_model':result['model_calls'] in (1,2) and result['model_calls']==answer['metadata']['model_calls'],'source_linked':bool(result['deadline']['evidence']),
                     'review_draft':result['draft_only'] is True}
                 if example['id']=='library':checks.update(deadline=result['deadline']['date']['value']=='2026-12-01',
                     meeting=any(e['date']['value']=='2026-11-20' for e in result['events']),audience=result['audience']['state']=='known')

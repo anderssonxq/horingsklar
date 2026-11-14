@@ -10,11 +10,11 @@ import uuid
 from . import v2
 from .admission import require
 from .common import PROJECT_ROOT,Failure,canonical,code_fingerprint,reference_clock,sha
-from .product_budget import DevelopmentAllowance
-from .product_contract import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form,resolve_proposal
+from .product_budget import CurrentDevelopmentJournal
+from .product_selection import MODEL_METHOD,VERSION,adapt,messages,output_schema,packet_from_form,resolve_proposal,SUMMARY_SCHEMA,summary_messages,attach_summary
 from .product_runtime import LocalModel,validate_response,wait_for
 from .v2_io import write_artifact
-from .product_render import markdown_card
+from .product_render import markdown_card,component_text
 
 
 class RequestStop:
@@ -68,11 +68,14 @@ def card_html(packet,book,result,method,elapsed):
     esc=lambda x:html.escape(str(x),quote=True)
     evidence={c['id']:c for c in book['candidates']}
     selected=set()
-    def links(ids):
+    def links(ids,repeated=True):
         selected.update(ids)
-        return ' '.join('<a class="source-link" href="#'+esc(i)+'">Vis kilde</a>' for i in ids)
+        if not ids:return ''
+        link=lambda i:'<a class="source-link" href="#'+esc(i)+'">Vis kilde</a>'
+        if not repeated:return ' '.join(link(i) for i in ids)
+        return link(ids[0])+('<details class="more-evidence"><summary>Flere kildepassasjer ('+str(len(ids)-1)+')</summary>'+ ' '.join(link(i) for i in ids[1:])+'</details>' if len(ids)>1 else '')
     def date_text(part):
-        if part['value']:return esc(part['value'])
+        if part['value']:return esc(component_text(part,'date') if len(part['value'])==10 else part['value'])
         if 'missing_year' in part.get('reasons',[]):return 'År mangler i teksten'
         return 'Ikke oppgitt' if part['state']=='unspecified' else 'Uklart – må kontrolleres'
     def group(g):
@@ -85,7 +88,7 @@ def card_html(packet,book,result,method,elapsed):
     narrative_warnings=result.get('overview_review',{}).get('warnings',[])
     def statements(field,fallback):
         rows=overview.get(field,[])
-        return ''.join('<p>'+esc(row['text'])+' '+links(row['evidence'])+'</p>'+''.join(
+        return ''.join('<p>'+esc(row['text'])+'</p>'+links(row['evidence'],repeated=False)+''.join(
             '<p class="error">Kildekontroll nødvendig: '+esc(w['message'])+'</p>' for w in narrative_warnings if w['field']==field and w['index']==index)
             for index,row in enumerate(rows)) or '<p>'+fallback+'</p>'
     source=packet['sources'][0]
@@ -93,7 +96,7 @@ def card_html(packet,book,result,method,elapsed):
     r=['<article class="review-card"><div class="card-top"><span class="eyebrow">KONTROLLUTKAST</span><span class="badge">Menneskelig gjennomgang kreves</span></div>',
        '<h2>'+esc(packet['sources'][0]['locator'])+'</h2>',
        '<p class="muted">'+esc('Syntetisk eksempel' if packet['input_kind']=='SYNTHETIC' else 'Offisiell kunngjøring · bekreftet forhåndsvisning' if packet['input_kind']=='OFFICIAL_URL' else 'Reelt, bruker-gjennomgått utdrag')+f' · {elapsed:.1f} sekunder</p>',
-       '<section><h3>Kort om høringen</h3>'+statements('summary','Ingen kort omtale er laget fra denne teksten.')+'</section>',
+       '<section><h3>Kort om høringen</h3>'+('<p class="helper">Kildeutdrag – modellomtale kunne ikke lages. Gyldige fakta er beholdt.</p>' if result.get('summary_status')=='source_excerpt' else '')+statements('summary','Ingen kort omtale er laget fra denne teksten.')+'</section>',
        '<p class="error">Delvis oversikt: omtalen har konkrete kildebegrensninger som må kontrolleres. Modellens opprinnelige tekst er beholdt.</p>' if narrative_warnings else '',
        '<section class="fact"><h3>Hva bes det om innspill til?</h3>'+statements('feedback_request','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.')+source_link+'</section>',
        '<section class="deadline"><h3>Svarfrist</h3>'+group(result['deadline'])+'</section>',
@@ -106,17 +109,18 @@ def card_html(packet,book,result,method,elapsed):
     for event in result['events']:r.append('<div class="event"><b>'+roles[event['role']]+'</b>'+group(event)+'</div>')
     r.append('</section><section class="fact"><h3>Deltakere på arrangement</h3>')
     if not result['event_audience']:r.append('<p>Ikke oppgitt.</p>')
-    for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+' '+links([attendee['evidence']])+'</p>')
+    for attendee in result['event_audience']:r.append('<p>'+esc(attendee['wording'])+'</p>'+links([attendee['evidence']]))
     r.append('</section>')
-    warnings=['Dette er et kildebasert kontrollutkast. Kontroller frist, målgruppe og alle kildebelegg før bruk.',
-              'Et gyldig kildebelegg beviser ikke at modellens sammendrag er riktig. Les støttesitatene.']
-    if result['status']!='ready_for_review':warnings.insert(0,'Noen opplysninger mangler eller er uklare. Utkastet krever særlig kontroll.')
+    if result.get('individual_conversations'):
+        r.append('<section class="fact"><h3>Individuelle samtaler</h3><p>Bestilles særskilt; dette angir ikke deltakere på det offentlige møtet.</p>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['individual_conversations'])+'</section>')
+    warnings=['Utkast. Kontroller opplysningene og støttesitatene før bruk.']
     if result['unassigned_dates']:warnings.append('Én eller flere datoer har uavklart rolle. Se kildeteksten.')
     if result['publication_dates']:
         r.append('<details><summary>Publiseringsdatoer</summary>')
-        for event in result['publication_dates']:r.append('<p>'+group(event)+'</p>')
+        for event in result['publication_dates']:r.append('<div>'+group(event)+'</div>')
         r.append('</details>')
     r.append('<div class="warnings"><h3>Før du bruker kortet</h3><ul>'+''.join('<li>'+esc(w)+'</li>' for w in warnings)+'</ul></div>')
+    if result.get('secondary_information'):r.append('<details><summary>Annen informasjon fra kilden</summary>'+''.join('<p>'+esc(x['text'])+'</p>'+links(x['evidence']) for x in result['secondary_information'])+'</details>')
     r.append('<details class="evidence"><summary>Kilde og detaljer · eksakte passasjer</summary>'+source_link+
              '<p>'+esc(source['publisher'])+' · '+esc(source['captured_on'])+'</p>'+scalar('case_reference','Saksreferanse')+scalar('subject','Foreløpig emnekategori')+
              '<p class="helper">'+esc(method)+'</p>')
@@ -135,7 +139,41 @@ def card_html(packet,book,result,method,elapsed):
 class ProductService:
     def __init__(self,root=PROJECT_ROOT,model=None,development=False):
         self.root=root;self.model=model or LocalModel(root);self.development=development
-        self.lock=threading.Lock();self.allowance=DevelopmentAllowance(root)
+        self.lock=threading.Lock();self.allowance=CurrentDevelopmentJournal(root)
+
+    def completion(self,stage,chat,schema,validator,out,stop,progress,meta,run_id):
+        out.mkdir(parents=True,exist_ok=True)
+        item={'stage':stage,'status':'preparing','requests_sent':0,'requests_completed':0};meta.setdefault('stages',[]).append(item)
+        intent=None;started=None
+        try:
+            write_artifact(out/'schema.json',schema);write_artifact(out/'messages.json',chat)
+            request=wait_for(lambda:self.model.prepare(chat,schema,stop,out),120,stop,self.model.close)
+            item['prompt_tokens']=len(request['prompt']);meta.update(prompt_tokens=len(request['prompt']),model=self.model.info)
+            stop.check()
+            if self.development:
+                intent=self.allowance.intent(run_id,stage);write_artifact(out/'development-reservation.json',intent)
+            write_artifact(out/'request-intent.json',{'stage':stage,'run_id':run_id,'origin':meta['origin'],'policy':'two-sequential-local-requests'})
+            meta['model_calls']+=1;item.update(status='sent_or_unknown',requests_sent=None)
+            started=time.monotonic();progress('Modellen velger fakta og kildetekst …' if stage=='facts' else 'Modellen skriver kort omtale fra valgt kildetekst …')
+            response=wait_for(lambda:self.model.complete(request,out),600,stop,self.model.close)
+            item.update(requests_sent=1,requests_completed=1);meta['requests_completed']+=1
+            if intent:self.allowance.event(intent,'completed')
+            write_artifact(out/'response.json',response)
+            raw=validate_response(response,request,self.model.properties,__import__('json').loads((out/'slots.json').read_bytes()))
+            write_artifact(out/'payload.bin',raw,raw=True);stop.check();value=validator(raw)
+            item['status']='accepted'
+            if intent:self.allowance.event(intent,'accepted')
+            return value
+        except (Failure,OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
+            code=str(exc) if isinstance(exc,Failure) else 'product_processing_error'
+            item.update(status='failed',failure_code=code)
+            if intent:self.allowance.event(intent,'unknown' if item['requests_sent'] is None else 'failed',code)
+            write_artifact(out/'stage-failure.json',{'stage':stage,'code':code});raise
+        finally:
+            if started is not None:item['generation_seconds']=round(time.monotonic()-started,3)
+            meta['requests_sent']=None if any(s['requests_sent'] is None for s in meta['stages']) else sum(s['requests_sent'] for s in meta['stages'])
+            meta['generation_seconds']=sum(s.get('generation_seconds',0) for s in meta['stages'])
+            write_artifact(out/'stage.json',item)
 
     def analyse(self,form,clock_text=None,stop=None,progress=lambda _:None,source_record=None):
         require(self.lock.acquire(blocking=False),'product_busy')
@@ -162,30 +200,17 @@ class ProductService:
             else:
                 meta['method']=MODEL_METHOD
                 schema=output_schema(book);chat=messages(packet,book,schema)
-                write_artifact(out/'schema.json',schema);write_artifact(out/'messages.json',chat)
                 self.model.start(stop,progress)
-                progress('Formaterer tekst og måler modellens faktiske tokenantall …')
-                request=wait_for(lambda:self.model.prepare(chat,schema,stop,out),120,stop,self.model.close)
-                meta.update(prompt_tokens=len(request['prompt']),model=self.model.info)
-                stop.check()
-                if self.development:write_artifact(out/'development-reservation.json',self.allowance.reserve(out.name))
-                write_artifact(out/'request-intent.json',{'request':'one completion','run_id':out.name,'origin':meta['origin'],'budget_consumed':self.development})
-                meta.update(model_calls=1,requests_sent=None)
-                progress('Modellen tolker høringen lokalt …')
-                gen_start=time.monotonic()
-                response=wait_for(lambda:self.model.complete(request,out),600,stop,self.model.close)
-                meta.update(generation_seconds=time.monotonic()-gen_start,requests_sent=1,requests_completed=1)
-                require(isinstance(response,dict),'runtime_response_shape')
-                meta.update(
-                    generated_tokens=response.get('tokens_predicted'),stop_reason=response.get('stop_type'),truncated=response.get('truncated'))
-                write_artifact(out/'response.json',response)
-                progress('Validerer modellsvaret mot kilden …');stop.check()
-                payload=validate_response(response,request,self.model.properties, __import__('json').loads((out/'slots.json').read_bytes()))
-                write_artifact(out/'payload.bin',payload,raw=True)
-                proposal=adapt(payload,book)
+                proposal=self.completion('facts',chat,schema,lambda raw:adapt(raw,book),out,stop,progress,meta,out.name)
                 result=resolve_proposal(book,proposal,clock)
+                if result['summary_sources']:
+                    try:self.completion('summary',summary_messages(book,result['summary_sources']),SUMMARY_SCHEMA,
+                            lambda raw:attach_summary(raw,book,result),out/'summary',stop,progress,meta,out.name)
+                    except (Failure,OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
+                        stop.check();result['summary_failure_code']=str(exc) if isinstance(exc,Failure) else 'product_processing_error'
+                result['model_calls']=meta['model_calls']
                 label=self.model.name+' · lokal modell'
-            meta['validation_status']='partial_narrative_review' if result.get('partial_review_draft') else 'draft_checks_passed_not_semantic_proof'
+            meta['validation_status']='summary_source_excerpt' if result.get('summary_status')=='source_excerpt' else 'draft_checks_passed_not_semantic_proof'
             stop.check();write_artifact(out/'decision.json',proposal);write_artifact(out/'result.json',result)
             markdown=markdown_card(packet,book,result,meta)
             card=card_html(packet,book,result,label,time.monotonic()-start)
@@ -201,7 +226,7 @@ class ProductService:
             meta['elapsed_seconds']=round(time.monotonic()-start,3)
             try:
                 write_artifact(out/'metadata.json',meta)
-                write_artifact(out/'manifest.json',{p.name:sha(p.read_bytes()) for p in sorted(out.iterdir()) if p.name!='manifest.json'})
+                write_artifact(out/'manifest.json',{p.relative_to(out).as_posix():sha(p.read_bytes()) for p in sorted(out.rglob('*')) if p.is_file() and p!=out/'manifest.json'})
             finally:self.lock.release()
         # Returning saved success only happens after all artifacts + manifest exist.
         progress('Kort og kildebelegg er lagret.' if meta['status']=='saved' else user_error(meta['failure_code']))

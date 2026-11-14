@@ -211,7 +211,7 @@ def main():
     configure()
     parser=argparse.ArgumentParser(description='Høringsklar – lokal høringsassistent')
     parser.add_argument('--port',type=int,default=8501)
-    parser.add_argument('--development',action='store_true',help='Codex-only durable 20-request allowance; not presentation usage')
+    parser.add_argument('--development',action='store_true',help='Append-only local development tracking under current policy')
     parser.add_argument('--open-browser',action='store_true');args=parser.parse_args()
     app=Application(development=args.development)
     try:server=LocalServer(('127.0.0.1',args.port),make_handler(app))
@@ -220,7 +220,7 @@ def main():
         app.service.close();return 2
     url='http://127.0.0.1:'+str(server.server_port)
     print('Høringsklar: '+url,flush=True)
-    if args.development:print('Autonom utvikling: varig kvote på 20 modellforespørsler. Presentasjonsstart har ikke denne kvoten.',flush=True)
+    if args.development:print('Autonom utvikling: append-only forsøkssporing, to lokale steg per analyse, ingen levetidskvote.',flush=True)
     if args.open_browser:webbrowser.open(url)
     try:server.serve_forever(poll_interval=.2)
     except KeyboardInterrupt:pass

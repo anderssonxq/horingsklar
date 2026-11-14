@@ -1,4 +1,55 @@
-# Current status — final URL check, 14 November 2026
+# Current status — two-stage source-supported overview, 14 November 2026
+
+Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`; open
+`http://127.0.0.1:8501`, restarting an older instance. Branch
+`feature/working-prototype`; PR #3 stays open/unmerged.
+
+Contract v9 selects facts and proposal/purpose passages first; a short second
+request sees ONLY those selected passages, with no hashed IDs or quote-copying
+burden. Code attaches that supplied basis. Feedback/submission use selected exact
+wording. A failed summary keeps facts with a labelled source-excerpt alternative.
+Both stages have separate intents, outcomes, preflight, cancellation and timeouts.
+
+Actual fv. 33 URL: fetch **0.422s**, analysis **44.266s** including startup;
+facts generation **31.750s**, summary **2.250s**. Summary explains road width,
+curvature, ditches and roadside improvements; all are supported by its supplied
+passages. Correct deadline 4 December 2026/time unspecified, meeting 17 November
+at 18:00, reference 2025/7314, respondents/public-meeting attendees unspecified.
+Bookable landowner conversations are separate. The general comments-on-plan request
+and submission instructions are present, not invented specific questions.
+Original synthetic library example: **10.500s**, supported opening-hours/meeting-
+places purpose, explicit respondents/attendees, requested topic and practical fields.
+
+The final narrow editorial rule removes a supported date-only deadline repetition
+from overview display, preserving generated text and the omission reason in JSON.
+This was checked offline against the completed actual responses, with no further
+generation. Compensation limitations are secondary source information. Repeated
+fact evidence is expandable, all underlying IDs retained. Main dates are Norwegian;
+JSON dates remain ISO. Actual HTML/Markdown/JSON and source support were inspected.
+
+User authorization removed the product lifetime cap through
+config/product-development-policy.json. Old allowance header + all 20 attempts
+are byte-preserved. **8 new requests** (two intermediate analyses, two revised
+analyses) append as 21–28 under policy-v2, each facts/summary separately recorded;
+no automatic retry, relabelling or historical experiment limit change.
+
+Final real run: `runs/product/20261114T001705226209Z-48abd139`; synthetic:
+`runs/product/20261114T001749806387Z-c48f11e8`. The user's saved manual run
+`runs/product/20261114T000019939091Z-ebaba154` (01:00:19.943760+01:00,
+50.422s, deliberate_user_action) and all exports remain byte-identical.
+
+Browser controls still fail initialization (kernel-assets path error, os error 3).
+Checks: **189 Python tests**, **10 shipped-controller checks**, and the documented
+demo pass, including summary failure/unknown-send fallback and cancellation before
+the second dispatch. No additional model calls were needed for export checks.
+Visual layout/clicks, preview editing, confirmation, refresh/progress/cancellation
+and downloads need a human browser check. Source coverage remains Innlandet HTML;
+attachments are never analysed. Pattern eligibility is conservative, not a semantic
+accuracy guarantee. All cards are review drafts.
+
+## Previous checkpoint (historical, limits/design superseded above)
+
+# Final URL check, 14 November 2026
 
 Launch: `& "D:\Projects\horingsklar\start-horingsklar.cmd"`, then open
 `http://127.0.0.1:8501`. Restart an older instance. Branch

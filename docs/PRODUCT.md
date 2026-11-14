@@ -67,7 +67,54 @@ rejected before inference. User-controlled text/title/source fields keep the
 privacy backstop; verified generated packet IDs retain the narrow hash-based
 exception. Root packet IDs and historical hashes are never rewritten.
 
-## One completion and versioned overview
+## Current two-stage product contract
+
+Contract v9 / local-qwen3-two-stage-v1 uses two sequential local requests within
+one deliberate analysis action. The first selects existing structured decisions,
+up to four relevant proposal/purpose passages, exact feedback/submission wording,
+and separately bookable conversations. Shared eligibility is used by prompt,
+schema and adapter. General requests for comments count without a question list.
+Conservative lexical eligibility can abstain on unfamiliar wording; missing
+extraction never proves the source contains no instructions or requests.
+
+The second request receives ONLY the selected literal passages and writes 1–2
+short Norwegian sentences. It does not choose hashed IDs or reproduce quotations.
+Code binds each summary to the complete actually supplied basis. Dates/references
+stay in validated fields. A supported, date-only deadline repetition is an
+editorial omission, recorded alongside the original generated sentences; no
+source-error warning is invented for it. A failed/unknown summary request retains
+its raw attempt and valid facts with a clearly labelled source-excerpt alternative.
+No automatic retry or baseline substitution occurs.
+
+Per-stage artifacts include measured prompt, request intent, raw response,
+payload and outcome. Aggregate model_calls/send/completion counts cover BOTH
+stages; an unknown send remains unknown. Timeouts/cancellation and one active
+generation at a time are preserved. Fetch/refresh/download make zero completions.
+Each request still measures the full prompt against the existing 6144 + 2048
+token bounds; source text is never truncated to fit. The model/runtime are unchanged.
+
+Current policy: config/product-development-policy.json explicitly removes the
+product-development lifetime cap under the 14 November user authorization. The
+original DevelopmentAllowance implementation/header/20 attempts remain intact;
+CurrentDevelopmentJournal appends policy activation, intents and immutable outcome
+events under task-state/prototype-development/policy-v2. No increase of old LIMIT,
+counter reset or Task001/002 experiment change. Requests 21–28 represent 8 actual
+new completions during this implementation, with intermediate observations retained.
+
+The revised real URL run took 44.266s including startup (facts 31.750s, summary
+2.250s), plus 0.422s fetch. The original synthetic library notice took 10.500s
+(facts 9.094s, summary 1.187s). Both actual app actions saved source-supported
+summaries, correct practical fields and downloads. The final editorial display
+rule was replayed offline against those retained payloads without another call.
+The original model text, source selections and all historical results are intact.
+
+The card separates public meeting dates/attendees, respondents and bookable
+individual conversations. Compensation-type limitations appear in secondary
+details. One primary link for a repeated fact has expandable other occurrences;
+all evidence remains in JSON and the standalone export. Main dates are Norwegian,
+structured dates ISO. Actual source basis gives traceability, not semantic proof.
+
+## Historical v7 contract (saved results only)
 
 Product contract v7 / local-qwen3-overview-v2 uses the same completion for the
 existing structured selections and summary, feedback_request and submission
@@ -109,7 +156,7 @@ unknown years/times, separate audiences and exact quotes remain inspectable.
 Provisional category and runtime metadata sit below the useful overview/details.
 Historical cards/decisions/results are not rewritten to add new narrative.
 
-## Current final-code demonstration — 14 November 2026
+## Historical v7 demonstration — 14 November 2026
 
 The actual CMD-launched development app fetched fv. 33 in 0.406s; its 3268-character
 preview matched the exact text inspected by the agent. No attachment was fetched

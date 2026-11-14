@@ -5,9 +5,11 @@
 - Active checkout/assets/journals: D:\Projects\horingsklar. Relocation, D: writes,
   environment, health and source-change checks passed; the verified C: duplicate
   was removed. See docs/RELOCATION.md and evidence/product/relocation.json.
-  Reuse D: assets and never reset either budget. Autonomous development has
-  consumed 20/20 requests; preserve its durable journal across resumes. No
-  autonomous completion requests remain. Never reclassify testing as user action.
+  Reuse D: assets. Preserve the old allowance header and all 20 attempts unchanged.
+  Explicit user authorization, 14 November 2026, removes the product development
+  lifetime cap. config/product-development-policy.json is the current policy;
+  future intents/outcomes append under task-state/prototype-development/policy-v2.
+  Do not increase/reset the old LIMIT or change Task001/Task002 experiment limits.
 
 - Current product priority: official Innlandet URL -> cleaned editable preview ->
   Norwegian overview with the existing local completion. Supported HTTPS HTML
@@ -15,13 +17,12 @@
   attachment downloads or security bypass. Normal URL input uses one exact-preview
   privacy confirmation, not fabricated human rights/provenance reviews. New URL
   packets have their own versioned machine provenance; preserve historical contracts.
-- The 14 November continuation superseded the previous two-call stop and used
-  requests 18/19/20 within the original allowance. Product contract v7 binds each
-  narrative basis quote to one exact passage ID and excludes heading-only summary
-  evidence. Request 20 saved a partial real-URL draft (50.438s) with correct central
-  facts and submission support, but its first summary sentence still cites an
-  insufficient passage. Do not count it as a fully supported narrative success.
-  Preserve all earlier rejected/incorrect runs. See docs/STATUS.md for the exact gap.
+- Current design: one factual-selection request chooses structured decisions and
+  proposal/purpose passages; a second short request sees ONLY those passages and
+  writes 1-2 Norwegian sentences. Code attaches the actual supplied source basis.
+  Feedback/submission use selected exact source wording. Summary failure preserves
+  facts with a clearly labelled source-excerpt alternative, never a false summary
+  success. Preserve all earlier incorrect results; never retrofit their citations.
 
 - Work on feature/working-prototype; preserve and merge compatible published/local
   work, including delivery/claude, with ordinary Git history. No reset/force push.
@@ -30,10 +31,9 @@
   permissions supersede the older Phase1/frontend/download stopping points below.
 - Preserve Task001/002 historical bytes and the consumed task001 journal. Product
   runs use their own path, actual input/clock and no historical experiment cap.
-- Autonomous prototype development has ONE durable allowance of at most 20 real
-  completion requests total across resumes. User presentation requests are separate
-  deliberate actions and have no lifetime 20-request cap. Never reset either record.
-- One active generation per deliberate analysis action; no rerender-triggered calls,
+- Two sequential local requests per deliberate analysis action are authorized;
+  one active generation at a time. Both require accurate durable attempt tracking.
+  No lifetime product development cap under the current explicit policy. No rerender-triggered calls,
   automatic retries, silent baseline fallback, cloud/paid inference or publication.
 - Initial model Qwen3-8B Q4_K_M, thinking off. Prefer official Vulkan on RX6950XT;
   bounded setup fallback CPU is allowed. Pin/verify assets before execution/loading.

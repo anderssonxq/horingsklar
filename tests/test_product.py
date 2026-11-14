@@ -39,6 +39,12 @@ class FakeModel:
         temporal={d:{'role':'unresolved','reason':None} for d in dates}
         content={'temporal':temporal,'audience':[],'event_audience':[],'case_reference':[],'subject':None,
                  'summary':[],'feedback_request':[],'submission':[]}
+        if 'summary_passages' in self.schema['properties']:
+            for key in ('summary','feedback_request','submission'):del content[key]
+            content.update(summary_passages=[],feedback_passages=[],submission_passages=[],conversation_passages=[])
+            for key in ('summary_passages','feedback_passages','conversation_passages'):
+                spec=self.schema['properties'][key]
+                if spec['minItems']:content[key]=spec['items']['enum'][:1]
         if self.bad and dates:content['temporal'].pop(dates[-1])
         return {'content':json.dumps(content),'tokens_predicted':2,'tokens_evaluated':3,
             'tokens':[1,2],'tokens_cached':4,'timings':{'cache_n':0,'prompt_n':3,'predicted_n':2},

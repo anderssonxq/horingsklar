@@ -1,4 +1,4 @@
-"""ONE durable issue#2 autonomous development allowance; never a user usage cap."""
+"""Historical capped journal and explicit append-only successor product policy."""
 from datetime import datetime,timezone
 import os
 from pathlib import Path
@@ -33,3 +33,36 @@ class DevelopmentAllowance:
 
     def used(self):
         return sum((self.directory/f'request-{i:02}.json').exists() for i in range(1,self.LIMIT+1))
+
+
+class CurrentDevelopmentJournal:
+    """Append-only successor policy; never rewrites the historical allowance."""
+    def __init__(self,root=PROJECT_ROOT):
+        self.legacy=DevelopmentAllowance(root);self.directory=self.legacy.directory/'policy-v2'
+        self.policy=read_json(PROJECT_ROOT/'config/product-development-policy.json')
+        require(self.policy['lifetime_request_limit'] is None and self.policy['max_requests_per_analysis']==2
+                and self.policy['automatic_retries'] is False,'development_policy_invalid')
+
+    @staticmethod
+    def append(path,value):
+        with path.open('xb') as f:f.write(canonical(value));f.flush();os.fsync(f.fileno())
+
+    def intent(self,run_id,stage):
+        require(stage in ('facts','summary'),'development_policy_invalid')
+        self.directory.mkdir(parents=True,exist_ok=True)
+        activation=self.directory/'policy.json'
+        try:self.append(activation,self.policy)
+        except FileExistsError:require(read_json(activation)==self.policy,'development_policy_changed')
+        number=21
+        while True:
+            record={'policy_id':self.policy['policy_id'],'number':number,'run_id':run_id,'stage':stage,
+                    'state':'send_intent','origin':'autonomous_development','recorded_at':datetime.now(timezone.utc).isoformat()}
+            try:self.append(self.directory/f'request-{number:06d}.intent.json',record);return record
+            except FileExistsError:number+=1
+
+    def event(self,intent,state,code=None):
+        require(state in ('completed','accepted','failed','unknown'),'development_policy_invalid')
+        self.append(self.directory/f"request-{intent['number']:06d}.{state}.json",
+            {**intent,'state':state,'code':code,'recorded_at':datetime.now(timezone.utc).isoformat()})
+
+    def used(self):return self.legacy.used()+len(list(self.directory.glob('request-*.intent.json')))

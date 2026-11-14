@@ -35,9 +35,12 @@ def markdown_card(packet,book,result,metadata=None):
     """All selected facts link to included exact quotes; context is separate."""
     metadata=metadata or {}
     source=packet['sources'][0];candidates={c['id']:c for c in book['candidates']};selected=set()
-    def links(ids):
+    def links(ids,repeated=True):
         selected.update(ids)
-        return ' '.join(f'[Kildebelegg](#{ident})' for ident in ids)
+        if not ids:return ''
+        if not repeated:return ' '.join(f'[Kildebelegg](#{ident})' for ident in ids)
+        primary=f'[Kildebelegg](#{ids[0]})'
+        return primary+('\n\n<details><summary>Flere kildepassasjer ('+str(len(ids)-1)+')</summary>\n\n'+' '.join(f'[Kildebelegg](#{ident})' for ident in ids[1:])+'\n\n</details>\n' if len(ids)>1 else '')
     def group(value):
         day=component_text(value['date'],'date');time=component_text(value['time'],'time')
         if value['date']['value'] is not None:day='Dato: '+day
@@ -55,10 +58,12 @@ def markdown_card(packet,book,result,metadata=None):
                                  ('feedback_request','Hva bes det om innspill til?','Ingen nærmere spørsmål er hentet ut. Se kunngjøringen for hva det bes om innspill til.'),
                                  ('submission','Hvordan gir du innspill?','Se kilden for svarinstruksjoner; ingen leveringsmåte er utledet.')]:
         lines+=['## '+label]
+        if field=='summary' and result.get('summary_status')=='source_excerpt':
+            lines+=['**Kildeutdrag – modellomtale kunne ikke lages. Gyldige fakta er beholdt.**']
         rows=overview.get(field,[])
         if not rows:lines+=[fallback]
         for index,row in enumerate(rows):
-            lines+=[safe(row['text'])+' '+links(row['evidence'])]
+            lines+=[safe(row['text'])+' '+links(row['evidence'],repeated=False)]
             for warning in result.get('overview_review',{}).get('warnings',[]):
                 if warning['field']==field and warning['index']==index:lines+=['**Delvis oversikt – kildekontroll nødvendig:** '+safe(warning['message'])]
         if field=='submission' and source.get('url'):lines+=['Offisielle svarinstruksjoner: <'+quote(source['url'],safe=':/%?=&')+'>']
@@ -75,6 +80,13 @@ def markdown_card(packet,book,result,metadata=None):
     lines+=['','## Hvem inviteres til å svare?',safe(result['audience']['value'] or ('Ikke oppgitt' if result['audience']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['audience']['evidence']),
             '','## Deltakere på arrangement']
     lines += [safe(e['wording'])+' '+links([e['evidence']]) for e in result['event_audience']] or ['Ikke oppgitt.']
+    if result.get('individual_conversations'):
+        lines+=['','## Individuelle samtaler','Bestilles særskilt; dette angir ikke deltakere på det offentlige møtet.']
+        lines += [safe(x['text'])+' '+links(x['evidence']) for x in result['individual_conversations']]
+    if result.get('secondary_information'):
+        lines+=['','<details><summary>Annen informasjon fra kilden</summary>','']
+        lines += [safe(x['text'])+' '+links(x['evidence']) for x in result['secondary_information']]
+        lines+=['','</details>','']
     lines+=['','## Saksreferanse',safe(result['case_reference']['value'] or ('Ikke oppgitt' if result['case_reference']['state']=='unspecified' else 'Uklart – må kontrolleres'))+' '+links(result['case_reference']['evidence']),
             '','## Emnekategori',safe(result['subject']['label'] or 'Ingen støttet emnekategori valgt')+' '+links(result['subject']['evidence']),
             'Emnekatalogen er foreløpig og krever menneskelig gjennomgang.','','## Før du bruker kortet',
