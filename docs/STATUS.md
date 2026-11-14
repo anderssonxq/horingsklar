@@ -1,4 +1,47 @@
-# Current status — passage-selection abstention, 14 November 2026
+# Current status — one-shot live selection check, 14 November 2026
+
+Code checked: 0c8ad0c3087ce4eea8ff8b1d5e70e9eaf7fa7e99, current product service
+via actual app HTTP, Qwen3-8B Q4_K_M / Vulkan. Two clearly labelled original
+synthetic library notices ran ONCE each. Both propose longer opening hours and
+a new reading room, with deadline 18 December 2026 at 13:00.
+
+- **Negative/historical: FAILED**, despite saved/structurally accepted status.
+  feedback_passages selected "Vi mottok innspill til planforslaget i forrige
+  runde."; conversation_passages selected "Det er ikke mulig å reservere tidspunkt
+  for egen samtale." Neither supports a current request/offer. HTML, Markdown and
+  JSON retain these wrong field selections. Neutral rendering adds no booking
+  availability, but the model did not abstain. Supported proposal summary and
+  deadline were correct. **20.735s service**, including startup; **21.094s HTTP**.
+- **Positive/qualified: PASSED**. The opening-hours feedback request, including
+  "også om tiltak som ikke omtales særskilt", and the full offer beginning "Hvis
+  du ikke kan delta på møtet" were retained with exact source passages. Proposal
+  summary and deadline were correct; the result was not all-empty.
+  **6.609s service**, loaded model; **6.969s HTTP**.
+
+Each action sent exactly **2 requests** (facts + summary): **4 new completions**,
+append-only records 29–32; total recorded attempts 32. No repeated generation,
+implementation/prompt change or retrofit of the failed result. Both summaries
+use only the supplied proposal paragraph. Source spans/quotes and export anchors
+match; this mechanical traceability does not make the negative selections valid.
+Actual HTML visible text, downloaded Markdown and JSON, raw factual and summary
+responses were inspected. Older journals/records remain byte-preserved.
+
+Private retained runs:
+`runs/product/20261114T013433586012Z-14388b10` (negative),
+`runs/product/20261114T013454716452Z-541508b5` (positive).
+Inputs and downloaded exports are under ignored
+`tmp/live-abstention-114782b741cf4c9d8afd0d29d879d818`.
+
+The development app/model was closed after the checks. A presentation-mode app
+was left running for manual browser inspection at **http://127.0.0.1:65363**
+(this session's address), with health/UI/model-status endpoints verified.
+No visual browser check or new unit-suite run is claimed for this documentation-
+only continuation. Remaining concrete problem: live negative/historical field
+selection despite the abstention-capable schema/prompt. PR #3 remains unmerged.
+
+## Previous checkpoint (preserved)
+
+# Passage-selection abstention, 14 November 2026
 
 Contract v10 permits empty summary/feedback/conversation selections in schema AND
 adapter even when keyword candidates exist. Candidates are explicitly not proof;
