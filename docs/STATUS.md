@@ -1,4 +1,23 @@
-# Current status — PDF exact duplicate points, 14 November 2026
+# Current status — bounded explicit-clause retrieval, 14 November 2026
+
+The preserved two-part realignment/speed failure is reproduced against the
+unchanged f674bf7 whole-question BM25 baseline. Speed remains global rank 8, but
+balanced clause selection includes it at context position 4 alongside the choice
+rationale at position 1. Five of six baseline passages retained; 5875 characters.
+One-result-per-clause candidate failed; two per clause recovers complete source
+spans for the rationale/trade-off and speed assumption/risk/enforcement scope.
+Seven other real controls retain exactly the same context. Two additional
+synthetic cases preserve both facts; baseline already covered them. Strict
+comma/interrogative recognition falls back for quotes, conditions and negations.
+37 focused PDF tests, all 255 Python tests and documented demo pass. All 136
+original run/PDF/key/journal files unchanged. Zero new model completions; no app
+restart. A separate restart and one user-operated retest are justified, not
+performed. White-paper evidence: docs/PDF-MULTIPART-RETRIEVAL.md. Private PR #3
+must remain open/unmerged; no model-answer accuracy claim.
+
+## Previous checkpoint (preserved)
+
+# PDF exact duplicate points, 14 November 2026
 
 Preserved user-operated retest `20261114T182045040319Z-31fe414e` used updated
 retrieval and cited planned width on excerpt 1 / original 4. Its raw Qwen response

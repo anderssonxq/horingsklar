@@ -107,7 +107,7 @@ def condition_weight(question,quote):
         line.startswith('virkninger av ') for line in headings) else 1.
 
 
-def retrieve(document,question):
+def rank_passages(document,question):
     query=Counter(retrieval_tokens(question));rows=document['passages'];n=len(rows)
     # Derive terms from immutable quotations so already loaded/saved indexes get
     # the same matching as new documents. Never rewrite their retrieval_text.
@@ -118,15 +118,66 @@ def retrieve(document,question):
         score*=condition_weight(question,p['quote'])
         if score>0:ranked.append((score,p))
     ranked.sort(key=lambda x:(-x[0],x[1]['page'],x[1]['start']))
-    selected=[];chars=0
+    result=[]
     for score,p in ranked:
-        if len(selected)>=POLICY['max_passages']:break
-        if chars+len(p['quote'])>POLICY['max_context_chars']:continue
         weight=condition_weight(question,p['quote'])
-        selected.append({**p,'bm25_score':round(score/weight,6),
+        result.append({**p,'bm25_score':round(score/weight,6),
             'retrieval_score':round(score,6),'condition_weight':weight,
-            'retrieval_method':'BM25/width-alias/existing-heading-0.8-v1'});chars+=len(p['quote'])
+            'retrieval_method':'BM25/width-alias/existing-heading-0.8-v1'})
+    return result
+
+
+def select_passages(ranked):
+    selected=[];seen=set();chars=0
+    for row in ranked:
+        if len(selected)>=POLICY['max_passages']:break
+        if row['id'] in seen or chars+len(row['quote'])>POLICY['max_context_chars']:continue
+        selected.append(row);seen.add(row['id']);chars+=len(row['quote'])
     return selected
+
+
+def retrieve_single(document,question):
+    return select_passages(rank_passages(document,question))
+
+
+def question_clauses(question):
+    """Recognise only comma + og + explicit interrogative restarts.
+
+    Quotes, parentheses, negations and conditions are deliberately left whole;
+    this is a conservative coverage heuristic, not Norwegian syntax analysis.
+    """
+    whole=[question]
+    if not question.rstrip().endswith('?') or any(c in question for c in '\"\'«»“”‘’()'):
+        return whole
+    if re.search(r'\b(?:ikke|aldri|uten|hvis|dersom|forutsatt|enten|verken)\b|\bmed mindre\b|\bså lenge\b|\bselv om\b',question,re.I):
+        return whole
+    parts=re.split(r',\s+og\s+(?=(?:hva|hvilken|hvilket|hvilke|hvordan|hvorfor|hvor|når)\b)',question,flags=re.I)
+    if not 2<=len(parts)<=3 or not re.match(r'^(?:hva|hvilken|hvilket|hvilke|hvordan|hvorfor|hvor|når|er|kan|skal|vil)\b',question,re.I):
+        return whole
+    if any(len(set(retrieval_tokens(part)))<2 for part in parts):return whole
+    return [part.strip() for part in parts]
+
+
+def retrieve(document,question):
+    baseline=rank_passages(document,question);clauses=question_clauses(question)
+    if len(clauses)==1 or not baseline:return select_passages(baseline)
+    # Preserve the strongest whole-question evidence. Reserve up to two per need
+    # for two clauses (one for three), then fill from the unchanged ranking.
+    selected=select_passages(baseline[:1]);by_id={p['id']:(i,p) for i,p in enumerate(baseline,1)}
+    rankings=[rank_passages(document,clause) for clause in clauses]
+    for turn in range(2 if len(clauses)==2 else 1):
+        for index,candidates in enumerate(rankings):
+            if len(candidates)<=turn:continue
+            candidate=candidates[turn]
+            if candidate['id'] in {p['id'] for p in selected}:continue
+            rank,row=by_id.get(candidate['id'],(None,candidate))
+            promoted={**row,'coverage_clause':index,'clause_rank':turn+1,
+                'clause_score':candidate['retrieval_score'],'baseline_rank':rank}
+            attempt=select_passages(selected+[promoted])
+            if len(attempt)>len(selected):selected=attempt
+    result=select_passages(selected+baseline)
+    if [p['id'] for p in result]==[p['id'] for p in select_passages(baseline)]:return select_passages(baseline)
+    return [{**p,'retrieval_method':'BM25/explicit-clause-coverage-v1'} for p in result]
 
 
 def review_spec(form,development=False,synthetic=False):

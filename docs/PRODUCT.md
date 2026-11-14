@@ -1,5 +1,12 @@
 # Høringsklar product: official URL → preview → overview
 
+For narrowly recognized explicit multi-part PDF questions, retrieval now reserves
+bounded per-clause coverage before filling from the whole-question BM25 ranking.
+The six-passage/7000-character limits remain. Quotes, conditions, negations and
+ordinary conjunctions conservatively retain whole-question retrieval. This is
+offline coverage evidence, not improved model-answer accuracy; see
+[multi-part comparison and limits](PDF-MULTIPART-RETRIEVAL.md).
+
 PDF retrieval now includes narrow `vegbredde`/`bredde` matching and a soft
 preference away from explicit existing-condition headings for explicitly proposed
 questions. Limits, source spans and model configuration are unchanged. This is

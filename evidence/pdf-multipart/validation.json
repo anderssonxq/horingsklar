@@ -1,0 +1,17 @@
+{
+  "agent_prepared": true,
+  "independent_gold": false,
+  "new_model_requests": 0,
+  "app_restarted": false,
+  "focused_pdf_tests": 37,
+  "full_python_tests": 255,
+  "documented_demo": "passed",
+  "original_files_preserved": 136,
+  "original_files_changed": [],
+  "limits": {
+    "passages": 6,
+    "source_characters": 7000
+  },
+  "candidate_scope": "Strict explicit clause detection; two candidates per clause for two needs, one for three; preserve global best and fill baseline.",
+  "limitation": "Offline source coverage only, not demonstrated model-answer accuracy."
+}

@@ -13,7 +13,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from horingsklar.pdf_document import POLICY,tokens,retrieval_tokens,condition_weight,retrieve,verify_quote
+from horingsklar.pdf_document import POLICY,tokens,retrieval_tokens,condition_weight,retrieve_single as retrieve,verify_quote
 
 QUESTIONS=[
     'Hvilken vegbredde er planlagt på fv. 33 mellom Skreia og Bilitt?',
@@ -90,12 +90,18 @@ def main():
         assert entry['candidates']['baseline']==entry['candidates']['compound_and_condition']
     saved=args.document.parents[3]/'pdf-questions' # Optional outside original layout.
     report['saved_baseline_matches']=[]
+    report['saved_width_repair_matches']=[]
     for path in sorted(saved.glob('*/question.json')):
         question=json.loads(path.read_bytes())['question']
         if question in QUESTIONS:
             previous=json.loads((path.parent/'retrieval.json').read_bytes())['passages']
-            assert previous==selected(ranked(document,question,'baseline'))
-            report['saved_baseline_matches'].append(path.parent.name)
+            method=previous[0].get('retrieval_method') if previous else None
+            if method is None:
+                assert previous==selected(ranked(document,question,'baseline'))
+                report['saved_baseline_matches'].append(path.parent.name)
+            elif method=='BM25/width-alias/existing-heading-0.8-v1':
+                assert previous==selected(ranked(document,question,'compound_and_condition'),question)
+                report['saved_width_repair_matches'].append(path.parent.name)
     assert args.document.read_bytes()==raw
     args.out.parent.mkdir(parents=True,exist_ok=True)
     with args.out.open('x',encoding='utf-8') as stream:json.dump(report,stream,ensure_ascii=False,indent=2)

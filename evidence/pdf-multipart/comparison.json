@@ -1,0 +1,4930 @@
+{
+  "agent_prepared": true,
+  "independent_gold": false,
+  "new_model_requests": 0,
+  "baseline_commit": "f674bf77c8dc62431fc34b046ce27f9cd1b28e5f",
+  "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+  "document_json_sha256": "8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7",
+  "real_document": [
+    {
+      "question": "Hvilken vegbredde er planlagt på fv. 33 mellom Skreia og Bilitt?",
+      "clauses": [
+        "Hvilken vegbredde er planlagt på fv. 33 mellom Skreia og Bilitt?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.415157,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 4.133263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 4.046504,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.612391,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 3.417261,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 2.793267,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 2.724648,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 2.721263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 2.609844,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 2.513547,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 2.445639,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.148184,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 1.74868,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_f7b3c460c339b606df77",
+          "page": 11,
+          "start": 2,
+          "end": 1070,
+          "score": 1.701296,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 1.630056,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 1.264742,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 1.186178,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_37e9e87290ba6231d132",
+          "page": 11,
+          "start": 2038,
+          "end": 2150,
+          "score": 0.802723,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 0.536938,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_0c560fb740de23f9e872",
+          "page": 1,
+          "start": 1055,
+          "end": 2069,
+          "score": 0.517376,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 4.728633,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 4.485983,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_3713d4d6ecc3b545ec71",
+            "page": 9,
+            "start": 1010,
+            "end": 1981,
+            "score": 4.415157,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 4.133263,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 4.046504,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 3.612391,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 3.417261,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 2.793267,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 2.724648,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 2.721263,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 2.609844,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 2.513547,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 2.445639,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.148184,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 1.74868,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_f7b3c460c339b606df77",
+            "page": 11,
+            "start": 2,
+            "end": 1070,
+            "score": 1.701296,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 1.630056,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.264742,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 1.186178,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_37e9e87290ba6231d132",
+            "page": 11,
+            "start": 2038,
+            "end": 2150,
+            "score": 0.802723,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 0.536938,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 0.517376,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.415157,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 4.133263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 4.046504,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.612391,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.415157,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 4.133263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 4.046504,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.612391,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.415157,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 4.133263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 4.046504,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.612391,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 6085,
+      "balanced_characters": 6085,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "expected_source_spans": [
+        {
+          "page": 1,
+          "start": 176,
+          "end": 307
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true
+      ],
+      "balanced_selected_span_coverage": [
+        true
+      ]
+    },
+    {
+      "question": "Hva er eksisterende vegbredde på fv. 33 mellom Skreia og Bilitt?",
+      "clauses": [
+        "Hva er eksisterende vegbredde på fv. 33 mellom Skreia og Bilitt?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 5.910415,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.967765,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 4.170429,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 4.149118,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 4.046504,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 3.562279,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 3.537222,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 3.35368,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 3.02395,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 2.947032,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 2.724648,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 2.354315,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_f7b3c460c339b606df77",
+          "page": 11,
+          "start": 2,
+          "end": 1070,
+          "score": 2.228272,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 2.149799,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.148184,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 2.107903,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 1.703554,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_0c560fb740de23f9e872",
+          "page": 1,
+          "start": 1055,
+          "end": 2069,
+          "score": 1.034753,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_37e9e87290ba6231d132",
+          "page": 11,
+          "start": 2038,
+          "end": 2150,
+          "score": 0.802723,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 0.536938,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 5.910415,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_3713d4d6ecc3b545ec71",
+            "page": 9,
+            "start": 1010,
+            "end": 1981,
+            "score": 4.967765,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 4.728633,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 4.485983,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 4.170429,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 4.149118,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 4.046504,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 3.562279,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 3.537222,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 3.35368,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 3.02395,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 2.947032,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 2.724648,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 2.354315,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_f7b3c460c339b606df77",
+            "page": 11,
+            "start": 2,
+            "end": 1070,
+            "score": 2.228272,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 2.149799,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.148184,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 2.107903,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 1.703554,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 1.034753,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_37e9e87290ba6231d132",
+            "page": 11,
+            "start": 2038,
+            "end": 2150,
+            "score": 0.802723,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 0.536938,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 5.910415,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.967765,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 4.170429,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 4.149118,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 5.910415,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.967765,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 4.170429,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 4.149118,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 5.910415,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 4.967765,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.728633,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.485983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 4.170429,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 4.149118,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 6057,
+      "balanced_characters": 6057,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "expected_source_spans": [
+        {
+          "page": 10,
+          "start": 765,
+          "end": 887
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true
+      ],
+      "balanced_selected_span_coverage": [
+        true
+      ]
+    },
+    {
+      "question": "Kan jeg fortsatt ferdes til fots eller på sykkel langs den gamle jernbanelinja, og hvordan blir turen endret mellom gartneriet ved Bilitt og Skogtun?",
+      "clauses": [
+        "Kan jeg fortsatt ferdes til fots eller på sykkel langs den gamle jernbanelinja",
+        "hvordan blir turen endret mellom gartneriet ved Bilitt og Skogtun?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 13.406262,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 4.960951,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.797281,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.984342,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.292712,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 3.231224,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 2.87092,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 2.781739,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 2.538158,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 2.3602,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 2.261262,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 2.184983,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 1.996308,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_0c560fb740de23f9e872",
+          "page": 1,
+          "start": 1055,
+          "end": 2069,
+          "score": 1.935907,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 1.841796,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 1.54,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.47102,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.371218,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 1.190627,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_58966790f8fc9d4b20f4",
+          "page": 12,
+          "start": 1036,
+          "end": 1727,
+          "score": 1.184034,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_37e9e87290ba6231d132",
+          "page": 11,
+          "start": 2038,
+          "end": 2150,
+          "score": 0.802723,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 0.769012,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 0.536938,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 0.520754,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 5.479462,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.877935,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 2.693814,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 2.311775,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 1.822738,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 1.431837,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 1.418531,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_f21011963ac2e65a475f",
+            "page": 10,
+            "start": 1040,
+            "end": 2070,
+            "score": 1.371218,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.352137,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 1.347038,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 1.327506,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_3912bfdc43f0ad5b8271",
+            "page": 1,
+            "start": 2072,
+            "end": 2786,
+            "score": 1.190627,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 0.95632,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 0.935402,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 7.9268,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 3.840961,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 2.552505,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_3713d4d6ecc3b545ec71",
+            "page": 9,
+            "start": 1010,
+            "end": 1981,
+            "score": 2.538158,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 2.3602,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 2.261262,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.083017,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 1.54,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.518783,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 1.47102,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_58966790f8fc9d4b20f4",
+            "page": 12,
+            "start": 1036,
+            "end": 1727,
+            "score": 1.184034,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 0.980938,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 0.959001,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 0.906394,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 0.837945,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_37e9e87290ba6231d132",
+            "page": 11,
+            "start": 2038,
+            "end": 2150,
+            "score": 0.802723,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 0.769012,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 0.668801,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 0.53741,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 0.536938,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 0.520754,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 0.517376,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 13.406262,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 4.960951,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.797281,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.984342,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.292712,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 3.231224,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 13.406262,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 4.960951,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.797281,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.984342,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.292712,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 3.231224,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 13.406262,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 4.960951,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 4.797281,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 3.984342,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.292712,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 3.231224,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 5718,
+      "balanced_characters": 5718,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "expected_source_spans": [
+        {
+          "page": 12,
+          "start": 724,
+          "end": 1082
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true
+      ],
+      "balanced_selected_span_coverage": [
+        true
+      ]
+    },
+    {
+      "question": "Hvorfor ble kort omlegging valgt, og hvilket forbehold gir planen om trafikantenes fartsnivå etter utbedringen?",
+      "clauses": [
+        "Hvorfor ble kort omlegging valgt",
+        "hvilket forbehold gir planen om trafikantenes fartsnivå etter utbedringen?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 11.205308,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 7.316613,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 7.114214,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 4.870328,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.577263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 3.299784,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 2.874829,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_f7b3c460c339b606df77",
+          "page": 11,
+          "start": 2,
+          "end": 1070,
+          "score": 2.744441,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 2.446729,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 2.392583,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 1.870511,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 1.78405,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.725305,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 1.456701,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 1.354483,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 1.216261,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_0c560fb740de23f9e872",
+          "page": 1,
+          "start": 1055,
+          "end": 2069,
+          "score": 1.194106,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 9.465752,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 5.571268,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 3.472521,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 3.078635,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 2.874829,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 2.711536,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 2.446729,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 1.870511,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 1.524904,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 1.456701,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 4.035579,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_f7b3c460c339b606df77",
+            "page": 11,
+            "start": 2,
+            "end": 1070,
+            "score": 2.744441,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 2.392583,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 1.865726,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 1.78405,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 1.77488,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 1.745345,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 1.739555,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_f21011963ac2e65a475f",
+            "page": 10,
+            "start": 1040,
+            "end": 2070,
+            "score": 1.725305,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 1.397807,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 1.354483,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.216261,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 1.194106,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 11.205308,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 7.316613,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 7.114214,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 4.870328,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.577263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 3.299784,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 11.205308,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 4.035579,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 7.316613,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 4.870328,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.577263,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 3.299784,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 11.205308,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 7.114214,
+          "coverage_clause": 1,
+          "clause_rank": 1
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 7.316613,
+          "coverage_clause": 0,
+          "clause_rank": 2
+        },
+        {
+          "id": "p11_f7b3c460c339b606df77",
+          "page": 11,
+          "start": 2,
+          "end": 1070,
+          "score": 2.744441,
+          "coverage_clause": 1,
+          "clause_rank": 2
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 4.870328,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.577263,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 5819,
+      "balanced_characters": 5875,
+      "added": [
+        "p11_f7b3c460c339b606df77"
+      ],
+      "removed": [
+        "p7_aec30a7c7baab5151c03"
+      ],
+      "retained_baseline": 5,
+      "coverage_assessment": {
+        "rationale_with_agricultural_tradeoff": true,
+        "speed_assumption_risk_and_enforcement_scope": true,
+        "climate_tradeoff_retained": true,
+        "baseline_rationale_rank": 1,
+        "baseline_speed_rank": 8,
+        "second_clause_speed_rank": 2,
+        "balanced_rationale_position": 1,
+        "balanced_speed_position": 4,
+        "lost_context": "General climate introduction; the more specific climate trade-off passage is retained."
+      },
+      "expected_source_spans": [
+        {
+          "page": 5,
+          "start": 431,
+          "end": 679
+        },
+        {
+          "page": 11,
+          "start": 202,
+          "end": 776
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true,
+        false
+      ],
+      "balanced_selected_span_coverage": [
+        true,
+        true
+      ]
+    },
+    {
+      "question": "Hvor mange bussholdeplasser er det i dag, og hvor mange planlegges som erstatning?",
+      "clauses": [
+        "Hvor mange bussholdeplasser er det i dag",
+        "hvor mange planlegges som erstatning?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 9.059566,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 2.328802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.034283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 1.95524,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 1.870511,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 1.733459,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_f7b3c460c339b606df77",
+          "page": 11,
+          "start": 2,
+          "end": 1070,
+          "score": 1.701296,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 1.701296,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.647793,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 1.604541,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 3.466918,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_3912bfdc43f0ad5b8271",
+            "page": 1,
+            "start": 2072,
+            "end": 2786,
+            "score": 2.328802,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.034283,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 1.95524,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 1.870511,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 1.733459,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_f7b3c460c339b606df77",
+            "page": 11,
+            "start": 2,
+            "end": 1070,
+            "score": 1.701296,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.701296,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 1.647793,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 1.604541,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 5.592648,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_3912bfdc43f0ad5b8271",
+            "page": 1,
+            "start": 2072,
+            "end": 2786,
+            "score": 2.328802,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 2.034283,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 1.870511,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 9.059566,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 2.328802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.034283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 1.95524,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 1.870511,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 1.733459,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 9.059566,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 2.328802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.034283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 1.95524,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 1.870511,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 1.733459,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 9.059566,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 2.328802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 2.034283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 1.95524,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 1.870511,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 1.733459,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 5498,
+      "balanced_characters": 5498,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "expected_source_spans": [
+        {
+          "page": 1,
+          "start": 775,
+          "end": 871
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true
+      ],
+      "balanced_selected_span_coverage": [
+        true
+      ]
+    },
+    {
+      "question": "Er signalregulert gangfelt ved Bilitt endelig godkjent, og hva må til for å kunne etablere det ved 60 km/t?",
+      "clauses": [
+        "Er signalregulert gangfelt ved Bilitt endelig godkjent",
+        "hva må til for å kunne etablere det ved 60 km/t?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 15.841674,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 10.383721,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.967298,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.878914,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 0.945499,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 0.906394,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 0.837945,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_37e9e87290ba6231d132",
+          "page": 11,
+          "start": 2038,
+          "end": 2150,
+          "score": 0.802723,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 0.724041,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 0.706287,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 0.668801,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 0.53741,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 0.520754,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 0.490357,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 0.476452,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 0.461194,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 0.450881,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 0.450881,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 0.444911,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 8.935315,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_f21011963ac2e65a475f",
+            "page": 10,
+            "start": 1040,
+            "end": 2070,
+            "score": 1.967298,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 1.878914,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_3713d4d6ecc3b545ec71",
+            "page": 9,
+            "start": 1010,
+            "end": 1981,
+            "score": 0.945499,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 0.906394,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 0.837945,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_37e9e87290ba6231d132",
+            "page": 11,
+            "start": 2038,
+            "end": 2150,
+            "score": 0.802723,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 0.724041,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 0.706287,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 0.668801,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 0.660043,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 0.53741,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 0.520754,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 0.490357,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 0.476452,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 0.461194,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 0.450881,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 0.450881,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 0.444911,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 9.723677,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 6.90636,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 15.841674,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 10.383721,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.967298,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.878914,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 0.945499,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 0.906394,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 15.841674,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 9.723677,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.967298,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.878914,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 0.945499,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 0.906394,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 15.841674,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 10.383721,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.967298,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.878914,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 0.945499,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 0.906394,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 6213,
+      "balanced_characters": 6213,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "expected_source_spans": [
+        {
+          "page": 6,
+          "start": 155,
+          "end": 557
+        }
+      ],
+      "baseline_selected_span_coverage": [
+        true
+      ],
+      "balanced_selected_span_coverage": [
+        true
+      ]
+    },
+    {
+      "question": "Hvor mange minutter kortere blir reisetiden mellom Skreia og Bilitt etter utbedringen?",
+      "clauses": [
+        "Hvor mange minutter kortere blir reisetiden mellom Skreia og Bilitt etter utbedringen?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 8.33175,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 6.967434,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 5.901349,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.586989,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.858452,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 3.525321,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8c623515f2cf2c483683",
+          "page": 4,
+          "start": 2,
+          "end": 1051,
+          "score": 3.464114,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "start": 2,
+          "end": 1082,
+          "score": 3.330586,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "start": 2,
+          "end": 1042,
+          "score": 2.994802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_3912bfdc43f0ad5b8271",
+          "page": 1,
+          "start": 2072,
+          "end": 2786,
+          "score": 2.328802,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "start": 1035,
+          "end": 2123,
+          "score": 2.157858,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "start": 2,
+          "end": 1045,
+          "score": 1.829319,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_aec30a7c7baab5151c03",
+          "page": 7,
+          "start": 2,
+          "end": 1014,
+          "score": 1.729446,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_f21011963ac2e65a475f",
+          "page": 10,
+          "start": 1040,
+          "end": 2070,
+          "score": 1.725305,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_3929aa327c6b0961d186",
+          "page": 7,
+          "start": 2056,
+          "end": 2832,
+          "score": 1.55092,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "start": 2,
+          "end": 1062,
+          "score": 1.527115,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_ea9f1b002c4765e3d3f4",
+          "page": 11,
+          "start": 1047,
+          "end": 2108,
+          "score": 1.518783,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_3d7fb0537c3a7f37b3af",
+          "page": 5,
+          "start": 1053,
+          "end": 2129,
+          "score": 1.47102,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p12_58966790f8fc9d4b20f4",
+          "page": 12,
+          "start": 1036,
+          "end": 1727,
+          "score": 1.184034,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p11_37e9e87290ba6231d132",
+          "page": 11,
+          "start": 2038,
+          "end": 2150,
+          "score": 0.802723,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_c6e31008c1b5d983013d",
+          "page": 5,
+          "start": 2,
+          "end": 1083,
+          "score": 0.668801,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "start": 2045,
+          "end": 2819,
+          "score": 0.53741,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_e051e3455eac8254aa8d",
+          "page": 6,
+          "start": 2,
+          "end": 1038,
+          "score": 0.536938,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_0c560fb740de23f9e872",
+          "page": 1,
+          "start": 1055,
+          "end": 2069,
+          "score": 0.517376,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p8_6a5ae26e1745ceb625c6",
+            "page": 8,
+            "start": 2,
+            "end": 895,
+            "score": 8.33175,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 6.967434,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_2327fa9744f8b9c6d287",
+            "page": 5,
+            "start": 2093,
+            "end": 2968,
+            "score": 5.901349,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_c3575cc2d84a4724ae52",
+            "page": 3,
+            "start": 2,
+            "end": 851,
+            "score": 4.586989,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_a92034135ef797003759",
+            "page": 7,
+            "start": 1016,
+            "end": 2069,
+            "score": 3.858452,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_3713d4d6ecc3b545ec71",
+            "page": 9,
+            "start": 1010,
+            "end": 1981,
+            "score": 3.525321,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8c623515f2cf2c483683",
+            "page": 4,
+            "start": 2,
+            "end": 1051,
+            "score": 3.464114,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_5181fc1a7938753403b1",
+            "page": 12,
+            "start": 2,
+            "end": 1082,
+            "score": 3.330586,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_440f397eb85ac65ffd35",
+            "page": 10,
+            "start": 2,
+            "end": 1042,
+            "score": 2.994802,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_3912bfdc43f0ad5b8271",
+            "page": 1,
+            "start": 2072,
+            "end": 2786,
+            "score": 2.328802,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_d344c9afdbf6739f23c8",
+            "page": 2,
+            "start": 1035,
+            "end": 2123,
+            "score": 2.157858,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_b84711dbbc33ba6a0e63",
+            "page": 2,
+            "start": 2,
+            "end": 1045,
+            "score": 1.829319,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_aec30a7c7baab5151c03",
+            "page": 7,
+            "start": 2,
+            "end": 1014,
+            "score": 1.729446,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_f21011963ac2e65a475f",
+            "page": 10,
+            "start": 1040,
+            "end": 2070,
+            "score": 1.725305,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_3929aa327c6b0961d186",
+            "page": 7,
+            "start": 2056,
+            "end": 2832,
+            "score": 1.55092,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p9_1660ac6f2ade3bb6cda2",
+            "page": 9,
+            "start": 2,
+            "end": 1062,
+            "score": 1.527115,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_ea9f1b002c4765e3d3f4",
+            "page": 11,
+            "start": 1047,
+            "end": 2108,
+            "score": 1.518783,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_3d7fb0537c3a7f37b3af",
+            "page": 5,
+            "start": 1053,
+            "end": 2129,
+            "score": 1.47102,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p12_58966790f8fc9d4b20f4",
+            "page": 12,
+            "start": 1036,
+            "end": 1727,
+            "score": 1.184034,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p11_37e9e87290ba6231d132",
+            "page": 11,
+            "start": 2038,
+            "end": 2150,
+            "score": 0.802723,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_c6e31008c1b5d983013d",
+            "page": 5,
+            "start": 2,
+            "end": 1083,
+            "score": 0.668801,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p10_71af9fd02546cde6cc34",
+            "page": 10,
+            "start": 2045,
+            "end": 2819,
+            "score": 0.53741,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_e051e3455eac8254aa8d",
+            "page": 6,
+            "start": 2,
+            "end": 1038,
+            "score": 0.536938,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p1_0c560fb740de23f9e872",
+            "page": 1,
+            "start": 1055,
+            "end": 2069,
+            "score": 0.517376,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 8.33175,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 6.967434,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 5.901349,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.586989,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.858452,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 3.525321,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 8.33175,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 6.967434,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 5.901349,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.586989,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.858452,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 3.525321,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "start": 2,
+          "end": 895,
+          "score": 8.33175,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 6.967434,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "start": 2093,
+          "end": 2968,
+          "score": 5.901349,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_c3575cc2d84a4724ae52",
+          "page": 3,
+          "start": 2,
+          "end": 851,
+          "score": 4.586989,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "start": 1016,
+          "end": 2069,
+          "score": 3.858452,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "start": 1010,
+          "end": 1981,
+          "score": 3.525321,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 5691,
+      "balanced_characters": 5691,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "coverage_assessment": "Unsupported numerical answer remains unsupported; unchanged generic context is not evidence of an answer. No answer generated."
+    },
+    {
+      "question": "Hva er prosjektets kostnad i kroner?",
+      "clauses": [
+        "Hva er prosjektets kostnad i kroner?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 2.796324,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p1_bc29d977dd540512263b",
+            "page": 1,
+            "start": 2,
+            "end": 1052,
+            "score": 2.796324,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 2.796324,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 2.796324,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "start": 2,
+          "end": 1052,
+          "score": 2.796324,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 1050,
+      "balanced_characters": 1050,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 1,
+      "coverage_assessment": "Unsupported numerical answer remains unsupported; unchanged generic context is not evidence of an answer. No answer generated."
+    }
+  ],
+  "synthetic": [
+    {
+      "question": "Hva er åpningstidene for biblioteket, og hvilke vilkår gjelder for verkstedet?",
+      "clauses": [
+        "Hva er åpningstidene for biblioteket",
+        "hvilke vilkår gjelder for verkstedet?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p9_8a6b6d1c2adbbcb1923f",
+          "page": 9,
+          "start": 0,
+          "end": 53,
+          "score": 3.253216,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_b0332f2d7c21e1218f70",
+          "page": 1,
+          "start": 0,
+          "end": 43,
+          "score": 0.360283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_631e832eb0d94ec4bfd6",
+          "page": 2,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_2bc44e819965d2810de4",
+          "page": 3,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8aaf6579b683ba838a52",
+          "page": 4,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_e2c735e6fcaf19a3bb32",
+          "page": 5,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_15727524a48237f1b650",
+          "page": 6,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_8572e70efa4b612a0ace",
+          "page": 7,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_8a214cac749aec776a9a",
+          "page": 8,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p1_b0332f2d7c21e1218f70",
+            "page": 1,
+            "start": 0,
+            "end": 43,
+            "score": 0.360283,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_631e832eb0d94ec4bfd6",
+            "page": 2,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_2bc44e819965d2810de4",
+            "page": 3,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_8aaf6579b683ba838a52",
+            "page": 4,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_e2c735e6fcaf19a3bb32",
+            "page": 5,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_15727524a48237f1b650",
+            "page": 6,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_8572e70efa4b612a0ace",
+            "page": 7,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_8a214cac749aec776a9a",
+            "page": 8,
+            "start": 0,
+            "end": 57,
+            "score": 0.328249,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p9_8a6b6d1c2adbbcb1923f",
+            "page": 9,
+            "start": 0,
+            "end": 53,
+            "score": 3.253216,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p9_8a6b6d1c2adbbcb1923f",
+          "page": 9,
+          "start": 0,
+          "end": 53,
+          "score": 3.253216,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_b0332f2d7c21e1218f70",
+          "page": 1,
+          "start": 0,
+          "end": 43,
+          "score": 0.360283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_631e832eb0d94ec4bfd6",
+          "page": 2,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_2bc44e819965d2810de4",
+          "page": 3,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8aaf6579b683ba838a52",
+          "page": 4,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_e2c735e6fcaf19a3bb32",
+          "page": 5,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p9_8a6b6d1c2adbbcb1923f",
+          "page": 9,
+          "start": 0,
+          "end": 53,
+          "score": 3.253216,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_b0332f2d7c21e1218f70",
+          "page": 1,
+          "start": 0,
+          "end": 43,
+          "score": 0.360283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_631e832eb0d94ec4bfd6",
+          "page": 2,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_2bc44e819965d2810de4",
+          "page": 3,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8aaf6579b683ba838a52",
+          "page": 4,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_e2c735e6fcaf19a3bb32",
+          "page": 5,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p9_8a6b6d1c2adbbcb1923f",
+          "page": 9,
+          "start": 0,
+          "end": 53,
+          "score": 3.253216,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_b0332f2d7c21e1218f70",
+          "page": 1,
+          "start": 0,
+          "end": 43,
+          "score": 0.360283,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_631e832eb0d94ec4bfd6",
+          "page": 2,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_2bc44e819965d2810de4",
+          "page": 3,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_8aaf6579b683ba838a52",
+          "page": 4,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_e2c735e6fcaf19a3bb32",
+          "page": 5,
+          "start": 0,
+          "end": 57,
+          "score": 0.328249,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 324,
+      "balanced_characters": 324,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "baseline_already_covers_both": true,
+      "name": "synthetic-library",
+      "expected_pages": [
+        1,
+        9
+      ],
+      "synthetic_source_pages": [
+        "Åpningstidene for biblioteket er 10 til 18.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Åpningstidene for biblioteket omtales i denne oversikten.",
+        "Vilkår for verkstedet: Barn må ha følge av en voksen."
+      ],
+      "coverage_assessment": "Both separate source facts and their qualifications reach the context."
+    },
+    {
+      "question": "Hvor ligger inngangen til museet, og når stenger billettsalget?",
+      "clauses": [
+        "Hvor ligger inngangen til museet",
+        "når stenger billettsalget?"
+      ],
+      "baseline_ranking": [
+        {
+          "id": "p9_7554d271d243aa8cec06",
+          "page": 9,
+          "start": 0,
+          "end": 33,
+          "score": 3.79424,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_dc9716eb4506e7fc835e",
+          "page": 1,
+          "start": 0,
+          "end": 41,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_854c725fe75474543224",
+          "page": 2,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_102df017632a43ca53ca",
+          "page": 3,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_f181c2e91766e523b9ac",
+          "page": 4,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_f5580337f8917b1c6043",
+          "page": 5,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p6_7e6df453e16078976518",
+          "page": 6,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p7_1bcdbd8c9e4303f9c0d4",
+          "page": 7,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p8_53a2c86e79781973af37",
+          "page": 8,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "clause_rankings": [
+        [
+          {
+            "id": "p1_dc9716eb4506e7fc835e",
+            "page": 1,
+            "start": 0,
+            "end": 41,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p2_854c725fe75474543224",
+            "page": 2,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p3_102df017632a43ca53ca",
+            "page": 3,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p4_f181c2e91766e523b9ac",
+            "page": 4,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p5_f5580337f8917b1c6043",
+            "page": 5,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p6_7e6df453e16078976518",
+            "page": 6,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p7_1bcdbd8c9e4303f9c0d4",
+            "page": 7,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          },
+          {
+            "id": "p8_53a2c86e79781973af37",
+            "page": 8,
+            "start": 0,
+            "end": 51,
+            "score": 0.487557,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ],
+        [
+          {
+            "id": "p9_7554d271d243aa8cec06",
+            "page": 9,
+            "start": 0,
+            "end": 33,
+            "score": 3.79424,
+            "coverage_clause": null,
+            "clause_rank": null
+          }
+        ]
+      ],
+      "baseline_selected": [
+        {
+          "id": "p9_7554d271d243aa8cec06",
+          "page": 9,
+          "start": 0,
+          "end": 33,
+          "score": 3.79424,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_dc9716eb4506e7fc835e",
+          "page": 1,
+          "start": 0,
+          "end": 41,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_854c725fe75474543224",
+          "page": 2,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_102df017632a43ca53ca",
+          "page": 3,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_f181c2e91766e523b9ac",
+          "page": 4,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_f5580337f8917b1c6043",
+          "page": 5,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "top_one_candidate": [
+        {
+          "id": "p9_7554d271d243aa8cec06",
+          "page": 9,
+          "start": 0,
+          "end": 33,
+          "score": 3.79424,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_dc9716eb4506e7fc835e",
+          "page": 1,
+          "start": 0,
+          "end": 41,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_854c725fe75474543224",
+          "page": 2,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_102df017632a43ca53ca",
+          "page": 3,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_f181c2e91766e523b9ac",
+          "page": 4,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_f5580337f8917b1c6043",
+          "page": 5,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "balanced_selected": [
+        {
+          "id": "p9_7554d271d243aa8cec06",
+          "page": 9,
+          "start": 0,
+          "end": 33,
+          "score": 3.79424,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p1_dc9716eb4506e7fc835e",
+          "page": 1,
+          "start": 0,
+          "end": 41,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p2_854c725fe75474543224",
+          "page": 2,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p3_102df017632a43ca53ca",
+          "page": 3,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p4_f181c2e91766e523b9ac",
+          "page": 4,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        },
+        {
+          "id": "p5_f5580337f8917b1c6043",
+          "page": 5,
+          "start": 0,
+          "end": 51,
+          "score": 0.487557,
+          "coverage_clause": null,
+          "clause_rank": null
+        }
+      ],
+      "baseline_characters": 278,
+      "balanced_characters": 278,
+      "added": [],
+      "removed": [],
+      "retained_baseline": 6,
+      "baseline_already_covers_both": true,
+      "name": "synthetic-museum",
+      "expected_pages": [
+        1,
+        9
+      ],
+      "synthetic_source_pages": [
+        "Inngangen til museet ligger på nordsiden.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Inngangen til museet ligger ved utstillingsområdet.",
+        "Billettsalget stenger klokken 16."
+      ],
+      "coverage_assessment": "Both separate source facts and their qualifications reach the context."
+    }
+  ],
+  "saved_baselines_reproduced": [
+    "20261114T182045040319Z-31fe414e",
+    "20261114T183124968845Z-f2c14082",
+    "20261114T183518099793Z-09493fe6"
+  ]
+}
