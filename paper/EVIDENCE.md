@@ -1,0 +1,42 @@
+# Claim-to-evidence map
+
+Source baseline: `b2bf2611b91db9eef7907b86632409934114a66c` on `feature/working-prototype`, remote `anderssonxq/projectinwork`. Paths below resolve against the original laptop product checkout. The sibling paper worktree contains the committed implementation and historical evidence; ignored run directories exist only in the original checkout. The paper session used completed records read-only and performed no application evaluation or inference.
+
+| Paper claim | Source and qualification |
+|---|---|
+| Brief, deliverables, pivot and live scope | Course handout `project_KIUA_2003.pdf`, sections 3.1–3.7, SHA-256 `4c41b5078656301d3c3aab9893299692fe65337b5261409b7d1c063f1d0fe6e5`. The student’s 24 November instruction supplies the revised date, approximately ten minutes, laptop focus and lecturer approval. The older date in `docs/DEMO-GUIDE.md` is historical. Air Brief was not inspected. |
+| Local use and correctness criteria | `examples/notices.json`, entries `library` and `uncertain`. These are invented notices with checkable literals. No resident study or independent gold labels were supplied. |
+| Architecture and permission gates | `horingsklar/product_web.py`, `official_source.py`, `product.py` (ProductService.analyse and completion), `product_selection.py` (messages, adapt, resolve_proposal, summary_messages, attach_summary), `presentation.py` and `config/official-sources.json`. See also `docs/PRODUCT.md` for the preview revision and review routes. These are application checks, not a machine-wide sandbox. |
+| Runtime identity, stoppage and derived token bounds | `config/prototype-model.json`, `config/product-development-policy.json`, `config/pdf-product-policy.json`, `horingsklar/product_runtime.py` (prepare, complete, validate_response, wait_for), `horingsklar/product.py` (RequestStop and ProductService) and `pdf_answer.py` (answer). Bounds are derived from code. No real tokenizer or guard test ran in this paper session. Model bibliography uses the publisher’s model card. |
+| PDF indexing, ranking, source checks and replay | `horingsklar/pdf_document.py` (passages, verify_quote, rank_passages, question_clauses, retrieve); `horingsklar/pdf_answer.py` (answer, resolve, deduplicate_points). `config/demo-examples.json` pins exact saved result, replay and document digests. Raw PDF runs have no field for a Git commit. |
+| Historical fixture figures | Saved structured report, original console and exit record below. The 18 case IDs agree with the ordered case manifest. Each command’s stdout/stderr file exists in the archived case directory. The report has a terminal summary, no case-level harness errors, and 28 recorded invocations. Earlier harness base `d0b748becb9fa1cbd3e51ef398d5156de54e6026`. Only the complete non-identifying harness console was copied as `legacy-evaluation.txt`; no redaction. |
+| Earlier notice model samples | `evidence/product/samples.json` records four saved one-call synthetic examples under `local-qwen3-prototype-v1` and also records rejected attempts. All five retained files per example matched the individual SHA-256 digests in the record. These historical outputs cannot establish current two-stage notice performance. Current curated notice run `20261114T130524711824Z-ca6dcf9b` was unavailable locally. |
+| Width and speed comparisons | Saved comparisons establish source rankings. Four completed PDF requests establish the before/after answers. For each request the read-only saved viewer checked the pinned final result, matching document record and PDF bytes, stored messages and citations, raw response and parsed payload. Each had terminal saved status and one completed request. The fifth PDF view reads the retained duplicate-removal replay. No output was regenerated. |
+| Human challenge and coding-agent response | Appendix excerpts come from the user’s width diagnosis and speed diagnosis/repair instructions in the supplied project conversation. The agent finding quoted in the appendix is in `tmp/pdf-speed-diagnosis-20261114/report.md`, SHA-256 `78ad1f3b92c9e9dfd5e4e3a873ad1e7d0c7520b2462213fd055d98a785b94f42` before and after inspection. The students’ interpretation remains theirs to supply. |
+
+## Source identities
+
+The four saved result directories below are respectively the width failure, width retest, multipart failure and multipart retest. Source PDF SHA-256 identifies the 12-page excerpt; the original physical page mapping is 4, 7, 8, 9, 17, 18, 19, 20, 21, 22, 23, 34. The saved viewer checked source bindings. Its checks establish artifact identity and citation integrity; the qualitative interpretation in the paper requires student review.
+
+The following SHA-256 values identify the primary records. Digests of these and the supporting messages, raw responses, question, retrieval, fit and stage artifacts were compared before and after the read-only inspection. The official style digest is recorded in the build README.
+
+```text
+9e9623f694902bf0705a1b91c09174bfe66ec4807ef12a20d8e3828b32cc3938  delivery/claude/evidence/run_evaluation.console.txt
+051157c54926ccd7a1566656188a51a577e788367f4900f31030d72920372798  delivery/claude/evidence/exits.txt
+96c8e3a2d2680006615e09d52b4ae446b1110f90be10835683db934071948b4e  delivery/claude/evidence/eval-20261111T180007773575Z-cb27b6/results.json
+2072967871dc9bd95e6ba1c2f838095c3eca6a13a2657087ce60f9146365ac4c  delivery/claude/evidence/eval-20261111T180007773575Z-cb27b6/summary.md
+cd4f22037c609d7c61405be2eed6ba51ef8503a20440dd5cbb73796bb2da3428  delivery/claude/cases.json
+b279a0fe8ca44caf7686a68cec4c1346131b8568f27c25475b73273deb62223a  evidence/product/samples.json
+27b99905554efe94afe3c72edeffa4e948fbd862b94312e3cf4a10ed8acd003a  examples/notices.json
+189bab1930354e8b921ae1a80c75563f8ed7a0ade020ab95dbd56917b3369a4b  evidence/pdf-multipart/comparison.json
+b46e4e79b93fa63cb48d44720252ae28618c661118b64a1ebdf2973d5a56103b  evidence/pdf-retrieval-width/comparison.json
+5f63109af1ae631bd2d35da2b86b38635c7a92dcb3bd3637973edcfe7e340999  runs/pdf-questions/20261114T174551378212Z-f33cc145/result.json
+b63c9b4d70d384998116784b7b783b6f7e0806d88edfe0958f0954b179d76554  runs/pdf-questions/20261114T182045040319Z-31fe414e/result.json
+50f1290b5d56815c2164699b625653ecaafd0215a0d1eea487f73394eaad49a0  runs/pdf-questions/20261114T183518099793Z-09493fe6/result.json
+b226d4a52d9886cba4cb967d486387cdde53a9759220fd85f1eb8d5d9a50bb6b  runs/pdf-questions/20261114T192918446489Z-37fb4925/result.json
+a5b97c0b0b6222a230e638e0b95d38dcb05331abbfa0c450e798dcd958ebf1fc  tmp/pdf-dedup-replay/20261114T182045040319Z-31fe414e-after.json
+8f18c015dcb02065fba9cbf6c25a7e41fce87d6e3de39f1917e7d97d3468bbf7  runs/pdf-documents/pdf_0f25a691577e2a8b421ad72f03ae169e/5d653795866f4303bb24fa6d8f93035c/document.json
+0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706  runs/pdf-documents/pdf_0f25a691577e2a8b421ad72f03ae169e/5d653795866f4303bb24fa6d8f93035c/document.pdf
+```
+
+The fixed current-product evaluation, parallel token tests, two planned stress experiments, live feedback and meeting reports have no results claimed in this draft.

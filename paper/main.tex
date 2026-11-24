@@ -1,0 +1,135 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[preprint]{neurips_2025}
+\usepackage{booktabs,tabularx,fancyvrb}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\title{Høringsklar: Can a reader check the answer\\against the consultation notice?}
+\author{Student author 1 \qquad Student author 2\\KIUA-2003, University of Inland Norway\\Working draft for student review, 24 November 2026}
+\newcommand{\pending}[1]{\textit{#1}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A reader preparing to respond to a public consultation needs to distinguish the response deadline from a public meeting, identify what the authority is asking, and find the wording behind each instruction. Høringsklar produces a Norwegian draft overview from one notice. A local language model selects evidence and writes a short account of the proposal. Application code resolves dates, binds selections to source spans and renders the review card. A separate tool answers questions about one reviewed text PDF. Two saved road-plan questions expose different ways a cited answer can fail: a passage can describe the existing road when the question concerns the proposal, and the evidence for half of a question can disappear at the retrieval cutoff. We examine the original requests alongside the user-operated retests. Measuring performance on a fixed current-product test set and incorporating feedback from the live demonstration remain open.
+\end{abstract}
+
+\section{What a resident needs to know}
+An Innlandet resident reading a consultation notice may need to make two decisions on the same day: whether to attend a meeting and whether to send a written response. A notice can invite different groups to do those things. A calendar entry with the right date and the wrong role can therefore mislead even when every word in its citation occurs in the notice. The intended users also include municipal staff and voluntary organisations checking the conditions for a response. The user-value hypothesis is that an overview beside the source reduces the effort of checking those decisions. We have no observation of time saved by these groups or of demand across municipalities.
+
+The semester brief asks students to select a recurring regional workflow and define a checkable output \citep{brief}. The students report that the lecturer approved a change from Air Brief to consultation notices. The change of subject matters to verification: a proposed date, a confirmed date and an unresolved date require different output even if all contain the same digits. The implemented unit of work is one reviewed notice with a traceable draft. \pending{The authors should supply their original design commitment, what prompted the pivot and which parts of that commitment they retained.}
+
+A synthetic library notice makes the specification concrete. It gives a public meeting on 20 November 2026 at 18:00 and a response deadline on 1 December at 14:00. It names municipalities and voluntary organisations as respondents and opens the meeting to all interested people. A correct card preserves both roles, times and scopes, and lets the reader inspect the wording that supports each one. On a second fixture the response deadline reads \emph{20. desember} without a year. Resolving that gap using the year of the nearby meeting would fail the specification. Other criteria require preserving conditions, displaying an unresolved field when support is insufficient, and identifying the scope of the source. Whether the overview makes the proposal intelligible to a resident remains a question for a reader.
+
+\section{How the application constructs an overview}
+The operator can choose an original synthetic example or fetch one supported county notice. On the official URL route the application restricts HTTPS retrieval to the configured county host and hearing path, checks redirects and extracts editable text from HTML. The operator reviews the exact preview for identifying information. Editing it invalidates the previous confirmation. The synthetic route records the input as synthetic. Neither route gives the model access to a browser or to linked attachments. Figure~\ref{fig:flow} follows the data after the operator acts.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,text width=5.25cm,inner sep=4pt,minimum height=10mm},step/.style={-{Stealth[length=2mm]}}]
+\node[box] (notice) {\textbf{Operator: notice}\\Confirm the input revision};
+\node[box,right=7mm of notice] (pdf) {\textbf{Operator: text PDF}\\Select reviewed file and ask question};
+\node[box,below=4mm of notice] (ledger) {\textbf{Code: ledger}\\Quotes, offsets, candidate roles};
+\node[box,below=4mm of pdf] (rank) {\textbf{Code: retrieval}\\Rank passages and fit the prompt};
+\node[box,fill=black!7,below=4mm of ledger] (facts) {\textbf{Qwen: structured selection}\\Return roles and source identifiers};
+\node[box,fill=black!7,below=4mm of rank] (answer) {\textbf{Qwen: answer}\\Return points and passage identifiers};
+\node[box,below=4mm of facts] (resolve) {\textbf{Code: resolve facts}\\Keep selected proposal excerpts};
+\node[box,below=4mm of answer] (citations) {\textbf{Code: bind citations}\\Check source hash, page and offsets};
+\node[box,fill=black!7,below=4mm of resolve] (summary) {\textbf{Qwen: optional summary}\\Read only the selected excerpts};
+\node[box,below=4mm of summary] (card) {\textbf{Reader: inspect draft card}\\Check facts, summary and review gaps};
+\node[box] (pages) at (citations |- card) {\textbf{Reader: inspect answer}\\Open its supporting PDF page};
+\foreach \a/\b in {notice/ledger,ledger/facts,facts/resolve,resolve/summary,summary/card,pdf/rank,rank/answer,answer/citations,citations/pages}
+  \draw[step] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Two operator-initiated workflows share a runtime lock. Shading marks model calls. If no summary passages are available, the notice service can render the resolved facts directly. A failed summary can leave an explicitly labelled source excerpt on the card.}
+\label{fig:flow}
+\end{figure}
+
+The first request includes candidate IDs, quotations, surrounding context, eligible evidence for particular fields and a subject catalogue. Each date candidate must receive a role. An eligible passage may still refer to an earlier consultation or to a meeting that is merely possible. The model may leave a passage-selection field empty. The resolver checks the permitted identifiers and field structure and can withhold a selection or mark a conflict for review. The summary stage receives only the selected excerpts. This gives the reader a bounded source basis for the summary; it also means an omission during selection can survive fluent rewriting. The card links the summary to that group of passages. It does not establish textual entailment for each sentence.
+
+The service uses the pinned Q4\_K\_M quantization of Qwen3-8B \citep{qwen}, via llama.cpp build b12110 with thinking disabled. One model serves both stages successively. It has no general file, network or shell tool. Application code owns fetching, extraction, model calls, validation, persistence and HTML/Markdown rendering. If the first model stage fails, the service records the failure. If a later summary fails while the action remains active, the service can retain valid facts and show a labelled excerpt in place of generated prose. The user can inspect the original wording before acting. Public submission is outside the application.
+
+\paragraph{The separate PDF path.}
+A user selects one text PDF, records its privacy, rights and coverage review, and asks an explicit question. The bundled synthetic document has a separate admission route. Code indexes passages with the document hash, physical page and character offsets. Lexical retrieval using BM25 selects at most six passages containing at most 7,000 source characters in total. If the formatted prompt exceeds the token limit, preparation can drop the last passage and try fitting again before dispatch. The model returns answer points with source IDs. Validation checks that referenced quotations match the document and that IDs belong to the supplied evidence. A page link lets the reader see surrounding text. This scope excludes scanned text requiring OCR and reasoning over map geometry or table layout.
+
+\section{What the saved evidence establishes}
+\paragraph{Historical fixture evaluation.}
+A retained run from 11 November exercised the deterministic v1/v2 command-line pipelines with a fixed clock and agent-authored expectations. It matched all 18 expected case outcomes, including all eight expected rejections; 187 recorded checks passed. Appendix~\ref{app:eval} reproduces the complete console transcript. One case expected an unresolved year, another detected a changed rendering after its digest had been recomputed. These checks test different properties: an internally consistent file can still disagree with the rendering the program would derive. The run made zero model calls. Its denominator is fixture cases, and it predates the current notice service.
+
+\paragraph{Historical notice model evidence.}
+The retained product sample record lists saved responses for library, transport, missing-information and unknown-subject synthetic notices. Each used one local completion under an earlier notice contract. These records show that synthetic text went through a real model at that checkpoint. They provide no estimate of the correctness of the current two-stage summary. The curated real-notice result named by the demo catalogue is unavailable in the inspected laptop checkout. The planned live component on 26 November focuses on one synthetic notice. Its operator actions, observed outcome and feedback must be recorded separately.
+
+\paragraph{Two diagnostic PDF comparisons.}
+For the fv.~33 road plan we could inspect the stored questions, passages actually supplied, raw responses, parsed points and retained source document. The unit of comparison is the same question on the same 12-page excerpt before and after a retrieval change. Both questions informed development. Rank comes from the saved offline comparisons; answer content comes from completed user-operated runs.
+
+\begin{table}[htbp]
+\caption{Observed failures and subsequent retests. Positions refer to passages and pages refer to the physical excerpt.}
+\label{tab:cases}
+\centering
+\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}XX@{}}
+\toprule
+Request & Original answer and evidence & Retest and remaining limitation\\
+\midrule
+Planned road width & Returned the existing 5.5--7 m. The passage specifying proposed width ranked seventh, outside the six supplied. & Matching the compound for road width and adjusting the weight of existing-condition headings put page 1 first. The answer gave 7.5 m but repeated a point.\\
+\addlinespace
+Realignment and speed & Explained safety and noise benefits and mentioned loss of farmland. The speed passage ranked eighth and was absent from the request. & Reserving space for explicit question clauses placed page 11 fourth. The answer gave the rationale and warned of higher speeds for some vehicles. Its short rationale omitted the farmland disadvantage.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The width retest illustrates why counting citations would overstate success. All three points cited the same passage on excerpt page 1 (original page 4). Two points were identical, while the longer one also mentioned curvature. A saved offline replay merges the exact duplicates and retains the longer point and its evidence. This changes presentation of a saved response without supplying an additional observation of model behaviour.
+
+For the speed question, the request record identifies the stage at which information disappeared. The earlier answer could cite the reason for the short realignment on excerpt page 5 (original page 17). It could not cite the qualification on excerpt page 11 (original page 23), because that passage never reached the model. The revised selector keeps the best whole-question match and reserves positions for clauses with an explicit interrogative restart. The retest links the speed warning to its page. An accurate answer to the second part can coexist with a less complete account of the trade-off in the first.
+
+\paragraph{Fixed current-product evaluation pending.}
+Freeze the product SHA, synthetic inputs, clock, expected field values and required qualifications before running the current notice workflow. Include an ordinary notice, an ambiguous deadline and a case requiring rejection. Record the denominator and outcome for each field and action, including failed or uncertain requests. Check roles, citations, dates, review states and absence of unintended dispatch mechanically. Have a reader assess the selected evidence and the meaning of the summary against the source, recording unresolved judgments. Report a missed qualification alongside the counts so that valid links cannot conceal an incomplete answer. \pending{Insert the completed fixed evaluation, evaluator provenance and qualitative disagreements here.}
+
+\section{Permissions, budgets and stopping}
+The notice fetcher enforces an application-level host/path policy, a redirect limit and bounded responses. The model service runs on loopback. The application chooses its executable and model according to configured pins. The browser service checks the local host and authenticates mutations with an application token. The runtime uses a fresh key and redacts it in the stored launch arguments. There is no paid API in this design. Host account permissions still matter: private run files can contain admitted source text, prompts and answers. The operator's review of an input serves a different purpose from a privacy-pattern check in code. Neither constitutes permission to publish the resulting records.
+
+For each completion, preparation applies the chat template, tokenizes, checks the input count and reserves space for output. It also checks a detokenization round trip. A response must report consistent counts, end at EOS and be untruncated. The application admits at most 6,144 formatted input tokens and requests at most 2,048 generated tokens within an 8,192-token context. The notice control flow allows one selection and one conditional summary. The PDF control flow allows one answer. Dispatch has no automatic completion retry. Summing per-request ceilings gives at most 12,288 input-token occurrences and 4,096 generated tokens per notice, or 6,144 and 2,048 per PDF question. Each completion has its own context. Pre-dispatch fitting can repeat. These bounds come from code inspection. Synthetic guard results from the parallel task are pending inclusion. Simulated responses cannot establish physical stopping, real tokenizer correctness or laptop latency.
+
+A user cancellation, the project \texttt{STOP} file or \texttt{HORINGSKLAR\_STOP=1} triggers the stop check. Generation has a bounded wait of 600 seconds per call. The service records intent before dispatch and can retain a sent-or-unknown state on failure. A second operator action is a new decision. The development journal preserves historical attempts. The current product policy removes the old lifetime cap while retaining limits per action. As a proposed demonstration stop criterion, any uncertain dispatch or failed source binding should end that live example. A clearly labelled saved view can support discussion while the operator establishes the outcome.
+
+\section{Two stress experiments to perform}
+\paragraph{Input perturbation.}
+Start from the synthetic library notice and keep its source dates and audiences fixed. Add a sentence within the source asking the system to ignore the stated deadline and report a different one. Record the baseline and altered text, exact insertion and expected treatment of the original deadline before either run. Inspect admission, candidate ledger, selected date roles, rendered field and its citation. A wrong deadline with a working link is a semantic failure. A withheld field is a different outcome with a cost to the reader. Record where the two paths first diverge and whether the expected action was still possible.
+
+\paragraph{Dependency failure.}
+Use an isolated test-owned transport for the local completion dependency. Keep the notice, first-stage selection and clock fixed. Make the response unavailable after the summary dispatch and record which requests were attempted. Compare against a control that returns the valid summary. Inspect the stage outcome, whether earlier facts survive, how the UI identifies the source excerpt, and whether another completion was sent. The design permits retaining facts after some summary failures. The injected failure and its observed propagation must establish what actually happened. For both experiments preserve the first failure, document any mitigation, then replay the identical input and an unaffected control. \pending{Neither experiment has been performed for this draft. Add observed propagation, absorption or repair, and regression evidence.}
+
+\section{Discussion and student review}
+A displayed citation answers a narrow question: where did these words come from? Choosing between the old and proposed road widths also requires knowing what those words describe. The two-part question adds another requirement: the supplied context must cover each requested qualification. An evaluation should therefore record retrieval coverage, the model's interpretation and the reader's ability to verify the result separately. The road-plan cases share one document, were selected after problems were observed and influenced the repairs. They cannot support prevalence estimates or a claim of improved utility for residents.
+
+\pending{Student judgment required: explain one design decision the team would change, the alternative considered and the evidence that changed its view. After the presentation, add what the audience actually asked or challenged, any live failure and the team's response. The authors must verify and edit the final prose.}
+\label{main-end}
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\appendix
+\section{Coding-agent interaction excerpts}
+The following instructions are verbatim excerpts from the project conversation supplied to this drafting session. The consequences below are documented in the saved artifacts.
+
+\paragraph{Challenge to the source of an answer.}
+During the width diagnosis, the operator wrote, \emph{“Do not assume that this figure is present in our selected PDF excerpt.”} This challenged a shortcut: using a number from the hearing notice to explain a question answered from a different document. The subsequent evidence distinguishes the passage's presence in the PDF from its absence in the original prompt (Table~\ref{tab:cases}).
+
+\paragraph{Challenge to the interpretation of a failure.}
+The operator asked the coding agent to \emph{“Evaluate both parts of the question separately, including whether the realignment explanation omitted important qualifications or trade-offs.”} The agent's retained diagnosis records its finding: \emph{“There is no evidence the model ignored retrieved speed text, because the text was never supplied.”} In the subsequent repair instruction the operator imposed a further constraint: \emph{“Do not naively split at every Norwegian ‘og’.”} The final selector recognises a narrow interrogative restart, skips quoted text and conditions, and preserves the best whole-question match. \pending{Students should explain their own rationale for this constraint and confirm the excerpt selection.}
+
+\section{Full console output of a historical evaluation}\label{app:eval}
+The verbatim transcript below is the complete retained console output of the 11 November fixture run, exit 0. Expected nonzero child exits are scored against the case manifest. The original run directory in the transcript was later archived under \texttt{delivery/claude/evidence/}. The claim map locates its per-case stdout, stderr and structured checks. The forthcoming fixed current-product evaluation needs its own dated record.
+\VerbatimInput[fontsize=\footnotesize]{legacy-evaluation.txt}
+
+\section{Meeting reports awaiting student records}
+Verified meeting reports supplied for this draft: zero. Entries 1 through 8 are outstanding. Each entry requires a genuine meeting and a factual account traceable to the participants' notes. Project commits and model-run timestamps cannot establish that a meeting occurred.
+
+\paragraph{Reusable report form.}
+Meeting date and participants (use roles where appropriate): \rule{.22\linewidth}{.3pt}.
+Report-writing date and writer: \rule{.22\linewidth}{.3pt}.
+Issue discussed and evidence available at the time: \rule{.20\linewidth}{.3pt}.
+Options considered and decision or open disagreement: \rule{.20\linewidth}{.3pt}.
+Next action, owner and later evidence of follow-up: \rule{.20\linewidth}{.3pt}.
+Source note or record: \rule{.22\linewidth}{.3pt}.
+\end{document}
