@@ -28,7 +28,7 @@ The operator can choose an original synthetic example or fetch one supported cou
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,text width=5.25cm,inner sep=4pt,minimum height=10mm},step/.style={-{Stealth[length=2mm]}}]
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,text width=5.25cm,inner sep=4pt,minimum height=10mm},flowarrow/.style={-{Stealth[length=2mm]}}]
 \node[box] (notice) {\textbf{Operator: notice}\\Confirm the input revision};
 \node[box,right=7mm of notice] (pdf) {\textbf{Operator: text PDF}\\Select reviewed file and ask question};
 \node[box,below=4mm of notice] (ledger) {\textbf{Code: ledger}\\Quotes, offsets, candidate roles};
@@ -41,7 +41,7 @@ The operator can choose an original synthetic example or fetch one supported cou
 \node[box,below=4mm of summary] (card) {\textbf{Reader: inspect draft card}\\Check facts, summary and review gaps};
 \node[box] (pages) at (citations |- card) {\textbf{Reader: inspect answer}\\Open its supporting PDF page};
 \foreach \a/\b in {notice/ledger,ledger/facts,facts/resolve,resolve/summary,summary/card,pdf/rank,rank/answer,answer/citations,citations/pages}
-  \draw[step] (\a) -- (\b);
+  \draw[flowarrow] (\a) -- (\b);
 \end{tikzpicture}
 \caption{Two operator-initiated workflows share a runtime lock. Shading marks model calls. If no summary passages are available, the notice service can render the resolved facts directly. A failed summary can leave an explicitly labelled source excerpt on the card.}
 \label{fig:flow}
