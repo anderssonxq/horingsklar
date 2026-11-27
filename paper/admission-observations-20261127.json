@@ -1,0 +1,76 @@
+{
+  "schema": "horingsklar-paper-reported-admission-observation-1",
+  "received_on": "2026-11-27",
+  "source": {
+    "kind": "user_supplied_local_coding_agent_diagnostic_transcript",
+    "independently_reproduced_by_paper_session": false,
+    "original_pdf_inspected_by_paper_session": false,
+    "diagnostic_execution_commit": null,
+    "diagnostic_execution_date_independently_verified": false,
+    "diagnostic_artifact_hash": null,
+    "product_code_scope_reviewed_at": "921909b0576c169a2b183748aba14cc31cc6d33c",
+    "code_paths_reviewed": [
+      "horingsklar/admission.py",
+      "horingsklar/pdf_document.py",
+      "horingsklar/pdf_extract.py"
+    ]
+  },
+  "reported_document": {
+    "basename": "planbeskrivelse.pdf",
+    "physical_pages": 74,
+    "size_bytes": 4263865,
+    "sha256": null,
+    "readable_pages": 74,
+    "image_bearing_pages": 17
+  },
+  "reported_findings": {
+    "failure_code": "privacy_pattern_flagged",
+    "stage": "pdf_admission_before_inference",
+    "trigger": {
+      "location": "document_info",
+      "field": "/Order",
+      "category": "eight_digit_phone_or_identifier_pattern",
+      "interpretation": "probable false positive in a decimal document-ordering value",
+      "physical_page": null,
+      "matched_value_recorded": false
+    },
+    "page_text_pattern_hits": 0,
+    "printed_label_pattern_hits": 0,
+    "plan_id_exception_involved": false,
+    "other_metadata": {
+      "fields": ["/Author", "XMP dc:creator"],
+      "observation": "personal-name-like value reported in both fields",
+      "identifying_value_recorded": false,
+      "bare_names_detected_by_current_patterns": false,
+      "xmp_in_current_guard_extraction_scope": false
+    },
+    "annotations": {
+      "physical_pages": [2, 3],
+      "internal_link_count": 48,
+      "author_fields_found": false,
+      "external_uri_fields_found": false
+    },
+    "visual_privacy_established": false,
+    "original_unchanged": true,
+    "application_unchanged": true,
+    "new_model_requests": 0,
+    "development_journal_total": 52
+  },
+  "paper_session_actions": {
+    "reviewed_pinned_guard_scope": true,
+    "prepared_neutral_metadata_pdf": false,
+    "admitted_pdf": false,
+    "model_requests": 0,
+    "human_review_asserted": false,
+    "frozen_results_or_scores_changed": false
+  },
+  "interpretation_limits": [
+    "The triggering /Order value is a probable false positive, not proof that every document field is non-identifying.",
+    "No current regex hits in extracted text does not establish the absence of personal information.",
+    "Neutral metadata would not remove visible names, images or identifying page content.",
+    "Readable pages do not establish reliable layout extraction or interpretation of maps and tables.",
+    "This is a reported admission failure, not a size-limit rejection or a model-answer outcome.",
+    "No complete-plan answer or human review is established by this diagnosis."
+  ],
+  "proposed_next_step": "Prepare a separate full-page working copy with neutral document metadata; verify content preservation and unchanged guard behaviour, then leave actual human review and deliberate admission to the operator."
+}

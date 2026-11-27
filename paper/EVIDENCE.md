@@ -1,3 +1,24 @@
+# Reported full-plan admission diagnosis — 27 November 2026
+
+The student supplied the local coding agent's diagnostic account after a full-plan upload failed. This paper revision records that account with explicit attribution. The paper session did not receive or inspect the original full PDF, reproduce the rejection, or prepare or admit a derivative. The diagnostic execution SHA and original-file SHA-256 were not supplied; neither is inferred. Product branch `feature/working-prototype` was independently checked at `921909b0576c169a2b183748aba14cc31cc6d33c`, and its guard/extractor scope was read. This is a code-scope check, not proof that the reported diagnostic executed that exact revision.
+
+| Claim | Source and limit |
+|---|---|
+| Full plan rejected before inference | Supplied diagnostic transcript: `planbeskrivelse.pdf`, 74 physical pages, 4,263,865 bytes; actual guard returned `privacy_pattern_flagged`; zero new model requests. This is admission evidence, not a failed generated answer or a capacity-boundary test. |
+| Probable false positive | Transcript locates the current trigger in the decimal document Info `/Order` value, which contains an eight-digit sequence. No value or surrounding private metadata is reproduced. The ordering interpretation is probable, not independently established by the paper session. |
+| Pattern coverage | Transcript reports no matches in extracted text of physical pages 1–74 or printed labels. A pattern pass does not establish absence of personal information. The page-only PLAN-ID exception was not involved. |
+| Identifying metadata missed | Transcript reports personal-name-like `/Author` content also in XMP `dc:creator`. No value is recorded. At the inspected product revision, `pdf_extract.py` collects `reader.metadata`; the PDF guard scans those values and page text, but does not extract XMP or recognise bare names generally. |
+| Other document structure | Transcript reports readable text on all 74 pages, 17 image-bearing pages, and 48 internal links on pages 2–3 without author/external-URI fields. This does not establish visual privacy, full extraction fidelity or working navigation after a future rewrite. |
+| Preservation and accounting | The local agent reports unchanged original/application and development total 52, with zero new model requests. Those are reported checks, not new fingerprints or journal reads made by the paper session. |
+| Proposed remediation | A separate copy with neutral document Info and removal of author-bearing XMP, preserving all pages and verification records. No derivative or successful admission is established yet. Visible-content review remains necessary. |
+| Proposed UI improvement | Derive category, recognised field or physical page, and count from the same guard rules/exceptions; do not expose matched values. This remains a proposal, with rejection semantics unchanged. |
+
+`paper/admission-observations-20261127.json` is a derived safe-category record of the supplied account. The narrative adds the admission lesson and distinguishes metadata false positives from missed metadata, capacity and model-answer correctness. All earlier evidence files, frozen outcomes and scores remain unchanged. No product implementation, evaluation request, user review assertion or public release is made by this revision.
+
+The sections below retain their historical evidence and revision identities.
+
+---
+
 # Larger-single-PDF delivery — 27 November 2026
 
 This paper revision uses product delivery `921909b0576c169a2b183748aba14cc31cc6d33c`. The capacity checks ran source `dadb35b520ae70301e4b3f9d82de501669b2000b`, committed before the two model actions. The later commit adds evidence and documentation. The earlier frozen evaluation, its classifications, and clean-export acceptance at `ddbb40a`/`dcf45c7` remain separate and unchanged. The paper session inspected the committed implementation, documentation and structured traces; it did not run the product or send a completion.
