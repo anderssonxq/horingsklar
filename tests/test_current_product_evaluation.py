@@ -1,5 +1,6 @@
 """Runner controls use the actual service, with explicitly simulated dependencies."""
 import json
+import copy
 from pathlib import Path
 import tempfile
 import unittest
@@ -52,3 +53,21 @@ class CurrentProductEvaluation(unittest.TestCase):
                 self.assertEqual(report['real_completion_intents'],0)
                 self.assertEqual([c['classification'] for c in report['cases']],['not_model_evaluated','correct_rejection'])
                 with self.assertRaises(FileExistsError):ev.main()
+
+    def test_required_binding_failure_cannot_pass_and_valid_control_is_unchanged(self):
+        saved=json.loads((ev.PROJECT_ROOT/'evaluation/results/20261127-full.json').read_bytes())
+        original=next(c for c in saved['phases']['audience_repair']['cases'] if c['id']=='notice-normal')
+        with tempfile.TemporaryDirectory(dir=ev.PROJECT_ROOT/'tmp') as d:
+            folder=Path(d);trace=copy.deepcopy(original['trace'])
+            def record():
+                for name in ('packet.json','ledger.json','result.json'):(folder/name).write_bytes(ev.canonical(trace[name]))
+                value={'metadata':original['metadata'],'directory':str(folder),'result':trace['result.json'],'card_html':'valid control render'}
+                return ev.case_record(self.cases['notice-normal'],value)
+            valid=record();self.assertEqual(valid['classification'],'correct_answer_provisional')
+            self.assertTrue(valid['checks']['source_span_binding']);self.assertTrue(valid['checks']['result_binding'])
+            trace['ledger.json']['candidates'][0]['quote']+=' unsupported extra text'
+            invalid=record();self.assertFalse(invalid['checks']['source_span_binding'])
+            self.assertEqual(invalid['classification'],'execution_failure');self.assertEqual(invalid['binding_failure_code'],'evaluation_binding_failed')
+            trace=copy.deepcopy(original['trace']);trace['result.json']['binding']={'incorrect':'binding'}
+            invalid=record();self.assertFalse(invalid['checks']['result_binding'])
+            self.assertEqual(invalid['classification'],'execution_failure')

@@ -2,9 +2,11 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 import time
 import urllib.request
 
@@ -27,17 +29,27 @@ def download(url,path,expected=None,expected_bytes=None,*,cached=None,offline=Fa
         print('Reusing verified '+str(path),flush=True);return
     if cached is not None and cached.is_file():
         print('Verifying cache '+cached.name+' …',flush=True)
-        if expected and digest(cached)!=expected:raise RuntimeError('Cache hash mismatch; cache and destination preserved: '+str(cached))
-        if expected_bytes and cached.stat().st_size!=expected_bytes:raise RuntimeError('Cache size mismatch; preserved: '+str(cached))
+        cache_size=cached.stat().st_size;cache_hash=digest(cached)
+        if expected and cache_hash!=expected:raise RuntimeError('Cache hash mismatch; cache and destination preserved: '+str(cached))
+        if expected_bytes and cache_size!=expected_bytes:raise RuntimeError('Cache size mismatch; preserved: '+str(cached))
         print(('Copying verified cache ' if expected else 'Copying cached metadata ')+str(cached),flush=True)
         # Explicit reuse is a copy, never a link or modification of the source.
+        # Each attempt exclusively owns its staging file. An interruption never
+        # exposes a partial final asset or touches another attempt's temporary file.
+        fd,name=tempfile.mkstemp(prefix='.'+path.name+'.cache-copy-',suffix='.part',dir=path.parent)
+        staging=Path(name)
         total=0;last=0
-        with cached.open('rb') as source,path.open('xb') as target:
-            for chunk in iter(lambda:source.read(1024*1024),b''):
-                target.write(chunk);total+=len(chunk)
-                if time.monotonic()-last>=2:
-                    print(f'{path.name}: copied {total/1024**2:.1f} / {cached.stat().st_size/1024**2:.1f} MiB',flush=True);last=time.monotonic()
-        if expected and digest(path)!=expected:raise RuntimeError('Copied cache hash mismatch; file preserved.')
+        try:
+            with os.fdopen(fd,'wb') as target,cached.open('rb') as source:
+                for chunk in iter(lambda:source.read(1024*1024),b''):
+                    target.write(chunk);total+=len(chunk)
+                    if time.monotonic()-last>=2:
+                        print(f'{path.name}: copied {total/1024**2:.1f} / {cache_size/1024**2:.1f} MiB',flush=True);last=time.monotonic()
+            if staging.stat().st_size!=cache_size or digest(staging)!=cache_hash:
+                raise RuntimeError('Copied cache size/hash mismatch; final asset not created. Retry after checking the source cache.')
+            if os.name=='nt':staging.rename(path)  # Windows rename refuses an existing destination.
+            else:os.link(staging,path)  # Exclusive promotion of our copy; never link the source cache.
+        finally:staging.unlink(missing_ok=True)
         return
     if offline:raise RuntimeError('Offline asset missing: '+str(path)+'. Provide --asset-cache with the verified project layout, or rerun online.')
     partial=path.with_name(path.name+'.part');offset=partial.stat().st_size if partial.exists() else 0

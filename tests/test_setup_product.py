@@ -50,6 +50,46 @@ class SetupProduct(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError,'Offline asset missing'):prepare_assets(root,offline=True)
             self.assertFalse((root/'model-assets/prototype/Qwen3-8B-Q4_K_M.gguf').exists())
 
+    def test_interrupted_cache_copy_recovers_without_partial_final_or_unrelated_changes(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);cache=root/'cache';cache.write_bytes(b'small original asset');target=root/'asset'
+            unrelated=root/'.asset.cache-copy-unrelated.part';unrelated.write_bytes(b'preserve me')
+            expected=hashlib.sha256(cache.read_bytes()).hexdigest();original_open=Path.open
+            class Interrupted:
+                def __init__(self,stream):self.stream=stream;self.reads=0
+                def __enter__(self):return self
+                def __exit__(self,*args):self.stream.close()
+                def read(self,n):
+                    self.reads+=1
+                    if self.reads>1:raise KeyboardInterrupt('test-owned interrupted copy')
+                    return self.stream.read(4)
+            def opened(path,*args,**kwargs):
+                stream=original_open(path,*args,**kwargs)
+                return Interrupted(stream) if path==cache and args==('rb',) else stream
+            # Cache validation completes before the interrupted source stream opens.
+            from scripts import download_prototype as downloader
+            with patch.object(downloader,'digest',return_value=expected),patch.object(Path,'open',opened):
+                with self.assertRaises(KeyboardInterrupt):download('',target,expected,cached=cache,offline=True)
+            self.assertFalse(target.exists());self.assertEqual(list(root.glob('.*.part')),[unrelated])
+            download('',target,expected,len(cache.read_bytes()),cached=cache,offline=True)
+            self.assertEqual(target.read_bytes(),cache.read_bytes());self.assertEqual(unrelated.read_bytes(),b'preserve me')
+
+    def test_copied_stage_mismatch_never_promotes_and_existing_destination_is_not_overwritten(self):
+        from scripts import download_prototype as downloader
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);cache=root/'cache';cache.write_bytes(b'complete original');target=root/'asset'
+            expected=hashlib.sha256(cache.read_bytes()).hexdigest();real_digest=downloader.digest
+            def mismatched(path):return '0'*64 if path.name.startswith('.asset.cache-copy-') else real_digest(path)
+            with patch.object(downloader,'digest',side_effect=mismatched):
+                with self.assertRaisesRegex(RuntimeError,'Copied cache size/hash mismatch'):download('',target,expected,cached=cache,offline=True)
+            self.assertFalse(target.exists());self.assertEqual(cache.read_bytes(),b'complete original')
+            self.assertEqual(list(root.glob('.*.part')),[])
+            target.write_bytes(b'unrelated existing destination')
+            with self.assertRaisesRegex(RuntimeError,'preserved'):download('',target,expected,cached=cache,offline=True)
+            self.assertEqual(target.read_bytes(),b'unrelated existing destination')
+            with self.assertRaisesRegex(RuntimeError,'Cache hash mismatch'):download('',root/'other','0'*64,cached=cache,offline=True)
+            self.assertFalse((root/'other').exists())
+
     def test_cmd_entry_is_checkout_relative_and_has_no_personal_runtime(self):
         cmd=(PROJECT_ROOT/'start-horingsklar.cmd').read_text()
         self.assertIn('%~dp0',cmd);self.assertNotIn('D:',cmd);self.assertNotIn('Users',cmd)

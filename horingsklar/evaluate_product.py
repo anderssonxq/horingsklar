@@ -158,6 +158,9 @@ def case_record(case,value,document=None):
         packet=record['trace']['packet.json'];book=record['trace']['ledger.json'];source=packet['sources'][0]
         record['checks']['source_span_binding']=all(source['text'][c['start']:c['end']]==c['quote'] and c['source_sha256']==source['text_sha256'] for c in book['candidates'])
         record['checks']['result_binding']=value['result']['binding']==book['binding']
+        if not all(record['checks'][key] for key in ('source_span_binding','result_binding')):
+            record['classification']='execution_failure'
+            record['binding_failure_code']='evaluation_binding_failed'
         record['ui']={'card_html_sha256':sha(value['card_html'].encode()),'summary_status':value['result'].get('summary_status'),
             'saved_render_available':bool(value['card_html'])}
     if meta.get('model'):record['backend']={k:meta['model'].get(k) for k in ('mode','device','startup_fallbacks')}

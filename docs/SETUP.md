@@ -83,6 +83,11 @@ Its relative layout is `model-assets/prototype/` with the pinned GGUF, LICENSE
 and README.md, and `runtime-assets/prototype/` with pinned Vulkan/CPU ZIPs.
 The older `runtime-assets/task001/` CPU archive is also recognized. Weights and
 archives are hash-checked and copied, never linked or altered in the cache.
+Cache copies use an exclusively owned staging file, verify its complete size and
+hash, then promote without overwriting an existing destination. A handled copy
+interruption removes only that attempt's staging file; the same command can retry
+without a truncated final asset. An abrupt OS/process kill may leave a uniquely
+named staging file; later attempts do not overwrite it or mistake it for an asset.
 License/readme are metadata, not cryptographically pinned content. `--backend
 cpu` omits Vulkan downloading. `--offline` disallows asset/network downloads;
 fresh offline dependency installation additionally needs compatible wheels in
