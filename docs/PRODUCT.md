@@ -40,9 +40,10 @@ the required live workflow; saved examples must not be presented as new analysis
 The separate **Spør ett PDF-dokument** section below the notice card accepts one
 reviewed local text PDF. **Prøv syntetisk PDF → Hva vil du finne ut? → Spør valgt
 PDF** runs the included original synthetic example without asserting human review.
-For a real file, select it under **Velg en gjennomgått lokal PDF**, describe excerpt
-coverage/original physical page mapping if applicable, explicitly confirm the
-actual privacy/rights/coverage review, then load it and ask a question. No remote
+For a real file, select the original under **Velg en lokal PDF og gjennomgå den**,
+then **Klargjør PDF for gjennomgang**. Open the exact prepared copy, review its
+visible content/images and rights/coverage, describe excerpt mapping if applicable,
+then explicitly **Bekreft og bruk denne PDF-en**. Only then can it answer questions. No remote
 PDF downloader or automatic attachment ingestion is provided.
 
 ```powershell
@@ -77,11 +78,57 @@ or five attestations. Machine retrieval is not a human rights/provenance review.
 PDF support is local and separate from this HTML fetch policy. Existing fetched
 attachment URLs appear as unread links; no attachment is downloaded automatically.
 
+## Automatic local PDF document-metadata preparation
+
+Normal file uploads now prepare temporarily **before** the single review
+confirmation. `pdf-metadata-preparation-1` fresh-writes neutral document Info
+and removes document-level XMP and unreachable objects; no incremental history
+is carried over. Removed values/snippets are never logged. The original upload
+is removed with its owned intake directory, and never copied into accepted run
+storage. The original user file is untouched. The bundled synthetic example
+bypasses rewriting, retaining its pinned bytes and `human_review=null`.
+
+Preparation uses the existing cancellable child process, with **one overall
+60-second deadline**, unchanged original/prepared file, page, decoded-content,
+text and JSON limits. Output writes stop at the file-size ceiling. No extra
+runtime dependency, rendering, OCR, retrieval or completion is involved. Encoded
+image streams are compared byte-for-byte without decoding images to pixels.
+Non-image streams retain the 2 MB decoding guard. Object/depth/traversal limits
+also bound structural verification.
+
+A canonical rooted-structure comparison verifies bookmarks, links/destinations,
+page-level data, encoded streams/images and decoded non-image streams. Intermediate
+page-tree nodes may flatten; every ordered effective page, physical number,
+extracted text and page label must remain equal. Numerically identical PDF integer/
+real representations are treated equally. The original PDF header is preserved.
+Any unsupported or changed structure fails explicitly. Encrypted PDFs, signatures,
+forms, active actions, embedded files and metadata outside the supported document
+scope are rejected, not silently stripped. This is document-metadata preparation,
+not full anonymisation or a guarantee for arbitrary PDFs.
+
+`/api/pdf/upload` produces only a session-bound temporary preparation and exact-byte
+viewer link. It expires after 15 minutes, replacement or graceful shutdown. The
+user opens that copy, then `/api/pdf/confirm` binds the explicit review to its
+preparation ID and SHA-256. Missing/stale/foreign confirmation cannot admit or ask.
+Refresh restores the preparation, never a checked review box; editing review
+information clears the checkbox. No questions are possible until admission.
+
+Accepted document identity, page text/offsets, passage IDs, viewer bytes and new
+answer exports bind to the **prepared SHA-256**. Original SHA-256, prepared SHA-256,
+version and safe change/check categories are retained separately in `preparation`
+(and `document_preparation` in new answer JSON). Historical outputs are untouched.
+The unchanged privacy guard runs on prepared metadata, labels and page text before
+review/admission and again before storage. A flag in visible text still rejects.
+Preparation errors, unsupported structure, bounds and privacy rejection have
+distinct codes/messages. Genuine human review remains required even after a pass.
+
 ## Local PDF contract and limits
 
 `pdf-answer-1` extracts original text independently for each physical page with
 pypdf 7.1.0 in a cancellable child process. The selected file's SHA-256, extraction
 metadata, raw page text, printed page labels and exact passage offsets are retained.
+For normal new uploads, this identity is the exact prepared file described above;
+original hash provenance remains separate.
 Quotation offsets refer to Python Unicode code points within that original page
 text. Normalized BM25 text is stored separately. Each code-resolved quotation is
 checked against the selected document hash, physical page, span and passage ID.

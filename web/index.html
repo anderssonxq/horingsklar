@@ -62,14 +62,17 @@
 <div id="pdfAttachments" class="hidden"><h3>Lenkede vedlegg · ikke lest</h3><ul id="pdfAttachmentLinks"></ul></div>
 <div class="pdf-layout"><div>
 <button id="pdfExample" class="secondary" type="button">Prøv syntetisk PDF</button> <a href="/examples/synthetic-library.pdf" target="_blank" rel="noopener">Åpne eksempel-PDF</a>
-<details id="pdfLocal"><summary>Velg en gjennomgått lokal PDF</summary>
+<details id="pdfLocal"><summary>Velg en lokal PDF og gjennomgå den</summary>
 <label for="pdfFile">Én tekstbasert PDF</label><input id="pdfFile" type="file" accept="application/pdf,.pdf">
+<button id="pdfUpload" class="secondary" type="button">Klargjør PDF for gjennomgang</button>
+<p class="helper">Dokumentmetadata klargjøres lokalt før innlasting. Synlig sideinnhold fjernes ikke. Dette er ikke en full personvernkontroll.</p>
+<div id="pdfPreparation" class="hidden"><p id="pdfPreparationInfo" role="status"></p><a id="pdfPreparedOpen" target="_blank" rel="noopener">Åpne nøyaktig PDF som skal brukes</a><p id="pdfPreparedCoverage" class="helper"></p>
 <label class="checkbox"><input id="pdfIsExcerpt" type="checkbox">Filen er et gjennomgått utdrag av et større dokument.</label>
 <label for="pdfCoverage">Hva dekker utdraget? (påkrevd for utdrag)</label><input id="pdfCoverage" maxlength="500">
 <label for="pdfOriginalPages">Opprinnelige PDF-sider, hvis kjent</label><input id="pdfOriginalPages" placeholder="Én per side i valgt fil, f.eks. 12,13,15">
-<label class="checkbox"><input id="pdfReviewed" type="checkbox">Jeg har faktisk gjennomgått hele den valgte filen, inkludert bilder og kildeopplysninger, for identifiserende persondata, bruksrett og riktig avgrensning.</label>
-<button id="pdfUpload" class="secondary" type="button">Les inn gjennomgått PDF</button>
-<p class="helper">Ingen bekreftelse settes automatisk. Velg et allerede gjennomgått utdrag dersom originalen inneholder identifiserende materiale.</p></details>
+<label class="checkbox"><input id="pdfReviewed" type="checkbox">Jeg har faktisk gjennomgått hele den klargjorte PDF-en, inkludert bilder og kildeopplysninger, for identifiserende persondata, bruksrett og riktig avgrensning.</label>
+<button id="pdfConfirm" class="primary" type="button">Bekreft og bruk denne PDF-en</button>
+<p class="helper">Ingen bekreftelse settes automatisk. Kontroller filen som åpnes ovenfor. Klargjøringen utløper etter 15 minutter; opplysninger i sideinnholdet må fortsatt vurderes av deg.</p></div></details>
 <div id="pdfDocument" class="hidden"><h3 id="pdfDocumentName"></h3><p id="pdfCoverageInfo"></p><p id="pdfUnreadable" class="specific-warning hidden"></p><a id="pdfOpen" target="_blank" rel="noopener">Åpne valgt PDF</a><details><summary>Tekst som er hentet ut · kontroller dekningen</summary><div id="pdfPages"></div></details><details><summary>Dokumentidentitet og gjennomgang</summary><pre id="pdfIdentity"></pre></details></div>
 </div><div>
 <label for="pdfQuestion">Hva vil du finne ut?</label><textarea id="pdfQuestion" maxlength="600" rows="3" placeholder="Still ett spørsmål om teksten i valgt PDF"></textarea>

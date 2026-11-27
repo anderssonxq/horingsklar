@@ -103,7 +103,9 @@ class PdfCapacity(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             app=Application(ProductService(Path(d),test_pdf_feature.PdfModel(Path(d))));harness=ValidationPdf(app,fixture)
             body={'filename':FILE.name,'content_b64':base64.b64encode(FILE.read_bytes()).decode(),'review_confirm':False,'synthetic_validation_fixture':fixture['id']}
-            with self.assertRaisesRegex(Failure,'pdf_review_required'):app.pdf.upload_input(body)
+            # Normal uploads may now prepare temporarily, never admit without review.
+            pending=app.pdf.upload_input(body)[2]
+            self.assertEqual(pending['kind'],'pending_prepared_review');self.assertIsNone(pending['human_review'])
             self.assertIsNone(harness.upload_input(body)[2]['human_review'])
             with self.assertRaisesRegex(Failure,'pdf_validation_fixture_mismatch'):harness.upload_input({**body,'content_b64':base64.b64encode(b'%PDF-wrong').decode()})
             app.service.close()

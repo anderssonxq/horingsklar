@@ -66,7 +66,8 @@ def resolve(raw,document,rows):
     # duplicates must never bypass admission. Original model wording stays visible
     # in audit data as well as in the immutable raw response and payload.
     normalized,normalization=deduplicate_points(points)
-    return {'schema_version':1,'contract':'pdf-answer-1','document_id':document['id'],'document_sha256':document['sha256'],
+    return {**({'document_preparation':document['preparation']} if 'preparation' in document else {}),
+        'schema_version':1,'contract':'pdf-answer-1','document_id':document['id'],'document_sha256':document['sha256'],
         'points':normalized,'original_points':points,'point_normalization':normalization,
         'citations':list(citations.values()),'insufficient_support':not points,
         'message':INSUFFICIENT if not points else None,'draft_only':True,'semantic_correctness_proven':False}

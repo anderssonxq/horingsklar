@@ -1,4 +1,58 @@
-# Current status — bounded larger local PDFs, 27 November 2026
+# Current status — automatic PDF document-metadata preparation, 28 November 2026
+
+Normal original-file selection now uses **Klargjør PDF for gjennomgang → open
+the exact prepared PDF → genuine review → Bekreft og bruk denne PDF-en**.
+Supported PDFs need no external metadata script/editing. A fresh local copy
+neutralises document Info/XMP and removes unreachable objects; original files,
+visible content and prior outputs stay unchanged. Original/prepared SHA-256,
+preparation version and safe change categories follow the prepared document's
+identity into new source/citation exports. No removed values enter diagnostics.
+
+Preparation precedes admission, inside the existing cancellable child and one
+60-second overall deadline, with unchanged file/page/text/content-stream/JSON
+ceilings and a bounded output writer. The unchanged privacy guard still rejects
+flagged page text. Preparation/integrity/unsupported/privacy failures are distinct.
+Prepared copies expire after 15 minutes/replacement/graceful shutdown. Refresh
+never restores a checked review box. Bundled synthetic bytes and null review stay
+unchanged. Qwen, prompts, retrieval, notice pipeline and request policy are intact.
+
+**295 Python tests, 20 controller checks and the documented historical demo pass.**
+Seven new synthetic controls cover original Info/XMP `/Order` pattern, obsolete
+metadata, visible rejection, labels/bookmarks/internal links, structural mutation,
+original/prepared limits, malformed/active/encrypted/form rejection, child
+cancellation/timeout cleanup, exact review/viewer/citation binding and expiry.
+Three synthetic pages, including an image, render identically at 144 dpi.
+Edge/Playwright exercised real HTTP/UI prepare/open/review/confirm, checkbox edit
+invalidation, refresh, lazy page text/keyboard opening, visible-pattern rejection,
+bundled PDF and synthetic notice baseline save/refresh. Desktop and 390px mobile
+screenshots were visually inspected; no horizontal overflow or JS errors observed.
+Browser confirmations were simulated only on original synthetic controls, never
+on a real source. Tests used test doubles/baseline, not Qwen completions.
+
+The locally retained **74-page full plan** passed preparation-only through the
+actual bounded worker: **4.547s worker / 4.578s total** on the final source check,
+prepared **4,557,504 bytes**,
+extraction JSON **176,151 bytes**. All text/page/label/root-structure/stream checks
+and unchanged privacy check passed. An earlier concurrent-check observation was
+6.078s / 6.984s; neither is a performance guarantee. No real PDF was admitted or marked reviewed. Full
+page rendering is not performed during ordinary uploads; representative original
+synthetic fixtures provided rendering checks. Source/earlier derivatives remain.
+All **13,700** snapshotted existing run/journal files remained byte-identical;
+development count remains **52**, with **zero new model requests**.
+
+Limitations: encrypted/signed/form/active/embedded-content PDFs and unsupported
+metadata/structures fail explicitly. Existing ceilings can reject complex files
+below 20 MB. Image pixels are not decoded in preparation; encoded image bytes are
+preserved. Passing checks does not establish visible-content privacy, rights or
+semantic answer accuracy. Real human review remains essential. The known multipart
+retrieval issue is separate and unchanged.
+
+Normal desktop launch: `start-horingsklar.cmd --port 8502`, browser
+**http://127.0.0.1:8502**. Loading a model is unnecessary for preparation/review.
+
+## Previous checkpoint (preserved)
+
+# Bounded larger local PDFs, 27 November 2026
 
 One reviewed text-PDF now allows **20,000,000 bytes / 200 physical pages**,
 **1,000,000 text characters total / 60,000 per page**, **60-second extraction**

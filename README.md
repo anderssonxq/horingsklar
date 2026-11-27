@@ -47,11 +47,15 @@ PDF**, skriv under **Hva vil du finne ut?**, og velg **Spør valgt PDF** én gan
 Svaret har eksakte støttesitater og lenker merket **PDF-side N** (fysiske sider;
 trykte sidemerker vises separat). Høringsoversiktens felter endres ikke av svaret.
 
-For egen fil: åpne **Velg en gjennomgått lokal PDF**, velg én tekst-PDF og bekreft
-bare en faktisk gjennomgang av hele valgt fil for persondata, bruksrett og
-avgrensning. Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
+For egen fil: åpne **Velg en lokal PDF og gjennomgå den**, velg originalfilen og
+trykk **Klargjør PDF for gjennomgang**. Appen lager lokalt en kopi med nøytrale
+dokumentmetadata når det trengs. Åpne **nøyaktig PDF som skal brukes**, gjennomgå
+hele filen, inkludert bilder, for persondata, bruksrett og avgrensning, og velg
+**Bekreft og bruk denne PDF-en**. Ingen ekstern metadataredigering er nødvendig
+for støttede filer. Dette er ikke full anonymisering eller personvernklarering.
+Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
 bekreftelse settes automatisk. Maks. 20 000 000 byte / 200 sider og 1 000 000
-teksttegn totalt; uthenting stoppes etter 60 sekunder. En side kan ha høyst
+teksttegn totalt; klargjøring og uthenting har samlet grense på 60 sekunder. En side kan ha høyst
 60 000 teksttegn, med beholdt kompleksitetsgrense for PDF-strømmer. Ingen OCR, kart- eller
 tabellresonnering. PDF-er hentes ikke fra nettet. Innlasting, gjenoppfrisking,
 sideåpning og JSON-nedlasting bruker ingen fullføring; ett spørsmål bruker høyst én.

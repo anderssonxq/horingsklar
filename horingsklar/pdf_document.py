@@ -195,21 +195,24 @@ def review_spec(form,development=False,synthetic=False):
         'original_pages':numbers}}
 
 
-def admit_pdf(raw,filename,review,root,stop,progress=lambda _:None):
+def intake_pdf(raw,filename,root,stop,progress=lambda _:None,prepare=False):
     require(isinstance(raw,bytes) and 0<len(raw)<=POLICY['max_file_bytes'],'pdf_file_limit')
     require(bounded_string(filename,200) and '/' not in filename and '\\' not in filename and filename.lower().endswith('.pdf'),'pdf_filename')
     privacy_backstop(filename);stop.check()
+    started=time.monotonic()
     temp=root/'tmp/pdf-intake';temp.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=temp) as folder:
         folder=Path(folder);source=folder/'input.pdf';output=folder/'extracted.json';source.write_bytes(raw)
+        prepared=folder/'prepared.pdf'
         flags={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
-        progress('Henter tekst fra PDF …')
-        process=subprocess.Popen([sys.executable,'-m','horingsklar.pdf_extract',str(source),str(output)],cwd=PROJECT_ROOT,
+        progress('Klargjør dokumentmetadata og kontrollerer sideinnhold …' if prepare else 'Henter tekst fra PDF …')
+        command=[sys.executable,'-m','horingsklar.pdf_prepare',str(source),str(prepared),str(output)] if prepare else [sys.executable,'-m','horingsklar.pdf_extract',str(source),str(output)]
+        process=subprocess.Popen(command,cwd=PROJECT_ROOT,
             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,**flags)
-        started=time.monotonic()
         try:
             while process.poll() is None:
                 stop.check();require(time.monotonic()-started<POLICY['extraction_seconds'],'pdf_extraction_timeout');time.sleep(.03)
+            stop.check();require(time.monotonic()-started<POLICY['extraction_seconds'],'pdf_extraction_timeout')
             require(output.is_file(),'pdf_invalid')
             require(output.stat().st_size<=POLICY['max_extract_result_bytes'],'pdf_extraction_result_limit')
             data=json.loads(output.read_bytes());require('error' not in data,data.get('error','pdf_invalid'))
@@ -223,20 +226,41 @@ def admit_pdf(raw,filename,review,root,stop,progress=lambda _:None):
         # Filename was checked above. Only page-header planning references have
         # a scoped exception; all other text/metadata retain the ordinary guard.
         pdf_privacy_backstop(data)
-        mapping=(review.get('human_review') or {}).get('original_pages')
-        require(mapping is None or len(mapping)==len(data['pages']),'pdf_page_mapping_invalid')
-        for i,page in enumerate(data['pages']):page['original_page']=mapping[i] if mapping else None
-        digest=sha(raw)
-        if review.get('human_review'):review['human_review']['document_sha256']=digest
-        document={'schema_version':1,'id':'pdf_'+digest[:32],'sha256':digest,'filename':filename,
-            'bytes':len(raw),'extracted_at':datetime.now(timezone.utc).isoformat(),'review':review,
-            'extraction_elapsed_seconds':extraction_elapsed,'extraction_result_bytes':extraction_bytes,**data}
-        document['passages']=passages(document)
-        require(document['passages'],'pdf_no_readable_text')
-        destination=root/'runs/pdf-documents'/document['id'];destination.mkdir(parents=True,exist_ok=True)
-        # Same bytes may be selected with a different explicit coverage review; keep both records.
-        import uuid
-        destination=destination/uuid.uuid4().hex;destination.mkdir()
-        (destination/'document.pdf').write_bytes(raw);(destination/'document.json').write_bytes(canonical(document))
-        document['directory']=str(destination)
-        return document
+        if prepare:
+            require(prepared.is_file() and 0<prepared.stat().st_size<=POLICY['max_file_bytes'],'pdf_file_limit')
+            raw=prepared.read_bytes();require(sha(raw)==data['preparation']['prepared_sha256'],'pdf_preparation_integrity')
+        stop.check();require(time.monotonic()-started<POLICY['extraction_seconds'],'pdf_extraction_timeout')
+        return raw,data,extraction_elapsed,extraction_bytes
+
+
+def store_pdf(raw,filename,review,data,root,stop,elapsed,extraction_bytes):
+    # Review is bound only here, after the user has seen the prepared file.
+    stop.check();pdf_privacy_backstop(data)
+    mapping=(review.get('human_review') or {}).get('original_pages')
+    require(mapping is None or len(mapping)==len(data['pages']),'pdf_page_mapping_invalid')
+    for i,page in enumerate(data['pages']):page['original_page']=mapping[i] if mapping else None
+    digest=sha(raw)
+    if 'preparation' in data:require(data['preparation']['prepared_sha256']==digest,'pdf_preparation_binding')
+    if review.get('human_review'):review['human_review']['document_sha256']=digest
+    document={'schema_version':1,'id':'pdf_'+digest[:32],'sha256':digest,'filename':filename,
+        'bytes':len(raw),'extracted_at':datetime.now(timezone.utc).isoformat(),'review':review,
+        'extraction_elapsed_seconds':elapsed,'extraction_result_bytes':extraction_bytes,**data}
+    document['passages']=passages(document)
+    require(document['passages'],'pdf_no_readable_text')
+    destination=root/'runs/pdf-documents'/document['id'];destination.mkdir(parents=True,exist_ok=True)
+    # Same bytes may be selected with a different explicit coverage review; keep both records.
+    import uuid
+    final=destination/uuid.uuid4().hex
+    # Publish both files together; cancellation/failure removes only this staging directory.
+    with tempfile.TemporaryDirectory(dir=destination) as folder:
+        stage=Path(folder);(stage/'document.pdf').write_bytes(raw);(stage/'document.json').write_bytes(canonical(document))
+        stop.check();stage.rename(final)
+        # TemporaryDirectory tolerates a moved directory on cleanup.
+    document['directory']=str(final)
+    return document
+
+
+def admit_pdf(raw,filename,review,root,stop,progress=lambda _:None):
+    # Existing direct/synthetic route retains its bytes and historical contract.
+    raw,data,elapsed,size=intake_pdf(raw,filename,root,stop,progress)
+    return store_pdf(raw,filename,review,data,root,stop,elapsed,size)

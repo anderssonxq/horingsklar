@@ -195,7 +195,8 @@ def make_handler(app):
             if path.startswith('/pdf/'):
                 parts=path.split('/');doc=app.pdf.viewer.get(parts[2]) if len(parts)==4 and parts[3]=='document.pdf' else None
                 if doc:
-                    raw=(Path(doc['directory'])/'document.pdf').read_bytes()
+                    try:raw=(Path(doc['directory'])/'document.pdf').read_bytes()
+                    except OSError:return self.send(404,{'error':'PDF-en er ikke tilgjengelig i denne økten.'})
                     from .common import sha
                     if sha(raw)==doc['sha256']:return self.send(200,raw,'application/pdf')
                 return self.send(404,{'error':'PDF-en er ikke tilgjengelig i denne økten.'})
@@ -254,8 +255,8 @@ def make_handler(app):
                     if not 0<length<=app.pdf.limits()['max_upload_body_bytes']:raise Failure('pdf_file_limit')
                 elif not 0<length<=65536:raise Failure('input_too_large')
                 body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
-                if path in ('/api/pdf/upload','/api/pdf/ask'):
-                    return self.send(202,app.pdf.public(app.pdf.begin(body,self.headers.get('X-Horingsklar-Session'),upload=path.endswith('upload'))))
+                if path in ('/api/pdf/upload','/api/pdf/ask','/api/pdf/confirm'):
+                    return self.send(202,app.pdf.public(app.pdf.begin(body,self.headers.get('X-Horingsklar-Session'),upload=path.endswith('upload'),**({'confirm':True} if path.endswith('confirm') else {}))))
                 if path=='/api/session':return self.send(200,app.draft(self.headers.get('X-Horingsklar-Session'),body))
                 if path=='/api/fetch':return self.send(202,app.fetch(body,self.headers.get('X-Horingsklar-Session')))
                 if path=='/api/cancel-fetch':return self.send(200,app.cancel_fetch(self.headers.get('X-Horingsklar-Session')))
@@ -301,7 +302,7 @@ def main():
     if args.open_browser:webbrowser.open(url)
     try:server.serve_forever(poll_interval=.2)
     except KeyboardInterrupt:pass
-    finally:server.server_close();app.service.close()
+    finally:server.server_close();app.pdf.close();app.service.close()
 
 
 if __name__=='__main__':raise SystemExit(main())
