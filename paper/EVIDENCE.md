@@ -1,3 +1,22 @@
+# Full-plan multipart answer and admission usability — 28 November 2026
+
+The new original user export is `horingsklar-pdf-svar (1).json`, 17,859 bytes, SHA-256 `856cdc63e52190d7275d58decbc6d0a19f07b429593c309f1d33a93e99305d72`. It is preserved unchanged outside the repository; selected fields omit local runtime paths. The original width observation and frozen evaluation remain unchanged.
+
+| Claim | Evidence and limit |
+|---|---|
+| One saved action | Run `20261127T230356496071Z-838e7bac`, UTC start `2026-11-27T23:03:56.496071+00:00` (28 November in Oslo); 1 sent/completed request, 10.297 s service time, 9.969 s generation, 2,427 prompt tokens. Saved is application status, not a semantic-completeness verdict. |
+| Same recorded document | Hash `d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82`, equal to the width export. Full 74-page/v2 identity remains context-derived; PDF bytes were not supplied. |
+| Supported but incomplete | Rationale and farmland trade-off are supported by page-17/page-42 quotations. The requested speed qualification is absent. The extra page-15 citation gives background but does not independently support the seven-home detail. |
+| Known warning not supplied | The final six IDs identify physical pages 17, 33, 19, 30, 15 and 42. Original physical page 23, known from earlier excerpts, is absent. In source `921909b`, result IDs are written after context fitting and correspond to supplied rows. |
+| Causal limit | No native retrieval trace, full rankings or text of uncited passages was uploaded. Missing the known page supports a coverage diagnosis, but the exact ranking mechanism and any equivalent warning elsewhere remain unverified. No claim that all remaining passages lack the warning. |
+| Internal checks | Recomputed all 3 citation IDs; hashes agree, lengths match offsets, IDs resolve and occur among supplied IDs. Each answer text occurs in at least one cited quote after whitespace normalisation. These checks are internal and cannot authenticate actual PDF page contents. |
+| Metadata preparation is external | Current source `921909b`: `pdf_extract.extract` reads Info metadata; `pdf_privacy_backstop` scans it; `admit_pdf` hashes and saves accepted original input bytes. There is no metadata-cleaning step in this upload path. `pdf_web` routes uploads directly to admission. The separate neutral-metadata preparation is not delivered application automation. |
+| Proposed improvement | Bounded in-app preparation of a derived PDF, preserving content/navigation/source identity and visible-content review, is proposed. Do not state that metadata cleaning proves anonymisation or enables arbitrary PDF inputs. |
+
+`paper/full-plan-multipart-observation-20261128.json` retains the selected fields, internal checks, scope and provisional agent assessment. Human gold is not asserted; no product changes, new model requests, historical rewriting or frozen-score changes occurred in this paper session.
+
+---
+
 # User-operated full-plan width answer — 27 November 2026
 
 The user supplied the original `horingsklar-pdf-svar(1).json` answer export: 14,335 bytes, SHA-256 `2e918609792c5d1b0922ee802f4b2fe79bd562058413f08cff3a57a0acb5cca2`. The paper session read it directly and checked its internal bindings. No PDF bytes or native runtime trace were supplied for this action. The full 74-page/v2 identity follows the preceding preparation and user test context; the export itself does not contain the filename or total page count. This is distinct from the earlier preparation account and frozen evaluation.
