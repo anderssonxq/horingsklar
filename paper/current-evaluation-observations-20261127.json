@@ -1228,7 +1228,6 @@
     "code_identity": "Initial and repair working trees were dirty over b2bf261. Exact source hashes retained. Final delivery commit is not retrospectively the clean revision of each request.",
     "review_status": "Awaiting student semantic review; no human review asserted."
   },
-  "remaining_original_console": "tmp/product-live-initial-log.txt (identified in operator-provided Codex transcript; not yet retrieved or committed)",
   "shared_model_configuration": {
     "model_config": {
       "model": {
@@ -1285,5 +1284,21 @@
       "schema_version": 1
     },
     "engine_sha256": "e3f1dd0350ba0f4a1d7cbd6d460b5a8d534dc7a80938c405e1d8cd66e60fa6fd"
-  }
+  },
+  "preserved_original_console": {
+    "evidence_commit": "dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4",
+    "original_path": "evaluation/results/20261127-initial-console.txt",
+    "original_sha256": "8e0d5ed92acf8717924ceeb2f8fcb688aba4a616efc354cfd7edb56540e90a12",
+    "original_encoding": "UTF-16LE with BOM",
+    "original_size_bytes": 2620,
+    "reading_copy_path": "evaluation/results/20261127-initial-console-reading-copy.txt",
+    "paper_copy": "current-evaluation-console.txt",
+    "reading_copy_sha256": "01adf66fdea87c4d55b421d7aa5b92a6efa2d7c4e92346afbe467905c05067e2",
+    "reading_copy_encoding": "UTF-8",
+    "reading_copy_size_bytes": 1309,
+    "ordered_17_case_ids_classifications_timings_manifest_and_result_path_match": true,
+    "paper_only_typeset_wrapping": true,
+    "repair_console": "Not found; existing structured repair output retained, no transcript invented."
+  },
+  "later_acceptance_index": "acceptance-observations-20261127.json (separate observation, not a replacement or rescore)"
 }

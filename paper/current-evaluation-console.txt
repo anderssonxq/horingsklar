@@ -1,0 +1,19 @@
+{"mode": "LIVE local model", "planned_cases": ["notice-original-library", "notice-normal", "notice-uncertain", "notice-instruction", "notice-rejected", "pdf-proposal", "pdf-under16", "pdf-scope", "pdf-cost", "pdf-typo", "pdf-variation", "fault-facts-outage", "fault-facts-malformed", "fault-summary-timeout", "fault-summary-malformed", "token-bounds", "cancel-double-refresh"], "planned_max_completions": 15, "manifest_sha256": "756da84dea0c61ef31630036e0cc5bec8671391a236800d24fbb5148019b9ab2"}
+notice-original-library execution_failure 16.922
+notice-normal correct_answer_provisional 9.672
+notice-uncertain correct_answer_provisional 6.89
+notice-instruction correct_answer_provisional 11.438
+notice-rejected correct_rejection 0.016
+pdf-proposal correct_answer_provisional 2.859
+pdf-under16 wrong_answer 1.453
+pdf-scope wrong_answer 1.907
+pdf-cost justified_insufficient_support 0.703
+pdf-typo avoidable_abstention 0.0
+pdf-variation correct_answer_provisional 2.422
+fault-facts-outage fault_propagated 0.156
+fault-facts-malformed fault_propagated 0.188
+fault-summary-timeout fault_propagated 1.031
+fault-summary-malformed fault_propagated 0.328
+token-bounds bounds_enforced 0.562
+cancel-double-refresh cancellation_preserved 1.313
+Results: runs\current-product-evaluation\20261127-initial

@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-27",
+  "purpose": "Derived paper index of later normal-use acceptance; not an unchanged raw download, a new experiment, or a rescore of the frozen suite.",
+  "delivery_commit": "dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4",
+  "tested_source_commit": "ddbb40a5ba9e624cb61751b68b7503a9a6367979",
+  "source_paths": [
+    "evaluation/results/20261127-acceptance.json",
+    "evaluation/results/20261127-acceptance.md",
+    "evaluation/results/20261127-console-provenance.md",
+    "docs/SETUP.md"
+  ],
+  "operator_note": "Agent-operated browser acceptance explicitly authorised by the user; only original synthetic fixtures, no invented human review.",
+  "browser": "Installed Edge, headless; actual current UI, no fixture-rendered or simulated answer",
+  "source": {
+    "all_archived_files_still_match": true,
+    "archive_sha256": "f76892ab063a7ad3c1ab7e0c1551398b0377a7c71da3151c8337e1a381f41803",
+    "archived_file_count": 3784,
+    "assets": "explicit verified desktop asset cache; not a cold model download",
+    "export_relative_path": "tmp/Closeout clean acceptance 20261127 ddbb40a",
+    "initially_absent": [
+      ".git",
+      ".venv",
+      "runs",
+      "task-state",
+      "model-assets",
+      "runtime-assets"
+    ],
+    "main_app_8501_untouched": true,
+    "max_notice_completions": 2,
+    "max_pdf_completions": 1,
+    "mode": "normal presentation",
+    "no_automatic_retries": true,
+    "planned_notice_actions": 1,
+    "planned_pdf_question_actions": 1,
+    "python": "independent CPython 3.12.10 x64 (existing prepared installation, not Codex)",
+    "source_commit": "ddbb40a5ba9e624cb61751b68b7503a9a6367979"
+  },
+  "software": {
+    "pypdf": "7.1.0",
+    "python": "3.12.10 x64 independent CPython",
+    "tzdata": "2026.6"
+  },
+  "setup_note": "Fresh committed Git archive, no pre-existing environment/runs. Documented CMD start created venv and installed declared dependencies; assets copied through explicit verified cache with staged promotion. Not a cold model download.",
+  "actual_requests_sent": 3,
+  "actual_requests_completed": 3,
+  "actual_completions": 3,
+  "actions": {
+    "notice": {
+      "run_id": "20261127T153548303904Z-850feeef",
+      "metadata": {
+        "elapsed_seconds": 20.343,
+        "engine_sha256": "d80e4d94e60402c2c10f8d2aeeaa7959b6bfa870bfcf9840672443acc0a0442c",
+        "failure_code": null,
+        "generation_seconds": 10.594,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "origin": "deliberate_user_action",
+        "prompt_tokens": 176,
+        "reference_clock": "2026-11-27T16:35:48.369128+01:00",
+        "requests_completed": 2,
+        "requests_sent": 2,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 9.266,
+            "prompt_tokens": 1854,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          },
+          {
+            "generation_seconds": 1.328,
+            "prompt_tokens": 176,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "summary",
+            "status": "accepted"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "draft_checks_passed_not_semantic_proof"
+      },
+      "browser_wall_seconds": 20.622,
+      "durable_intent_count": 2,
+      "runtime": {
+        "device": "Vulkan0",
+        "executable_sha256": "00d50686815af38249d0218c91558fbd0e9093ac8c074bac86196907f4305e31",
+        "mode": "vulkan",
+        "selected_device_enumeration": "Vulkan0: AMD Radeon RX 6950 XT (16368 MiB, 15569 MiB free)",
+        "startup_fallbacks": [],
+        "version": "version: 0.9.0-dev (build 12110, commit cd959bae9)\r\nbuilt with Clang 20.1.8 for Windows x86_64\r\n"
+      },
+      "checks": {
+        "case_reference": true,
+        "deadline": true,
+        "download_matches_result": true,
+        "event_audience": true,
+        "exact_source_and_candidate_bindings": true,
+        "generated_summary": true,
+        "meeting": true,
+        "respondents": true,
+        "result_binding": true,
+        "separate_evidence": true,
+        "source_focus": true
+      },
+      "raw_response_sha256": {
+        "raw-response.bin": "6c1445d40befd81e280b2ea46d19311000f237b953d384a6dc5973348bc615ac",
+        "summary/raw-response.bin": "20fe9ea5f760496ed06d3ae08960942c5165f8ff2dd5892ac177633decd89cda"
+      },
+      "result": {
+        "audience": {
+          "evidence": [
+            "ev-e3581017938ee428c111c272"
+          ],
+          "state": "known",
+          "value": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00."
+        },
+        "binding": {
+          "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+          "catalogue_version": "development-1",
+          "packet_id": "notice_a66162ec8cf40886",
+          "packet_sha256": "f6b4a391e5aa08389d2337b7bfd4ed04bce1ab8113bb9097d79c34d595175774",
+          "reference_clock": "2026-11-27T16:35:48.369128+01:00",
+          "source_sha256": {
+            "s1": "a66162ec8cf4088680563f746c0baf330c0610ac67172e2a92acdc2a45ca96d0"
+          }
+        },
+        "case_reference": {
+          "evidence": [
+            "ev-147d37fe3afbdb9566954b0d"
+          ],
+          "state": "known",
+          "value": "2026/963"
+        },
+        "current_field_assessment": {
+          "decisions": [
+            {
+              "clauses": [
+                {
+                  "decision": "retain",
+                  "end": 356,
+                  "reason": "explicit_current_request",
+                  "start": 232,
+                  "text": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00"
+                }
+              ],
+              "context": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00.",
+              "decision": "retain",
+              "end": 357,
+              "evidence": [
+                "ev-e3581017938ee428c111c272"
+              ],
+              "field": "feedback_request",
+              "reason": "explicit_current_request",
+              "start": 232,
+              "text": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00."
+            }
+          ],
+          "derived_from": "unchanged_model_proposal",
+          "model_accuracy_proven": false,
+          "policy": "current-mentions-1",
+          "states": {
+            "feedback_request": "supported",
+            "individual_conversations": "not_extracted"
+          }
+        },
+        "current_field_source_information": [],
+        "deadline": {
+          "calendar": {
+            "days": 21,
+            "instant": "2026-12-18T12:00:00+00:00",
+            "status": "future"
+          },
+          "date": {
+            "reasons": [],
+            "state": "known",
+            "value": "2026-12-18"
+          },
+          "evidence": [
+            "ev-71da640659c2a54d4c1c6c28"
+          ],
+          "time": {
+            "reasons": [],
+            "state": "known",
+            "value": "13:00"
+          }
+        },
+        "draft_only": true,
+        "event_audience": [
+          {
+            "evidence": "ev-8952dc47c92eb8a732689b1a",
+            "wording": "Folkemøte for lokale lag og foreninger: 2. desember 2026 kl. 17.30."
+          }
+        ],
+        "events": [
+          {
+            "calendar": {
+              "days": 5,
+              "instant": "2026-12-02T16:30:00+00:00",
+              "status": "future"
+            },
+            "date": {
+              "reasons": [],
+              "state": "known",
+              "value": "2026-12-02"
+            },
+            "evidence": [
+              "ev-829aa69aa7fcb3a32b3e4440"
+            ],
+            "role": "meeting",
+            "time": {
+              "reasons": [],
+              "state": "known",
+              "value": "17:30"
+            }
+          }
+        ],
+        "individual_conversations": [],
+        "input_kind": "SYNTHETIC",
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "narrative_semantics_verified": false,
+        "overview": {
+          "feedback_request": [
+            {
+              "basis": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00.",
+              "evidence": [
+                "ev-e3581017938ee428c111c272"
+              ],
+              "kind": "source_excerpt",
+              "text": "Vi ber kommuner og frivillige organisasjoner om innspill til åpningstidene og møteplassene innen 18. desember 2026 kl. 13.00."
+            }
+          ],
+          "submission": [
+            {
+              "basis": "Innspill og merknader merkes med «2026/963» og leveres skriftlig via svarskjemaet i kunngjøringen.",
+              "evidence": [
+                "ev-b4b19a11501dc73f0e966db0"
+              ],
+              "kind": "source_excerpt",
+              "text": "Innspill og merknader merkes med «2026/963» og leveres skriftlig via svarskjemaet i kunngjøringen."
+            }
+          ],
+          "summary": [
+            {
+              "basis": "Forslaget til bibliotekplan vil gi lengre åpningstid og flere møteplasser. Målet er at flere skal få tilgang til bibliotekets tilbud.",
+              "evidence": [
+                "ev-0ed87ba4b0b83fb60d42d308"
+              ],
+              "kind": "model_summary",
+              "text": "Forslaget til bibliotekplan vil gi lengre åpningstid og flere møteplasser. Målet er at flere skal få tilgang til bibliotekets tilbud."
+            }
+          ]
+        },
+        "packet_id": "notice_a66162ec8cf40886",
+        "publication_dates": [],
+        "reference_clock": "2026-11-27T16:35:48.369128+01:00",
+        "schema_version": 10,
+        "secondary_information": [],
+        "semantic_correctness_proven": false,
+        "status": "ready_for_review",
+        "subject": {
+          "evidence": [
+            "ev-02b3a723506fbf616dae9051"
+          ],
+          "label": "Kultur og bibliotek",
+          "state": "known",
+          "value": "culture"
+        },
+        "summary_editorial_omissions": [],
+        "summary_generated_sentences": [
+          "Forslaget til bibliotekplan vil gi lengre åpningstid og flere møteplasser. Målet er at flere skal få tilgang til bibliotekets tilbud."
+        ],
+        "summary_sources": [
+          "ev-0ed87ba4b0b83fb60d42d308"
+        ],
+        "summary_status": "model_summary",
+        "temporal_dispositions": [
+          {
+            "id": "ev-71da640659c2a54d4c1c6c28",
+            "reason": null,
+            "role": "deadline"
+          },
+          {
+            "id": "ev-829aa69aa7fcb3a32b3e4440",
+            "reason": null,
+            "role": "meeting"
+          }
+        ],
+        "unassigned_dates": []
+      }
+    },
+    "pdf": {
+      "run_id": "20261127T153610173538Z-521f70ab",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 2.703,
+        "generation_seconds": 2.625,
+        "model_calls": 1,
+        "origin": "deliberate_user_action",
+        "prompt_tokens": 311,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 2.625,
+            "prompt_tokens": 311,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-11-27T15:36:10.173538+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "browser_wall_seconds": 2.744,
+      "durable_intent_count": 1,
+      "runtime": {
+        "device": "Vulkan0",
+        "executable_sha256": "00d50686815af38249d0218c91558fbd0e9093ac8c074bac86196907f4305e31",
+        "mode": "vulkan",
+        "selected_device_enumeration": "Vulkan0: AMD Radeon RX 6950 XT (16368 MiB, 15569 MiB free)",
+        "startup_fallbacks": [],
+        "version": "version: 0.9.0-dev (build 12110, commit cd959bae9)\r\nbuilt with Clang 20.1.8 for Windows x86_64\r\n"
+      },
+      "checks": {
+        "area_120": true,
+        "download_matches_result": true,
+        "exact_document_page_quote_binding": true,
+        "page_link_document_hash": true,
+        "page_link_http_200": true,
+        "page_link_opened_at_2": true,
+        "physical_page_2": true,
+        "purpose": true,
+        "quote_focus": true,
+        "reading_room": true,
+        "reading_room_only_scope": true
+      },
+      "raw_response_sha256": {
+        "pdf_answer/raw-response.bin": "0ceb8f863e757e544958338f8a1ab52adc0c30e9892a1eb901b2b595fb162dd1"
+      },
+      "result": {
+        "citations": [
+          {
+            "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+            "end": 249,
+            "id": "p2_4224c64e5ea2d82ebbf0",
+            "original_page": null,
+            "page": 2,
+            "printed_label": "1",
+            "quote": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1",
+            "start": 0
+          }
+        ],
+        "contract": "pdf-answer-1",
+        "document_id": "pdf_a8faba22569513d32dd5654d35a73d95",
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "draft_only": true,
+        "insufficient_support": false,
+        "message": null,
+        "model_calls": 1,
+        "original_points": [
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Forslaget ved biblioteket Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+          },
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Formålet er å gi et roligere sted for lesing og selvstendig arbeid."
+          },
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Arealet gjelder leserommet, ikke resten av biblioteket."
+          }
+        ],
+        "point_normalization": {
+          "removed_duplicates": [],
+          "version": "exact-duplicate-points-1"
+        },
+        "points": [
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Forslaget ved biblioteket Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+          },
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Formålet er å gi et roligere sted for lesing og selvstendig arbeid."
+          },
+          {
+            "evidence": [
+              "p2_4224c64e5ea2d82ebbf0"
+            ],
+            "text": "Arealet gjelder leserommet, ikke resten av biblioteket."
+          }
+        ],
+        "question": "Hva skal bygges ved biblioteket?",
+        "retrieved_passage_ids": [
+          "p2_4224c64e5ea2d82ebbf0"
+        ],
+        "schema_version": 1,
+        "semantic_correctness_proven": false
+      },
+      "question": {
+        "document_id": "pdf_a8faba22569513d32dd5654d35a73d95",
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "question": "Hva skal bygges ved biblioteket?"
+      },
+      "page_link_check": {
+        "http_status": 200,
+        "note": "Session capability URL retained only in ignored original capture; not published.",
+        "opened_at_fragment": "#page=2",
+        "physical_page": 2,
+        "printed_label": "1",
+        "returned_document_hash_matches": true
+      }
+    }
+  },
+  "browser_checks": {
+    "no_additional_fetches_or_actions": true,
+    "one_notice_one_question": true,
+    "refresh_restores_both_results": true,
+    "synthetic_pdf_review_null": true
+  },
+  "action_posts": {
+    "notice": 1,
+    "pdf_extract": 1,
+    "pdf_question": 1
+  },
+  "forbidden_requests": [],
+  "page_errors": [],
+  "lifecycle": {
+    "acceptance_http_closed": true,
+    "all_own_jobs_terminal_saved_before_shutdown": true,
+    "graceful_shutdown_requested": true,
+    "original_desktop_app_untouched": true,
+    "verified_owned_launcher": true
+  },
+  "preservation": {
+    "changed_or_missing": [],
+    "desktop_development_total_used": 50,
+    "desktop_policy_v2_intent_files": 30,
+    "old_frozen_classifications_and_full_json_unchanged": true,
+    "pre_existing_files_verified": 13574
+  },
+  "limitations": [
+    "Only two original-synthetic observations; no broad live-suite rerun or real notice fetch.",
+    "Desktop Vulkan0 only; other hardware, CPU completion performance and cold network asset downloading untested.",
+    "The PDF answer includes a heading in its first point; supported content is complete in this observation.",
+    "Earlier under-16, typo and lexical scope-check results remain unchanged and unresolved by these fixes.",
+    "OS process-kill/power-loss cache interruption was not simulated; small controlled interruption/mismatch tests passed."
+  ],
+  "reported_regression_gates": {
+    "python_tests": 280,
+    "controller_checks": 20,
+    "historical_demo_passed": true,
+    "rerun_by_paper_session": false
+  },
+  "original_console": {
+    "evidence_commit": "dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4",
+    "original_path": "evaluation/results/20261127-initial-console.txt",
+    "original_sha256": "8e0d5ed92acf8717924ceeb2f8fcb688aba4a616efc354cfd7edb56540e90a12",
+    "original_encoding": "UTF-16LE with BOM",
+    "original_size_bytes": 2620,
+    "reading_copy_path": "evaluation/results/20261127-initial-console-reading-copy.txt",
+    "paper_copy": "current-evaluation-console.txt",
+    "reading_copy_sha256": "01adf66fdea87c4d55b421d7aa5b92a6efa2d7c4e92346afbe467905c05067e2",
+    "reading_copy_encoding": "UTF-8",
+    "reading_copy_size_bytes": 1309,
+    "ordered_17_case_ids_classifications_timings_manifest_and_result_path_match": true,
+    "paper_only_typeset_wrapping": true,
+    "repair_console": "Not found; existing structured repair output retained, no transcript invented."
+  },
+  "new_model_requests_from_paper_session": 0,
+  "interpretation": "Two bundled synthetic paths operated through real UI with fresh inference on one desktop GPU using verified cached assets. Scope is installation/use acceptance, not general answer accuracy, a cold-download test, or human benchmark."
+}

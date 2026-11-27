@@ -1,3 +1,38 @@
+# Clean-export acceptance and original console — 27 November 2026
+
+This paper-only revision uses exact product delivery `dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4`. The acceptance executed source `ddbb40a5ba9e624cb61751b68b7503a9a6367979`, committed before export and inference. The later delivery adds documentation and evidence, with no different tested implementation. These observations supersede the setup/raw-console pending statements in the historical maps below; they do not replace the frozen evaluation or alter its grades. This writing session made no application or model requests.
+
+| Added or revised claim | Exact source and practical limit |
+|---|---|
+| Clean exported setup | `evaluation/results/20261127-acceptance.json`, `source` and `setup_note`: path with spaces, initially no `.git`, `.venv`, runs or model/runtime assets; independent CPython 3.12.10 x64; declared dependencies installed; verified explicit cached assets. All 3,784 archived source files still matched. No cold network model download. |
+| Actual browser and backend | Same JSON `browser`, `operator_note`, `model_before`/`model_after` and per-action runtime records: agent-operated installed Edge, headless, actual UI with fresh inference; Vulkan0 / AMD Radeon RX 6950 XT, Qwen3-8B Q4_K_M and llama.cpp b12110. Application `deliberate_user_action` metadata is not a claim of human operation. |
+| Notice action | Run `20261127T153548303904Z-850feeef`: 20.343 s service / 20.622 s browser, two completions including initial model startup. 18 December 13:00 deadline, 2 December 17:30 meeting, disjoint respondent/event evidence, case 2026/963 and a supported generated summary. Stored source slices and result binding were independently checked. |
+| PDF action | Run `20261127T153610173538Z-521f70ab`: 2.703 s service / 2.744 s browser, one completion after the model was loaded. The answer retains the new 120 m² reading room, quieter reading/independent-work purpose and reading-room-only scope. Citation binds to physical page 2 / printed label 1; `#page=2` link served HTTP 200 and the correct PDF hash. Synthetic human review remains null. The first answer point includes the source heading. |
+| UI and exports | Browser checks record quotation navigation/keyboard focus, JSON equality, Markdown inspection, saved-answer recovery after refresh and no extra action POST. Committed screenshots were visually inspected by the acceptance operator. Original downloads remain local; shareable JSON is explicitly derived, and the committed notice Markdown reading copy explicitly omits the local technical trace. Neither is mislabelled as an unchanged raw download. |
+| Accounting | Three sent/completed native intents across the two actions, no retry. These run records belong to the clean export, separate from the unchanged development journal of 50. No initial outcome was rescored. |
+| Cache-copy repair | `scripts/download_prototype.py` at tested source ddbb40a: owned exclusive staging file, complete size/hash check, no overwrite of an existing final destination, own-staging-only cleanup. Small handled-interruption/recovery/mismatch controls passed. Abrupt OS termination/power loss and a multi-GB interruption were not exercised. |
+| Evaluation-binding repair | `horingsklar/evaluate_product.py::case_record`: either failed required source-span or result binding now forces `execution_failure` with `evaluation_binding_failed`. Separate corrupted-source and corrupted-result controls fail; the valid control remains provisionally correct. Original evaluation JSON and frozen rubric remain unchanged. |
+| Current regression gates | Acceptance report records 280 Python tests, 20 controller checks and historical demo passing. These are reported execution results, not newly rerun by the paper session or model-accuracy observations. |
+| Unchanged scope limits | Two original-synthetic observations, cached-asset setup and desktop Vulkan only. Cold downloads, other hardware/CPU completion performance, official-source-fetch availability and general accuracy are not established by this check. Earlier under-16 omission, typo abstention and lexical scoring mismatch remain visible. |
+
+## Full initial-run console provenance
+
+`evaluation/results/20261127-initial-console.txt` is the preserved original evaluator console, 2,620 bytes, UTF-16LE with BOM. SHA-256:
+
+`8e0d5ed92acf8717924ceeb2f8fcb688aba4a616efc354cfd7edb56540e90a12`
+
+The Git blob identity is `ffb580bcd249c18f236679d79dab3eff48fae998`. The connector presents the decoded original as text; encoding that same text back to UTF-16LE with BOM reproduces both its documented SHA-256 and Git blob identity. This byte-identity check did not regenerate a run or produce a substitute original.
+
+The paper input `current-evaluation-console.txt` is an unchanged copy of the committed `evaluation/results/20261127-initial-console-reading-copy.txt`, 1,309 bytes, UTF-8. Its SHA-256 is:
+
+`01adf66fdea87c4d55b421d7aa5b92a6efa2d7c4e92346afbe467905c05067e2`
+
+Its text equals the decoded original, including CRLF line endings. All 17 ordered case IDs, classifications and timings, the planned manifest hash and final results line match the retained structured record. The appendix only wraps the displayed lines. This is the evaluator's full initial console, not every separately retained native runtime log. No standalone repair console was found; its existing saved structured output remains, without an invented transcript.
+
+`acceptance-observations-20261127.json` is the derived paper index. It cites the full original acceptance record and keeps these two actions separate from the earlier frozen suite. Student verification, genuine meeting records, the Compulsory 2 comparison and final access/tag decisions remain open.
+
+---
+
 # Synthetic demonstration rationale — 27 November 2026
 
 The student confirms in the project conversation that the presentation used synthetic consultation and PDF material, and requests an explanation of the choice. The paper now distinguishes the source material from live application execution. This is a retrospective analysis of the demonstration design; it does not manufacture a formally documented prior decision.
