@@ -28,5 +28,23 @@
     "No claim of independently verified correctness of every on-stage answer or validation by intended end users.",
     "The new forecasting study described in the paper is a proposal, not implemented functionality, a demonstrated data source, or a confirmed new exam requirement."
   ],
-  "proposed_report_implication": "Clarify operator-visible progress/recovery and investigate a reproducible cause; define future forecasting by a narrow event, time horizon and suitable historical evidence before implementation."
+  "proposed_report_implication": "Clarify operator-visible progress/recovery and investigate a reproducible cause; define future forecasting by a narrow event, time horizon and suitable historical evidence before implementation.",
+  "demonstration_materials": {
+    "confirmed_by_student": "Synthetic consultation notice and synthetic PDF were used in the presentation.",
+    "request": "Explain the choice compared with a real consultation or real PDF.",
+    "known_fixture_properties": "Original synthetic library fixtures; bundled three-page PDF; facts available for source comparison.",
+    "rationale_status": "Retrospective methodological explanation of advantages and limitations; not an assertion that every motive was documented beforehand.",
+    "advantages": [
+      "Small source text makes expected facts inspectable during the demonstration.",
+      "Fixed bundled inputs can be reused across computers without a changing public webpage or transferring a reviewed real excerpt.",
+      "Invented examples avoid projecting real identifying details."
+    ],
+    "limits": [
+      "Does not exercise official URL fetching or real-source review.",
+      "Does not establish performance on long or complex real PDF layouts.",
+      "Familiar constructed examples are not independent gold or a generalisation benchmark.",
+      "Fixed inputs do not guarantee identical model outputs."
+    ],
+    "complementary_evidence": "Separate development cases use a 12-page excerpt of the real 74-page fv.33 plan; before/after retrieval failures remain preserved."
+  }
 }

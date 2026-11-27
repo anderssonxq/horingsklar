@@ -1,3 +1,19 @@
+# Synthetic demonstration rationale — 27 November 2026
+
+The student confirms in the project conversation that the presentation used synthetic consultation and PDF material, and requests an explanation of the choice. The paper now distinguishes the source material from live application execution. This is a retrospective analysis of the demonstration design; it does not manufacture a formally documented prior decision.
+
+| Claim | Evidence and limit |
+|---|---|
+| Small, checkable PDF example | At product commit `0eb8a4831f3918fc52fc7c74d616d63955d229e6`, `examples/pdf/synthetic-library.json` identifies an original agent-authored, three-page development fixture, not human gold. The preserved PDF question/results include the 120m² reading-room facts. Known facts are comparison criteria, not canned generated answers or training evidence. |
+| Bundled materials and portability | The synthetic examples are project inputs used in the retained rehearsal and evaluation. Their stable local content avoids a live county-page fetch or transfer of a reviewed real-document excerpt for that demonstration path. This does not show that the entire application needs no installation or that model outputs are deterministic. |
+| Original invented content | The fixture provenance states no real/private source. This limits exposure of real identifying details. It is not a claim of a legal/privacy ban on using public planning documents, or the sole motivation for the choice. |
+| Scope of live demonstration | Student account identifies synthetic notice/PDF use and the notice retry after refresh. Synthetic inputs exercise the core analysis workflow; official URL fetching and real-source review are different paths. Exact live run IDs and detailed PDF outcome remain unavailable. |
+| Limits and complementary real cases | Existing paper Table 2 and the historical source map identify a 12-page excerpt from the 74-page fv.33 plan and the width/multipart retrieval cases. These are separate development observations, not on-stage real-document runs or a representative benchmark. Rehearsal synthetic failures remain in the report. |
+
+The earlier `docs/DEMO-GUIDE.md` supports distinguishing live actions from saved views and recommends the synthetic PDF, but its older date/storyline is not used as proof of what actually happened on stage. The student account supplies that evidence.
+
+---
+
 # Participant presentation account — received 27 November 2026
 
 The presenting student supplied the live account in the project conversation on 27 November. This section and `presentation-observations-20261127.json` supersede earlier statements that presentation observations had not been supplied. No product experiment, model request or forensic diagnosis was performed in this paper edit.

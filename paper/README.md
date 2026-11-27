@@ -1,6 +1,6 @@
 # Høringsklar white paper — results update, 27 November 2026
 
-This is a working paper for student verification and editing, not a final submission. The current edit updates paper commit `b35cd001789174093f4412c7ad9a2777f9f809ee` with the presenting student's account supplied on 27 November. The technical results still refer to product/evaluation delivery `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
+This is a working paper for student verification and editing, not a final submission. The current edit updates paper commit `241fef74b4dca6d3a78be1c7732b52449869f471` with an explanation of the synthetic demonstration materials, following the presenting student's account supplied on 27 November. The technical results still refer to product/evaluation delivery `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
 
 ## Argument and current contents
 
@@ -8,7 +8,9 @@ Working question: **How can Høringsklar produce checkable consultation overview
 
 The paper follows the user need through the implemented architecture, observed outcomes, stress behaviour, reproducibility and reflection. The preceding revision replaced proposed current-product evaluation and stress protocols with preserved 27 November results. It retains the earlier real-document development cases and the four 25 November rehearsal actions as separate kinds of evidence.
 
-The live presentation account is now included. The first library-notice analysis could not proceed, but worked after a browser refresh, with a slight unmeasured delay. The participant reports that the rest went well. The cause, error and run identity are unknown; the account is not attributed to the earlier rehearsal failure. The reported feedback asked what continuing development would mean and suggested prediction. Forecasting is described as a proposed feasibility study, not a delivered feature or a newly confirmed exam requirement.
+The live presentation account is included. The first library-notice analysis could not proceed, but worked after a browser refresh, with a slight unmeasured delay. The participant reports that the rest went well. The cause, error and run identity are unknown; the account is not attributed to the earlier rehearsal failure. The reported feedback asked what continuing development would mean and suggested prediction. Forecasting is described as a proposed feasibility study, not a delivered feature or a newly confirmed exam requirement.
+
+The discussion now explains the synthetic notice/PDF choice: small inspectable inputs, known facts for comparison, portable bundled materials and no need to project real identifying details. Synthetic input and live execution are distinct. These practical advantages are a retrospective explanation, not invented evidence of a prior formal decision. The presentation does not validate official URL fetching, real-source review, complex PDF extraction or generalisation. The earlier real fv.33 excerpt cases are connected as complementary, limited development evidence.
 
 The 17-case suite contains ten model-behaviour cases, one admission rejection, four simulated dependency faults and two bounds/cancellation controls. It is not a single model-accuracy denominator. The two original `wrong_answer` labels are explained separately: a genuine conditions-coverage failure and a correct central scope answer rejected by a literal-number check, with irrelevant extra content. All semantic judgments remain agent-prepared and await student review.
 
