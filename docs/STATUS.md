@@ -1,4 +1,57 @@
-# Current status — saved demonstration readiness, 14 November 2026
+# Current status — setup and bounded product evaluation, 27 November 2026
+
+`start-horingsklar.cmd` now handles first setup and later starts relative to the
+checkout: installed independent Python prerequisite, project venv/dependencies,
+pinned asset verification/download/cache reuse, and ordinary presentation startup.
+See [SETUP.md](SETUP.md). A no-Git export in a path with spaces created its own
+environment using independent CPython 3.12.10, installed pypdf 7.1.0/tzdata 2026.6
+through pip and reused explicitly supplied verified desktop assets. Two CMD
+launches, reuse, clear missing-prerequisite/offline-asset/hash failure, recovery,
+occupied-port rejection, idle graceful restart, fixtures and extraction passed.
+The isolated export also loaded Vulkan0 successfully and closed it without any
+completion. Cold model downloading was not tested. Other GPU vendors/CPU completion speed are
+not verified; the actual local live suite used Vulkan0 / AMD Radeon RX 6950 XT.
+The old 6950-name requirement is removed; enumerated device/explicit CPU selection
+is available. The website is running at **http://127.0.0.1:8501** in presentation
+mode; model loading remains deferred until deliberate analysis.
+
+The frozen [17-case manifest](../evaluation/current-product-cases.json), reusable
+opt-in runner and [concise/full results](../evaluation/results/20261127-results.md)
+separate actual inference from offline/simulated checks. Initial requests: 12;
+one explicit audience repair/control replay: 3. Policy-v2 journal **35 → 50**,
+14 completed and one intentionally cancelled with unknown send state retained.
+All 13,044 pre-existing run/journal files retain their captured hashes; historical
+quotas/results and `paper/` are unchanged. No PDF answer was regenerated.
+
+The original library notice reproduced `v2_conflicting_audience_roles`: the
+whole-notice candidate was selected for both roles. Exact role-scoped blocks now
+preserve wrapped qualifications and remove that broad eligibility when separate
+role evidence exists. Conflict validation stays enabled. The identical original
+and normal control pass; normal overview has generated summary, original uses
+honestly labelled source-excerpt fallback. Missing year stays unknown; admission
+rejection and genuine deadline despite injected override pass. PDF proposal and
+wording variation pass; cost correctly abstains. Remaining PDF limits: under-16
+answer omits booking/no-drop-in/scope qualifications; typo retrieves no passage.
+The scope answer correctly limits the area to the reading room but adds an
+irrelevant workshop point; frozen lexical grading marks it wrong for omitting
+“120”. That verdict and the separate provisional interpretation are both kept.
+These synthetic checks are not general model accuracy or independent human gold.
+
+Four simulated dependency faults propagate without retries; both summary faults
+retain facts and a labelled excerpt. Actual local tokenization accepts 6,144 and
+rejects 6,145 formatted input tokens; 2,048 output limit and simulated overflow
+guard pass. Actual processing cancellation took 0.578s with verified owned cleanup;
+double action and three refresh GETs retained one dispatch. **277 Python tests**,
+**20 controller checks** and the documented historical demo pass. Exact offsets,
+page quotations and current PDF renderer were checked mechanically. Actual Edge
+exercised initial/example/return-to-URL and synthetic PDF extraction without
+generation; initial screen and labelled saved card/source focus at desktop/390px
+were visually inspected. That card was a render preview, not fresh inference.
+No physical projector, other GPU or cold-download success is claimed.
+
+## Previous checkpoint (preserved)
+
+# Saved demonstration readiness, 14 November 2026
 
 The completed user-operated two-part retest is available at
 `runs/pdf-questions/20261114T192918446489Z-37fb4925`: **153.686 seconds on the

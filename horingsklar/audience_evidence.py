@@ -1,6 +1,26 @@
 """Shared positive evidence eligibility, not a notice-specific audience answer."""
 import re
-from .evidence import DATE_RE,REFERENCE
+from .evidence import DATE_RE,REFERENCE,CONSULT_AUDIENCE,EVENT_AUDIENCE
+
+
+def role_scoped_spans(text):
+    """Whole labelled audience blocks, ending before the next role's line.
+
+    Preserve wrapped inclusions/exclusions. Do not split a single mixed sentence
+    or invent a role for an unlabelled group. Old broad candidates remain intact.
+    """
+    lines=[];offset=0
+    for raw in text.splitlines(keepends=True):
+        line=raw.rstrip('\n');role=None
+        consultation=bool(CONSULT_AUDIENCE.search(line));event=bool(EVENT_AUDIENCE.search(line))
+        if consultation!=event:role='consultation' if consultation else 'event'
+        lines.append((offset,offset+len(line),line,role));offset+=len(raw)
+    for i,(start,end,line,role) in enumerate(lines):
+        if role is None:continue
+        for lo,hi,following,next_role in lines[i+1:]:
+            if not following.strip() or next_role is not None:break
+            end=hi
+        yield start,end
 
 
 def people(phrase):
@@ -39,5 +59,17 @@ def eligible_audiences(book):
                 if full['id'] in eligible[field] and full['start']==short['start'] and full['end']>short['end']:
                     suffix=full['quote'][len(short['quote']):]
                     if re.search(r'\b(?:unntatt|bortsett fra|med unntak|inkludert)\b',suffix,re.I):remove.add(short['id'])
+        eligible[field]-=remove
+    # A broad paragraph can contain BOTH explicitly different groups. Citation
+    # validity does not make that entire paragraph a role-bound audience value.
+    # Prefer complete, contained single-role spans when available; keep the
+    # validator's conflicting-ID rejection and unresolved cases unchanged.
+    both=eligible['audience'] & eligible['event_audience']
+    single_role={field:ids-both for field,ids in eligible.items()}
+    for field,other in [('audience','event_audience'),('event_audience','audience')]:
+        singles=single_role[field]
+        remove={full['id'] for full in passages if full['id'] in both and any(
+            part['id'] in singles and full['start']<=part['start']<part['end']<=full['end']
+            for part in passages)}
         eligible[field]-=remove
     return eligible

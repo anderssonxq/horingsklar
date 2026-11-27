@@ -86,6 +86,8 @@ def ledger(packet, clock):
         paragraphs.append((paragraph_start,len(text.rstrip('\n'))))
     for lo,hi in paragraphs:
         spans[(lo,hi)] = None
+    from .audience_evidence import role_scoped_spans
+    for lo,hi in role_scoped_spans(text):spans.setdefault((lo,hi),None)
     for c in base['candidates']:
         if c['kind']=='audience':
             spans[(c['start'],c['end'])] = c['role']

@@ -1,7 +1,11 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-if not exist ".venv\Scripts\python.exe" (
-  echo Project environment missing. Create it with: py -3.12 -m venv .venv
-  exit /b 1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\start-product.ps1" %*
+set "result=%ERRORLEVEL%"
+if not "%result%"=="0" (
+  echo.
+  echo Hooringsklar did not start. Read the error above; existing files were preserved.
+  if not defined HORINGSKLAR_NO_PAUSE pause
 )
-".venv\Scripts\python.exe" -X utf8 -m horingsklar.product_web %*
+exit /b %result%

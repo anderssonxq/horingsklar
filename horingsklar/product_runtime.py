@@ -3,6 +3,7 @@ import atexit
 import json
 import math
 import os
+import re
 from pathlib import Path
 import secrets
 import socket
@@ -48,9 +49,24 @@ def wait_for(call,seconds,stop,cancel):
         raise
 
 
+def select_vulkan_device(text,requested=None):
+    """Use only backend-enumerated IDs; never guess a vendor/model-specific ID."""
+    devices=re.findall(r'^\s*(Vulkan\d+):\s*([^\r\n]+)',text,re.M)
+    require(bool(devices),'vulkan_device_not_available')
+    if requested:
+        matches=[row for row in devices if row[0]==requested or requested.casefold() in row[1].casefold()]
+        require(len(matches)==1,'vulkan_device_choice_not_unique_or_missing')
+        return matches[0][0]
+    return devices[0][0]
+
+
 class LocalModel:
-    def __init__(self,root=PROJECT_ROOT):
+    def __init__(self,root=PROJECT_ROOT,backend=None,device=None):
         self.root=root;self.pins=read_json(root/'config/prototype-model.json')
+        self.backend=backend or os.environ.get('HORINGSKLAR_BACKEND','auto')
+        self.requested_device=device or os.environ.get('HORINGSKLAR_DEVICE')
+        require(self.backend in ('auto','vulkan','cpu'),'invalid_backend_choice')
+        require(not self.requested_device or self.backend!='cpu','device_not_used_in_cpu_mode')
         self.process=None;self.client=None;self.properties=None;self.info={};self._verified_model=None
         self._guard=threading.Lock();self._closed=False;self._starting=False;atexit.register(self.close)
 
@@ -61,7 +77,8 @@ class LocalModel:
         with self._guard:
             alive=self.process is not None and self.process.poll() is None
             loaded=alive and self.properties is not None and not self._closed
-            return {'loaded':loaded,'state':'loaded' if loaded else 'loading' if self._starting else 'not_loaded'}
+            return {'loaded':loaded,'state':'loaded' if loaded else 'loading' if self._starting else 'not_loaded',
+                'requested_backend':self.backend,'backend':self.info.get('mode') if loaded else None,'device':self.info.get('device') if loaded else None}
 
     def assets(self,mode):
         model=self.root/'model-assets/prototype'/self.pins['model']['file']
@@ -107,12 +124,12 @@ class LocalModel:
 
     def _start_preferred(self,stop,progress):
         self.close();self._closed=False
-        preferred='vulkan' if (self.root/'runtime-assets/prototype'/self.pins['runtime']['vulkan_file']).exists() else 'cpu'
+        preferred=self.backend if self.backend!='auto' else 'vulkan' if (self.root/'runtime-assets/prototype'/self.pins['runtime']['vulkan_file']).exists() else 'cpu'
         failures=[]
-        for mode in ([preferred,'cpu'] if preferred=='vulkan' else ['cpu']):
+        for mode in ([preferred,'cpu'] if preferred=='vulkan' and self.backend=='auto' and not self.requested_device else [preferred]):
             stop.check()
             try:
-                progress('Kontrollerer modell og laster '+('Radeon / Vulkan' if mode=='vulkan' else 'CPU')+' …')
+                progress('Kontrollerer modell og laster '+('Vulkan' if mode=='vulkan' else 'CPU')+' …')
                 wait_for(lambda:self._start(mode,stop),120,stop,self.close)
                 self.info['startup_fallbacks']=failures
                 return
@@ -120,7 +137,7 @@ class LocalModel:
                 self.close()
                 if str(exc) in ('stop_requested','request_timeout') and stop.cancelled():raise
                 failures.append({'mode':mode,'code':str(exc)})
-                if mode=='cpu':raise
+                if mode=='cpu' or self.backend!='auto' or self.requested_device:raise
                 self._closed=False
                 progress('Vulkan kunne ikke startes. Starter samme modell på CPU …')
 
@@ -141,10 +158,8 @@ class LocalModel:
             devices=subprocess.run([str(exe),'--list-devices'],**flags)
             text=(devices.stdout+devices.stderr).decode('utf-8',errors='replace')
             write_artifact(logs/'devices.json',{'exit':devices.returncode,'text':text})
-            require(devices.returncode==0 and '6950' in text,'radeon_vulkan_not_available')
-            import re
-            match=re.search(r'(Vulkan\d+):[^\n]*6950',text)
-            require(match is not None,'radeon_vulkan_not_available');device=match[1]
+            require(devices.returncode==0,'vulkan_device_not_available')
+            device=select_vulkan_device(text,self.requested_device)
             info['devices']=text
         with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
         key=secrets.token_hex(24);client=Loopback(port,key)

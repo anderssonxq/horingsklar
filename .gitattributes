@@ -12,3 +12,5 @@ diagnostics/llama-b12110/** -text
 evidence/task002/** -text
 evidence/product/** -text
 *.pdf binary
+evaluation/current-product-cases.json -text whitespace=cr-at-eol
+evaluation/results/*.json -text whitespace=cr-at-eol

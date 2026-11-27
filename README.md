@@ -4,14 +4,34 @@ Lim inn lenken til en offisiell høring. Få en kort norsk omtale, svarfrist,
 opplysninger om innspill og møter, og kildepassasjer du kan kontrollere.
 Alle resultater er utkast som må gjennomgås før bruk.
 
-Start fra vanlig PowerShell (start en eldre app på nytt for å laste endringene):
+**Første oppsett og senere start:** Last ned ZIP av `feature/working-prototype`
+eller klon denne grenen, pakk ut hele mappen og åpne den. Du trenger Windows x64,
+PowerShell 5.1+ og en tilgjengelig CPython 3.11–3.14 x64 med pip/venv.
+Codex, Git, en kopiert `.venv` og gamle kjøringer er ikke nødvendige.
 
-```powershell
-& "D:\Projects\horingsklar\start-horingsklar.cmd"
+Fra vanlig ledetekst (CMD), eller ved dobbeltklikk:
+
+```bat
+start-horingsklar.cmd
 ```
 
-Åpne `http://127.0.0.1:8501` manuelt. Ingen nettleser åpnes automatisk.
-Eksisterende Qwen3-8B Q4_K_M, Vulkan-runtime og D:-miljø gjenbrukes.
+Fra PowerShell i prosjektmappen:
+
+```powershell
+.\start-horingsklar.cmd
+```
+
+Åpne den utskrevne adressen, normalt `http://127.0.0.1:8501`, manuelt. Oppsettet
+lager miljøet, installerer avhengigheter og laster ned/verifiserer de pinnede
+Qwen3-/llama.cpp-filene ved behov. Modellen alene er 5.03 GB; beregn minst 6.1 GB
+ledig før første oppsett. Senere start gjenbruker friske filer. Ingen analyse
+eller nettleser starter automatisk. Bruk `--backend cpu` for eksplisitt CPU eller
+`--backend vulkan --device Vulkan0` for en enumerert GPU. Se
+[oppsett, feilretting og verifisert cache](docs/SETUP.md).
+
+**Aktuell produktprøve:** [fast syntetisk testsett og kommandoer](docs/CURRENT-PRODUCT-EVALUATION.md),
+[faktiske resultater og begrensninger](evaluation/results/20261127-results.md).
+Standardkommandoen sender ingen fullføringer; `--live` må velges eksplisitt.
 
 For demonstrasjon: [operatørguide og lagrede reserveeksempler](docs/DEMO-GUIDE.md).
 `python -m horingsklar.saved_demo --port 59003` åpner en separat, skrivebeskyttet
@@ -30,7 +50,7 @@ avgrensning. Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
 bekreftelse settes automatisk. Maks. 8 MB / 80 sider; ingen OCR, kart- eller
 tabellresonnering. PDF-er hentes ikke fra nettet. Innlasting, gjenoppfrisking,
 sideåpning og JSON-nedlasting bruker ingen fullføring; ett spørsmål bruker høyst én.
-Ved nytt miljø: installer `requirements.txt` i prosjektets virtuelle miljø.
+Startkommandoen installerer `requirements.txt` i prosjektets virtuelle miljø.
 
 1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
 2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk
@@ -102,7 +122,7 @@ gjenoppkobling og avbrutt henting er kontrollert uten nye modellkall. Fysisk
 projektor, skjermleser og import i eksterne kalenderprogrammer er ikke kontrollert.
 
 Oppsett, kontrakter, kontroller og begrensninger: [PRODUCT.md](docs/PRODUCT.md).
-Ingen nye modellnedlastinger, trening, katalogendringer eller betalt inferens.
+Modell-/runtimepinner og katalog er bevart; ingen trening eller betalt inferens.
 
 ## Historical foundation documentation
 

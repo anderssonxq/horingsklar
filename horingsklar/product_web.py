@@ -277,7 +277,12 @@ def main():
     parser=argparse.ArgumentParser(description='Høringsklar – lokal høringsassistent')
     parser.add_argument('--port',type=int,default=8501)
     parser.add_argument('--development',action='store_true',help='Append-only local development tracking under current policy')
+    parser.add_argument('--backend',choices=('auto','vulkan','cpu'),default=None)
+    parser.add_argument('--device',help='An enumerated Vulkan ID or unique device-name substring')
     parser.add_argument('--open-browser',action='store_true');args=parser.parse_args()
+    import os
+    if args.backend:os.environ['HORINGSKLAR_BACKEND']=args.backend
+    if args.device:os.environ['HORINGSKLAR_DEVICE']=args.device
     app=Application(development=args.development)
     try:server=LocalServer(('127.0.0.1',args.port),make_handler(app))
     except OSError:

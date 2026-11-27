@@ -1,5 +1,13 @@
 # Høringsklar product: official URL → preview → overview
 
+Current setup: run `start-horingsklar.cmd` in CMD (PowerShell:
+`.\start-horingsklar.cmd`). It bootstraps a fresh environment and verifies/reuses
+the pinned assets before ordinary startup, without inference. See
+[SETUP.md](SETUP.md) for prerequisites, CPU/enumerated Vulkan selection and cache
+layout; [CURRENT-PRODUCT-EVALUATION.md](CURRENT-PRODUCT-EVALUATION.md) for the fixed
+synthetic suite, actual results and unresolved PDF limitations. These current
+commands supersede the older environment-specific setup examples below.
+
 For narrowly recognized explicit multi-part PDF questions, retrieval now reserves
 bounded per-clause coverage before filling from the whole-question BM25 ranking.
 The six-passage/7000-character limits remain. Quotes, conditions, negations and
@@ -38,12 +46,13 @@ actual privacy/rights/coverage review, then load it and ask a question. No remot
 PDF downloader or automatic attachment ingestion is provided.
 
 ```powershell
-& "D:\Projects\horingsklar\start-horingsklar.cmd"
+.\start-horingsklar.cmd
 ```
 
 Open `http://127.0.0.1:8501` manually. Restart an older running app to load new
-code. Reuse the existing D: environment and official Qwen3-8B Q4_K_M / llama.cpp
-b12110 Vulkan assets. No browser opens automatically; no new model is needed.
+code. Existing environment/assets are verified and reused; fresh installations
+are prepared automatically. Qwen3-8B Q4_K_M / llama.cpp b12110 pins are unchanged.
+No browser opens automatically and setup does not generate.
 
 The main action is **Lenke til høringen → Hent høring**. The title, publisher,
 actual URL and retrieval time come from the fetch/extraction record. Read and

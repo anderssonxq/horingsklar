@@ -18,11 +18,28 @@ def digest(path):
     return h.hexdigest()
 
 
-def download(url,path,expected=None,expected_bytes=None):
+def download(url,path,expected=None,expected_bytes=None,*,cached=None,offline=False):
     path.parent.mkdir(parents=True,exist_ok=True)
     if path.exists():
+        print('Verifying '+path.name+' …',flush=True)
         if expected and digest(path)!=expected:raise RuntimeError('Existing file differs; preserved: '+str(path))
-        print('Reusing '+str(path),flush=True);return
+        if expected_bytes and path.stat().st_size!=expected_bytes:raise RuntimeError('Existing file size differs; preserved: '+str(path))
+        print('Reusing verified '+str(path),flush=True);return
+    if cached is not None and cached.is_file():
+        print('Verifying cache '+cached.name+' …',flush=True)
+        if expected and digest(cached)!=expected:raise RuntimeError('Cache hash mismatch; cache and destination preserved: '+str(cached))
+        if expected_bytes and cached.stat().st_size!=expected_bytes:raise RuntimeError('Cache size mismatch; preserved: '+str(cached))
+        print(('Copying verified cache ' if expected else 'Copying cached metadata ')+str(cached),flush=True)
+        # Explicit reuse is a copy, never a link or modification of the source.
+        total=0;last=0
+        with cached.open('rb') as source,path.open('xb') as target:
+            for chunk in iter(lambda:source.read(1024*1024),b''):
+                target.write(chunk);total+=len(chunk)
+                if time.monotonic()-last>=2:
+                    print(f'{path.name}: copied {total/1024**2:.1f} / {cached.stat().st_size/1024**2:.1f} MiB',flush=True);last=time.monotonic()
+        if expected and digest(path)!=expected:raise RuntimeError('Copied cache hash mismatch; file preserved.')
+        return
+    if offline:raise RuntimeError('Offline asset missing: '+str(path)+'. Provide --asset-cache with the verified project layout, or rerun online.')
     partial=path.with_name(path.name+'.part');offset=partial.stat().st_size if partial.exists() else 0
     request=urllib.request.Request(url,headers={'Range':'bytes='+str(offset)+'-'} if offset else {})
     with urllib.request.urlopen(request,timeout=30) as response:
@@ -45,17 +62,37 @@ def download(url,path,expected=None,expected_bytes=None):
     partial.rename(path)
 
 
-def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--cpu-only',action='store_true');args=parser.parse_args()
-    pins=json.loads((ROOT/'config/prototype-model.json').read_bytes());model=pins['model'];runtime=pins['runtime']
-    if shutil.disk_usage(ROOT).free<model['bytes']+1_000_000_000 and not (ROOT/'model-assets/prototype'/model['file']).exists():
-        raise RuntimeError('At least 6 GB free disk required; nothing deleted.')
-    download(model['url'],ROOT/'model-assets/prototype'/model['file'],model['sha256'],model['bytes'])
-    if not args.cpu_only:download(runtime['vulkan_url'],ROOT/'runtime-assets/prototype'/runtime['vulkan_file'],runtime['vulkan_sha256'],None)
-    old=ROOT/'runtime-assets/task001'/runtime['cpu_file']
-    if not old.exists():download(runtime['cpu_url'],ROOT/'runtime-assets/prototype'/runtime['cpu_file'],runtime['cpu_sha256'],None)
+def prepare_assets(root=ROOT,*,cpu_only=False,cache=None,offline=False):
+    root=Path(root);cache=Path(cache).resolve() if cache else None
+    pins=json.loads((root/'config/prototype-model.json').read_bytes());model=pins['model'];runtime=pins['runtime']
+    required=model['bytes'] if not (root/'model-assets/prototype'/model['file']).exists() else 0
+    required+=1_000_000_000  # environment, runtime archives/extraction, temp headroom
+    print(f'Model: {model["bytes"]:,} bytes (5.03 GB). Runtime downloads: up to 200 MB each. Free-space requirement now: {required/1e9:.2f} GB.',flush=True)
+    if shutil.disk_usage(root).free<required:raise RuntimeError(f'Need {required/1e9:.2f} GB free on the project drive; nothing deleted.')
+    def obtain(url,relative,expected=None,size=None,cache_relative=None):
+        cached=cache/(cache_relative or relative) if cache else None
+        download(url,root/relative,expected,size,cached=cached,offline=offline)
+    obtain(model['url'],Path('model-assets/prototype')/model['file'],model['sha256'],model['bytes'])
+    if not cpu_only:obtain(runtime['vulkan_url'],Path('runtime-assets/prototype')/runtime['vulkan_file'],runtime['vulkan_sha256'])
+    old=root/'runtime-assets/task001'/runtime['cpu_file']
+    if old.exists():
+        if digest(old)!=runtime['cpu_sha256']:raise RuntimeError('Existing historical CPU archive differs; preserved.')
+        print('Reusing verified historical CPU archive.',flush=True)
+    else:
+        relative=Path('runtime-assets/prototype')/runtime['cpu_file']
+        cache_relative=relative
+        if cache and not (cache/relative).is_file() and (cache/'runtime-assets/task001'/runtime['cpu_file']).is_file():
+            cache_relative=Path('runtime-assets/task001')/runtime['cpu_file']
+        obtain(runtime['cpu_url'],relative,runtime['cpu_sha256'],cache_relative=cache_relative)
     base='https://huggingface.co/Qwen/Qwen3-8B-GGUF/resolve/'+model['revision']+'/'
-    for name in ('LICENSE','README.md'):download(base+name,ROOT/'model-assets/prototype'/name)
+    for name in ('LICENSE','README.md'):obtain(base+name,Path('model-assets/prototype')/name)
+    if 'Apache License' not in (root/'model-assets/prototype/LICENSE').read_text(encoding='utf-8'):raise RuntimeError('Apache licence metadata unavailable; preserved.')
+
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--cpu-only',action='store_true');parser.add_argument('--asset-cache',type=Path)
+    parser.add_argument('--offline',action='store_true');args=parser.parse_args()
+    prepare_assets(cpu_only=args.cpu_only,cache=args.asset_cache,offline=args.offline)
     print('Verified downloads ready. No generation sent. Launch: .\\start-horingsklar.cmd',flush=True)
 
 
