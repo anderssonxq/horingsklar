@@ -20,6 +20,8 @@ prevent newline conversion of the original.
 UTF-8**. It is provided for GitHub/paper-session readability; it is not the original
 byte capture, a reconstructed transcript or a summary. Read the original locally
 with `Get-Content -Encoding Unicode evaluation/results/20261127-initial-console.txt`.
+The UTF-8 reading copy's SHA-256 is
+`01adf66fdea87c4d55b421d7aa5b92a6efa2d7c4e92346afbe467905c05067e2`.
 
 [The already committed full JSON](20261127-full.json) preserves the original
 initial observations and a **separate** `phases.audience_repair` object. A standalone

@@ -109,3 +109,12 @@ Details are in
 The included synthetic notice and three-page PDF require no imported evidence.
 Saved real demonstration results are optional and remain clearly labelled backups.
 For repeatable current-product checks see [CURRENT-PRODUCT-EVALUATION.md](CURRENT-PRODUCT-EVALUATION.md).
+
+Closeout acceptance at committed source `ddbb40a5ba9e624cb61751b68b7503a9a6367979`
+used a second, genuinely fresh no-environment/no-runs export. Its CMD setup and
+actual browser notice/PDF actions succeeded on Vulkan0: **20.343s / two completions**
+for the normal synthetic notice, **2.703s / one completion** for the supported
+synthetic PDF question. Actual displayed sources, PDF-side 2 link, downloaded
+results and refresh were checked. Assets again came from the explicit verified
+cache. See [acceptance evidence](../evaluation/results/20261127-acceptance.md);
+these two observations do not establish general accuracy or other GPU support.

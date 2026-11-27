@@ -1,4 +1,42 @@
-# Current status — setup and bounded product evaluation, 27 November 2026
+# Current status — setup acceptance closeout, 27 November 2026
+
+Original 17-case console capture is preserved unchanged under
+`evaluation/results/20261127-initial-console.txt` (UTF-16LE/BOM, 2,620 bytes,
+SHA-256 `8e0d5ed92acf8717924ceeb2f8fcb688aba4a616efc354cfd7edb56540e90a12`).
+All case outcomes/timings and final path match the original full JSON. A separately
+labelled UTF-8 reading copy and provenance note support paper-session reading;
+no missing repair console was reconstructed and old results remain unchanged.
+
+Two offline repairs: cache copies use owned staging, complete size/hash verification
+and non-overwriting promotion, with tiny interruption/recovery/mismatch controls.
+Evaluation source/result binding failure now prevents a passing classification;
+the valid control is unchanged. No model prompts/retrieval/rubric changes.
+**280 Python tests, 20 controller checks and the documented historical demo pass.**
+
+Source **`ddbb40a5ba9e624cb61751b68b7503a9a6367979`** was committed before a new
+clean tracked-file export, preserving the earlier export. Independent CPython
+3.12.10 and actual pip installation plus the explicit verified asset cache worked
+through `start-horingsklar.cmd`. Exactly two deliberate synthetic browser actions
+succeeded: notice **20.343s / two completions**, PDF proposal question **2.703s /
+one completion**. Actual backend: **Vulkan0 / AMD Radeon RX 6950 XT**, unchanged
+Qwen/llama.cpp pins. Notice deadline/meeting/separate audiences/reference/summary
+and the PDF reading room/120 m²/purpose/scope with exact physical-page-2 quote all
+pass. Actual PDF page-link opening, JSON downloads, Markdown, keyboard sources and
+refresh were checked; screenshots were visually inspected. No retries or new
+under-16/typo/scope experiments. Desktop development journal remains **50**;
+normal-use request records are separate in the new export. All 13,574 captured
+pre-existing run/journal/result files retain their hashes. `paper/` is untouched.
+
+[Acceptance results, screenshots and full shareable provenance](../evaluation/results/20261127-acceptance.md)
+are two observations, not a benchmark. The owned idle acceptance app was gracefully
+closed after checking completed jobs; original desktop app remains healthy at
+**http://127.0.0.1:8501**. Earlier PDF limits, cold downloads/other hardware and
+real-source fetch availability remain unestablished; no ordinary-use blocker
+was observed in these two tested paths.
+
+## Previous checkpoint (preserved)
+
+# Setup and bounded product evaluation, 27 November 2026
 
 `start-horingsklar.cmd` now handles first setup and later starts relative to the
 checkout: installed independent Python prerequisite, project venv/dependencies,
