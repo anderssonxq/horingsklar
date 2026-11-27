@@ -1,3 +1,24 @@
+# User-operated full-plan width answer — 27 November 2026
+
+The user supplied the original `horingsklar-pdf-svar(1).json` answer export: 14,335 bytes, SHA-256 `2e918609792c5d1b0922ee802f4b2fe79bd562058413f08cff3a57a0acb5cca2`. The paper session read it directly and checked its internal bindings. No PDF bytes or native runtime trace were supplied for this action. The full 74-page/v2 identity follows the preceding preparation and user test context; the export itself does not contain the filename or total page count. This is distinct from the earlier preparation account and frozen evaluation.
+
+| Claim | Exact evidence and practical limit |
+|---|---|
+| Saved question action | Export metadata: run `20261127T224800551603Z-04583e88`, started `2026-11-27T22:48:00.553114+00:00`, `status=saved`, `origin=deliberate_user_action`, one sent/completed request. These are recorded fields, not an independently observed dispatch. |
+| Timing and runtime | 25.672 seconds service time, 9.547 seconds generation time, 2,792 prompt tokens; Vulkan0/RX 6950 XT, Qwen3-8B Q4_K_M. The remaining elapsed time is not attributed to startup without supporting trace. |
+| Correct central answer | The stored quotation supports the planned 7.5 m width and normed widening in bends. This preserves a relevant qualification; it does not confuse proposed with existing width. The semantic assessment remains agent-prepared, not independent human gold. |
+| Extra context and wording | A third point repeats design for 60 km/h, accurately but unnecessarily for the width question. The adjacent source caveat about speed limits is absent from the answer. Do not relabel this as an explicit false speed-limit claim. The second point continues the first as a sentence fragment. |
+| Actual citation | All three points cite `p11_44bb88ffe804494407fb`. It is first among six listed retrieved IDs; physical page 11 is valid against the supplied quotation even though the earlier expected passage was on page 4. The paper has not inspected those original pages directly. |
+| Internal binding checks | Metadata/result/citation document hashes agree: `d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82`. Quote length 1,030 equals end 1,032 minus start 2. All point IDs resolve and all three texts occur after whitespace normalisation. Using the pinned `passage_id`/canonical algorithm from `921909b` reproduces the citation ID. These checks do not authenticate the original PDF or its page offsets. |
+| Page-label caveat | `page=11`, `printed_label="11"`, but the quote begins `10 | Planbeskrivelse`. Use **physical PDF page 11**; do not claim that 11 is the visible number printed in the page heading. |
+| Scope/accounting limits | One familiar question, one recorded completion, no accuracy denominator or general reliability claim. Review provenance and total document pages are not in this export. It does not establish a new global journal total, and no current execution commit is supplied. |
+
+`paper/full-plan-width-observation-20261127.json` retains selected original export fields and the complete stored source quote, plus the attachment digest and explicitly derived checks. Absolute local runtime/model/log paths are omitted. The original uploaded export remains unchanged and is not mislabelled as committed raw evidence. No product change or new model request occurred during paper preparation, and no historical output or evaluation score was replaced.
+
+The narrative now records this specific full-plan outcome; broader real-document reliability remains open. The earlier preparation statements below are historical observations at their named stage.
+
+---
+
 # Reported full-plan preparation follow-up — 27 November 2026
 
 The student supplied a subsequent local coding-agent preparation transcript. It identifies the corrected full-document copy as `tmp/planbeskrivelse-neutral-metadata-v2.pdf`. This supersedes the earlier *preparation pending* state; it does not supersede the historical rejection or establish human review, application admission or a model answer. The original/derivative PDFs and underlying preparation JSON were not supplied to this paper session. The final derivative hash, size and exact execution commit therefore remain unknown here.
