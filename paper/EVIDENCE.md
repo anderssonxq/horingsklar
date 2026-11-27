@@ -1,3 +1,23 @@
+# Evidence update — 27 November 2026
+
+This revision changes the paper only. Product checkpoint `b2bf2611b91db9eef7907b86632409934114a66c` and paper base `32a948219a11416d87a4ca9dc0cdbb8f3d7565d2` were read from GitHub. Current status and PR #3 were inspected. No application model request or stress experiment was made during writing.
+
+| Added or revised claim | Evidence and limit |
+|---|---|
+| Four rehearsal actions | User-supplied `horingsklar-notice-rehearsal-20261125.zip` and `horingsklar-pdf-rehearsal-20261125.zip`; metadata, questions, retrieval and results read directly. Original archive hashes and selected member hashes are in `rehearsal-observations-20261125.json`. Rehearsals are not on-stage observations. |
+| Typo fails before generation | Run `20261125T170753443904Z-7c53d657`: retrieval passages `[]`, zero model calls, 0.015 seconds, insufficient support. Corrected run `20261125T170915351249Z-0787a12e`: same document SHA, one retrieved page-2 passage, one completed call, 19.703 seconds, CPU metadata. This observed pair does not establish a population miss rate. |
+| Audience conflict containment | Run `20261125T164122172108Z-6123ca66`: failure `v2_conflicting_audience_roles`, one completed facts request, 86.062 seconds. Raw selected IDs and ledger show a broad candidate selected for both roles. Later run `20261125T170134219727Z-e70da9ce` uses different source wording; it is not a same-input repair. |
+| Setup limitation | `start-horingsklar.cmd` at product baseline requires an existing `.venv`. `scripts/setup-prototype.ps1` and `scripts/download_prototype.py` cover downloads separately. `requirements.txt` includes pypdf. `horingsklar/product_runtime.py` explicitly matches `6950` during Vulkan device selection. This writing task did not measure a new installation or infer the reason for another machine's CPU use. |
+| Model download size | `config/prototype-model.json`: 5,027,783,488 bytes, pinned SHA and revision. Report rounds to 5.03 decimal GB for weights only. |
+| Product and source limits | Existing claim map below and current code/config/STATUS. Source validity does not establish relevance, coverage or useful time savings. |
+| Presentation and lecturer feedback | Student conversation says presentation completed and teacher prioritises a coherent report, reflection and future potential. Actual on-stage inputs/outcomes and student interpretation remain to be supplied. No rehearsal failure is relabelled a live failure. |
+| External technical references | Official Qwen pinned model files and arXiv:2505.09388; llama.cpp identity from project pin plus official repository; Robertson and Zaragoza BM25 work DOI 10.1561/1500000019. Only basic method/identity claims use these references. No external benchmark result is imported as Høringsklar performance. |
+| Planned experiments and future work | Input perturbation/dependency-failure protocols, one-command setup, comparative user evaluation and forecasting are explicitly pending/unimplemented. Future-study design is a proposal, not a claim of data availability or prediction success. |
+
+The report was compiled locally using the unchanged NeurIPS preprint style. Final current-product quantitative results, two stress experiments, genuine meetings, the Compulsory 2 comparison and final student editing remain required. The earlier map below is retained as historical provenance; its planned presentation date, missing notice and pending parallel-task comments describe the 24 November drafting session.
+
+---
+
 # Claim-to-evidence map
 
 Source baseline: `b2bf2611b91db9eef7907b86632409934114a66c` on `feature/working-prototype`, remote `anderssonxq/projectinwork`. Paths below resolve against the original laptop product checkout. The sibling paper worktree contains the committed implementation and historical evidence; ignored run directories exist only in the original checkout. The paper session used completed records read-only and performed no application evaluation or inference.
@@ -40,3 +60,4 @@ a5b97c0b0b6222a230e638e0b95d38dcb05331abbfa0c450e798dcd958ebf1fc  tmp/pdf-dedup-
 ```
 
 The fixed current-product evaluation, parallel token tests, two planned stress experiments, live feedback and meeting reports have no results claimed in this draft.
+
