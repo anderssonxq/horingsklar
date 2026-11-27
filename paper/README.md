@@ -1,12 +1,14 @@
 # Høringsklar white paper — results update, 27 November 2026
 
-This is a working paper for student verification and editing, not a final submission. It updates the paper branch from `55dfac2d112ad150065470ba0804d5ba91aec053` using the product/evaluation delivery preserved at `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
+This is a working paper for student verification and editing, not a final submission. The current edit updates paper commit `b35cd001789174093f4412c7ad9a2777f9f809ee` with the presenting student's account supplied on 27 November. The technical results still refer to product/evaluation delivery `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
 
 ## Argument and current contents
 
 Working question: **How can Høringsklar produce checkable consultation overviews and PDF answers for Innlandet, and what limits their reliability?**
 
-The paper follows the user need through the implemented architecture, observed outcomes, stress behaviour, reproducibility and reflection. This revision replaces the proposed current-product evaluation and stress protocols with preserved 27 November results. It retains the earlier real-document development cases and the four 25 November rehearsal actions as separate kinds of evidence.
+The paper follows the user need through the implemented architecture, observed outcomes, stress behaviour, reproducibility and reflection. The preceding revision replaced proposed current-product evaluation and stress protocols with preserved 27 November results. It retains the earlier real-document development cases and the four 25 November rehearsal actions as separate kinds of evidence.
+
+The live presentation account is now included. The first library-notice analysis could not proceed, but worked after a browser refresh, with a slight unmeasured delay. The participant reports that the rest went well. The cause, error and run identity are unknown; the account is not attributed to the earlier rehearsal failure. The reported feedback asked what continuing development would mean and suggested prediction. Forecasting is described as a proposed feasibility study, not a delivered feature or a newly confirmed exam requirement.
 
 The 17-case suite contains ten model-behaviour cases, one admission rejection, four simulated dependency faults and two bounds/cancellation controls. It is not a single model-accuracy denominator. The two original `wrong_answer` labels are explained separately: a genuine conditions-coverage failure and a correct central scope answer rejected by a literal-number check, with irrelevant extra content. All semantic judgments remain agent-prepared and await student review.
 
@@ -40,10 +42,10 @@ The revised main text is eight pages before references and appendices. Keep the 
 1. Students review the actual questions, source passages and provisional judgments, especially answer completeness and the lexical scoring mismatch. Preserve the frozen machine labels; record any human interpretation separately.
 2. Add the existing original console capture of the complete current evaluation to the appendix. The operator transcript identifies `tmp/product-live-initial-log.txt`. Do not recreate an old run or manufacture a transcript. The committed full JSON is already available, but the legacy console is not a substitute for current-run evidence.
 3. Finish a bounded end-to-end notice/PDF generation check from the clean export and record the exact source/backend used. Keep cached-asset and cold-download evidence distinct. Any subsequent repair belongs in a new observation, not a rewritten historical result.
-4. Students supply author names, the original Compulsory 2 commitment and reasons for changes, actual presentation observations/feedback, personal decisions and at least eight genuine meeting reports. Rehearsals must not be described as on-stage outcomes.
+4. Students supply author names, the original Compulsory 2 commitment and reasons for changes, personal decisions and at least eight genuine meeting reports. Verify the now-included presentation account and add any further precise observations only if known. Rehearsals must not be described as on-stage outcomes.
 5. Students edit and verify every section, including future-work choices. This agent-assisted working draft is not ready to submit unchanged.
 6. Confirm repository access with the lecturer and separately arrange the required final `exam` tag. Neither publication nor tagging is authorised by this paper revision.
 
 ## Evidence files
 
-`EVIDENCE.md` gives the current claim map above the historical maps. `current-evaluation-observations-20261127.json` is a derived index of the pinned full results; it is not raw console output or a new experiment. `rehearsal-observations-20261125.json` contains original archive/member hashes for the four preparation actions. The complete current evaluation remains in the product branch at the referenced commit.
+`EVIDENCE.md` gives the current claim map above the historical maps. `current-evaluation-observations-20261127.json` is a derived index of the pinned full results; it is not raw console output or a new experiment. `rehearsal-observations-20261125.json` contains original archive/member hashes for the four preparation actions. `presentation-observations-20261127.json` separately records the student's retrospective account and its unknowns. The complete current evaluation remains in the product branch at the referenced commit.

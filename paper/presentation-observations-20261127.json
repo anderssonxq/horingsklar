@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "account_supplied_on": "2026-11-27",
+  "source": "Presenting student's message in the project conversation; retrospective participant account.",
+  "presentation_date": null,
+  "observations": {
+    "initial_action": "First attempt to analyse the synthetic library-plan notice could not proceed.",
+    "operator_action": "Browser refresh.",
+    "reported_result": "Analysis worked after refresh; presenter described a slight delay.",
+    "reported_remainder": "The rest of the presentation went well.",
+    "exact_error": null,
+    "measured_delay_seconds": null,
+    "run_id": null,
+    "request_count": null,
+    "technical_cause": null,
+    "detailed_pdf_demo_outcome": null
+  },
+  "feedback": {
+    "reported_scope": "Final slide's vague statement that the group would continue development.",
+    "lecturer_question": "What would future work actually look like?",
+    "lecturer_suggestion": "Prediction; earlier project conversation describes anticipating future consultations from early planning/project information.",
+    "student_reaction": "Considered the idea promising and suggested it as future work or a possible later addition."
+  },
+  "boundaries": [
+    "Do not identify this event as the earlier rehearsal audience conflict without linked evidence.",
+    "Do not infer a model, UI, backend, permission or network cause from recovery after refresh.",
+    "No fabricated exact timing, error message, request count, version or run output.",
+    "No claim of independently verified correctness of every on-stage answer or validation by intended end users.",
+    "The new forecasting study described in the paper is a proposal, not implemented functionality, a demonstrated data source, or a confirmed new exam requirement."
+  ],
+  "proposed_report_implication": "Clarify operator-visible progress/recovery and investigate a reproducible cause; define future forecasting by a narrow event, time horizon and suitable historical evidence before implementation."
+}

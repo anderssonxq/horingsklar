@@ -1,3 +1,19 @@
+# Participant presentation account — received 27 November 2026
+
+The presenting student supplied the live account in the project conversation on 27 November. This section and `presentation-observations-20261127.json` supersede earlier statements that presentation observations had not been supplied. No product experiment, model request or forensic diagnosis was performed in this paper edit.
+
+| Added claim | Source and limit |
+|---|---|
+| Initial interruption and recovery | Student reports that the first synthetic library-plan analysis could not proceed; after a browser refresh it worked, with a slight delay. No exact error, measured delay, source version or run ID supplied. Recovery after refresh does not establish the cause. |
+| Rest of presentation | Student describes the remainder as going well. Do not infer detailed PDF outcomes, exact request counts or independently checked answer correctness. |
+| Feedback | Student says the feedback concerned the last slide's vague intention to continue work. Lecturer asked what future work would look like and raised prediction. Student welcomed the suggestion. This is not evidence of approval of a particular predictive design or a new compulsory feature. |
+| Reflection added | Make operator progress/recovery understandable and investigate a reproducible cause before choosing a fix. This is the paper's proposed implication, not a completed repair of the live event. |
+| Future direction | Earlier conversation places the prediction suggestion in anticipating consultations from early planning/project signals. The paper proposes defining an event, geography, prediction horizon, dated data and later-period evaluation. This is a feasibility-study proposal; no data availability or forecast performance is established. |
+
+The account is separate from the 25 November rehearsal archives and 27 November controlled evaluation. The exact presentation date is not inferred from the account's submission date. Student verification/editing, genuine meeting records and the Compulsory 2 comparison remain outstanding.
+
+---
+
 # Current results update — 27 November 2026
 
 This paper-only revision uses product commit `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. PR #3 and exact file contents were checked through the GitHub connector. No Windows experiment or model request was performed by the writing session. The claims below supersede pending-result/setup statements in the older drafting maps retained after this section.
