@@ -117,7 +117,7 @@
  try{const old=JSON.parse(sessionStorage.getItem(key)||'null');if(old?.session===sessionId()){pending=old.pending;hiddenJob=old.hiddenJob;instance=old.instance;}}catch{}
  async function configure(){try{
   limits=await api('/api/pdf/limits');
-  el('pdfLimitsHelp').textContent='Velg én gjennomgått tekst-PDF: maks. '+limits.max_file_bytes.toLocaleString('nb-NO')+' byte ('+(limits.max_file_bytes/1e6)+' MB), '+limits.max_pages+' PDF-sider og '+limits.max_total_chars.toLocaleString('nb-NO')+' teksttegn totalt. Klargj?ring og tekstuthenting: inntil '+limits.extraction_seconds+' sekunder. Ingen OCR, karttolking eller tabellresonnering; PDF-tekst behandles lokalt.';
+  el('pdfLimitsHelp').textContent='Velg én lokal tekst-PDF og gjennomgå den klargjorte filen før bruk: maks. '+limits.max_file_bytes.toLocaleString('nb-NO')+' byte ('+(limits.max_file_bytes/1e6)+' MB), '+limits.max_pages+' PDF-sider og '+limits.max_total_chars.toLocaleString('nb-NO')+' teksttegn totalt. Klargjøring og tekstuthenting: inntil '+limits.extraction_seconds+' sekunder. Ingen OCR, karttolking eller tabellresonnering; PDF-tekst behandles lokalt.';
   el('pdfOriginalPages').maxLength=limits.max_mapping_chars;el('pdfQuestion').maxLength=limits.max_question_chars;
   if(limits.synthetic_validation_fixture){node('p','Isolert syntetisk validering: bare '+limits.synthetic_validation_fixture.filename+'. Ingen menneskelig gjennomgang påstås.',el('pdfLocal'));el('pdfUpload').textContent='Les inn syntetisk validerings-PDF';el('pdfReviewed').closest('label').classList.add('hidden');}
   busy(false);await recover();
