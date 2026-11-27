@@ -19,6 +19,11 @@ From Command Prompt, in the extracted folder:
 start-horingsklar.cmd
 ```
 
+Current desktop instance after the larger-PDF update is
+**http://127.0.0.1:8502**, launched with `start-horingsklar.cmd --port 8502` to
+preserve an older user session on 8501. The default remains 8501 on a fresh PC.
+PDF limits/method and the two bounded live observations: [LARGER-PDF.md](LARGER-PDF.md).
+
 Double-clicking the same file also works. Failures remain visible with a pause.
 From PowerShell use:
 

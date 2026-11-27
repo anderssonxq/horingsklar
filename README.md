@@ -28,6 +28,9 @@ ledig før første oppsett. Senere start gjenbruker friske filer. Ingen analyse
 eller nettleser starter automatisk. Bruk `--backend cpu` for eksplisitt CPU eller
 `--backend vulkan --device Vulkan0` for en enumerert GPU. Se
 [oppsett, feilretting og verifisert cache](docs/SETUP.md).
+På denne utviklingsmaskinen kjører den oppdaterte appen på
+**http://127.0.0.1:8502** (`start-horingsklar.cmd --port 8502`), slik at en eldre
+brukerøkt på 8501 kunne beholdes. En ny installasjon bruker normalt 8501.
 
 **Aktuell produktprøve:** [fast syntetisk testsett og kommandoer](docs/CURRENT-PRODUCT-EVALUATION.md),
 [faktiske resultater og begrensninger](evaluation/results/20261127-results.md).

@@ -49,7 +49,8 @@ PDF downloader or automatic attachment ingestion is provided.
 .\start-horingsklar.cmd
 ```
 
-Open `http://127.0.0.1:8501` manually. Restart an older running app to load new
+Open the printed URL manually (default `http://127.0.0.1:8501`; current desktop
+instance `http://127.0.0.1:8502` preserves an older session on 8501). Restart an older running app to load new
 code. Existing environment/assets are verified and reused; fresh installations
 are prepared automatically. Qwen3-8B Q4_K_M / llama.cpp b12110 pins are unchanged.
 No browser opens automatically and setup does not generate.

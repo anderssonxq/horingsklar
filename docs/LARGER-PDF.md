@@ -53,6 +53,11 @@ normal review gate; the UI explicitly labels that harness. Production has no
 synthetic-fixture configuration or arbitrary-upload review bypass. The unchanged
 bundled library control remains available. The harness permits at most two
 question actions and uses the existing append-only development journal.
+Open 59113, select the generated file and use **Les inn syntetisk validerings-PDF**
+without checking human review. Ask the page-91 question below once, then use
+**Prøv syntetisk PDF** and ask the unchanged library question once. Source opening,
+refresh and downloads require no further question action. Stop only this owned,
+idle validation instance when finished.
 
 The default fixture is **9,103,341 bytes / 100 pages**, SHA-256
 `052bb35656b92bbe8e6309e2df1ffa24a638f6cdd563f26339b478a3e93ba78a`.
@@ -72,6 +77,47 @@ extraction, explicitly uploaded again, opened only page 91 text, and refreshed,
 with **zero completions** and no human-review check. This upload control was the
 hash-bound harness, not ordinary real-document admission.
 
-The live verification is limited to one beyond-page-80 question and the unchanged
-bundled library question, each once. Its retained results and request counts are
-recorded separately after execution; no old score or answer is replaced.
+## Actual live observations
+
+Source **`dadb35b520ae70301e4b3f9d82de501669b2000b`** was committed before the
+two explicitly authorised question actions. Actual **Qwen3-8B Q4_K_M / llama.cpp
+b12110, Vulkan0 / AMD Radeon RX 6950 XT**, thinking off. Both questions ran once,
+each with exactly one sent/completed `pdf_answer` request. Desktop development
+total **50 → 52**, append-only; no old quota/header or experiment was reset.
+
+- Larger fixture: actual browser file-input POST **12,138,028 bytes**, including
+  **12,137,788 base64 characters**, exceeds the old transport bound. Raw PDF
+  **9,103,341 bytes**, **100/100 readable pages**, **35,968 text characters**.
+  Extraction **0.890s**, **45,908 JSON bytes**; complete browser preparation/upload/
+  extraction **2.422s**. Question “Hvor bred skal den nye gangbrua over Elvebekken
+  være?” answered **four metres**, with exact source on **physical page 91 /
+  printed label 90**. One selected passage, not the whole document, was supplied.
+  **9.359s service / 9.521s browser question wall**, including model startup.
+  Run `20261127T170529293329Z-7340cd55`.
+- Unchanged bundled control: “Hva skal bygges ved biblioteket?” answered new
+  **120 m² reading room**, purpose and reading-room-only scope, citing **physical
+  page 2 / printed label 1**. Extraction **0.438s**; answer **3.062s service /
+  3.149s browser wall**. Run `20261127T170540186009Z-c9536de4`. The source heading
+  remains in the first answer point, an existing editorial limitation.
+
+Exact quotations/document hashes, source-page link opening, returned PDF hash,
+downloaded JSON/display equality, keyboard source focus, lazy single-page loading
+and refresh passed for both. Human review remained null. The actual answer/source
+screenshots were inspected. No retry, broad live suite, new under-16/typo question,
+retrieval/prompt tuning or old-result rescoring. **288 Python tests, 20 controller
+checks and the documented historical demo passed.** Two synthetic observations
+are not an accuracy benchmark or proof of general semantic completeness.
+
+[Concise machine-readable evidence](../evidence/product/larger-pdf-20261127.json)
+contains source/policy/model identity, request context/accounting, exact outputs,
+quote checks, generator parameters and screenshot hashes. Large PDF and complete
+private runtime/download artifacts remain ignored under `tmp/` and `runs/`.
+
+The owned idle validation server was gracefully closed after both jobs saved.
+The existing user's loaded desktop session on 8501 was preserved. The updated
+**normal presentation app is healthy at http://127.0.0.1:8502**, launched with
+`start-horingsklar.cmd --port 8502`. It has no fixture configuration: the ordinary
+review gate, bundled PDF extraction/lazy source pages and notice example/return
+navigation were checked with zero further completions. Its model remains unloaded
+until deliberate analysis. Future startup can use 8501 after the older instance
+is closed by its operator, or explicitly use another free port.

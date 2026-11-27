@@ -1,4 +1,52 @@
-# Current status — setup acceptance closeout, 27 November 2026
+# Current status — bounded larger local PDFs, 27 November 2026
+
+One reviewed text-PDF now allows **20,000,000 bytes / 200 physical pages**,
+**1,000,000 text characters total / 60,000 per page**, **60-second extraction**
+and **8,000,000-byte result JSON**. The **2,000,000-byte decoded-stream guard**
+remains. Encoded/body/mapping/UI limits derive from the server policy; other
+request routes remain 65,536 bytes. Friendly asynchronous Norwegian errors and
+on-demand exact page text replace raw failure codes and eager document previews.
+Review/privacy/source offsets and the six-passage/7,000-character retrieval,
+6,144 formatted-input/2,048 output bounds and one completion/question stay intact.
+
+[Larger-PDF method/results](LARGER-PDF.md) and
+[shareable evidence](../evidence/product/larger-pdf-20261127.json) record the
+committed source `dadb35b520ae70301e4b3f9d82de501669b2000b` and exact generator.
+Actual original-synthetic fixture **9,103,341 bytes / 100 pages / 35,968 text
+characters**, all readable, with disclosed uncompressed comments accounting for
+most file bytes. This exercises transport/text pages, not image-heavy capacity.
+Actual browser upload **12,138,028 bytes**, extraction **0.890s**. The beyond-page-80
+question answered four metres on **PDF-side 91**, printed label 90, in **9.359s**;
+unchanged library control passed on **PDF-side 2** in **3.062s**. Exactly **2/2**
+completed local Qwen/Vulkan0 RX 6950 XT requests, journal **50 → 52**, no retries.
+
+The actual browser file-input path used an **isolated hash-bound synthetic harness**
+in place of real-upload review for that one exact fixture, with **human_review=null**
+and unchecked review control. Production has no arbitrary synthetic upload bypass.
+Exact quotes/hash/page links, JSON/display, keyboard focus, lazy pages and refresh
+passed; live answer screenshots and the source answer page were visually inspected.
+Eight focused controls include actual 200-page/201-page bounds, small artificial
+limits, mapping, friendly errors and owned extraction cancellation/timeout cleanup.
+**288 Python tests, 20 controller checks and documented historical demo pass.**
+
+Prior source responses, journals, frozen evaluation inputs/labels and successful
+clean-export evidence remain unchanged. Of 13,611 compared files, 13,610 were
+identical; the preserved running desktop runtime appended 55 log bytes with its
+original prefix verified unchanged. No real source was admitted/reviewed by the
+agent; the original fv.33 file already fitted the old bounds and is not made
+eligible by this change. Earlier semantic PDF limitations remain.
+
+Updated normal app: **http://127.0.0.1:8502**, verified healthy from
+`start-horingsklar.cmd --port 8502`; ownership in
+`tmp/product-larger-pdf-20261127/ownership.json`. The user's older loaded session
+on 8501 was preserved instead of restarted. Normal review rejection, bundle/lazy
+page extraction, current limits and notice navigation passed with zero additional
+completions; new normal model is not loaded. The owned idle validation server was
+closed. Multi-PDF, remote attachments, OCR and map/table reasoning remain absent.
+
+## Previous checkpoint (preserved)
+
+# Setup acceptance closeout, 27 November 2026
 
 Original 17-case console capture is preserved unchanged under
 `evaluation/results/20261127-initial-console.txt` (UTF-16LE/BOM, 2,620 bytes,
