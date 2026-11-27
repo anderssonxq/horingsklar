@@ -87,14 +87,22 @@ checked against the selected document hash, physical page, span and passage ID.
 UI labels use **PDF-side N**, not inferred printed numbering. Optional original
 page mappings are explicitly user-supplied and distinguished from physical pages.
 
-Bounds in `config/pdf-product-policy.json`: 8 MB, 80 pages, 25-second extraction,
-60,000 characters per page / 400,000 total, bounded decoded streams, questions up
+Bounds in `config/pdf-product-policy.json`: 20,000,000 bytes, 200 physical pages,
+60-second extraction, 8,000,000-byte extraction-result JSON, 60,000 characters per
+page / 1,000,000 total, retained 2,000,000-byte decoded-stream guard, questions up
 to 600 characters and at most six retrieved passages / 7,000 source characters.
 The complete request is tokenized by the existing runtime and must fit 6,144 input
 tokens; token-only preparation may remove low-ranked passages before any completion.
 That fitting step is not a generation retry. BM25 k1=1.5/b=0.75 and the small
 explicit Norwegian alias list are visible in `pdf_document.py`; no embeddings,
 OCR, query-rewriting model, multi-document or table/map interpretation is added.
+Base64 length is derived as `4 * ceil(max_file_bytes / 3)`; upload-body capacity
+adds an explicit 16,384-byte metadata allowance. Other request routes retain
+65,536-byte bodies. `/api/pdf/limits` supplies the UI's bounds. Session recovery
+returns page summaries; authenticated per-page requests load exact raw text on
+demand, with document/hash/session binding. Async extraction failures carry a
+Norwegian explanation plus a stable failure code. See [LARGER-PDF.md](LARGER-PDF.md)
+for the bounded original-synthetic validation method and measured coverage.
 Wholly unreadable documents are rejected. Mixed unreadable/image pages are
 disclosed; even readable pages do not imply that visual content was interpreted.
 

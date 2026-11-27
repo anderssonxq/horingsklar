@@ -47,10 +47,14 @@ trykte sidemerker vises separat). Høringsoversiktens felter endres ikke av svar
 For egen fil: åpne **Velg en gjennomgått lokal PDF**, velg én tekst-PDF og bekreft
 bare en faktisk gjennomgang av hele valgt fil for persondata, bruksrett og
 avgrensning. Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
-bekreftelse settes automatisk. Maks. 8 MB / 80 sider; ingen OCR, kart- eller
+bekreftelse settes automatisk. Maks. 20 000 000 byte / 200 sider og 1 000 000
+teksttegn totalt; uthenting stoppes etter 60 sekunder. En side kan ha høyst
+60 000 teksttegn, med beholdt kompleksitetsgrense for PDF-strømmer. Ingen OCR, kart- eller
 tabellresonnering. PDF-er hentes ikke fra nettet. Innlasting, gjenoppfrisking,
 sideåpning og JSON-nedlasting bruker ingen fullføring; ett spørsmål bruker høyst én.
 Startkommandoen installerer `requirements.txt` i prosjektets virtuelle miljø.
+Sidens tekst åpnes ved behov, og feilmeldinger forklarer hvilken grense som er
+nådd. [Større PDF-er og kontrollert syntetisk verifikasjon](docs/LARGER-PDF.md).
 
 1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
 2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk

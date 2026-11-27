@@ -14,8 +14,8 @@ import time
 import unicodedata
 from .common import PROJECT_ROOT,Failure,canonical,sha,text_hash
 from .admission import require,privacy_backstop,bounded_string
+from .pdf_policy import POLICY,limits
 
-POLICY=json.loads((PROJECT_ROOT/'config/pdf-product-policy.json').read_bytes())
 # Explicit general Norwegian retrieval aliases; no held-out-answer tuning.
 SYNONYMS=[('innspill','merknader','uttalelser'),('sykkelparkering','sykkelstativ'),('adkomst','tilgang')]
 STOPWORDS=set('hva hvilken hvilke hvordan hvorfor hvor når er var det de den et en ei til for og i på av om som ved med skal kan vil jeg du vi å'.split())
@@ -184,16 +184,18 @@ def review_spec(form,development=False,synthetic=False):
     if synthetic:return {'kind':'original_project_synthetic','human_review':None}
     require(not development and form.get('review_confirm') is True,'pdf_review_required')
     coverage=form.get('coverage','').strip();mapping=form.get('original_pages','').strip()
-    require(len(coverage)<=500 and len(mapping)<=500,'pdf_review_invalid')
+    require(len(coverage)<=500 and len(mapping)<=limits()['max_mapping_chars'],'pdf_review_invalid')
     require(not form.get('is_excerpt') or bool(coverage),'pdf_excerpt_coverage_required')
     privacy_backstop([form.get('filename',''),coverage,mapping])
     require(not mapping or re.fullmatch(r'[1-9]\d*(?:\s*,\s*[1-9]\d*)*',mapping),'pdf_page_mapping_invalid')
+    numbers=[int(x) for x in mapping.split(',')] if mapping else None
+    require(numbers is None or len(numbers)<=POLICY['max_pages'] and all(n<=POLICY['max_original_page_number'] for n in numbers),'pdf_page_mapping_invalid')
     return {'kind':'reviewed_local_file','human_review':{'actor':'user','confirmed_at':datetime.now(timezone.utc).isoformat(),
         'scope':'selected_file_privacy_rights_and_coverage','is_excerpt':form.get('is_excerpt') is True,'coverage':coverage,
-        'original_pages':[int(x) for x in mapping.split(',')] if mapping else None}}
+        'original_pages':numbers}}
 
 
-def admit_pdf(raw,filename,review,root,stop):
+def admit_pdf(raw,filename,review,root,stop,progress=lambda _:None):
     require(isinstance(raw,bytes) and 0<len(raw)<=POLICY['max_file_bytes'],'pdf_file_limit')
     require(bounded_string(filename,200) and '/' not in filename and '\\' not in filename and filename.lower().endswith('.pdf'),'pdf_filename')
     privacy_backstop(filename);stop.check()
@@ -201,18 +203,23 @@ def admit_pdf(raw,filename,review,root,stop):
     with tempfile.TemporaryDirectory(dir=temp) as folder:
         folder=Path(folder);source=folder/'input.pdf';output=folder/'extracted.json';source.write_bytes(raw)
         flags={'creationflags':subprocess.CREATE_NO_WINDOW} if os.name=='nt' else {}
+        progress('Henter tekst fra PDF …')
         process=subprocess.Popen([sys.executable,'-m','horingsklar.pdf_extract',str(source),str(output)],cwd=PROJECT_ROOT,
             stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,**flags)
         started=time.monotonic()
         try:
             while process.poll() is None:
                 stop.check();require(time.monotonic()-started<POLICY['extraction_seconds'],'pdf_extraction_timeout');time.sleep(.03)
-            require(output.is_file() and output.stat().st_size<3_000_000,'pdf_invalid')
+            require(output.is_file(),'pdf_invalid')
+            require(output.stat().st_size<=POLICY['max_extract_result_bytes'],'pdf_extraction_result_limit')
             data=json.loads(output.read_bytes());require('error' not in data,data.get('error','pdf_invalid'))
         finally:
             if process.poll() is None:process.kill()
             process.wait(timeout=5)
         stop.check()
+        extraction_elapsed=round(time.monotonic()-started,3)
+        extraction_bytes=output.stat().st_size
+        progress('Kontrollerer tekst og kildeopplysninger …')
         # Filename was checked above. Only page-header planning references have
         # a scoped exception; all other text/metadata retain the ordinary guard.
         pdf_privacy_backstop(data)
@@ -222,7 +229,8 @@ def admit_pdf(raw,filename,review,root,stop):
         digest=sha(raw)
         if review.get('human_review'):review['human_review']['document_sha256']=digest
         document={'schema_version':1,'id':'pdf_'+digest[:32],'sha256':digest,'filename':filename,
-            'bytes':len(raw),'extracted_at':datetime.now(timezone.utc).isoformat(),'review':review,**data}
+            'bytes':len(raw),'extracted_at':datetime.now(timezone.utc).isoformat(),'review':review,
+            'extraction_elapsed_seconds':extraction_elapsed,'extraction_result_bytes':extraction_bytes,**data}
         document['passages']=passages(document)
         require(document['passages'],'pdf_no_readable_text')
         destination=root/'runs/pdf-documents'/document['id'];destination.mkdir(parents=True,exist_ok=True)

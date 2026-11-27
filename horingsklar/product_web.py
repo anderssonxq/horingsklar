@@ -200,6 +200,11 @@ def make_handler(app):
                     if sha(raw)==doc['sha256']:return self.send(200,raw,'application/pdf')
                 return self.send(404,{'error':'PDF-en er ikke tilgjengelig i denne økten.'})
             if not self.authenticated():return self.send(403,{'error':'Åpne appen på den lokale startadressen.'})
+            if path=='/api/pdf/limits':return self.send(200,app.pdf.limits())
+            page_parts=path.split('/')
+            if len(page_parts)==7 and page_parts[1:4]==['api','pdf','documents'] and page_parts[5]=='pages':
+                try:return self.send(200,app.pdf.page(self.headers.get('X-Horingsklar-Session'),page_parts[4],page_parts[6]))
+                except Failure:return self.send(404,{'error':'PDF-siden er ikke tilgjengelig i denne økten.'})
             if path=='/api/pdf/session':
                 try:return self.send(200,app.pdf.recover(self.headers.get('X-Horingsklar-Session')))
                 except Failure:return self.send(400,{'error':'Ugyldig nettleserøkt.'})
@@ -245,7 +250,9 @@ def make_handler(app):
             try:
                 path=urlsplit(self.path).path
                 length=int(self.headers.get('Content-Length','0'))
-                if not 0<length<=(11_000_000 if path=='/api/pdf/upload' else 65536):raise Failure('input_too_large')
+                if path=='/api/pdf/upload':
+                    if not 0<length<=app.pdf.limits()['max_upload_body_bytes']:raise Failure('pdf_file_limit')
+                elif not 0<length<=65536:raise Failure('input_too_large')
                 body=json.loads(self.rfile.read(length).decode('utf-8'),object_pairs_hook=no_duplicates)
                 if path in ('/api/pdf/upload','/api/pdf/ask'):
                     return self.send(202,app.pdf.public(app.pdf.begin(body,self.headers.get('X-Horingsklar-Session'),upload=path.endswith('upload'))))
