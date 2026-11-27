@@ -1,3 +1,21 @@
+# Reported full-plan preparation follow-up — 27 November 2026
+
+The student supplied a subsequent local coding-agent preparation transcript. It identifies the corrected full-document copy as `tmp/planbeskrivelse-neutral-metadata-v2.pdf`. This supersedes the earlier *preparation pending* state; it does not supersede the historical rejection or establish human review, application admission or a model answer. The original/derivative PDFs and underlying preparation JSON were not supplied to this paper session. The final derivative hash, size and exact execution commit therefore remain unknown here.
+
+| Reported result | Evidence and limit |
+|---|---|
+| Complete 74-page derivative | Supplied transcript reports physical mapping 1→1 through 74→74, with unchanged extracted text, decoded page streams, encoded image data and labels. This is a full copy, not an excerpt. |
+| Rendering and navigation | All 74 pages reportedly match pixel-for-pixel at 144 dpi. Both parsers resolve 48 bookmarks and 48 internal links to the same pages. This is the reported comparison at those settings, not independent verification in this writing session. |
+| Metadata and unchanged guard | Neutral Info Producer/Title values, XMP and unused metadata objects removed; current extraction/privacy checks pass. No privacy rule or product code was changed. These checks do not establish absence of identifying visible content. |
+| Preparation failures retained | The first output changed the format header and inherited restrictive temporary-folder permissions. The preliminary copy was preserved; the corrected version retains `%PDF-1.6` and was reopened under the normal Windows account. Do not describe the first attempt as an unqualified success. |
+| Visual-inspection scope | Representative masked layout previews were inspected. Masking supports layout comparison while keeping text out of chat; it cannot establish visible-content privacy review. The 17 image-bearing pages remain part of the operator's review task. |
+| Accounting and preservation | Transcript reports unchanged originals, no app restart/admission, human review null, zero model requests, development total 52 and no commit/push. These are supplied observations rather than new journal reads by the paper session. |
+| Remaining work and implication | Actual review of the exact copy, ordinary application admission and one full-document question remain pending. The preparation effort is a usability limitation to discuss alongside local processing and reproducibility. |
+
+`paper/pdf-preparation-observations-20261127.json` records this follow-up separately. `admission-observations-20261127.json`, every earlier experimental observation, the original evaluator consoles and frozen scores remain unchanged. The main narrative is updated in place, rather than treating successful preparation as a new model-answer success.
+
+---
+
 # Reported full-plan admission diagnosis — 27 November 2026
 
 The student supplied the local coding agent's diagnostic account after a full-plan upload failed. This paper revision records that account with explicit attribution. The paper session did not receive or inspect the original full PDF, reproduce the rejection, or prepare or admit a derivative. The diagnostic execution SHA and original-file SHA-256 were not supplied; neither is inferred. Product branch `feature/working-prototype` was independently checked at `921909b0576c169a2b183748aba14cc31cc6d33c`, and its guard/extractor scope was read. This is a code-scope check, not proof that the reported diagnostic executed that exact revision.
