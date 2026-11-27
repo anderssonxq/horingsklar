@@ -1,10 +1,14 @@
 # Høringsklar white paper — results update, 27 November 2026
 
-This is a working paper for student verification and editing, not a final submission. The current edit updates paper commit `e5974ada0403e6e1df03e121053c5c0eadf9c4b1` with the completed clean-export acceptance and the preserved full evaluation console. The new evidence is at product delivery `dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4`; acceptance executed committed source `ddbb40a5ba9e624cb61751b68b7503a9a6367979`. The earlier evaluation at `0eb8a4831f3918fc52fc7c74d616d63955d229e6` is preserved separately. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
+This is a working paper for student verification and editing, not a final submission. The current edit updates paper commit `8b7eae5de75dcf5d6680843e6c9352686210ded1` with the student's reasons for the pivot and a clearly proposed document-extension direction. Verified technical evidence remains at product delivery `dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4`; acceptance executed committed source `ddbb40a5ba9e624cb61751b68b7503a9a6367979`. The earlier evaluation at `0eb8a4831f3918fc52fc7c74d616d63955d229e6` is preserved separately. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
 
 ## Argument and current contents
 
 Working question: **How can Høringsklar produce checkable consultation overviews and PDF answers for Innlandet, and what limits their reliability?**
+
+The student's 27 November account now explains the move from Air Brief: stronger interest in consultation information, hoped-for public impact and wider reach, an appealing use case, and possible future commercial development. These are reported motivations, not a measured comparison of impact, audience size or market viability. `pivot-observations-20261127.json` preserves the account and its limits. The detailed technical comparison still needs the original Compulsory 2 submission; no meeting or precise decision date is inferred.
+
+Larger PDFs, multiple selected documents and loading selected notice attachments are discussed as proposed extensions. The verified implementation still supports one reviewed local PDF within its existing limits. No future feature is described as implemented merely because it is technically feasible or included in a Codex prompt.
 
 The paper follows the user need through the implemented architecture, observed outcomes, stress behaviour, reproducibility and reflection. The preceding revision replaced proposed current-product evaluation and stress protocols with preserved 27 November results. It retains the earlier real-document development cases and the four 25 November rehearsal actions as separate kinds of evidence.
 
@@ -47,10 +51,10 @@ The revised main text is eight pages before references and appendices. Keep the 
 ## Still needed before submission
 
 1. Students review the actual questions, source passages and provisional judgments, especially answer completeness and the lexical scoring mismatch. Preserve the frozen machine labels; record any human interpretation separately.
-2. Students supply author names, the original Compulsory 2 commitment and reasons for changes, personal decisions and at least eight genuine meeting reports. Verify the now-included presentation account and add any further precise observations only if known. Rehearsals must not be described as on-stage outcomes.
+2. Students supply author names, the original Compulsory 2 commitment, any further personal decisions and at least eight genuine meeting reports. The initial pivot motivations are now included; verify that wording and complete the actual original-to-delivered comparison. Verify the presentation account and add further precise observations only if known. Rehearsals must not be described as on-stage outcomes.
 3. Students edit and verify every section, including future-work choices. This agent-assisted working draft is not ready to submit unchanged. Keep any new product change and its evidence separate from the frozen results; do not restart broad experiments merely to improve the apparent score.
 4. Confirm repository access with the lecturer and separately arrange the required final `exam` tag. Neither publication nor tagging is authorised by this paper revision.
 
 ## Evidence files
 
-`EVIDENCE.md` gives the current claim map above the historical maps. `current-evaluation-observations-20261127.json` is a derived index of the pinned full results; it is not raw console output or a new experiment. `acceptance-observations-20261127.json` separately records the later setup acceptance, source identity and limits. `rehearsal-observations-20261125.json` contains original archive/member hashes for the four preparation actions. `presentation-observations-20261127.json` records the student's retrospective account and its unknowns. The full evaluation and acceptance traces remain in the product branch at their respective commits.
+`EVIDENCE.md` gives the current claim map above the historical maps. `current-evaluation-observations-20261127.json` is a derived index of the pinned full results; it is not raw console output or a new experiment. `acceptance-observations-20261127.json` separately records the later setup acceptance, source identity and limits. `rehearsal-observations-20261125.json` contains original archive/member hashes for the four preparation actions. `presentation-observations-20261127.json` records the student's presentation account and its unknowns; `pivot-observations-20261127.json` records the separately supplied pivot motivations. The full evaluation and acceptance traces remain in the product branch at their respective commits.

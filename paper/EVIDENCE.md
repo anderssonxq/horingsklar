@@ -1,3 +1,13 @@
+# Student pivot motivations and proposed document extension — 27 November 2026
+
+The student supplied a retrospective explanation in the current project conversation: stronger interest, hoped-for impact and reach, an appealing consultation use case, and possible future financial opportunities motivated the move from Air Brief to Høringsklar. This is participant evidence about the decision, not evidence of superior impact, audience size, demand, willingness to pay or revenue. No additional earlier motivation was established by the context lookup. The paper does not manufacture an earlier meeting, decision date or validation study.
+
+`pivot-observations-20261127.json` retains the supplied wording, the interpretation and the outstanding original-submission comparison. The known original project is the accepted Compulsory 2 Air Brief; it remains unchanged. Lecturer approval for the pivot was reported earlier by the student. The new reasons fill part of the reflection gap, while the detailed comparison with the original commitments still needs the actual Compulsory 2 submission. Genuine meeting records will be supplied later according to the student.
+
+The student also proposes larger PDFs, multiple PDFs and reading attachments from a hearing link. At the inspected product head `dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4`, the PDF contract is still one selected local file, 8,000,000 bytes / 80 pages, with 400,000 total extracted characters and bounded six-passage retrieval. `official_source.py` discovers unread PDF hyperlinks; it does not fetch their contents. The paper therefore describes the extensions as proposed work, with document identity, coverage and bounded context as requirements. The separate next-task prompt is not evidence of implementation or successful validation. No product files or result classifications were changed by this paper revision.
+
+---
+
 # Clean-export acceptance and original console — 27 November 2026
 
 This paper-only revision uses exact product delivery `dcf45c7d138ff7fb462c6abff4e5f7f6bf2cddc4`. The acceptance executed source `ddbb40a5ba9e624cb61751b68b7503a9a6367979`, committed before export and inference. The later delivery adds documentation and evidence, with no different tested implementation. These observations supersede the setup/raw-console pending statements in the historical maps below; they do not replace the frozen evaluation or alter its grades. This writing session made no application or model requests.
