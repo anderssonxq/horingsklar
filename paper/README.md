@@ -1,45 +1,49 @@
-# Høringsklar white paper — working draft, 27 November 2026
+# Høringsklar white paper — results update, 27 November 2026
 
-This is a working report for student verification and editing, not a final submission. It revises the paper at `32a948219a11416d87a4ca9dc0cdbb8f3d7565d2` against product checkpoint `b2bf2611b91db9eef7907b86632409934114a66c`. Product implementation remains on `feature/working-prototype`; paper work stays on `docs/exam-paper-20261124`.
+This is a working paper for student verification and editing, not a final submission. It updates the paper branch from `55dfac2d112ad150065470ba0804d5ba91aec053` using the product/evaluation delivery preserved at `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. Product implementation remains on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
 
 ## Argument and current contents
 
 Working question: **How can Høringsklar produce checkable consultation overviews and PDF answers for Innlandet, and what limits their reliability?**
 
-The draft follows the user need and success criteria through the two implemented workflows, evidence and causal failures, stress-test protocols, operational controls, reflection and future work. It now includes the four retained 25 November rehearsal actions. The spelling failure has empty retrieval and zero model requests; the later correct spelling has a supported page-2 answer. The later successful notice uses different text and is not labelled a repair of the audience-role rejection.
+The paper follows the user need through the implemented architecture, observed outcomes, stress behaviour, reproducibility and reflection. This revision replaces the proposed current-product evaluation and stress protocols with preserved 27 November results. It retains the earlier real-document development cases and the four 25 November rehearsal actions as separate kinds of evidence.
 
-No new application inference or fixed evaluation was run during this paper revision. No claims of general accuracy, user benefit, improved GPU performance or completed forecasting are made. Historical deterministic checks, offline replay, real model actions and proposed experiments remain explicitly separate.
+The 17-case suite contains ten model-behaviour cases, one admission rejection, four simulated dependency faults and two bounds/cancellation controls. It is not a single model-accuracy denominator. The two original `wrong_answer` labels are explained separately: a genuine conditions-coverage failure and a correct central scope answer rejected by a literal-number check, with irrelevant extra content. All semantic judgments remain agent-prepared and await student review.
+
+The same-input audience repair and normal control passed their factual checks. The original repaired notice uses a labelled source-excerpt fallback. The other initial model-behaviour cases were not rerun with live inference after the repair. Initial/repair source identities are preserved rather than attributing every request retrospectively to the final delivery commit.
+
+Setup now has a checkout-relative launcher and device enumeration. A clean no-Git export with an independent Python override and verified cached assets was exercised through website startup, extraction and GPU model load. No completion was generated in that isolated export; cold multi-GB download and end-to-end generation there remain unverified. The small interrupted-cache-copy recovery issue is explicitly recorded.
+
+No new application inference was performed by this paper-writing session. There is no claim of general accuracy, superiority to a general assistant, measured user benefit or implemented forecasting.
 
 ## Build
 
-Keep these four build inputs in one folder:
+Keep these four build inputs at the same level:
 
 - `main.tex`
 - `references.bib`
 - `neurips_2025.sty`
 - `legacy-evaluation.txt`
 
-Use pdfLaTeX and BibTeX through:
+Run:
 
 ```text
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-In Overleaf, upload those four files with `main.tex` at the project root and select pdfLaTeX. The supplied NeurIPS 2025 style is unchanged. The TikZ arrow style remains `flowarrow`.
+For Overleaf, upload the new source ZIP with `main.tex` at the project root and select pdfLaTeX. The NeurIPS 2025 preprint style and corrected TikZ `flowarrow` style are retained. Older Overleaf ZIPs are historical exports, not this source revision.
 
-The old tracked `horingsklar-overleaf.zip` is a historical export and does not contain this revision. Build from the source files above or use the separately delivered export dated 27 November 2026.
+The revised main text is eight pages before references and appendices. Keep the final main text within 7–8 pages when adding student material; replace or tighten draft passages rather than simply appending more sections.
 
-## What must be completed before submission
+## Still needed before submission
 
-1. Insert the fixed current-product evaluation, with case denominators, expected/observed fields, answer completeness, source binding, execution method and raw output of one full run. The 18-case legacy fixture log does not establish current model accuracy.
-2. Replace the two stress protocols with actual input-perturbation and dependency-failure observations, causal tracing, any repair/absorption and same-input regression controls. Add measured cancellation/request-count evidence.
-3. Replace planned setup claims with verified clean-download commands and the actual outcome, including prerequisites, disk/download needs and selected backend. Pin the final product version.
-4. Students supply author names, the original Compulsory 2 commitment and reasons for changes, actual presentation observations and feedback, personal design decisions and at least eight genuine meeting reports. Do not invent records or describe rehearsals as live presentation outcomes.
-5. Students review and edit every section. The brief explicitly requires human editorial judgment; this agent-assisted draft cannot be submitted unchanged as a substitute.
-6. Confirm repository access with the lecturer, then separately arrange the required final `exam` tag. Neither publication nor tagging was performed by this drafting task.
+1. Students review the actual questions, source passages and provisional judgments, especially answer completeness and the lexical scoring mismatch. Preserve the frozen machine labels; record any human interpretation separately.
+2. Add the existing original console capture of the complete current evaluation to the appendix. The operator transcript identifies `tmp/product-live-initial-log.txt`. Do not recreate an old run or manufacture a transcript. The committed full JSON is already available, but the legacy console is not a substitute for current-run evidence.
+3. Finish a bounded end-to-end notice/PDF generation check from the clean export and record the exact source/backend used. Keep cached-asset and cold-download evidence distinct. Any subsequent repair belongs in a new observation, not a rewritten historical result.
+4. Students supply author names, the original Compulsory 2 commitment and reasons for changes, actual presentation observations/feedback, personal decisions and at least eight genuine meeting reports. Rehearsals must not be described as on-stage outcomes.
+5. Students edit and verify every section, including future-work choices. This agent-assisted working draft is not ready to submit unchanged.
+6. Confirm repository access with the lecturer and separately arrange the required final `exam` tag. Neither publication nor tagging is authorised by this paper revision.
 
-The main text currently has seven pages before references/appendices. The final version must remain within the required 7–8 pages as protocols are replaced with results. Prioritise actual stress evidence over adding feature descriptions.
+## Evidence files
 
-## Evidence
-
-`EVIDENCE.md` retains the earlier claim map and adds this revision's sources and limits. `rehearsal-observations-20261125.json` is a derived, compact record with original archive/member hashes and no private machine paths. It is not a complete evaluation log. Raw user-supplied rehearsal ZIPs were read without executing archive contents and are not copied into this paper folder.
+`EVIDENCE.md` gives the current claim map above the historical maps. `current-evaluation-observations-20261127.json` is a derived index of the pinned full results; it is not raw console output or a new experiment. `rehearsal-observations-20261125.json` contains original archive/member hashes for the four preparation actions. The complete current evaluation remains in the product branch at the referenced commit.

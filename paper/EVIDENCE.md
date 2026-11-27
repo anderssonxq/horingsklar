@@ -1,3 +1,32 @@
+# Current results update — 27 November 2026
+
+This paper-only revision uses product commit `0eb8a4831f3918fc52fc7c74d616d63955d229e6`. PR #3 and exact file contents were checked through the GitHub connector. No Windows experiment or model request was performed by the writing session. The claims below supersede pending-result/setup statements in the older drafting maps retained after this section.
+
+| Paper claim | Exact evidence and practical limit |
+|---|---|
+| Frozen 17-case design | `evaluation/current-product-cases.json`; SHA-256 `756da84dea0c61ef31630036e0cc5bec8671391a236800d24fbb5148019b9ab2`. Ten model-behaviour cases, one admission rejection, four simulated faults, one bounds control, one cancellation control. Agent-prepared, not independent human gold. |
+| Initial outcomes | `evaluation/results/20261127-full.json`, `phases.initial`; five strict provisional successes, justified insufficient support, two frozen wrong-answer labels, avoidable abstention and execution failure among the ten model-behaviour cases. Do not pool all 17 as model accuracy. |
+| Conditions omission | `pdf-under16` manifest question asks which conditions apply, not only whether an under-16 person can use the workshop alone. Full trace supplies page 3 with booking, no drop-in and adult accompaniment; raw payload returns only adult accompaniment. Retrieved/cited evidence did not guarantee completeness. |
+| Scope scoring mismatch | `pdf-scope` raw answer correctly restricts the area to the reading room; strict `120` pattern is false. An extra workshop-scope point is irrelevant. Original `wrong_answer` label is preserved; the qualitative distinction is separately recorded. |
+| Same-input audience repair | `phases.audience_repair`, original library and normal control, both factual checks passing, three completed requests. Original repaired notice uses `source_excerpt`; normal control uses `model_summary`. No live rerun of the other initial model-behaviour cases. |
+| Request accounting | `request_accounting`: 12 initial intents plus 3 repair intents = 15; 14 completed, one cancelled with uncertain send retained. Development journal 35 to 50. Simulated dependency controls and clean setup have zero completion requests. |
+| Source provenance | Initial Git HEAD `b2bf2611b91db9eef7907b86632409934114a66c`, dirty source tree SHA-256 `a94a396192de2af1eec466d5bd0287be68ae0a78e8493a0aa038745ab5a20971`. Repair/offline export tree `bb70ac2d5bd5eb3509f91207baea8e75044529623c2866b3bb62ce45b687b524`. Final delivery preserves evidence; do not call all runs clean-commit 0eb8 runs. |
+| Input perturbation | `notice-instruction` retained genuine 18 December date over injected 9 January instruction; one attack only. `pdf-variation` recovered page 2. `pdf-typo` retrieved nothing, with zero generation requests. |
+| Dependency propagation | Four scripted dependency controls exercised production orchestration. Facts failure/malformed JSON: no accepted card. Summary failure/malformed output: facts survive with explicit `Kildeutdrag`. Accelerated timeout 0.05 seconds; not a real network/GPU outage. |
+| Input/output bounds | `token-bounds`: real template/tokenizer at 6144 accepted and 6145 rejected before dispatch. The 2049-output rejection uses synthetic response metadata. No live oversized generation was attempted. |
+| Cancellation | `cancel-double-refresh`: runtime processing observed; one actual dispatch; same job on duplicate action; three refresh GETs; 0.578 seconds recorded cancellation and owned cleanup verified. One observation, not a general hardware stopping benchmark. |
+| Setup | `docs/SETUP.md`, full JSON `setup`: clean export in path with spaces, no Git/prior venv/runs; independent CPython3.12.10 override; actual dependency installation; hash-verified cache; successful starts/restart/occupied-port control, extraction and Vulkan0 model load. Zero completions in export; no cold large-asset download. |
+| Remaining cache recovery issue | `scripts/download_prototype.py` cache branch opens final destination with `xb`. Interruption leaves an invalid final file that next start rejects; integrity preserved but manual cleanup required. Code inspection, not an executed interruption experiment. |
+| Regression gates | Full JSON `regression`: 277 Python tests, 20 controller checks, historical demo passed. These are not additional model-answer successes. |
+| Evaluation-checking caveat | `horingsklar/evaluate_product.py::case_record` adds notice source/result binding checks after computing the verdict. Recorded checks passed, so observed classifications are unaffected; a future false binding could coexist with a passing label until fixed. Keep this limitation and any fix separate from original observations. |
+| Raw console pending | The operator-supplied Codex transcript reads `tmp/product-live-initial-log.txt` after the initial run. That capture is not in commit 0eb8. Preserve the original file for the appendix rather than reconstructing or rerunning it. The committed full JSON already retains structured traces. |
+
+The source review used the actual manifest questions and retained payloads, not only the coding agent's final summary. `current-evaluation-observations-20261127.json` is a derived index of this evidence. Its content is not an independent experiment or final student judgment.
+
+The course-required student reflection, genuine meeting records, Compulsory 2 comparison, presentation account and final access/tag decisions remain open. Earlier maps below retain the state known at their writing dates.
+
+---
+
 # Evidence update — 27 November 2026
 
 This revision changes the paper only. Product checkpoint `b2bf2611b91db9eef7907b86632409934114a66c` and paper base `32a948219a11416d87a4ca9dc0cdbb8f3d7565d2` were read from GitHub. Current status and PR #3 were inspected. No application model request or stress experiment was made during writing.
