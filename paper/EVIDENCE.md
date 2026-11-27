@@ -1,3 +1,27 @@
+# Larger-single-PDF delivery — 27 November 2026
+
+This paper revision uses product delivery `921909b0576c169a2b183748aba14cc31cc6d33c`. The capacity checks ran source `dadb35b520ae70301e4b3f9d82de501669b2000b`, committed before the two model actions. The later commit adds evidence and documentation. The earlier frozen evaluation, its classifications, and clean-export acceptance at `ddbb40a`/`dcf45c7` remain separate and unchanged. The paper session inspected the committed implementation, documentation and structured traces; it did not run the product or send a completion.
+
+| Claim | Pinned source and qualification |
+|---|---|
+| Policy ceilings | `config/pdf-product-policy.json`, `horingsklar/pdf_policy.py`, `docs/LARGER-PDF.md`: 20,000,000 raw bytes / 200 physical pages, 1,000,000 total characters, 60,000 per page, 60-second extraction, 8,000,000-byte result JSON, retained 2,000,000-byte stream guard. Rejection bounds do not guarantee suitability of all files below them. |
+| Actual browser file | `evidence/product/larger-pdf-20261127.json`: 9,103,341-byte PDF, 100 readable pages, 35,968 extracted characters; encoded HTTP body 12,138,028 bytes. The full 20 MB ceiling was not exercised in the browser. |
+| Padding scope | `scripts/make_large_synthetic_pdf.py` adds 90,000 valid uncompressed comment bytes per page. This tests transfer and later-page handling, not dense/image-heavy capacity. |
+| Later-page live observation | Run `20261127T170529293329Z-7340cd55`: four-metre width, physical page 91 / printed label 90; extraction 0.890 s; service 9.359 s including startup; browser question 9.521 s. One passage, 394 formatted tokens, one completed request. |
+| Unchanged control | Run `20261127T170540186009Z-c9536de4`: 120 m² reading room, purpose and room-only scope, physical page 2 / printed label 1; service 3.062 s, browser 3.149 s. One passage, 311 formatted tokens, one completed request. Heading leakage remains in the first point. |
+| Source bindings | Paper-session checks confirm both citation texts equal the supplied passages, lengths equal end minus start, document hashes/pages match and all answer citation IDs resolve. This is not proof of every semantic property. |
+| Harness and ordinary app | `scripts/serve_large_pdf_validation.py` substitutes synthetic provenance for exactly one named/hash-bound fixture. `human_review=null`; no ordinary review is claimed. Normal app check at 8502 records no fixture configuration and preserved review requirements, with zero further completions. Local health is historical at observation time, not independently checked by the paper session. |
+| 200-page boundary | `tests/test_pdf_capacity.py` separately extracts an actual 200-page PDF and rejects 201; it repeats readable synthetic content and makes no model request. Other boundaries include scaled artificial controls. |
+| Regression and accounting | Recorded 288 Python tests, 20 controller checks and historical demo passed. Exactly two question actions, two sent/completed requests, no retries; desktop journal 50→52. These are execution records, not rerun here. |
+| Preservation | 13,610 of 13,611 prior files were unchanged. An existing runtime log appended 55 bytes with its original prefix unchanged. Historical source responses, journals and frozen results remained unchanged; do not claim every prior file was byte-identical. |
+| Remaining scope | One local PDF only. Multiple-document answers, remote attachment ingestion, OCR and map/table reasoning are not implemented. Prior typo, conditions-coverage and scoring limitations are not repaired by higher limits. |
+
+The derived `paper/larger-pdf-observations-20261127.json` records source and delivery identities, source hash, measurements, page distinctions and limitations. The full evidence remains pinned in the product branch. The discussion now treats larger single-PDF handling as implemented with bounded evidence, while multi-PDF and attachment fetching remain proposals. No initial evaluation score is changed.
+
+The maps below are historical statements at their named revisions. In particular, the earlier pivot entry's 8 MB / 80-page description was accurate at `dcf45c7` and is superseded for the current implementation by this section.
+
+---
+
 # Student pivot motivations and proposed document extension — 27 November 2026
 
 The student supplied a retrospective explanation in the current project conversation: stronger interest, hoped-for impact and reach, an appealing consultation use case, and possible future financial opportunities motivated the move from Air Brief to Høringsklar. This is participant evidence about the decision, not evidence of superior impact, audience size, demand, willingness to pay or revenue. No additional earlier motivation was established by the context lookup. The paper does not manufacture an earlier meeting, decision date or validation study.
