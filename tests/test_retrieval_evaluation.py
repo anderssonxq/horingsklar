@@ -59,6 +59,64 @@ class RetrievalEvaluation(unittest.TestCase):
         with (args.out/'cases.csv').open(encoding='utf-8-sig',newline='') as f:
             exported=list(csv.DictReader(f))
         self.assertEqual([r['question'] for r in exported],calls)
+        self.assertEqual([r['status'] for r in exported],[c['status'] for c in self.cases])
+
+    def test_provisional_status_is_unassessable_regardless_of_evidence_origin(self):
+        for origin,human in [('synthetic_control','unverified'),('provisional','unverified'),('human_key','verified')]:
+            case=copy.deepcopy(self.cases[0]);case.update(status='provisional',expected_evidence_origin=origin)
+            case['human_verification']={'status':human}  # In-memory status control, not an attestation.
+            score=ev.assess(case,retrieve(self.doc,case['question']),'synthetic_controls')
+            self.assertFalse(score['assessable']);self.assertEqual(score['exclusion'],'provisional_case')
+            self.assertIsNone(score['expected_page_hit']);self.assertIsNone(score['requirements_total'])
+            self.assertIsNone(score['all_components_covered']);self.assertIsNone(score['components'][0]['covered'])
+
+    def header_key(self,text,quote):
+        # Original in-memory page double: test the actual downstream source-span
+        # binding/guard, without preparing/admitting a PDF or claiming review.
+        doc=copy.deepcopy(self.doc);doc['pages'][0]['text']=text;doc['metadata']={}
+        key=copy.deepcopy(self.key);case=copy.deepcopy(self.cases[0]);key['cases']=[case]
+        case['question']='Hvilken type offentlig planreferanse er oppgitt?'
+        case['components']=[{'id':'reference','expected_answer':'En eksplisitt merket planreferanse.',
+            'qualifications':[],'evidence_requirements':[{'alternatives':[{'page':1,'quote':quote,'start':text.index(quote),'end':text.index(quote)+len(quote)}]}]}]
+        return doc,key
+
+    def test_bound_plan_header_quote_uses_existing_pdf_context_policy_only(self):
+        for number in ('20250002','20180473','19991234'):
+            text='PLAN-ID: '+number+'\nDette er en syntetisk planreferanse.'
+            doc,key=self.header_key(text,'PLAN-ID: '+number);before=canonical(doc)
+            self.questions.write_bytes(canonical(key))
+            ev.pdf_privacy_backstop({'metadata':doc['metadata'],'pages':doc['pages']})
+            _,cases,_=ev.load_questions(self.questions,doc,self.identity)
+            self.assertEqual(cases[0]['components'][0]['evidence_requirements'][0]['alternatives'][0]['quote'],'PLAN-ID: '+number)
+            self.assertEqual(canonical(doc),before)
+        with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):ev.privacy_backstop('PLAN-ID: 20250002')
+
+    def test_bound_quote_exception_does_not_cover_ambiguous_numbers_contacts_or_key_prose(self):
+        for text,quote in [('Referanse 20250002.','20250002'),
+            ('PLAN-ID 20250002\nSyntetisk tekst.','20250002'),
+            ('PLAN-ID: 20250002\nTelefon: 91234567.','PLAN-ID: 20250002'),
+            ('PLAN-ID: 20250002\nKontakt: kontroll@example.invalid.','PLAN-ID: 20250002')]:
+            doc,key=self.header_key(text,quote);self.questions.write_bytes(canonical(key))
+            with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):ev.load_questions(self.questions,doc,self.identity)
+        for field in ('question','expected_answer','qualification','extra_span_prose','metadata'):
+            doc,key=self.header_key('PLAN-ID: 20250002\nSyntetisk planreferanse.','PLAN-ID: 20250002')
+            case=key['cases'][0];component=case['components'][0]
+            if field=='question':case['question']='Kontakt kontroll@example.invalid?'
+            elif field=='expected_answer':component['expected_answer']='Referansen er 20250002.'
+            elif field=='qualification':component['qualifications']=['Ring 91234567.']
+            elif field=='metadata':doc['metadata']={'/Title':'kontroll@example.invalid'}
+            else:component['evidence_requirements'][0]['alternatives'][0]['note']='kontroll@example.invalid'
+            self.questions.write_bytes(canonical(key))
+            with self.assertRaisesRegex(Failure,'privacy_pattern_flagged'):ev.load_questions(self.questions,doc,self.identity)
+
+    def test_csv_retains_case_status_in_validation_and_run_exports(self):
+        key=copy.deepcopy(self.key);key['cases'][2]['status']='newly_frozen'
+        self.questions.write_bytes(canonical(key))
+        for mode in ('validate','run'):
+            args=self.args(mode);args.out=self.root/mode;ev.evaluate(args)
+            with (args.out/'cases.csv').open(encoding='utf-8-sig',newline='') as f:rows=list(csv.DictReader(f))
+            self.assertEqual(rows[0]['status'],'development_regression')
+            self.assertEqual(rows[2]['status'],'newly_frozen')
 
     def test_page_hit_with_wrong_text_is_not_required_source_coverage(self):
         case=self.cases[0];rows=[self.row(2,0,len('Forslaget ved biblioteket'))]

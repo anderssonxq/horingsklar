@@ -16,7 +16,7 @@ from .common import PROJECT_ROOT,Failure,canonical,read_json,sha
 from .admission import privacy_backstop
 from .pdf_document import POLICY,passages,retrieve,verify_quote,pdf_privacy_backstop
 
-VERSION='retrieval-evaluation-1'
+VERSION='retrieval-evaluation-2'
 CATEGORIES={'single_fact','condition_negation','existing_vs_proposed','multipart','typo_variant','unsupported_unknown'}
 SCORING={
     'version':VERSION,
@@ -25,6 +25,7 @@ SCORING={
     'span_coverage':'Exact source characters at [start,end), fully contained in the union of selected intervals on that physical page; adjacent/overlapping intervals can combine, gaps cannot.',
     'logic':'Alternatives within an evidence requirement are OR. Requirements within a component and components within a question are ALL required.',
     'denominators':'Unknown/unverified human keys and unsupported cases excluded. Agent synthetic controls have separate diagnostic denominators, never human gold. Base families and typo variants reported separately.',
+    'case_status':'Provisional cases are always unassessable. Aggregates otherwise combine case statuses within a supplied file; use separate regression/new-question files and runs.',
     'unsupported':'Returned candidates do not demonstrate absence or correct model abstention.',
     'answer_evaluation':False,
 }
@@ -109,6 +110,10 @@ def resolve_span(doc,value,scope):
         need(a>=0 and text.find(quote,a+1)<0,'evaluation_span_offsets_required')
         b=a+len(quote)
     need(type(a) is int and type(b) is int and 0<=a<b<=len(text) and text[a:b]==quote,'evaluation_expected_span_binding')
+    # A detached quotation may contain a planning identifier. Validate its
+    # actual full page (including label/metadata) under the unchanged PDF policy,
+    # never a regex exemption on the quotation or on separately authored prose.
+    pdf_privacy_backstop({'metadata':doc.get('metadata',{}),'pages':[doc['pages'][n-1]]})
     return {'page':n,'start':a,'end':b,'quote':quote}
 
 
@@ -143,17 +148,23 @@ def load_questions(path,doc,identity):
         need(len({c['id'] for c in components})==len(components),'evaluation_duplicate_component')
         need(bool(components)==(case['answerability']=='answerable'),'evaluation_components')
         if case['category']=='multipart' and case['answerability']=='answerable':need(len(components)>=2,'evaluation_multipart_components')
-        for component in components:
+        authored_components=copy.deepcopy(components)
+        for component_index,component in enumerate(components):
             need(identifier(component['id']) and isinstance(component['expected_answer'],str) and bool(component['expected_answer'].strip()),'evaluation_component')
             need(isinstance(component['qualifications'],list) and all(isinstance(q,str) and q.strip() for q in component['qualifications']),'evaluation_qualifications')
             needs=component['evidence_requirements']
             need(isinstance(needs,list) and 0<len(needs)<=12,'evaluation_evidence_requirements')
-            for requirement in needs:
+            for requirement_index,requirement in enumerate(needs):
                 alts=requirement['alternatives']
                 need(isinstance(alts,list) and 0<len(alts)<=12,'evaluation_alternatives')
                 requirement['alternatives']=[resolve_span(doc,s,scope) for s in alts]
+                for alternative in authored_components[component_index]['evidence_requirements'][requirement_index]['alternatives']:
+                    # Only this exact, successfully bound/source-checked string
+                    # is excluded from the generic prose check. Extra authored
+                    # fields on components/requirements/spans remain checked.
+                    alternative['quote']='Bound PDF quotation checked in its original page context.'
         if case['answerability']=='unsupported':need(isinstance(case.get('unsupported_scope_explanation'),str) and bool(case['unsupported_scope_explanation'].strip()),'evaluation_unsupported_scope')
-        privacy_backstop([case['question'],components,case.get('unsupported_scope_explanation')])
+        privacy_backstop([case['question'],authored_components,case.get('unsupported_scope_explanation')])
         families.setdefault(case['family_id'],[]).append(case)
     for family in families.values():
         base=[c for c in family if c['variant']=='base'];need(len(base)==1,'evaluation_family_base')
@@ -181,7 +192,8 @@ def span_covered(span,rows):
 def assess(case,rows,purpose):
     domain='human_verified' if case['human_verification']['status']=='verified' and case['expected_evidence_origin']=='human_key' else (
         'synthetic_controls' if purpose=='synthetic_controls' and case['expected_evidence_origin']=='synthetic_control' else None)
-    eligible=domain is not None and case['answerability']=='answerable'
+    provisional=case['status']=='provisional'
+    eligible=not provisional and domain is not None and case['answerability']=='answerable'
     components=[];expected_pages=set();covered_requirements=0;total_requirements=0
     for c in case['components']:
         requirements=[]
@@ -194,7 +206,7 @@ def assess(case,rows,purpose):
         components.append({'id':c['id'],'expected_answer':c['expected_answer'],'qualifications':c['qualifications'],
             'covered':all(r['covered'] for r in requirements) if eligible else None,'evidence_requirements':requirements})
     return {'domain':domain,'assessable':eligible,
-        'exclusion':None if eligible else 'unsupported_not_an_abstention_test' if case['answerability']=='unsupported' else 'unknown_answerability' if case['answerability']=='unknown' else 'unverified_or_provisional_key',
+        'exclusion':None if eligible else 'provisional_case' if provisional else 'unsupported_not_an_abstention_test' if case['answerability']=='unsupported' else 'unknown_answerability' if case['answerability']=='unknown' else 'unverified_or_provisional_key',
         'expected_pages':sorted(expected_pages),'expected_page_hit':bool({r['page'] for r in rows}&expected_pages) if eligible else None,
         'requirements_covered':covered_requirements if eligible else None,'requirements_total':total_requirements if eligible else None,
         'components':components,'all_components_covered':all(c['covered'] for c in components) if eligible else None}
@@ -322,8 +334,8 @@ def evaluate(args):
          and digest(args.pdf,POLICY['max_file_bytes'])==source['document_sha256']
          and digest(args.questions,1000000)==validation['question_set_sha256'],'evaluation_input_changed')
     (args.out/'report.json').write_bytes(canonical(report))
-    fields=['id','family_id','variant','category','question','answerability','run_allowed'] if args.mode=='validate' else [
-        'id','family_id','variant','category','question','answerability','selected_passage_count','distinct_page_count','selected_character_total','retrieval_seconds',
+    fields=['id','family_id','variant','category','status','question','answerability','run_allowed'] if args.mode=='validate' else [
+        'id','family_id','variant','category','status','question','answerability','selected_passage_count','distinct_page_count','selected_character_total','retrieval_seconds',
         'assessment_domain','assessable','expected_page_hit','requirements_covered','requirements_total','all_components_covered','exclusion']
     with (args.out/'cases.csv').open('x',encoding='utf-8-sig',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields);writer.writeheader()

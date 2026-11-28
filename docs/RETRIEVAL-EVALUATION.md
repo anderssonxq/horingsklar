@@ -6,6 +6,31 @@ the saved index (or explicitly recorded in-memory production passage constructio
 It adds no BM25 implementation, ranking changes, aliases, model dependency,
 admission, service, tokenizer, completion or source fetch.
 
+## Follow-up consistency rules (version 2)
+
+`retrieval-evaluation-2` makes every `status=provisional` case unassessable,
+including an otherwise answerable synthetic control. It remains visible with
+exclusion `provisional_case`; no page/span/component score enters a denominator.
+Existing version-1 manifests and outputs are preserved, not migrated.
+
+An exact expected quotation is first bound to its actual extracted page/offsets.
+That whole page, page label and document metadata are checked by the existing
+PDF-specific guard. Only the bound quotation string is then omitted from the
+generic *authored prose* check; questions, expected-answer prose, qualifications
+and extra component/span notes remain checked. Thus a recognised PLAN-ID page
+header can be quoted under the existing PDF policy, while an unlabelled number,
+contact-shaped text elsewhere on the page, flagged metadata or authored prose
+still fails. No global privacy rule or PDF exception was changed.
+
+Both validation/run CSV exports include case `status`. Aggregates deliberately
+**combine eligible statuses in the supplied file**, within their existing
+assessment domains/families; they do not establish independent generalisation.
+Use separate regression and new-question files and separate future runs. The
+local student-review pack follows that separation and leaves all human-key
+verification/date/code fields unverified/null. A prior document review is not
+answer-key review. Every material qualification must have an actual required
+source group, not merely a descriptive item in `qualifications`.
+
 ## Commands and inputs
 
 Use the existing project `.venv`, from the checkout root. Each directly launched
