@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "record_kind": "incremental_pdf_metadata_repair_observation",
+  "record_date_oslo": "2026-11-28",
+  "assessment_status": "agent-prepared; pending student verification",
+  "product_commit": "2f8498d52107f44c1f581f80c82b9944c4f6811f",
+  "product_parent": "046a341ebfbf18af5d5f85d56ad0f2652db04467",
+  "source_transcript": {
+    "attachment_name": "Pasted markdown(8).md",
+    "size_bytes": 11005,
+    "sha256": "113bd3023e4682bcbaad65abd46089b8e38a19f916eb3bdb6951124d36f89d43",
+    "full_transcript_committed": false,
+    "reason": "local operational paths omitted"
+  },
+  "historical_observation": {
+    "path": "paper/automatic-pdf-preparation-observation-20261128.json",
+    "sha256": "a794a5b2a4a5fdb2167e7204f7fdf078a9a45d4bf3d2dc2694aa6941ade5b5cd",
+    "unchanged": true
+  },
+  "reported_windows_checks": {
+    "independently_rerun": false,
+    "python_tests": 300,
+    "controller_checks": 20,
+    "historical_demo": "passed",
+    "preparation_only_plan_pages": 74,
+    "preparation_only_total_seconds_rounded": 5.8,
+    "synthetic_render_pixel_equal": true,
+    "prior_run_journal_files_preserved": 13700,
+    "development_count": 52,
+    "model_requests": 0,
+    "real_pdf_admission": false,
+    "human_review_asserted": false,
+    "owned_app_restart": "reported idle, graceful; health OK; model not loaded"
+  },
+  "pinned_source_review": {
+    "preparation_version": "pdf-metadata-preparation-2",
+    "classic_trailer_prev_triggers_rewrite": true,
+    "cached_xref_stream_prev_triggers_rewrite": true,
+    "post_rewrite_no_history_required": true,
+    "unchanged_copy_provenance_truthful": true,
+    "marker_specific_production_removal": false,
+    "model_retrieval_prompt_changes": false
+  },
+  "independent_verification": {
+    "product_commit": "2f8498d52107f44c1f581f80c82b9944c4f6811f",
+    "pypdf_version": "7.1.0",
+    "tests_run": 5,
+    "tests_passed": true,
+    "test_method": "Exact committed five-test module; exact RequestStop AST imported without full product server",
+    "original_sha256": "224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c",
+    "prepared_sha256": "62b065d33a97275e8e7488896d7b6d54a0c774f135770a057fe67a5d313e25cb",
+    "original_fixture_identical_to_prior_reproducer": true,
+    "original_unchanged": true,
+    "prepared_differs_from_original": true,
+    "historical_marker_absent": true,
+    "output_prev_absent": true,
+    "page_text_equal": true,
+    "graph_equal": true,
+    "preparation": {
+      "version": "pdf-metadata-preparation-2",
+      "changed": true,
+      "original_sha256": "224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c",
+      "prepared_sha256": "62b065d33a97275e8e7488896d7b6d54a0c774f135770a057fe67a5d313e25cb",
+      "fresh_write": true,
+      "incremental_history_detected": true,
+      "incremental_history_removed": true,
+      "changes": [
+        "document_info_replaced",
+        "unreachable_objects_removed",
+        "incremental_history_removed"
+      ],
+      "checks": [
+        "root_graph_and_streams",
+        "page_text_order_labels",
+        "no_incremental_history",
+        "fresh_metadata_and_reachability"
+      ],
+      "physical_page_mapping": "identity",
+      "page_count": 1
+    },
+    "real_pdf_access": false,
+    "app_admission": false,
+    "model_requests": 0,
+    "prior_evidence_files_unchanged": true,
+    "prior_evidence_file_count": 139
+  },
+  "independent_test_coverage": [
+    "original empty-current-Info fixture",
+    "null and omitted current Info",
+    "incremental xref stream with Prev absent from parser trailer",
+    "genuinely clean file copied unchanged",
+    "visible marker preserved and flagged visible content rejected"
+  ],
+  "source_fingerprints": {
+    "horingsklar/pdf_prepare.py": {
+      "git_blob_sha": "d48411f459ea316d9438af28ff20cdbbbde1aa29",
+      "sha256": "8f5486b4f8ff6c0dcff6e16b1fe0f6dac40c6f19197f80c8d0bf739e667de4ea"
+    },
+    "horingsklar/pdf_extract.py": {
+      "git_blob_sha": "8c43099983596596df40a2b4d378b7b1b5621880",
+      "sha256": "3f6813dd4e48052bdd45a871f0afa4f21e9a9cd97485662eb2c73c3dc121bf7a"
+    },
+    "horingsklar/pdf_policy.py": {
+      "git_blob_sha": "5f573b485352bc3ae5a8770273a6c219f5faf53c",
+      "sha256": "6925a1311dde570f566b533d54573df46003a8038a6b13425bb6deedc0eebbcf"
+    },
+    "horingsklar/common.py": {
+      "git_blob_sha": "7d6cfb0ffde0e62beacd3e808d5ee9ba74873ae9",
+      "sha256": "f54927296828293503990254697426405889788bdcd4c6b85508415a95ae963b"
+    },
+    "horingsklar/admission.py": {
+      "git_blob_sha": "c39e7b12bc2f4f84b9136c350497385773b53092",
+      "sha256": "2495f41619f10a16bfb3d3d36f1ffb7e791d62ec63fc8474683b16e1f1ef20a3"
+    },
+    "config/pdf-product-policy.json": {
+      "git_blob_sha": "b17f9b3b97116c86a4466fc701f48e64aae70e4b",
+      "sha256": "654c1acded18ae28718459eb8ad4088561b1c9f20af308bbd79f8fdc463b67fa"
+    },
+    "horingsklar/pdf_document.py": {
+      "git_blob_sha": "80d2c2a9a8d758072477d6e010b0281d32338094",
+      "sha256": "06e3846aa389a1252a2ffbd399fe2bd9ba02a77d5980ef5ffe134c06d6a70f96"
+    },
+    "horingsklar/product.py": {
+      "git_blob_sha": "ac6433675942001ad4ad3eee6d87941327753f65",
+      "sha256": "74bc0b6e5eba1ae5e8416575a8515e61871800ed2988b43c9431cdaefd066b11"
+    },
+    "tests/test_pdf_incremental_metadata.py": {
+      "git_blob_sha": "a7aefad5cd8a486b15040157318a5529d1f5ce70",
+      "sha256": "d8af13e4b8234b3cb66c84c27a4faf7a9042eff0ce32c5fa8f90725925685de9"
+    }
+  },
+  "verification_artifacts": {
+    "verification.json": {
+      "sha256": "b8c5d65124e6a6ef960fc0e8c685349a2236ef5a025d92064a5a9c4521a1f2bf",
+      "size_bytes": 1558
+    },
+    "focused-tests.txt": {
+      "sha256": "2796b46e093edf9edf01e6a0472eb3e1c96ffa65c455806ceb8a16c7cbee4fad",
+      "size_bytes": 1083
+    },
+    "snapshot-manifest.json": {
+      "sha256": "ee47daf8a99cb36097128abd464f1cb6e69d6430a2ed73c7f44f5f3d7e12c65c",
+      "size_bytes": 1664
+    }
+  },
+  "conclusion": "Original reproduced defect closed within the independently checked cases; not a universal PDF sanitisation claim.",
+  "limits": [
+    "Independent check used synthetic input and exact pinned modules, not the full Windows application or its 300-test suite.",
+    "The RequestStop definition was loaded from exact source without importing the complete product server.",
+    "Visible content privacy and rights still require actual review of the prepared copy.",
+    "The 15-minute prepared-copy review window remains a usability limitation to evaluate.",
+    "Full-plan multipart retrieval omission and frozen model results are unchanged."
+  ],
+  "new_model_requests_by_paper_session": 0,
+  "real_pdf_admissions_by_paper_session": 0,
+  "human_review_asserted_by_paper_session": false,
+  "frozen_evaluation_unchanged": true
+}

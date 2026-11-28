@@ -1,3 +1,21 @@
+# Incremental PDF metadata repair independently checked — 28 November 2026
+
+The user supplied `Pasted markdown(8).md`, 11,005 bytes, SHA-256 `113bd3023e4682bcbaad65abd46089b8e38a19f916eb3bdb6951124d36f89d43`. Product delivery `2f8498d52107f44c1f581f80c82b9944c4f6811f` was verified at GitHub and its source/test changes inspected. The full transcript is not committed because it contains local operational paths. The earlier defect record below is historical at `046a341`; it is preserved rather than rewritten as a successful run.
+
+| Claim | Evidence and limit |
+|---|---|
+| Focused repair | Preparation version 2 detects `/Prev` in classic trailers or cached xref-stream dictionaries and routes history through the existing bounded fresh rewrite. Output history must be absent. Clean unchanged copies no longer claim fresh-write checks. No marker-specific production removal or retrieval change. |
+| Independent regression result | All five exact committed regression methods passed using pypdf 7.1.0 and nine fingerprint-verified source/test/configuration files. The isolated harness imports the source-exact RequestStop class without starting the full product server. |
+| Original reproducer | The identical 859-byte fixture, SHA-256 `224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c`, now loses its old synthetic author marker and `/Prev`. Prepared hash `62b065d33a97275e8e7488896d7b6d54a0c774f135770a057fe67a5d313e25cb`; page text and canonical graph equal, original unchanged. Provenance correctly records history removal and fresh writing. |
+| Negative and unchanged controls | Null/omitted Info and xref-stream history are covered. A genuinely clean file stays byte-identical; a marker in visible page text remains; visible flagged content still fails the unchanged privacy check. |
+| Broader Windows report | The supplied Codex account reports 300 Python tests, 20 controller checks, demo, pixel-equal synthetic render and 5.8-second preparation of the original 74-page plan. These checks were not independently rerun by the paper session. |
+| Preservation and accounting | Independent verification left all 139 prior local review files unchanged. The Windows report separately states 13,700 prior run/journal files unchanged, development count 52 and zero model requests. No real PDF admission or review assertion by either preparation check. |
+| Conclusion and limits | The reproduced metadata-history defect is closed in the tested scope. This is not proof of anonymisation, support for all PDFs, or semantic answer correctness. Full-plan multipart omission and frozen evaluation scores remain unchanged. |
+
+`paper/incremental-pdf-metadata-repair-observation-20261128.json` separates reported facts, independent verification, source fingerprints and limitations. Existing observation JSON files remain unchanged. Assessments await student verification.
+
+---
+
 # Automatic PDF preparation delivery and independent review — 28 November 2026
 
 The user supplied `Pasted markdown(7).md`, 32,201 bytes, SHA-256 `c221fb05ab43922d3b1507df4cce9101d612ec66b5eb7f049785932e1f062d45`. GitHub product head `046a341ebfbf18af5d5f85d56ad0f2652db04467` was verified and the pinned preparation, admission, review, policy and interface code inspected. The full transcript is not committed because it includes local operational paths.
