@@ -1,4 +1,42 @@
-# Current status — automatic PDF document-metadata preparation, 28 November 2026
+# Current status — incremental PDF metadata history repaired, 28 November 2026
+
+Reproduced at `046a341`: the supplied original synthetic PDF (SHA-256 pinned in
+`tests/test_pdf_incremental_metadata.py`) has empty current Info and an earlier
+author-bearing revision. Version 1 returned `changed=false`, retained `/Prev`
+and the historical marker, and falsely listed a fresh-metadata check.
+
+`pdf-metadata-preparation-2` makes revision history force the existing bounded
+fresh rewrite. Detection covers classic trailers and xref-stream history in
+pypdf 7.1.0's cached objects. Output must contain no remaining history. Explicit
+fresh-write/history flags and path-specific checks distinguish fresh rewriting
+from a clean byte-identical copy. No marker-specific production rule was added;
+original bytes, source text, images, labels, navigation and limits stay intact.
+
+Five new pinned synthetic regressions pass: supplied empty Info, null Info /
+omitted Info inherited by the parser, incremental xref streams, genuinely clean
+non-incremental input, and visible-marker preservation with unchanged visible
+privacy rejection. Exact source hash, text, prepared page/quote bindings and
+provenance are checked. The supplied page renders pixel-identically at 144 dpi;
+preparation took 0.015s. The retained 74-page plan passed preparation/integrity/
+privacy only in 5.796s total (5.765s worker); it was not admitted or reviewed.
+
+**300 Python tests, 20 controller checks and the documented historical demo pass.**
+No model requests or real human-review assertions. Prior answers/journals and
+version-1 records remain unchanged. Review/confirmation UI, 15-minute expiry,
+retrieval, prompts and request policy are unchanged. Unsupported structures and
+semantic/retrieval limitations remain as previously documented.
+
+The existing launcher already configures local temp/cache paths before Python.
+It was reused unchanged. Direct development Python commands received checkout-
+relative TEMP/TMP, PIP_CACHE_DIR and PYTHONPYCACHEPREFIX before interpreter start;
+no global settings, Codex installation, model locations or assets were changed.
+No further cleanup or large clean-install/model copies were performed.
+Normal launch remains `start-horingsklar.cmd --port 8502`,
+**http://127.0.0.1:8502**; model loading is unnecessary for preparation.
+
+## Previous checkpoint (preserved)
+
+# Automatic PDF document-metadata preparation, 28 November 2026
 
 Normal original-file selection now uses **Klargjør PDF for gjennomgang → open
 the exact prepared PDF → genuine review → Bekreft og bruk denne PDF-en**.

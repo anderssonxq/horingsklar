@@ -81,12 +81,25 @@ attachment URLs appear as unread links; no attachment is downloaded automaticall
 ## Automatic local PDF document-metadata preparation
 
 Normal file uploads now prepare temporarily **before** the single review
-confirmation. `pdf-metadata-preparation-1` fresh-writes neutral document Info
+confirmation. `pdf-metadata-preparation-2` fresh-writes neutral document Info
 and removes document-level XMP and unreachable objects; no incremental history
 is carried over. Removed values/snippets are never logged. The original upload
 is removed with its owned intake directory, and never copied into accepted run
 storage. The original user file is untouched. The bundled synthetic example
 bypasses rewriting, retaining its pinned bytes and `human_review=null`.
+
+Revision history itself now forces a fresh write, including when current Info
+is empty or null. Both classic trailer `/Prev` and xref-stream history retained
+in the pinned parser's object cache are detected; the output is checked for no
+remaining history. Version 1 could copy an incremental file with empty current
+Info unchanged and incorrectly claim a fresh-metadata check. Its historical
+records are preserved, not retroactively corrected.
+
+New provenance records `fresh_write`, `incremental_history_detected` and
+`incremental_history_removed`. Only fresh writes claim
+`fresh_metadata_and_reachability`; genuinely clean unchanged copies instead
+verify and record `unchanged_bytes`. Both paths verify `no_incremental_history`.
+No source marker or visible text is matched or removed to implement this rule.
 
 Preparation uses the existing cancellable child process, with **one overall
 60-second deadline**, unchanged original/prepared file, page, decoded-content,

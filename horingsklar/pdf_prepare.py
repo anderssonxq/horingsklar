@@ -18,7 +18,7 @@ from .common import Failure,sha
 from .pdf_extract import extract,encode_result
 from .pdf_policy import POLICY
 
-VERSION='pdf-metadata-preparation-1'
+VERSION='pdf-metadata-preparation-2'
 MAX_OBJECTS=POLICY['max_preparation_objects']
 MAX_DEPTH=POLICY['max_preparation_depth']
 
@@ -36,6 +36,14 @@ def objects(reader):
     keys.update((n,0) for n in reader.xref_objStm)
     require(len(keys)<=MAX_OBJECTS,'pdf_preparation_unsupported')
     return {key:reader.get_object(IndirectObject(*key,reader)) for key in keys}
+
+
+def has_incremental_history(reader,all_objects):
+    # Classic trailers expose /Prev directly. In pypdf 7.1.0, xref-stream
+    # dictionaries can carry it without copying it into reader.trailer.
+    return '/Prev' in reader.trailer or any(isinstance(obj,DictionaryObject)
+        and obj.get('/Type')=='/XRef' and '/Prev' in obj
+        for collection in (all_objects,reader.resolved_objects) for obj in collection.values())
 
 
 def inspect(reader):
@@ -160,7 +168,8 @@ def _prepare(source,destination):
         require(not info_in_content(reader),'pdf_preparation_unsupported')
         original_live=reachable(reader,[reader.trailer.raw_get('/Root'),reader.trailer.get('/Info'),reader.trailer.get('/ID')])
         stale=any(key not in original_live and obj is not None and not isinstance(obj,NullObject) for key,obj in original_objects.items())
-        changed=bool(reader.metadata or root.get('/Metadata') or stale)
+        history=has_incremental_history(reader,original_objects)
+        changed=bool(reader.metadata or root.get('/Metadata') or stale or history)
         if changed:
             writer=PdfWriter();writer.clone_document_from_reader(reader);writer.pdf_header=reader.pdf_header
             writer._root_object.pop('/Metadata',None);writer.metadata=None
@@ -174,6 +183,7 @@ def _prepare(source,destination):
             with destination.open('xb') as stream:stream.write(original)
         require(0<destination.stat().st_size<=POLICY['max_file_bytes'],'pdf_file_limit')
         result=PdfReader(destination,strict=True);remaining=inspect(result)
+        require(not has_incremental_history(result,remaining),'pdf_preparation_integrity')
         require(reader.pdf_header==result.pdf_header and fingerprint==graph_digest(result),'pdf_preparation_integrity')
         require(reader.page_labels==result.page_labels,'pdf_preparation_integrity')
         if changed:
@@ -181,11 +191,15 @@ def _prepare(source,destination):
             live=reachable(result,[result.trailer.raw_get('/Root'),result.trailer.raw_get('/Info')])
             require(all(key in live or obj is None or isinstance(obj,NullObject) for key,obj in remaining.items()),'pdf_preparation_integrity')
             require(not any(isinstance(o,DictionaryObject) and (o.get('/Type')=='/Metadata' or o.get('/Subtype')=='/XML') for o in remaining.values()),'pdf_preparation_integrity')
+        else:require(destination.read_bytes()==original,'pdf_preparation_integrity')
         after=extract(destination)
         require(before['pages']==after['pages'],'pdf_preparation_integrity')
     provenance={'version':VERSION,'changed':changed,'original_sha256':sha(original),'prepared_sha256':sha(destination.read_bytes()),
-        'changes':(['document_info_replaced','unreachable_objects_removed']+(['document_xmp_removed'] if root.get('/Metadata') else [])) if changed else [],
-        'checks':['root_graph_and_streams','page_text_order_labels','fresh_metadata_and_reachability'],
+        'fresh_write':changed,'incremental_history_detected':history,'incremental_history_removed':history,
+        'changes':(['document_info_replaced','unreachable_objects_removed']+(['document_xmp_removed'] if root.get('/Metadata') else [])
+            +(['incremental_history_removed'] if history else [])) if changed else [],
+        'checks':['root_graph_and_streams','page_text_order_labels','no_incremental_history']
+            +(['fresh_metadata_and_reachability'] if changed else ['unchanged_bytes']),
         'physical_page_mapping':'identity','page_count':len(after['pages'])}
     after['preparation']=provenance
     encode_result(after)
