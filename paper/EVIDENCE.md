@@ -1,3 +1,21 @@
+# User-operated prepared full-plan width check — 28 November 2026
+
+Original uploaded answer export `horingsklar-pdf-svar (2).json`: 16,539 bytes, SHA-256 `0f984261b610b45797661d5a69383c7e3115098afd7cf8a5e76a125a72668b5b`. The full export remains outside the repository because it contains local runtime paths; the selected record is `paper/prepared-full-plan-width-observation-20261128.json`. This is a separate observation following the preparation repair below.
+
+| Claim | Evidence and limit |
+|---|---|
+| Recorded action | `20261128T010207574858Z-4c3df25e`, started 01:02:07 UTC (02:02 in Oslo). Saved deliberate user action; one request sent/completed, 17.016 seconds answer-action time, 9.547 seconds generation, 2,791 prompt tokens. Total upload/preparation/review duration was not measured here. |
+| In-app preparation recorded | Version `pdf-metadata-preparation-2`, 74 pages, identity physical mapping, fresh write, incremental history detected/removed. Original SHA `238815f84d54e3a46e207f9115338f9e016cf34829365d4ca7d5f6ee06d8bd67`; prepared SHA `65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20`. These are recorded identities, not independently verified PDF bytes. |
+| User observation | The user reports opening the prepared copy with all 74 pages present and readable. No local browser was accessed by the paper session. Readability does not establish complete content/privacy/rights review. |
+| Supported answer | Physical page 11 supports continuous 7.5 m width plus specified widening in bends. Physical page 4 supports the extra summary mentioning curve improvements and repeats 7.5 m. The second point is a sentence continuation; the third is supported but repetitive. No 60 km/h design statement appears in this answer. |
+| Internal checks | Prepared hash agrees across preparation, metadata, result and both citations; document ID matches its prefix. Both passage IDs recompute with the pinned algorithm. Quote lengths match spans (1,030 and 1,050 characters). Evidence IDs resolve to selected passages; all three points occur in their citations after whitespace normalisation. No exact duplicate was removed. |
+| Page-number distinction | Use physical PDF pages 11 and 4. Visible heading numbers 10 and 3 disagree with exported printed_label 11 and 4; those fields are not independently verified printed page labels. |
+| Scope | The product branch separately remains at 2f8498d, but the export does not include the executed Git SHA or full review record. One familiar question and document do not establish general accuracy. The earlier full-plan multipart omission and all frozen scores remain unchanged. |
+
+No new model request, real PDF admission or human-review assertion was made by the paper session. The original uploaded export is unchanged; assessment remains agent-prepared pending student verification.
+
+---
+
 # Incremental PDF metadata repair independently checked — 28 November 2026
 
 The user supplied `Pasted markdown(8).md`, 11,005 bytes, SHA-256 `113bd3023e4682bcbaad65abd46089b8e38a19f916eb3bdb6951124d36f89d43`. Product delivery `2f8498d52107f44c1f581f80c82b9944c4f6811f` was verified at GitHub and its source/test changes inspected. The full transcript is not committed because it contains local operational paths. The earlier defect record below is historical at `046a341`; it is preserved rather than rewritten as a successful run.

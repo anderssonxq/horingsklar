@@ -1,0 +1,235 @@
+{
+  "schema": "horingsklar-paper-prepared-full-plan-width-observation-1",
+  "received_on_oslo": "2026-11-28",
+  "source": {
+    "kind": "user_uploaded_original_answer_export_and_direct_usability_account",
+    "original_filename": "horingsklar-pdf-svar (2).json",
+    "original_size_bytes": 16539,
+    "original_sha256": "0f984261b610b45797661d5a69383c7e3115098afd7cf8a5e76a125a72668b5b",
+    "full_original_export_committed": false,
+    "derived_record_omits": [
+      "absolute local run directory",
+      "local model/runtime paths",
+      "runtime log paths",
+      "host RAM and disk details"
+    ],
+    "run_id": "20261128T010207574858Z-4c3df25e",
+    "executed_commit_in_export": null,
+    "current_product_head_verified_separately": "2f8498d52107f44c1f581f80c82b9944c4f6811f",
+    "citation_algorithm_source_commit": "2f8498d52107f44c1f581f80c82b9944c4f6811f"
+  },
+  "user_observation": {
+    "prepared_copy_opened": true,
+    "reported_page_count": 74,
+    "reported_readable": true,
+    "observation_scope": "User reports all 74 pages present and readable; not an independently observed browser session.",
+    "complete_privacy_rights_review_established": false,
+    "pdf_bytes_supplied": false,
+    "localhost_link_accessed_by_paper_session": false
+  },
+  "exported_run": {
+    "document_sha256": "65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20",
+    "elapsed_seconds": 17.016,
+    "generation_seconds": 9.547,
+    "model_calls": 1,
+    "origin": "deliberate_user_action",
+    "prompt_tokens": 2791,
+    "request_contract": "pdf-answer-1",
+    "requests_completed": 1,
+    "requests_sent": 1,
+    "schema_version": 1,
+    "stage": "pdf_answer",
+    "stages": [
+      {
+        "generation_seconds": 9.547,
+        "prompt_tokens": 2791,
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "stage": "pdf_answer",
+        "status": "accepted"
+      }
+    ],
+    "started_at": "2026-11-28T01:02:07.574858+00:00",
+    "status": "saved",
+    "type": "pdf-question"
+  },
+  "exported_runtime": {
+    "device": "Vulkan0",
+    "mode": "vulkan",
+    "model_name": "Qwen/Qwen3-8B-GGUF · Q4_K_M"
+  },
+  "exported_result": {
+    "citations": [
+      {
+        "document_sha256": "65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20",
+        "end": 1032,
+        "id": "p11_e75ef29bf915c3dfbcf0",
+        "original_page": null,
+        "page": 11,
+        "printed_label": "11",
+        "quote": "10 | Planbeskrivelse  Reguleringsplan \nTabell 3: Tabellen viser omfang av hensynssoner \n \nTabell 4: Tabellen viser omfang av bestemmelsesområder \n \n4.2. Beskrivelse av regulerte løsninger \n \n4.2.1. Vegløsninger \nReguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m \nvegbredde, pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for \nhengeren til vogntog. Vegen med tilhørende grøfter og sideterreng er dimensjonert for 60 \nkm/t. Fartsgrense er ikke en formell del av reguleringsplanen. Reguleringsplanens løsninger \nlegger til grunn at i eksisterende fartsgrenser i hovedsak opprettholdes. Dette innebærer 60 \nkm/t fra Bilitt til Vennevold, og 50 km/t mellom Vennevold og Skolevegen. Eksisterende 40-\nsone i Skreia sentrum vil forlenges til nord for krysset med Skolevegen.  \nMellom Bilitt og Vennevold ligger utbedret veg i grove trekk i eksisterende trase, men ikke i \nsamme linje.  \nNord for Vennevold-krysset vil vegen forskyves en kjørebane mot sørvest. Sør for Vennevold-",
+        "start": 2
+      },
+      {
+        "document_sha256": "65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20",
+        "end": 1052,
+        "id": "p4_cb6065e2407a51a6ab9d",
+        "original_page": null,
+        "page": 4,
+        "printed_label": "4",
+        "quote": "3 | Planbeskrivelse  Reguleringsplan \n1. Sammendrag og innledning \n \nInnlandet fylkeskommune har utarbeidet reguleringsplan for utbedring av fv. 33 mellom \nSkreia og Bilitt. Prosjektets hovedinnhold er utbedring av vegens kurvatur og økt bredde til \n7,5 m, samt utbedring av grøfter og vegens sideterreng. I reguleringsplanen ligger det en kort \nomlegging mellom Vennevoldkrysset og Bernsgutua. Samtidig innebærer utbedringen også \nen rekke oppgraderinger, sammenslåinger og endringer for avkjørsler til private eiendommer. \nKrysningspunkter for gående og syklende ved Vennevold, Hjemli og Skolevegen bygges opp \npå nytt etter gjeldende vegnormalkrav. Gang- og sykkelvegen på den tidligere Skreiabanen \nblir sammenhengende gjennom hele strekningen, slik den også er i dag. Det planlegges 8 nye \nbussholdeplasser på strekningen, som erstatning for dagens 7 holdeplasser.  \nSamlet vil de nevnte tiltakene gi betydelig økt trafikksikkerhet gjennom en tidsmessig \nutforming av vegløsninger, løsninger for gående og syklende, og avkjørsler og sideterreng.",
+        "start": 2
+      }
+    ],
+    "contract": "pdf-answer-1",
+    "document_id": "pdf_65415f0ffb604331d43232c0d1b276f3",
+    "document_preparation": {
+      "changed": true,
+      "changes": [
+        "document_info_replaced",
+        "unreachable_objects_removed",
+        "document_xmp_removed",
+        "incremental_history_removed"
+      ],
+      "checks": [
+        "root_graph_and_streams",
+        "page_text_order_labels",
+        "no_incremental_history",
+        "fresh_metadata_and_reachability"
+      ],
+      "fresh_write": true,
+      "incremental_history_detected": true,
+      "incremental_history_removed": true,
+      "original_sha256": "238815f84d54e3a46e207f9115338f9e016cf34829365d4ca7d5f6ee06d8bd67",
+      "page_count": 74,
+      "physical_page_mapping": "identity",
+      "prepared_sha256": "65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20",
+      "version": "pdf-metadata-preparation-2"
+    },
+    "document_sha256": "65415f0ffb604331d43232c0d1b276f3cc0daa5e68a32582c96e4125e0414b20",
+    "draft_only": true,
+    "insufficient_support": false,
+    "message": null,
+    "model_calls": 1,
+    "original_points": [
+      {
+        "evidence": [
+          "p11_e75ef29bf915c3dfbcf0"
+        ],
+        "text": "Reguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m vegbredde"
+      },
+      {
+        "evidence": [
+          "p11_e75ef29bf915c3dfbcf0"
+        ],
+        "text": "pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for hengeren til vogntog."
+      },
+      {
+        "evidence": [
+          "p4_cb6065e2407a51a6ab9d"
+        ],
+        "text": "Prosjektets hovedinnhold er utbedring av vegens kurvatur og økt bredde til 7,5 m"
+      }
+    ],
+    "point_normalization": {
+      "removed_duplicates": [],
+      "version": "exact-duplicate-points-1"
+    },
+    "points": [
+      {
+        "evidence": [
+          "p11_e75ef29bf915c3dfbcf0"
+        ],
+        "text": "Reguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m vegbredde"
+      },
+      {
+        "evidence": [
+          "p11_e75ef29bf915c3dfbcf0"
+        ],
+        "text": "pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for hengeren til vogntog."
+      },
+      {
+        "evidence": [
+          "p4_cb6065e2407a51a6ab9d"
+        ],
+        "text": "Prosjektets hovedinnhold er utbedring av vegens kurvatur og økt bredde til 7,5 m"
+      }
+    ],
+    "question": "Hvilken vegbredde er planlagt på fv. 33 mellom Skreia og Bilitt?",
+    "retrieved_passage_ids": [
+      "p11_e75ef29bf915c3dfbcf0",
+      "p21_679b55c89e8c7b3c535f",
+      "p4_cb6065e2407a51a6ab9d",
+      "p7_3eabbb38cfab92b5cbca",
+      "p33_cad21a6ec3e2a756a1f8",
+      "p7_e8a055c6369b1535bfd9"
+    ],
+    "schema_version": 1,
+    "semantic_correctness_proven": false
+  },
+  "paper_session_checks": {
+    "prepared_document_hashes_agree": true,
+    "document_id_matches_prepared_hash_prefix": true,
+    "citation_checks": [
+      {
+        "id": "p11_e75ef29bf915c3dfbcf0",
+        "physical_page": 11,
+        "span_length": 1030,
+        "quote_length": 1030,
+        "length_matches": true,
+        "passage_id_matches": true,
+        "in_retrieved_passages": true,
+        "visible_heading_number": "10",
+        "exported_printed_label": "11"
+      },
+      {
+        "id": "p4_cb6065e2407a51a6ab9d",
+        "physical_page": 4,
+        "span_length": 1050,
+        "quote_length": 1050,
+        "length_matches": true,
+        "passage_id_matches": true,
+        "in_retrieved_passages": true,
+        "visible_heading_number": "3",
+        "exported_printed_label": "4"
+      }
+    ],
+    "answer_points_occur_in_their_quotes_after_whitespace_normalisation": [
+      true,
+      true,
+      true
+    ],
+    "original_and_displayed_points_identical": true,
+    "exact_duplicates_removed": 0
+  },
+  "interpretation": {
+    "classification": "Supported width answer following recorded in-app preparation v2 and user-reported readable 74-page copy.",
+    "provisional_agent_assessment": true,
+    "human_gold_label": false,
+    "essential_answer": "Planned continuous width 7.5 metres, plus standard widening in bends.",
+    "relevant_points": [
+      1,
+      2
+    ],
+    "additional_point": 3,
+    "additional_point_assessment": "Source-supported curve/width summary; repeats the central width figure.",
+    "presentation_issue": "Second point begins pluss as a sentence continuation; no factual error inferred.",
+    "printed_page_note": "Physical PDF pages 11 and 4 remain the locators. Visible heading numbers 10 and 3 differ from exported printed_label 11 and 4."
+  },
+  "limits": [
+    "This is one familiar development question, not a held-out accuracy benchmark.",
+    "Preparation provenance is recorded in the export, but the PDF bytes and their actual hashes/content were not independently checked.",
+    "The supplied export does not include a full review record or the executed Git commit.",
+    "The user readability check does not establish completion of privacy, rights or complete-content review.",
+    "Recorded answer timing excludes an independently measured total upload/preparation/review duration; no speed-up claim.",
+    "The earlier full-plan multipart omission was not retested and remains unresolved.",
+    "One completed request is recorded for this action; total journal count is not inferred."
+  ],
+  "paper_session_actions": {
+    "new_model_requests": 0,
+    "real_pdf_admissions": 0,
+    "product_code_changes": false,
+    "historical_outputs_or_scores_changed": false,
+    "human_review_asserted": false
+  }
+}
