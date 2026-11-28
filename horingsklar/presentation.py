@@ -1,6 +1,7 @@
 """Shared notice-card presentation. Derived view data never changes saved results."""
 import html
 import json
+import unicodedata
 from datetime import datetime
 from urllib.parse import quote as uri_quote
 from .product_render import component_text
@@ -14,6 +15,7 @@ DRAFT='Utkast – kontroller opplysningene mot kilden før bruk.'
 SUBMISSION_MISSING='Svarinstruksjoner ble ikke hentet ut. Se kunngjøringen for hvordan du sender inn.'
 REVIEW_TITLE='Sjekk før du bruker oversikten'
 MISSING_NOTE='Informasjonen kan likevel være til stede i kilden.'
+SHARED_AUDIENCE_FEEDBACK='Hvem inviteres, og hva bes det om innspill til?'
 NOTE_REASONS={
     'historical_receipt':'Sitatet gjelder tidligere mottatte innspill.',
     'historical_request_or_offer':'Sitatet omtaler en tidligere forespørsel eller mulighet.',
@@ -120,6 +122,24 @@ def view(packet,book,result,clock=None):
 def summary_basis(result):
     return list(dict.fromkeys(result.get('summary_sources') or [i for r in result.get('overview',{}).get('summary',[]) for i in r['evidence']]))
 
+def shared_audience_feedback(result):
+    """Narrow display equivalence, never a merged fact or a semantic decision.
+
+    Older results without a positive current-request assessment stay separate.
+    Withheld/unresolved selections must not disappear behind the shared display.
+    """
+    audience=result['audience'];rows=result.get('overview',{}).get('feedback_request',[])
+    assessment=result.get('current_field_assessment',{})
+    if audience['state']!='known' or not audience['value'] or len(rows)!=1:return False
+    if assessment.get('states',{}).get('feedback_request')!='supported':return False
+    if any(r['field']=='feedback_request' for r in result.get('current_field_source_information',[])):return False
+    if any(r['field']=='feedback_request' and r['decision']!='retain' for r in assessment.get('decisions',[])):return False
+    row=rows[0]
+    normalize=lambda text:' '.join(unicodedata.normalize('NFC',text).split())
+    if not normalize(audience['value']) or normalize(audience['value'])!=normalize(row['text']):return False
+    return bool(audience['evidence']) and set(audience['evidence'])==set(row['evidence'])
+
+
 def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
     esc=lambda v:html.escape(str(v),quote=True)
     data=view(packet,book,result,clock);now=display_clock(datetime.fromisoformat(data['reference_clock']))
@@ -158,12 +178,14 @@ def html_card(packet,book,result,method,elapsed,clock=None,metadata=None):
         if result.get('summary_status')=='source_excerpt':out+=['<p>Kildeutdrag – modellomtale kunne ikke lages.</p>']
         out+=['<p>'+esc(r['text'])+'</p>' for r in rows]
         out+=['<p class="summary-basis">Kildegrunnlag for sammendraget '+refs(summary_basis(result))+'</p></section>']
-    for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request','Hva bes det om innspill til?')]:
+    shared=shared_audience_feedback(result)
+    for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request',SHARED_AUDIENCE_FEEDBACK if shared else 'Hva bes det om innspill til?')]:
         if overview.get(field):out+=['<section class="fact"><h3>'+label+'</h3>'+''.join('<p>'+esc(r['text'])+' '+refs(r['evidence'])+'</p>' for r in overview[field])+'</section>']
         elif field=='submission':
             link='<a href="'+esc(source['url'])+'" target="_blank" rel="noopener noreferrer">Se kunngjøringen</a>' if source.get('url') else '<a href="#complete-excerpt" data-source="complete-excerpt">Se originalteksten</a>'
             out+=['<section class="fact"><h3>'+label+'</h3><p>'+SUBMISSION_MISSING+'</p><p>'+link+'</p></section>']
     for key,label in [('audience','Hvem inviteres til å svare?'),('case_reference','Saksreferanse')]:
+        if key=='audience' and shared:continue
         if result[key]['value']:out+=['<section class="fact"><h3>'+label+'</h3><div>'+esc(result[key]['value'])+' '+refs(result[key]['evidence'],repeated=True)+'</div></section>']
     for key,label in [('event_audience','Møtedeltakere'),('individual_conversations','Individuelle samtaler')]:
         if result.get(key):out+=['<section class="fact"><h3>'+label+'</h3>'+''.join('<p>'+esc(r.get('text',r.get('wording')))+' '+refs(r['evidence'] if isinstance(r['evidence'],list) else [r['evidence']])+'</p>' for r in result[key])+'</section>']
@@ -229,12 +251,14 @@ def markdown_card(packet,book,result,metadata=None,clock=None):
         if result.get('summary_status')=='source_excerpt':lines+=['Kildeutdrag – modellomtale kunne ikke lages.']
         lines += [safe(r['text']) for r in overview['summary']]
         lines += ['Kildegrunnlag for sammendraget '+refs(summary_basis(result)),'']
-    for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request','Hva bes det om innspill til?')]:
+    shared=shared_audience_feedback(result)
+    for field,label in [('submission','Hvordan gir du innspill?'),('feedback_request',SHARED_AUDIENCE_FEEDBACK if shared else 'Hva bes det om innspill til?')]:
         if overview.get(field):lines+=['## '+label]+[safe(r['text'])+' '+refs(r['evidence']) for r in overview[field]]+['']
         elif field=='submission':
             link='[Se kunngjøringen](<'+uri_quote(source['url'],safe=':/%?=&')+'>)' if source.get('url') else '[Se originalteksten](#complete-excerpt)'
             lines+=['## '+label,SUBMISSION_MISSING,'',link,'']
     for field,label in [('audience','Hvem inviteres til å svare?'),('case_reference','Saksreferanse')]:
+        if field=='audience' and shared:continue
         if result[field]['value']:lines+=['## '+label,safe(result[field]['value'])+' '+refs(result[field]['evidence'],repeated=True),'']
     for field,label in [('event_audience','Møtedeltakere'),('individual_conversations','Individuelle samtaler')]:
         if result.get(field):lines+=['## '+label]+[safe(r.get('text',r.get('wording')))+' '+refs(r['evidence'] if isinstance(r['evidence'],list) else [r['evidence']]) for r in result[field]]+['']
