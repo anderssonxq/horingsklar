@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "pdf_a8faba22569513d32dd5654d35a73d95",
+  "sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+  "filename": "synthetic-library.pdf",
+  "pages": [
+    {
+      "has_images": false,
+      "number": 1,
+      "original_page": null,
+      "printed_label": "i",
+      "readable": true,
+      "text": "Syntetisk bibliotekplan\nDette er original, agentforfattet syntetisk utviklingstekst.\nDokumentet beskriver et oppdiktet leserom og et verksted.\nIngen virkelig høring eller faktiske personer er beskrevet.\nDet er ikke en menneskelig gjennomgått kilde eller en fasit.\nSyntetisk utviklingsdokument\ni\n"
+    },
+    {
+      "has_images": false,
+      "number": 2,
+      "original_page": null,
+      "printed_label": "1",
+      "readable": true,
+      "text": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1\n"
+    },
+    {
+      "has_images": false,
+      "number": 3,
+      "original_page": null,
+      "printed_label": "2",
+      "readable": true,
+      "text": "Vilkår for verkstedet\nVerkstedet kan bare brukes etter forhåndsbestilling.\nDet er ikke adgang til drop-in.\nPersoner under 16 år kan delta bare sammen med en voksen.\nDisse vilkårene gjelder verkstedet, ikke leserommet.\nSyntetisk utviklingsdokument\n2\n"
+    }
+  ],
+  "passages": [
+    {
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "end": 294,
+      "id": "p1_7af3d292e13fb8ee6858",
+      "page": 1,
+      "quote": "Syntetisk bibliotekplan\nDette er original, agentforfattet syntetisk utviklingstekst.\nDokumentet beskriver et oppdiktet leserom og et verksted.\nIngen virkelig høring eller faktiske personer er beskrevet.\nDet er ikke en menneskelig gjennomgått kilde eller en fasit.\nSyntetisk utviklingsdokument\ni",
+      "retrieval_text": "syntetisk bibliotekplan dette original agentforfattet syntetisk utviklingstekst dokumentet beskriver oppdiktet leserom verksted ingen virkelig høring eller faktiske personer beskrevet ikke menneskelig gjennomgått kilde eller fasit syntetisk utviklingsdokument",
+      "start": 0
+    },
+    {
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "end": 249,
+      "id": "p2_4224c64e5ea2d82ebbf0",
+      "page": 2,
+      "quote": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1",
+      "retrieval_text": "forslaget biblioteket planen foreslår nytt leserom 120 kvadratmeter biblioteket formålet gi roligere sted lesing selvstendig arbeid arealet gjelder leserommet ikke resten biblioteket syntetisk utviklingsdokument 1",
+      "start": 0
+    },
+    {
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "end": 248,
+      "id": "p3_6ee214975de4ce1ccce7",
+      "page": 3,
+      "quote": "Vilkår for verkstedet\nVerkstedet kan bare brukes etter forhåndsbestilling.\nDet er ikke adgang til drop-in.\nPersoner under 16 år kan delta bare sammen med en voksen.\nDisse vilkårene gjelder verkstedet, ikke leserommet.\nSyntetisk utviklingsdokument\n2",
+      "retrieval_text": "vilkår verkstedet verkstedet bare brukes etter forhåndsbestilling ikke adgang drop in personer under 16 år delta bare sammen voksen disse vilkårene gjelder verkstedet ikke leserommet syntetisk utviklingsdokument 2",
+      "start": 0
+    }
+  ],
+  "review": {
+    "human_review": null,
+    "kind": "original_project_synthetic"
+  },
+  "fixture_note": "Derived sharing record of original project synthetic bytes/text; agent-authored development control, not human gold. No admission performed."
+}

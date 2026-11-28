@@ -1,4 +1,35 @@
-# Current status — focused interface pass, 28 November 2026
+# Current status — offline retrieval-evaluation harness, 28 November 2026
+
+`horingsklar.retrieval_evaluation` adds validation-only and retrieval-only CLI
+modes, fresh-output refusal, JSON/CSV, explicit PDF/record/original hash and page
+mapping binding, and a freeze manifest written before unchanged production
+retrieval. Page hit, exact union-of-interval span coverage, all required multipart
+components and typo families have explicit denominators. Optional saved-context
+audit distinguishes initial candidates, final retained IDs and actual citations;
+missing historical code identity remains unknown. This is not model evaluation.
+
+The committed original synthetic record/questions and incomplete human template
+assert no human review. Synthetic control diagnostics are separate from human-key
+metrics; unknown/unverified human cases are unassessable. Real run mode requires
+a bound existing source review and a genuinely verified/frozen question set.
+The available real Planbeskrivelse key remains provisional (`human_review=null`);
+no new real-document benchmark or fabricated verification was performed.
+
+**11 focused evaluator controls, all 314 Python tests, 24 controller checks and
+the documented synthetic CLI run/verify pass.** Controls include wrong-text page
+hits, partial/all multipart coverage, OR alternatives, adjacent/gapped spans,
+source/hash/mapping rejection, unknown keys, paired accounting and historical
+final-context separation. Source inputs, prior answers and journals stay read-only.
+No real model/runtime/tokenizer/source requests, admission or service restart.
+No retrieval, aliases, prompts, PDF policy, interface or paper changes in this task.
+
+See [method and student handoff](RETRIEVAL-EVALUATION.md) for the 12–15 base-question
+plan plus spelling pairs, exact inputs still needed and a separate exploratory
+human task comparison. Answer correctness, usability/time saved and superiority
+to another tool remain unvalidated. The running app was left untouched; this
+standalone offline command does not require an app restart.
+
+## Previous checkpoint — focused interface pass
 
 Both notice/PDF functions are explained on entry, with the user's final heading
 **Finn informasjon i høringen og PDF-en.** and a keyboard PDF jump. PDF starters

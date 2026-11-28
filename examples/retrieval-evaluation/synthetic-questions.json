@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "id": "original-synthetic-library-controls-v1",
+  "purpose": "synthetic_controls",
+  "status": "development",
+  "note": "Agent-authored mechanical development controls, not human-verified gold or a held-out benchmark. Familiar synthetic source; no human review asserted.",
+  "document": {
+    "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+    "record_sha256": "346d7313ab9d0f073c67c35796dcfbe1875bf9ecfc6f0f15a98b4592855b5ff0",
+    "original_sha256": null,
+    "physical_pages": [
+      1,
+      2,
+      3
+    ],
+    "original_pages": [
+      null,
+      null,
+      null
+    ]
+  },
+  "cases": [
+    {
+      "id": "reading-room",
+      "family_id": "reading-room",
+      "variant": "base",
+      "question": "Hva skal bygges ved biblioteket?",
+      "category": "single_fact",
+      "status": "development_regression",
+      "expected_evidence_origin": "synthetic_control",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "answerable",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [
+        {
+          "id": "reading_room",
+          "expected_answer": "Et nytt leserom på 120 kvadratmeter ved biblioteket.",
+          "qualifications": [
+            "Arealet gjelder leserommet, ikke resten av biblioteket."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 26,
+                  "end": 94,
+                  "quote": "Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+                },
+                {
+                  "page": 2,
+                  "start": 0,
+                  "end": 250,
+                  "quote": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1\n"
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 163,
+                  "end": 218,
+                  "quote": "Arealet gjelder leserommet, ikke resten av biblioteket."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reading-room-typo",
+      "family_id": "reading-room",
+      "variant": "typo",
+      "question": "Hva skal byggs ved biblioteket?",
+      "category": "typo_variant",
+      "status": "development_regression",
+      "expected_evidence_origin": "synthetic_control",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "answerable",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [
+        {
+          "id": "reading_room",
+          "expected_answer": "Et nytt leserom på 120 kvadratmeter ved biblioteket.",
+          "qualifications": [
+            "Arealet gjelder leserommet, ikke resten av biblioteket."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 26,
+                  "end": 94,
+                  "quote": "Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+                },
+                {
+                  "page": 2,
+                  "start": 0,
+                  "end": 250,
+                  "quote": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1\n"
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 163,
+                  "end": 218,
+                  "quote": "Arealet gjelder leserommet, ikke resten av biblioteket."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "family_id": "workshop",
+      "variant": "base",
+      "question": "Hvilke vilkår gjelder for verkstedet?",
+      "category": "condition_negation",
+      "status": "development_regression",
+      "expected_evidence_origin": "synthetic_control",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "answerable",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [
+        {
+          "id": "workshop_conditions",
+          "expected_answer": "Bare etter forhåndsbestilling; ingen drop-in; personer under 16 år må ha med en voksen.",
+          "qualifications": [
+            "Vilkårene gjelder verkstedet, ikke leserommet."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 22,
+                  "end": 74,
+                  "quote": "Verkstedet kan bare brukes etter forhåndsbestilling."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 75,
+                  "end": 106,
+                  "quote": "Det er ikke adgang til drop-in."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 107,
+                  "end": 164,
+                  "quote": "Personer under 16 år kan delta bare sammen med en voksen."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 165,
+                  "end": 217,
+                  "quote": "Disse vilkårene gjelder verkstedet, ikke leserommet."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two-parts",
+      "family_id": "two-parts",
+      "variant": "base",
+      "question": "Hva foreslås ved biblioteket, og hvilke vilkår gjelder for verkstedet?",
+      "category": "multipart",
+      "status": "development_regression",
+      "expected_evidence_origin": "synthetic_control",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "answerable",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [
+        {
+          "id": "reading_room",
+          "expected_answer": "Et nytt leserom på 120 kvadratmeter ved biblioteket.",
+          "qualifications": [
+            "Arealet gjelder leserommet, ikke resten av biblioteket."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 26,
+                  "end": 94,
+                  "quote": "Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+                },
+                {
+                  "page": 2,
+                  "start": 0,
+                  "end": 250,
+                  "quote": "Forslaget ved biblioteket\nPlanen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket.\nFormålet er å gi et roligere sted for lesing og selvstendig arbeid.\nArealet gjelder leserommet, ikke resten av biblioteket.\nSyntetisk utviklingsdokument\n1\n"
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 2,
+                  "start": 163,
+                  "end": 218,
+                  "quote": "Arealet gjelder leserommet, ikke resten av biblioteket."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "workshop_conditions",
+          "expected_answer": "Bare etter forhåndsbestilling; ingen drop-in; personer under 16 år må ha med en voksen.",
+          "qualifications": [
+            "Vilkårene gjelder verkstedet, ikke leserommet."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 22,
+                  "end": 74,
+                  "quote": "Verkstedet kan bare brukes etter forhåndsbestilling."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 75,
+                  "end": 106,
+                  "quote": "Det er ikke adgang til drop-in."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 107,
+                  "end": 164,
+                  "quote": "Personer under 16 år kan delta bare sammen med en voksen."
+                }
+              ]
+            },
+            {
+              "alternatives": [
+                {
+                  "page": 3,
+                  "start": 165,
+                  "end": 217,
+                  "quote": "Disse vilkårene gjelder verkstedet, ikke leserommet."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "family_id": "cost",
+      "variant": "base",
+      "question": "Hvor mye koster det nye leserommet ved biblioteket?",
+      "category": "unsupported_unknown",
+      "status": "development_regression",
+      "expected_evidence_origin": "synthetic_control",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "unsupported",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [],
+      "unsupported_scope_explanation": "Agent-authored synthetic source: no cost is supplied in these three physical pages. Not human gold and not a model-abstention test."
+    },
+    {
+      "id": "existing-status",
+      "family_id": "existing-status",
+      "variant": "base",
+      "question": "Hva er dagens situasjon ved biblioteket sammenlignet med forslaget?",
+      "category": "existing_vs_proposed",
+      "status": "provisional",
+      "expected_evidence_origin": "provisional",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "scope_pages": [
+        1,
+        2,
+        3
+      ],
+      "answerability": "unknown",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": []
+    }
+  ]
+}

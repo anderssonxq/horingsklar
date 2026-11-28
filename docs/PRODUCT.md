@@ -1,5 +1,14 @@
 # Høringsklar product: official URL → preview → overview
 
+Offline diagnostic: `python -m horingsklar.retrieval_evaluation validate|run`
+checks explicitly supplied saved PDF records/question sets using the unchanged
+production retriever. It freezes source/code/key identities, separates page hits
+from required-span/multipart coverage, and reports typo families and optional
+historical final context separately. No model/runtime/tokenizer, admission or
+source fetch is involved. [Method, template and student handoff](RETRIEVAL-EVALUATION.md)
+describe the provisional/verified gate and distinct synthetic diagnostic scores;
+these do not establish answer correctness or user value.
+
 ## Focused interface pass — 28 November 2026
 
 The start screen explains both functions under **Finn informasjon i høringen og
