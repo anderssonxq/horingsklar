@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Høringsklar · oversikt over høringen</title><link rel="stylesheet" href="/app.css"></head><body>
-<header><div class="brand"><span>H</span>Høringsklar</div><div class="local">Lokalt<span class="tagline-detail"> · kildebasert</span> · kontrollutkast</div></header>
-<main><div class="intro"><h1>Få oversikt over høringen.</h1><p>Lim inn en høringslenke, se over teksten og få en kort oversikt med svarfrist, innspill og kilder.</p></div>
+<header><div class="brand"><span>H</span>Høringsklar</div><div class="local">Lokal analyse · Kilder du kan kontrollere</div></header>
+<main><div class="intro"><h1>Finn informasjon i høringen og PDF-en.</h1><p>Få oversikt over frist, møter og hvordan du gir innspill. Still spørsmål til én PDF og åpne utdragene svaret bygger på.</p><p class="helper">Høringslenker: Innlandet fylkeskommune. PDF: én lokal, tekstbasert fil.</p><a id="pdfJump" class="section-jump" href="#pdfHeading">Spør om en PDF</a></div>
 <div id="layout" class="layout"><section class="panel" aria-label="Valgt høring">
 <div id="inputSummary" class="hidden"><h2>Valgt høring</h2><p id="inputSummaryTitle"></p><div class="actions"><button id="editInput" class="secondary" type="button">Endre</button><button id="newHearing" class="secondary" type="button">Ny høring</button></div></div>
 <div id="inputEditor"><h2>Fra kunngjøring til oversikt</h2>
@@ -56,7 +56,7 @@
 <details id="diagnostics" class="hidden"><summary>Analysemetode og feildetaljer</summary><pre id="diagnosticText"></pre></details>
 </section></div>
 <section id="pdfSection" class="document-section" aria-labelledby="pdfHeading">
-<h2 id="pdfHeading">Spør ett PDF-dokument</h2>
+<h2 id="pdfHeading" tabindex="-1">Spør ett PDF-dokument</h2>
 <p>PDF-svaret bruker bare valgt fil. Det endrer ikke høringsoversiktens frist, målgruppe eller andre felt. Andre vedlegg er ikke lest.</p>
 <p id="pdfLimitsHelp" class="helper">Henter gjeldende PDF-grenser … Kun maskinuttrukket tekst brukes: ingen OCR, karttolking eller tabellresonnering. PDF-tekst behandles lokalt.</p>
 <div id="pdfAttachments" class="hidden"><h3>Lenkede vedlegg · ikke lest</h3><ul id="pdfAttachmentLinks"></ul></div>
@@ -73,9 +73,10 @@
 <label class="checkbox"><input id="pdfReviewed" type="checkbox">Jeg har faktisk gjennomgått hele den klargjorte PDF-en, inkludert bilder og kildeopplysninger, for identifiserende persondata, bruksrett og riktig avgrensning.</label>
 <button id="pdfConfirm" class="primary" type="button">Bekreft og bruk denne PDF-en</button>
 <p class="helper">Ingen bekreftelse settes automatisk. Kontroller filen som åpnes ovenfor. Klargjøringen utløper etter 15 minutter; opplysninger i sideinnholdet må fortsatt vurderes av deg.</p></div></details>
-<div id="pdfDocument" class="hidden"><h3 id="pdfDocumentName"></h3><p id="pdfCoverageInfo"></p><p id="pdfUnreadable" class="specific-warning hidden"></p><a id="pdfOpen" target="_blank" rel="noopener">Åpne valgt PDF</a><details><summary>Tekst som er hentet ut · kontroller dekningen</summary><div id="pdfPages"></div></details><details><summary>Dokumentidentitet og gjennomgang</summary><pre id="pdfIdentity"></pre></details></div>
+<div id="pdfDocument" class="hidden"><h3 id="pdfDocumentName"></h3><p id="pdfCoverageInfo"></p><p id="pdfUnreadable" class="specific-warning hidden"></p><a id="pdfOpen" target="_blank" rel="noopener">Åpne valgt PDF</a><details id="pdfExtractedText"><summary id="pdfExtractedHeading">Tekst som er hentet ut · kontroller dekningen</summary><div id="pdfPages"></div></details><details><summary>Dokumentidentitet og gjennomgang</summary><pre id="pdfIdentity"></pre></details></div>
 </div><div>
 <label for="pdfQuestion">Hva vil du finne ut?</label><textarea id="pdfQuestion" maxlength="600" rows="3" placeholder="Still ett spørsmål om teksten i valgt PDF"></textarea>
+<div class="question-starters" role="group" aria-labelledby="pdfStartersLabel"><p id="pdfStartersLabel" class="helper">Velg og tilpass et spørsmål. Dokumentet inneholder ikke nødvendigvis svaret.</p><div class="actions"><button class="secondary" type="button" data-pdf-starter="Hva foreslår dokumentet?">Hva foreslås?</button><button class="secondary" type="button" data-pdf-starter="Hvilke vilkår og forbehold beskrives i dokumentet?">Vilkår og forbehold</button><button class="secondary" type="button" data-pdf-starter="Hva beskrives som dagens situasjon, og hvilke endringer foreslås?">Dagens situasjon og forslag</button></div></div>
 <button id="pdfAsk" class="primary" type="button" disabled>Spør valgt PDF</button>
 <div id="pdfProgress" class="progress hidden" role="status" aria-live="polite"><p id="pdfProgressText"></p><p id="pdfElapsed"></p><button id="pdfCancel" class="secondary" type="button">Avbryt PDF-handlingen</button></div>
 <p id="pdfError" class="error hidden" role="alert"></p><button id="pdfReconnect" class="secondary hidden" type="button">Hent PDF-status igjen</button>

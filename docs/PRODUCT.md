@@ -1,5 +1,66 @@
 # Høringsklar product: official URL → preview → overview
 
+## Focused interface pass — 28 November 2026
+
+The start screen explains both functions under **Finn informasjon i høringen og
+PDF-en.** **Spør om en PDF** is a keyboard-accessible jump to the existing local
+document section. The normal URL preview still uses its explicit confirmation
+action; manual/synthetic controls and actual PDF review requirements remain distinct.
+
+Three secondary PDF question starters insert editable questions through the same
+input handler as typing. They invalidate an older answer across refresh and do
+not submit a question. **Spør valgt PDF** remains the generation action. The
+helper says: **Velg og tilpass et spørsmål. Dokumentet inneholder ikke nødvendigvis
+svaret.** Insufficient-support results retain their saved message and gain UI-only
+recovery guidance plus **Se hentet tekst**, which opens/focuses the selected
+document's existing extracted-text section. Its page text is loaded by ordinary
+read-only GETs. Quotes, answer points and exported PDF JSON are unchanged.
+
+Physical references now say **Side N i PDF-filen**. A differing optional page-label
+metadata value is **PDF-ens sidemerke: L**, not a verified printed number.
+User-supplied original-page mappings remain separate. A quote's existence on the
+page does not prove that an answer is correct or complete.
+
+HTML and newly rendered Markdown show one shared audience/feedback statement only
+for one explicitly supported current feedback row, a known nonempty audience,
+identical NFC/whitespace-normalised text and identical nonempty evidence-ID sets,
+without withheld/unresolved feedback selections. Case, punctuation, numbers and
+qualifications must match. Both source-use labels, structured JSON fields,
+meeting participants and gap states remain distinct. Older results without a
+current positive request assessment keep separate headings; no historical export
+was overwritten.
+
+### Inspected future candidates; not implemented
+
+**Selected-passage explorer:** `pdf_answer.answer` saves initial bounded candidates
+in `runs/pdf-questions/<run>/retrieval.json` before token fitting. Final supplied
+IDs are `result.retrieved_passage_ids`; `result.citations` contains only cited
+quotations. `pdf_web.PdfFeature.public` supplies that result through
+`GET /api/pdf/session` and `/api/jobs/<id>`; the owner-checked `/api/jobs/<id>/json`
+returns the original saved answer wrapper. It does not expose all selected bodies.
+For retained synthetic answer `20261114T133555678802Z-748a4934`, initial/retained/
+cited counts are 1/1/1; insufficient-support run `20261114T133613765773Z-06502562`
+has 2/2/0. Retrieval or supply is not evidence of answer support. A small future
+owner-checked read-only endpoint could resolve the retained IDs against the saved
+retrieval, reverify document hash/page/offset binding against the current source,
+and separately label initial, supplied and cited sets. Missing legacy IDs/artifacts
+must be reported as unavailable, not inferred. No API/schema expansion was made.
+
+**Preparation countdown:** `pdf_web.prepared_public` exposes no authoritative
+expiry; a server timer starts after preparation publication and removes that exact
+preparation after 900 seconds. A render/refresh-based countdown would be false.
+The minimum future change is to record one deadline when publishing preparation,
+return `expires_at` plus server time/remaining lifetime, and use elapsed client
+time only between authoritative refreshes. Keep server enforcement, replacement,
+restart behaviour and the existing 15-minute policy; older responses can retain
+static help. Do not renew implicitly. A countdown would not establish that full
+document review is feasible within that period. This change is deferred.
+
+Response scaffolds/checklists, multi-PDF ingestion, attachment fetching, prediction
+and search-only mode remain future candidates. Existing source-based response
+instructions already cover part of the checklist purpose. No duplicate summary,
+retrieval/model change or new completion was added.
+
 Current setup: run `start-horingsklar.cmd` in CMD (PowerShell:
 `.\start-horingsklar.cmd`). It bootstraps a fresh environment and verifies/reuses
 the pinned assets before ordinary startup, without inference. See

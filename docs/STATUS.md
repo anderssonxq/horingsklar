@@ -1,4 +1,37 @@
-# Current status — incremental PDF metadata history repaired, 28 November 2026
+# Current status — focused interface pass, 28 November 2026
+
+Both notice/PDF functions are explained on entry, with the user's final heading
+**Finn informasjon i høringen og PDF-en.** and a keyboard PDF jump. PDF starters
+follow typing invalidation (including refresh); no starter submits. Supplemental
+insufficient-support help opens the selected document's extracted text without
+rewriting the saved message. Physical pages and optional PDF metadata labels are
+distinguished. The awkward original answer/source wording remains unchanged.
+
+One known audience and one positively assessed current feedback row share a
+display heading only when text (NFC/whitespace only) and evidence sets match.
+Withheld/unresolved feedback blocks grouping; historical unassessed results stay
+separate. HTML/Markdown agree; JSON, source uses, meeting roles and gaps stay intact.
+
+**303 Python tests, 24 Node controller checks and the documented synthetic CLI
+run/verify pass.** Seven isolated Edge/Playwright checks pass, with desktop and
+390px mobile images visually inspected. Three copied before images and six new
+after images, labelled saved/fixture origin, are under ignored
+`tmp/focused-ui-20261128/`. Selected original fixture/run hashes stayed identical;
+PDF JSON and historical notice Markdown downloads match the prior capture bytes.
+Zero real model/token-preparation requests, zero source fetches and no real PDF
+admission/human-review assertion. Test models are doubles. No prompts, retrieval,
+privacy, runtime, policy or paper files changed. User benefit remains unmeasured.
+
+The selected-passage explorer and honest preparation-expiry countdown were
+inspected only; smallest compatible approaches are recorded in PRODUCT.md.
+Other larger candidates remain deferred. No physical-phone, screen-reader,
+200% zoom, fresh public fetch or live-inference verification was performed here.
+The owned main app at **http://127.0.0.1:8502** was left running, not restarted.
+An owned, idle graceful restart is still needed for the new Python grouping code;
+reload the browser afterwards. Use `.\start-horingsklar.cmd --port 8502` only after
+stopping that verified idle instance through its existing mechanism.
+
+## Previous checkpoint — incremental PDF metadata history repaired
 
 Reproduced at `046a341`: the supplied original synthetic PDF (SHA-256 pinned in
 `tests/test_pdf_incremental_metadata.py`) has empty current Info and an earlier

@@ -9,7 +9,9 @@
  function error(text){el('pdfError').textContent=text;el('pdfError').classList.remove('hidden');}
  function clearAnswer(){saved=null;el('pdfAnswer').replaceChildren();el('pdfDownload').classList.add('hidden');}
  function busy(value){working=value;for(const id of ['pdfExample','pdfFile','pdfIsExcerpt','pdfCoverage','pdfOriginalPages','pdfReviewed','pdfUpload','pdfConfirm','pdfQuestion'])el(id).disabled=value||!limits;
+  for(const starter of document.querySelectorAll('[data-pdf-starter]'))starter.disabled=value||!limits;
   el('pdfAsk').disabled=value||!doc||!limits;el('pdfProgress').classList.toggle('hidden',!value);el('pdfCancel').disabled=!job;}
+ function pageLabel(number,label){return 'Side '+number+' i PDF-filen'+(label!==null&&label!==undefined&&String(label)!==''&&String(label)!==String(number)?' · PDF-ens sidemerke: '+label:'');}
  async function api(path,body){
   const response=await fetch(path,{method:body?'POST':'GET',headers:{'X-Horingsklar-Token':TOKEN,'X-Horingsklar-Session':sessionId(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
   const data=await response.json();if(!response.ok){const error=Error(data.error||'PDF-handlingen feilet.');error.status=response.status;error.code=data.code;throw error;}return data;
@@ -35,7 +37,7 @@
   el('pdfUnreadable').textContent=(missing.length?'Ingen lesbar tekst fra PDF-side '+missing.join(', ')+'. Disse sidene er ikke analysert. ':'')+(images.length?'Bildeinnhold på PDF-side '+images.join(', ')+' er ikke lest.':'');
   el('pdfUnreadable').classList.toggle('hidden',!missing.length&&!images.length);
   el('pdfOpen').href=doc.viewer_url+'#page=1';
-  if(!same||!el('pdfPages').children.length){el('pdfPages').replaceChildren();for(const page of doc.pages){const d=node('details',null,el('pdfPages'));node('summary','PDF-side '+page.number+(page.printed_label!==String(page.number)?' · trykt sidemerke '+page.printed_label:''),d);
+  if(!same||!el('pdfPages').children.length){el('pdfPages').replaceChildren();for(const page of doc.pages){const d=node('details',null,el('pdfPages'));node('summary',pageLabel(page.number,page.printed_label),d);
    const documentId=doc.id,documentHash=doc.sha256;let loaded=false,loading=false;
    d.addEventListener('toggle',async()=>{if(!d.open||loaded||loading)return;loading=true;const p=node('p','Henter sideteksten …',d);
     try{const value=await api('/api/pdf/documents/'+documentId+'/pages/'+page.number);if(value.document_id!==documentId||value.document_sha256!==documentHash||value.number!==page.number)throw Error('Siden samsvarer ikke med valgt PDF.');p.remove();node('pre',value.text||'Ingen lesbar tekst.',d);loaded=true;}
@@ -47,15 +49,19 @@
   if(!value||!doc||value.document_id!==doc.id||hiddenJob===id)return;
   if(saved===id&&el('pdfAnswer').contains(document.activeElement))return;
   clearAnswer();saved=id;el('pdfDownload').classList.remove('hidden');
-  node('h3','Svar fra valgt PDF',el('pdfAnswer'));node('p','Spørsmål: '+value.question,el('pdfAnswer'));node('p','Utkast. Kontroller svaret mot utdragene; gyldige sidebelegg alene beviser ikke at tolkningen er riktig.',el('pdfAnswer'));
-  if(value.insufficient_support)node('p',value.message,el('pdfAnswer'));
+  node('h3','Svar fra valgt PDF',el('pdfAnswer'));node('p','Spørsmål: '+value.question,el('pdfAnswer'));node('p','Utkast – kontroller svaret mot utdragene. At sitatet finnes på siden, betyr ikke at svaret er riktig eller fullstendig.',el('pdfAnswer')).className='draft';
+  if(value.insufficient_support){node('p',value.message,el('pdfAnswer'));
+   const help=node('div',null,el('pdfAnswer'));help.className='review-check';
+   node('p','Svaret kan likevel finnes andre steder i dokumentet. Prøv et mer avgrenset spørsmål eller ord fra dokumentet, og kontroller teksten som er hentet ut.',help);
+   const open=node('button','Se hentet tekst',help);open.type='button';open.className='secondary';open.onclick=()=>{if(!doc)return;el('pdfExtractedText').open=true;el('pdfExtractedHeading').focus();el('pdfExtractedHeading').scrollIntoView({block:'start'});};
+  }
   const citations=new Map(value.citations.map(c=>[c.id,c]));
-  for(const point of value.points){const p=node('p',point.text,el('pdfAnswer'));for(const id of point.evidence){const c=citations.get(id);const a=node('a',' [PDF-side '+c.page+']',p);a.href='#pdf-quote-'+id;a.className='source-link';a.setAttribute('aria-label','Vis støttesitat fra PDF-side '+c.page);a.onclick=event=>{event.preventDefault();const q=el('pdf-quote-'+id);q.focus();q.scrollIntoView({block:'start'});};}}
+  for(const point of value.points){const p=node('p',point.text,el('pdfAnswer'));for(const id of point.evidence){const c=citations.get(id);const a=node('a',' [Side '+c.page+' i PDF-filen]',p);a.href='#pdf-quote-'+id;a.className='source-link';a.setAttribute('aria-label','Vis støttesitat fra side '+c.page+' i PDF-filen');a.onclick=event=>{event.preventDefault();const q=el('pdf-quote-'+id);q.focus();q.scrollIntoView({block:'start'});};}}
   if(value.citations.length)node('h4','Støttende utdrag',el('pdfAnswer'));
   for(const c of value.citations){const box=node('section',null,el('pdfAnswer'));box.id='pdf-quote-'+c.id;box.className='quote';box.tabIndex=-1;
-   node('h4','PDF-side '+c.page+(c.printed_label!==String(c.page)?' · trykt sidemerke '+c.printed_label:''),box);
+   node('h4',pageLabel(c.page,c.printed_label),box);
    if(c.original_page)node('p','Oppgitt original PDF-side: '+c.original_page,box);
-   link('Åpne PDF-side '+c.page,doc.viewer_url+'#page='+c.page,box);node('blockquote',c.quote,box);
+   link('Åpne side '+c.page+' i PDF-filen',doc.viewer_url+'#page='+c.page,box);node('blockquote',c.quote,box);
    const d=node('details',null,box);node('summary','Tekniske sidebelegg',d);node('pre',JSON.stringify({document_sha256:c.document_sha256,id:c.id,start:c.start,end:c.end},null,2),d);
   }
  }
@@ -108,6 +114,8 @@
  el('pdfFile').addEventListener('input',()=>{if(working)return;renderDocument(null);renderPreparation(null);clearAnswer();});
  for(const id of ['pdfFile','pdfIsExcerpt','pdfCoverage','pdfOriginalPages'])el(id).addEventListener('input',()=>el('pdfReviewed').checked=false);
  el('pdfQuestion').addEventListener('input',()=>{if(working)return;questionRevision++;if(saved)hiddenJob=saved;remember();clearAnswer();});
+ for(const starter of document.querySelectorAll('[data-pdf-starter]'))starter.onclick=()=>{if(working||pending||readingFile||!limits)return;el('pdfQuestion').value=starter.dataset.pdfStarter;el('pdfQuestion').dispatchEvent(new Event('input',{bubbles:true}));el('pdfQuestion').focus();};
+ el('pdfJump').onclick=event=>{event.preventDefault();el('pdfHeading').focus();el('pdfHeading').scrollIntoView({block:'start'});};
  el('pdfAsk').onclick=()=>{if(!doc||working||pending)return;const question=el('pdfQuestion').value.trim();if(!question)return error('Skriv ett spørsmål først.');send('/api/pdf/ask',{document_id:doc.id,question});};
  el('pdfCancel').onclick=async()=>{if(!job)return;el('pdfCancel').disabled=true;try{await api('/api/cancel/'+job,{});}catch(e){error(e.message);}};
  el('pdfReconnect').onclick=()=>limits?recover():configure();
