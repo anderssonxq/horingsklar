@@ -31,6 +31,25 @@ verification/date/code fields unverified/null. A prior document review is not
 answer-key review. Every material qualification must have an actual required
 source group, not merely a descriptive item in `qualifications`.
 
+The prepared local pack `tmp/evaluation-followup-20261128/student-review-v1/`
+contains separate provisional new-question/regression JSON, a readable Markdown
+and self-contained HTML worksheet, source binding and exact later commands in
+`SOURCE-AND-NEXT-STEPS.md`. Nine new bases plus three spelling variants and six
+regressions give 15 base families. Source was the retained, already user-reviewed
+74-page full Planbeskrivelse, not the 12-page excerpt. Source quotations were
+prepared directly from saved page text without retrieval/ranking/model queries.
+The external prior preparation mapping is explicit; absent internal provenance
+remains absent. Real source excerpts/PDFs are not committed.
+
+Validation-only at clean code `29ee541c8acf295c544967d3180cc32c0fb0b0fd` succeeds
+for both files while retaining `run_allowed=false` and all human fields
+unverified/null. Students correct/confirm meaning, ALL-required qualifications,
+OR alternatives, time/scope and unknown answerability; they need not calculate
+hashes or offsets. Preserve provisional inputs and use genuinely verified new
+copies and separate fresh runs later. No real run was attempted. The old synthetic
+demonstration remains historical; a mechanical reassessment of its retained
+eligible selections found unchanged coverage, not new answer/retrieval accuracy.
+
 ## Commands and inputs
 
 Use the existing project `.venv`, from the checkout root. Each directly launched

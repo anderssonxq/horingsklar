@@ -1,4 +1,43 @@
-# Current status — offline retrieval-evaluation harness, 28 November 2026
+# Current status — evaluator consistency and provisional student pack, 28 November 2026
+
+`retrieval-evaluation-2` makes every provisional case unassessable regardless of
+origin, retaining it with a clear exclusion. Exact-bound quotations use their
+actual full-page context and the unchanged PDF privacy policy; questions/key
+prose, other page content and metadata remain checked. Both CSV modes retain
+case status. Mixed-file aggregates combine eligible statuses; they are not
+independent generalisation evidence. Production retrieval/aliases, prompts,
+privacy rules, PDF/notice UI, runtime, paper and old evaluation bytes are unchanged.
+
+**16 focused evaluator checks, all 319 Python tests, 24 controller checks and
+documented synthetic CLI run/verify pass.** The four previously eligible synthetic
+cases have identical coverage when reassessed against their retained selection;
+no new retrieval was needed. Old version-1 runs/manifests remain untouched.
+
+The local student pack is `tmp/evaluation-followup-20261128/student-review-v1/`:
+`new-candidates.provisional.json` (nine bases + three spelling variants),
+`regressions.provisional.json` (six familiar bases), `STUDENT-REVIEW.md/.html` and
+`SOURCE-AND-NEXT-STEPS.md`. Total: 15 base families, 18 entries. Every material
+qualification has actual required source groups; OR alternatives remain distinct
+from ALL-required components. These are agent-prepared candidates on a familiar
+document, not a verified key or independent held-out evidence.
+
+The selected retained 74-page Planbeskrivelse has exact matching bytes and an
+existing hash-bound user-review record. Its internal preparation/original mapping
+is absent, not retrofitted. A matched prior external preparation report supplies
+the original-byte identity and 1→1 physical mapping, checked against all 74 saved
+text hashes. No excerpt/source was substituted, prepared or admitted now; the
+rejected strategy document was not used. Real source material stays ignored/local.
+
+Both real files passed validation-only at clean code
+`29ee541c8acf295c544967d3180cc32c0fb0b0fd`: `run_allowed=false`, zero verified
+human cases, no selection/metrics. No real retrieval evaluation or model/runtime/
+token-preparation/source request was performed. Worksheet HTML has 18 correctly
+bound question sections/whole quotations and resolving PDF links; representative
+renderings were visually inspected. Content/answerability still require students.
+The local continuation note `tmp/evaluation-followup-20261128/CONTINUE.md` records
+the delivery SHA, local-only files, pending review and final operator shutdown state.
+
+## Previous checkpoint — offline retrieval-evaluation harness
 
 `horingsklar.retrieval_evaluation` adds validation-only and retrieval-only CLI
 modes, fresh-output refusal, JSON/CSV, explicit PDF/record/original hash and page
