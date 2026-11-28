@@ -100,6 +100,45 @@ a fix; make a new version/output rather than tuning this set after seeing result
 The answer key is used by the scorer only; `retrieve` receives only the source
 record and exact question, never expected answers or spans.
 
+## Executed synthetic demonstration — 28 November 2026
+
+Code was frozen at clean commit `9fe7083519854da0af1c2f661498b8a4b75bd7d0`.
+Source SHA-256 is the bundled three-page PDF hash above; sharing-record hash is
+`c06b14cf7215afe62a315f98a2e03b980b976e467282c00b04ccfded56cea9e2` and
+question-set hash is
+`c0ffb04a1741dcd58b777e1db4df6655966d7038c883c6b1749c94c0c032f9f5`.
+Original/prepared provenance is not invented for this legacy synthetic record:
+there is no preparation record, original hash is reported as unknown, selected
+bytes are exact, and physical scope is 1–3 with no original-page mapping.
+
+Actual validation and retrieval outputs are under ignored
+`tmp/retrieval-evaluation-20261128/committed-validation/` and `committed-run/`.
+The latter used both optional historical-run arguments above. It contains six
+cases, five base families and one paired typo. Three assessable synthetic bases
+have coarse page hits 3/3, required-source evidence requirements 12/12 and all
+components 3/3; the multipart denominator is 1/1. The typo covers 2/2 requirements
+and matches its complete base. One unsupported and one unknown case remain outside
+coverage denominators; human-gold denominator is zero. This toy result is not an
+accuracy or general robustness estimate. Selected counts are 1–2 passages/pages
+and 249–497 supplied characters. Observed retrieval-only times were approximately
+0.082–0.426 ms on this small retained record, excluding process/file-loading and
+every PDF/model/user stage. These numbers do not describe a 74-page live workflow.
+
+Historical supported context had 1 initial / 1 retained / 1 cited passage; cost
+context had 2 initial / 2 retained / 0 cited. Saved request messages confirm
+retained IDs/text. Their historical code SHA was not recorded, so remains unknown;
+these are not new answers from this commit. Earlier `validation/` and
+`synthetic-run/` outputs are retained: their dirty flag reflected stale CRLF file
+stat entries. After re-indexing byte-identical LF fixtures, the clean committed
+run reproduced every selected passage and coverage result without tuning.
+
+Twelve evaluator controls, all 315 Python tests, 24 controller checks and the
+documented normal synthetic CLI run/verify passed. Fourteen selected original
+source/run/code files were hash-checked unchanged. The main app independently
+recorded two `deliberate_user_action` PDF runs while this offline task proceeded
+(96→98 intents); those were preserved and were not initiated by the evaluator.
+No evaluator model, token-preparation, runtime or source-network requests occurred.
+
 ## Scores and denominators
 
 Current selection is at most six **passages**, not necessarily six pages, and

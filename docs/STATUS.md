@@ -15,13 +15,27 @@ a bound existing source review and a genuinely verified/frozen question set.
 The available real Planbeskrivelse key remains provisional (`human_review=null`);
 no new real-document benchmark or fabricated verification was performed.
 
-**11 focused evaluator controls, all 314 Python tests, 24 controller checks and
+**12 focused evaluator controls, all 315 Python tests, 24 controller checks and
 the documented synthetic CLI run/verify pass.** Controls include wrong-text page
 hits, partial/all multipart coverage, OR alternatives, adjacent/gapped spans,
 source/hash/mapping rejection, unknown keys, paired accounting and historical
 final-context separation. Source inputs, prior answers and journals stay read-only.
 No real model/runtime/tokenizer/source requests, admission or service restart.
 No retrieval, aliases, prompts, PDF policy, interface or paper changes in this task.
+
+Validation and retrieval CLI commands also passed at clean code commit
+`9fe7083519854da0af1c2f661498b8a4b75bd7d0`. Six original synthetic cases represent
+five base families and one spelling variant. Three assessable bases have page
+hits 3/3, required evidence groups 12/12, and complete multipart coverage 1/1;
+the typo pair retains complete coverage. Unsupported/unknown cases are excluded,
+and there are **zero human-gold cases**. Historical synthetic retained-context
+IDs/text were checked against saved request messages without rerunning answers.
+Results: `tmp/retrieval-evaluation-20261128/committed-run/`; identities and limits
+are in its pre-execution freeze manifest. LF fixture bytes/pins are regression
+checked for portable Git checkout; earlier diagnostic outputs remain separate.
+Fourteen selected original input/run/code files remain byte-identical. The app
+independently logged two `deliberate_user_action` PDF runs (intent count 96→98)
+during this task; the evaluator did not initiate them or alter their records.
 
 See [method and student handoff](RETRIEVAL-EVALUATION.md) for the 12–15 base-question
 plan plus spelling pairs, exact inputs still needed and a separate exploratory
