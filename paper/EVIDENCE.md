@@ -1,3 +1,22 @@
+# Automatic PDF preparation delivery and independent review — 28 November 2026
+
+The user supplied `Pasted markdown(7).md`, 32,201 bytes, SHA-256 `c221fb05ab43922d3b1507df4cce9101d612ec66b5eb7f049785932e1f062d45`. GitHub product head `046a341ebfbf18af5d5f85d56ad0f2652db04467` was verified and the pinned preparation, admission, review, policy and interface code inspected. The full transcript is not committed because it includes local operational paths.
+
+| Claim | Evidence and limit |
+|---|---|
+| Preparation is now integrated | Pinned `pdf_web` ordinary upload creates pending review, calls bounded `intake_pdf(...,prepare=True)`, and admits only after explicit confirmation. This supersedes the earlier description of external-only preparation without changing its historical record. |
+| Review and source identity | Confirmation checks session-owned preparation ID and prepared SHA, checks actual bytes and uses existing review_spec. Stored review/citations bind to prepared bytes; original SHA is provenance. The checkbox is not restored checked after refresh. |
+| Reported verification | Coding-agent transcript and committed status report295 Python tests,20 controller checks,demo and synthetic browser checks. These Windows runs were not independently repeated by this paper session. |
+| Reported full plan |74pages,4.547s worker/4.578s total,4,557,504 prepared bytes,176,151 extraction-JSON bytes; no real admission or review assertion. These are reported preparation observations, not model-answer results or performance guarantees. |
+| Independent reproduced gap | Exact pinned preparation/imports/policy, all source fingerprints verified, pypdf7.1.0. A one-page artificial incremental PDF with empty current Info retains /Prev and an old synthetic Author marker; changed=false and output bytes identical. Full prepare() was exercised without app admission. |
+| Cause and bounded remedy | The no-rewrite condition ignores incremental history when current metadata and stale current objects are empty. The /Prev check runs only after changed=true. Force fresh rewriting or reject history explicitly, test the case, and avoid reporting fresh-write checks for unchanged input. |
+| Practical review limit | Policy expires temporary prepared copies after900seconds; HTML discloses15minutes. This may be too short for first review of74pages. No actual user timeout is claimed. |
+| Limits/accounting | OriginalrealPDFs and native Windows traces not supplied; prior real-plan success remains separate. Frozen scores, historical answers and source observations unchanged. No new Qwen request, real admission or human-review assertion by the paper session. |
+
+`paper/automatic-pdf-preparation-observation-20261128.json` stores selected reported facts, pinned-source checks, independent evidence, six source fingerprints and a base64-encoded original synthetic reproduction PDF. All assessments remain agent-prepared pending student review.
+
+---
+
 # Full-plan multipart answer and admission usability — 28 November 2026
 
 The new original user export is `horingsklar-pdf-svar (1).json`, 17,859 bytes, SHA-256 `856cdc63e52190d7275d58decbc6d0a19f07b429593c309f1d33a93e99305d72`. It is preserved unchanged outside the repository; selected fields omit local runtime paths. The original width observation and frozen evaluation remain unchanged.
