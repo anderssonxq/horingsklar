@@ -27,6 +27,11 @@ class RetrievalEvaluation(unittest.TestCase):
     def args(self,mode='run',history=()):
         return argparse.Namespace(mode=mode,document=self.record,pdf=PDF,questions=self.questions,out=self.root/'out',historical_run=history)
 
+    def test_portable_fixture_bytes_follow_git_lf_policy_and_exact_record_pin(self):
+        for name in ('synthetic-document.json','synthetic-questions.json','question-set-template.json'):
+            self.assertNotIn(b'\r\n',(FIXTURES/name).read_bytes())
+        self.assertEqual(self.key['document']['record_sha256'],sha((FIXTURES/'synthetic-document.json').read_bytes()))
+
     def row(self,page,a,b):
         quote=self.doc['pages'][page-1]['text'][a:b]
         row={'document_sha256':self.doc['sha256'],'page':page,'start':a,'end':b,'quote':quote,

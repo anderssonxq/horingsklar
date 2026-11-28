@@ -6,7 +6,7 @@
   "note": "Agent-authored mechanical development controls, not human-verified gold or a held-out benchmark. Familiar synthetic source; no human review asserted.",
   "document": {
     "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
-    "record_sha256": "346d7313ab9d0f073c67c35796dcfbe1875bf9ecfc6f0f15a98b4592855b5ff0",
+    "record_sha256": "c06b14cf7215afe62a315f98a2e03b980b976e467282c00b04ccfded56cea9e2",
     "original_sha256": null,
     "physical_pages": [
       1,
