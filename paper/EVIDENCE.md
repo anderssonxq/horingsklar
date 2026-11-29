@@ -1,3 +1,28 @@
+# Exam preparation check — 29 November 2026
+
+The paper started at `6379331c430bab2d9c71e14c3f7abcff415e06a2`. Product behavior is pinned to `9166a8a0bfe4f5fbaada3247845859ff82fef073`. Recorder provenance was corrected at `26d7337d1a7b7797eee0d373300227c1a821ece9`. Earlier entries below describe their dated evidence handoffs.
+
+- The 27 November full JSON, its manifest and the separate repair phase agree with the table. The 10 behavior cases comprise five strict provisional passes, one justified abstention, two frozen wrong-answer labels, one avoidable abstention and one execution failure. The remaining seven cases cover admission (1), dependency faults (4) and runtime controls (2). The identical-input repair and its control consumed three additional intents. Initial plus repair totals are 12 + 3 intents, 14 completed and one unknown send on cancellation. The separate clean-export acceptance used three completed requests. None of these later actions changes the initial denominator.
+- The input perturbations preserved the genuine deadline on one instruction-bearing notice, recovered the reading-room passage on rewording and yielded zero passages on the spelling change. In the dependency stress test, unavailable/malformed facts prevented acceptance, while timed-out/malformed summary responses preserved facts and labelled fallback. All four were injected and each records zero actual model requests.
+- On this desktop, result hashes and exact citation slices matched retained 74-page document records for runs `20261127T224800551603Z-04583e88`, `20261127T230356496071Z-838e7bac` and `20261128T010207574858Z-4c3df25e`. The first two bind to the external derivative `d037078e…`. The later in-app result binds to `65415f0f…` and its stored original hash matches the original PDF. The multipart messages contain pages 17, 33, 19, 30, 15 and 42. Its omission persists. The separately retained excerpt success is `20261114T192918446489Z-37fb4925`. Human content review was not reassessed.
+- The historical console matches its recorded SHA-256 `9e9623f694902bf0705a1b91c09174bfe66ec4807ef12a20d8e3828b32cc3938` (18/18 cases, 187/187 checks, eight expected rejections, zero model calls). The second appendix's UTF-8 text matches the decoded initial UTF-16 console. The repair is preserved as structured output. No new repair transcript was inferred.
+- Both local provisional keys still contain only unverified decisions. Nine candidate bases plus three variants and six separate regression bases give 18 entries in 15 families. The student worksheet and original PDFs remain private local inputs. Human-verified denominator is zero.
+
+## Commands checked
+
+From the product checkout with its configured project-local temp/cache paths (PowerShell setup in `docs/RETRIEVAL-EVALUATION.md`), use the project venv as `$py`. Use fresh output paths on repetition.
+
+```powershell
+& $py -X utf8 -m unittest discover -s tests -p test_retrieval_evaluation.py
+& $py -X utf8 -m unittest discover -s tests -v
+$demo = & $py -X utf8 -m horingsklar run fixtures/normal.json --clock '2026-11-05T12:00:00+01:00' --out tmp/exam-final-tools/demo | ConvertFrom-Json
+& $py -X utf8 -m horingsklar verify $demo.directory
+& $py -X utf8 -m horingsklar.evaluate_product --out tmp/exam-final-tools/current-offline
+& $py -X utf8 -m horingsklar.retrieval_evaluation run --document examples/retrieval-evaluation/synthetic-document.json --pdf examples/pdf/synthetic-library.pdf --questions examples/retrieval-evaluation/synthetic-questions.json --out tmp/exam-final-tools/retrieval
+```
+
+17 focused and 328 total Python tests passed. The demo verified ready for review. The offline product recorder completed 17 cases with ten model behaviors marked unevaluated. Six synthetic retrieval selections and the entire metrics object matched the retained 28 November report. Among assessable bases the denominators are three expected page hits, twelve required evidence groups and one multipart base. No real key, completion or tokenizer request was used. The manifest, synthetic PDF/JSON inputs and runner code are tracked on the product branch. The paper branch supplies the manuscript and build files. Keep both revisions accessible for reproduction.
+
 # User-operated prepared full-plan width check — 28 November 2026
 
 Original uploaded answer export `horingsklar-pdf-svar (2).json`: 16,539 bytes, SHA-256 `0f984261b610b45797661d5a69383c7e3115098afd7cf8a5e76a125a72668b5b`. The full export remains outside the repository because it contains local runtime paths; the selected record is `paper/prepared-full-plan-width-observation-20261128.json`. This is a separate observation following the preparation repair below.

@@ -1,6 +1,8 @@
-# Høringsklar white paper — results update, 28 November 2026
+# Høringsklar exam paper — 29 November 2026
 
-This is a working paper for student verification and editing, not a final submission. The current edit adds a user-operated 74-page preparation and width-answer check after the version-2 metadata-history repair, following paper commit `866990ba2e7eda3653c2e893eb67bd97cd26e05c`. The new original export records preparation provenance, source hashes and one completed answer request; the user reports opening all 74 pages readably. Internal export checks are distinguished from actual PDF-byte and human-review verification. Earlier failures, repair checks and frozen evaluation scores remain unchanged. Product implementation stays on `feature/working-prototype`; paper changes stay on `docs/exam-paper-20261124`.
+Open `horingsklar-exam-draft.pdf` for the compiled student-review draft. Upload `horingsklar-overleaf.zip` to Overleaf to edit it. The archive has five files at its root, including both console transcripts required by the appendices. The previous archive omitted the 27 November console. The compiled PDF and source archive are checkpoint artifacts on the paper branch.
+
+The 29 November evidence check uses the product at `9166a8a` and offline recorder at `26d7337`. The opening section of EVIDENCE.md records commands, results, retained run identities and pending human work. Earlier dated accounts below describe the evidence available at each checkpoint.
 
 ## Argument and current contents
 
@@ -43,6 +45,8 @@ The complete 17-case evaluator console is now in the appendix. `current-evaluati
 No new application inference was performed by this paper-writing session. There is no claim of general accuracy, superiority to a general assistant, measured user benefit or implemented forecasting.
 
 ## Build
+
+The 29 November PDF was compiled locally from a fresh extraction of the source ZIP with Tectonic 0.17.0 (bundled BibTeX). From the extraction directory, run `tectonic --keep-logs --keep-intermediates main.tex`. Once the resources are cached, add `--only-cached` for an offline build. The final build resolved all citations and cross-references, with no overfull boxes. Main text ends on physical page 8, references begin on page 9, and the complete draft is 14 pages. Author placeholders, the coding-agent reflection prompt and the student-records appendix are visible. Hosted Overleaf compilation has not been exercised.
 
 Keep these five build inputs at the same level:
 
