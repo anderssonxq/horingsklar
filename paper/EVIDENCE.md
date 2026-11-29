@@ -1,3 +1,17 @@
+# Editorial revision of the exam paper
+
+The argument follows two incomplete answers back to different stages. The 12-page road excerpt lacked the speed passage in the initial model input. The workshop model received the conditions on page 3 and returned only adult accompaniment. See the fixed suite and the separate before/after document records indexed below. The 74-page multipart omission is a separate later observation. The initial ten behaviour cases retain five strict passes, one justified abstention and four distinct limitations. The seven controls and two repair-phase cases have separate roles.
+
+**Sources checked for the rewrite.** The supplied eight-page Compulsory 2 paper, `comp2delivery (1).pdf`, identifies both authors and KIUA-2003. Its SHA-256 is `0a74cc9f85fa3e1ea11f2c47a958184ba35cbe2eb5720fc07ea531ec40354ef9`. Sections 1–3 specify Hamar, one local forecast day, calculated facts, three selected identifiers and deterministic rendering. Appendix B contains earlier meeting entries. The later pivot motivation and presentation account come from the existing dated observation records. The separate project repository was not accessed. No returned AI screenshot assessment with an identifiable reviewed version was located in the available materials.
+
+At product revision `26d7337d1a7b7797eee0d373300227c1a821ece9`, web/index.html and web/pdf.js show the three editable starters and their ordinary input event. horingsklar/presentation.py, shared_audience_feedback, checks supported current wording and equal evidence sets. horingsklar/pdf_extract.py obtains the stored printed_label from reader.page_labels. No schema or product change was needed.
+
+**Delivery checks.** The main-end label resolved to physical page 7, with references starting on page 8. Tectonic 0.17.0 compiled all five ZIP inputs offline from a fresh extraction. The final PDF has ten pages, all rendered with Poppler. The final log had no missing glyphs, overfull boxes or unresolved references. The supplied style and both raw console files were retained byte-for-byte. In the dedicated paper worktree, the mandatory unittest discovery passed 264 tests, and the normal synthetic CLI fixture with the documented clock verified ready for review with zero model calls. Earlier counts below belong to their stated product revisions. No live evaluation, real-pack run or application model/tokenizer request took place during editing. Local build and check outputs are under tmp/exam-editorial in the desktop product checkout.
+
+The only current author checklist is [STUDENT-INPUTS.md](STUDENT-INPUTS.md). Dated sections below preserve the scope and limitations of the earlier inspections.
+
+
+
 # Exam preparation check — 29 November 2026
 
 The paper started at `6379331c430bab2d9c71e14c3f7abcff415e06a2`. Product behavior is pinned to `9166a8a0bfe4f5fbaada3247845859ff82fef073`. Recorder provenance was corrected at `26d7337d1a7b7797eee0d373300227c1a821ece9`. Earlier entries below describe their dated evidence handoffs.
