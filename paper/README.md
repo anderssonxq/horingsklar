@@ -4,7 +4,7 @@ Brage Andersson and Aleksandr Alohins. Revised English draft for author review. 
 
 - Read **horingsklar-exam-draft.pdf**. The main text occupies pages 1–7. References start on page 8. The complete PDF is ten pages.
 - Upload **horingsklar-overleaf.zip** for the self-contained source. Its root contains main.tex, references.bib, the supplied neurips_2025.sty, legacy-evaluation.txt and current-evaluation-console.txt.
-- Use [STUDENT-INPUTS.md](STUDENT-INPUTS.md) for the remaining author decisions and meeting reports. [EVIDENCE.md](EVIDENCE.md) maps claims to retained records. The dated observation JSON files preserve what was known at each earlier handoff.
+- Use [STUDENT-INPUTS.md](STUDENT-INPUTS.md) for the pending author decisions, meeting reports, integrated verification and final release checks. [EVIDENCE.md](EVIDENCE.md) includes the permission table and a passage-by-passage map of the added claims to product code, executed controls and retained records. The dated observation JSON files preserve what was known at each earlier handoff.
 
 ## Rebuild
 
