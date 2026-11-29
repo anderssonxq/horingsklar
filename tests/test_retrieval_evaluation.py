@@ -5,6 +5,8 @@ import csv
 import json
 from pathlib import Path
 import tempfile
+import shutil
+import subprocess
 import unittest
 from unittest.mock import patch
 from horingsklar.common import PROJECT_ROOT,Failure,canonical,sha
@@ -26,6 +28,23 @@ class RetrievalEvaluation(unittest.TestCase):
 
     def args(self,mode='run',history=()):
         return argparse.Namespace(mode=mode,document=self.record,pdf=PDF,questions=self.questions,out=self.root/'out',historical_run=history)
+
+    def test_nested_export_rejects_parent_git_identity_and_hashes_its_own_privacy_modules(self):
+        parent=self.root/'parent'
+        subprocess.run(['git','init','-q',str(parent)],check=True)
+        subprocess.run(['git','-C',str(parent),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid',
+                        'commit','--allow-empty','-qm','synthetic parent'],check=True)
+        export=parent/'export'
+        identity=ev.code_identity()
+        for name in identity['files_sha256']:
+            (export/name).parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(PROJECT_ROOT/name,export/name)
+        with patch.object(ev,'PROJECT_ROOT',export):
+            copied=ev.code_identity()
+        self.assertIsNone(copied['git_sha'])
+        self.assertIsNone(copied['working_tree_dirty'])
+        for name in ('horingsklar/pdf_privacy.py','horingsklar/privacy_patterns.py'):
+            self.assertEqual(copied['files_sha256'][name],sha((export/name).read_bytes()))
 
     def test_portable_fixture_bytes_follow_git_lf_policy_and_exact_record_pin(self):
         for name in ('synthetic-document.json','synthetic-questions.json','question-set-template.json'):

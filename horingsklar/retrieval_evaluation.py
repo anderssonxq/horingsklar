@@ -287,9 +287,14 @@ def load_history(specs,cases,doc):
 
 def code_identity():
     def git(*args):return subprocess.check_output(['git',*args],cwd=PROJECT_ROOT,text=True,encoding='utf-8',stderr=subprocess.DEVNULL).strip()
-    try:head=git('rev-parse','HEAD');dirty=bool(git('status','--porcelain','--untracked-files=normal'))
-    except (OSError,subprocess.SubprocessError):head=None;dirty=None
-    paths=['horingsklar/retrieval_evaluation.py','horingsklar/pdf_document.py','horingsklar/pdf_policy.py','horingsklar/common.py','horingsklar/admission.py','config/pdf-product-policy.json']
+    head=dirty=None
+    try:
+        if Path(git('rev-parse','--show-toplevel')).resolve()==PROJECT_ROOT.resolve():
+            head=git('rev-parse','HEAD')
+            dirty=bool(git('status','--porcelain','--untracked-files=normal'))
+    except (OSError,subprocess.SubprocessError):
+        head=dirty=None
+    paths=['horingsklar/retrieval_evaluation.py','horingsklar/pdf_document.py','horingsklar/pdf_policy.py','horingsklar/common.py','horingsklar/admission.py','horingsklar/pdf_privacy.py','horingsklar/privacy_patterns.py','config/pdf-product-policy.json']
     return {'git_sha':head,'working_tree_dirty':dirty,'files_sha256':{p:sha((PROJECT_ROOT/p).read_bytes()) for p in paths}}
 
 
