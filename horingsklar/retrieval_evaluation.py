@@ -14,6 +14,7 @@ import sys
 import time
 from .common import PROJECT_ROOT,Failure,canonical,read_json,sha
 from .admission import privacy_backstop
+from .pdf_privacy import pdf_prose_backstop
 from .pdf_document import POLICY,passages,retrieve,verify_quote,pdf_privacy_backstop
 
 VERSION='retrieval-evaluation-2'
@@ -124,6 +125,8 @@ def load_questions(path,doc,identity):
     bound=value['document']
     for field in ('document_sha256','record_sha256','original_sha256','physical_pages','original_pages'):
         need(bound.get(field)==identity[field],'evaluation_question_document_binding')
+    privacy_backstop({k:v for k,v in value.items() if k not in ('document','cases')})
+    privacy_backstop({k:v for k,v in bound.items() if k not in ('document_sha256','record_sha256','original_sha256','physical_pages','original_pages')})
     need(isinstance(value.get('cases'),list) and 0<len(value['cases'])<=200,'evaluation_case_count')
     need(len({c['id'] for c in value['cases']})==len(value['cases']),'evaluation_duplicate_case')
     cases=copy.deepcopy(value['cases']);families={}
@@ -152,6 +155,9 @@ def load_questions(path,doc,identity):
         for component_index,component in enumerate(components):
             need(identifier(component['id']) and isinstance(component['expected_answer'],str) and bool(component['expected_answer'].strip()),'evaluation_component')
             need(isinstance(component['qualifications'],list) and all(isinstance(q,str) and q.strip() for q in component['qualifications']),'evaluation_qualifications')
+            pdf_prose_backstop([component['expected_answer'],component['qualifications']])
+            authored_components[component_index]['expected_answer']='Checked PDF prose.'
+            authored_components[component_index]['qualifications']=[]
             needs=component['evidence_requirements']
             need(isinstance(needs,list) and 0<len(needs)<=12,'evaluation_evidence_requirements')
             for requirement_index,requirement in enumerate(needs):
@@ -164,7 +170,9 @@ def load_questions(path,doc,identity):
                     # fields on components/requirements/spans remain checked.
                     alternative['quote']='Bound PDF quotation checked in its original page context.'
         if case['answerability']=='unsupported':need(isinstance(case.get('unsupported_scope_explanation'),str) and bool(case['unsupported_scope_explanation'].strip()),'evaluation_unsupported_scope')
-        privacy_backstop([case['question'],authored_components,case.get('unsupported_scope_explanation')])
+        pdf_prose_backstop([case['question'],case.get('unsupported_scope_explanation')])
+        privacy_backstop(authored_components)
+        privacy_backstop({k:v for k,v in case.items() if k not in ('question','components','unsupported_scope_explanation','document_sha256')})
         families.setdefault(case['family_id'],[]).append(case)
     for family in families.values():
         base=[c for c in family if c['variant']=='base'];need(len(base)==1,'evaluation_family_base')

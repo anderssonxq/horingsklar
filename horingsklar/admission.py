@@ -7,6 +7,7 @@ from datetime import date
 from urllib.parse import urlsplit
 
 from .common import Failure, MAX_PACKET_BYTES, MAX_TEXT_CHARS, canonical, text_hash
+from .privacy_patterns import matches, strings
 
 SOURCE_KEYS = {"source_id", "text", "text_sha256", "url", "locator", "publisher",
                "captured_on", "review"}
@@ -47,23 +48,8 @@ def privacy_backstop(packet, *, generated_packet_id=None):
     # All string VALUES, including metadata. No claim of name/PII recognition.
     # Only admit() supplies the expected generated ID, after validating the
     # source text/hash. Other callers keep the ordinary metadata scan.
-    def strings(value, root=False):
-        if isinstance(value, str):
-            yield value
-        elif isinstance(value, dict):
-            for key, item in value.items():
-                if root and key == "packet_id" and item == generated_packet_id:
-                    continue
-                if key != "text_sha256":
-                    yield from strings(item)
-        elif isinstance(value, list):
-            for item in value:
-                yield from strings(item)
-    patterns = [r"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}",
-                r"(?<!\d)(?:\+47[ -]?)?(?:\d{8}|\d{11}|\d{3}[ -]\d{2}[ -]\d{3}|\d{2}[ -]\d{2}[ -]\d{2}[ -]\d{2})(?!\d)",
-                r"\b(?:telefon|mobil|kontaktperson|signatur|fotograf|photo\s*credit)\b|\bfoto\s*:"]
-    for value in strings(packet, root=True):
-        require(not any(re.search(p, value, re.I) for p in patterns), "privacy_pattern_flagged")
+    for value in strings(packet, root=True, generated_packet_id=generated_packet_id):
+        require(next(matches(value), None) is None, "privacy_pattern_flagged")
 
 
 def validate_source(source,clock):

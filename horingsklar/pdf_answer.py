@@ -6,9 +6,10 @@ import time
 import uuid
 import unicodedata
 from .common import Failure,canonical,no_duplicates,sha
-from .admission import require,privacy_backstop,bounded_string
+from .admission import require,bounded_string
 from .product_runtime import wait_for
 from .pdf_document import POLICY,retrieve,verify_quote
+from .pdf_privacy import pdf_prose_backstop,PrivacyPatternFailure
 
 INSUFFICIENT='Jeg fant ikke nok støtte til å svare i teksten som ble analysert.'
 
@@ -59,7 +60,7 @@ def resolve(raw,document,rows):
         require(isinstance(point,dict) and set(point)=={'text','evidence'} and bounded_string(point['text'],500),'pdf_answer_shape')
         ids=point['evidence'];require(isinstance(ids,list) and 1<=len(ids)<=3 and all(isinstance(i,str) for i in ids)
             and len(set(ids))==len(ids) and all(i in allowed for i in ids),'pdf_answer_citation')
-        privacy_backstop(point['text'])
+        pdf_prose_backstop(point['text'],'answer_point')
         for ident in ids:citations[ident]=verify_quote(document,allowed[ident])
         points.append({'text':point['text'],'evidence':ids})
     # Validate every original point/citation before deduplication; malformed
@@ -81,7 +82,7 @@ def answer(service,document,question,stop,progress=lambda _:None):
         'document_sha256':document['sha256'],'started_at':datetime.now(timezone.utc).isoformat()}
     result=None
     try:
-        require(bounded_string(question,POLICY['max_question_chars']),'pdf_question_size');privacy_backstop(question);stop.check()
+        require(bounded_string(question,POLICY['max_question_chars']),'pdf_question_size');pdf_prose_backstop(question,'question');stop.check()
         require(sha((Path(document['directory'])/'document.pdf').read_bytes())==document['sha256'],'pdf_document_changed')
         rows=retrieve(document,question);out.mkdir(parents=True)
         (out/'question.json').write_bytes(canonical({'document_id':document['id'],'document_sha256':document['sha256'],'question':question}))
@@ -111,6 +112,7 @@ def answer(service,document,question,stop,progress=lambda _:None):
     except (Failure,OSError,ValueError,TypeError,KeyError,RecursionError) as exc:
         code=str(exc) if isinstance(exc,Failure) else 'pdf_processing_error'
         meta.update(status='cancelled' if code=='stop_requested' else 'failed',failure_code=code)
+        if isinstance(exc,PrivacyPatternFailure):meta['privacy_diagnostics']=exc.diagnostics
         # Never copy rejected questions or exception text into a failure log.
     finally:
         meta['elapsed_seconds']=round(time.monotonic()-started,3)

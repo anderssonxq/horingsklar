@@ -13,36 +13,13 @@ import tempfile
 import time
 import unicodedata
 from .common import PROJECT_ROOT,Failure,canonical,sha,text_hash
-from .admission import require,privacy_backstop,bounded_string
+from .admission import require,bounded_string
 from .pdf_policy import POLICY,limits
+from .pdf_privacy import pdf_privacy_backstop,pdf_input_backstop
 
 # Explicit general Norwegian retrieval aliases; no held-out-answer tuning.
 SYNONYMS=[('innspill','merknader','uttalelser'),('sykkelparkering','sykkelstativ'),('adkomst','tilgang')]
 STOPWORDS=set('hva hvilken hvilke hvordan hvorfor hvor når er var det de den et en ei til for og i på av om som ved med skal kan vil jeg du vi å'.split())
-
-# A standalone header field, not a general exemption for numbers or case IDs.
-# Accept only year-prefixed eight-digit plan references (1900–2099), followed
-# by the end of the line or the explicitly labelled next header field.
-_PLAN_HEADER=re.compile(
-    r'^[ \t]*PLAN-ID[ \t]*:[ \t]*(?P<identifier>(?:19|20)[0-9]{6})'
-    r'(?=[ \t]*(?:\r?$|SAKSNUMMER[ \t]*:))',re.I|re.M)
-
-
-def pdf_privacy_backstop(data):
-    """Check PDF extraction without changing any retained text or source spans.
-
-    Only the numeric span of a clearly labelled page-header PLAN-ID is treated
-    as a planning reference in a temporary validation copy. Metadata and printed
-    labels receive the ordinary guard, even if they contain the same wording.
-    This syntactic exception establishes neither public provenance nor review.
-    """
-    privacy_backstop([data['metadata'],[p['printed_label'] for p in data['pages']]])
-    for page in data['pages']:
-        def validation_header(match):
-            prefix=match.group(0)[:match.start('identifier')-match.start()]
-            return prefix+'x'*len(match.group('identifier'))
-        privacy_backstop(_PLAN_HEADER.sub(validation_header,page['text']))
-
 
 def tokens(text):
     words=re.findall(r'[a-zæøå0-9]+',unicodedata.normalize('NFKC',text).casefold())
@@ -186,7 +163,7 @@ def review_spec(form,development=False,synthetic=False):
     coverage=form.get('coverage','').strip();mapping=form.get('original_pages','').strip()
     require(len(coverage)<=500 and len(mapping)<=limits()['max_mapping_chars'],'pdf_review_invalid')
     require(not form.get('is_excerpt') or bool(coverage),'pdf_excerpt_coverage_required')
-    privacy_backstop([form.get('filename',''),coverage,mapping])
+    pdf_input_backstop([form.get('filename',''),coverage,mapping],'review_fields')
     require(not mapping or re.fullmatch(r'[1-9]\d*(?:\s*,\s*[1-9]\d*)*',mapping),'pdf_page_mapping_invalid')
     numbers=[int(x) for x in mapping.split(',')] if mapping else None
     require(numbers is None or len(numbers)<=POLICY['max_pages'] and all(n<=POLICY['max_original_page_number'] for n in numbers),'pdf_page_mapping_invalid')
@@ -198,7 +175,7 @@ def review_spec(form,development=False,synthetic=False):
 def intake_pdf(raw,filename,root,stop,progress=lambda _:None,prepare=False):
     require(isinstance(raw,bytes) and 0<len(raw)<=POLICY['max_file_bytes'],'pdf_file_limit')
     require(bounded_string(filename,200) and '/' not in filename and '\\' not in filename and filename.lower().endswith('.pdf'),'pdf_filename')
-    privacy_backstop(filename);stop.check()
+    pdf_input_backstop(filename,'filename');stop.check()
     started=time.monotonic()
     temp=root/'tmp/pdf-intake';temp.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=temp) as folder:
