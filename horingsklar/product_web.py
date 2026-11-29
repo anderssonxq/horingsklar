@@ -275,7 +275,13 @@ def make_handler(app):
             except (Failure,ValueError,TypeError,KeyError) as exc:
                 code=str(exc) if isinstance(exc,Failure) else 'invalid_form'
                 from .pdf_web import ERRORS as PDF_ERRORS
-                return self.send(409 if code=='product_busy' else 400,{'error':PDF_ERRORS.get(code,user_error(code)),'code':code})
+                payload={'error':PDF_ERRORS.get(code,user_error(code)),'code':code}
+                if path.startswith('/api/pdf/'):
+                    from .pdf_web import pdf_error
+                    from .pdf_privacy import PrivacyPatternFailure,safe_diagnostics
+                    payload['error']=pdf_error(code)
+                    if isinstance(exc,PrivacyPatternFailure):payload['privacy_diagnostics']=safe_diagnostics(exc.diagnostics)
+                return self.send(409 if code=='product_busy' else 400,payload)
     return Handler
 
 

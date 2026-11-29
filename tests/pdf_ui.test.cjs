@@ -27,7 +27,7 @@ class Server{
 async function browser(server,storage=new Map([['horingsklar-session-v1',JSON.stringify({id:'session'})]])){
  let document;const named=new Map(),all=[],starters=[];
  class Element{
-  constructor(tag){this.tagName=tag;this.children=[];this.listeners={};this.dataset={};this.attributes={};this._text='';this.value='';this.disabled=false;
+  constructor(tag){this.tagName=tag;this.children=[];this.listeners={};this.dataset={};this.attributes={};this._text='';this.value='';this.disabled=false;this.checked=false;
    const classes=new Set();this.classList={add:x=>classes.add(x),remove:x=>classes.delete(x),contains:x=>classes.has(x),toggle:(x,f)=>{if(f??!classes.has(x))classes.add(x);else classes.delete(x);}};all.push(this);}
   set textContent(v){this._text=v;this.children=[];}get textContent(){return this._text+this.children.map(c=>c.textContent).join('');}
   append(n){this.children.push(n);n.parent=this;}replaceChildren(){this._text='';this.children=[];}
@@ -86,4 +86,39 @@ test('physical pages and optional metadata labels are truthful; answer and quote
  assert.match(b.el('pdfAnswer').textContent,/Original exact quotation. Not the whole building/);
  assert.match(b.el('pdfAnswer').textContent,/PDF-ens sidemerke: i/);
  assert.equal(JSON.stringify(server.state.job.result),before);
+});
+
+test('rejected intake diagnostics show safe fixed locations and recover without stale answer, review or POST',async()=>{
+ const server=new Server();server.state.document=null;
+ server.state.job={id:'rejected',kind:'pdf_extract',status:'failed',message:'Automatisk kontroll fant et mønster.',failure_code:'privacy_pattern_flagged',
+  privacy_diagnostics:{version:1,items:[
+   {category:'email_pattern',location:'pdf_page',page:12,count:2,snippet:'<img src=x onerror=bad>'},
+   {category:'telephone_or_identifier',location:'document_metadata',field:'secret@example.test',count:1},
+   {category:'contact_credit_keyword',location:'filename',count:1,filename:'91234567.pdf'},
+   {category:'<script>',location:'pdf_page',page:3,count:1},
+   {category:'email_pattern',location:'pdf_page',page:'<img>',count:1}],truncated:true}};
+ const b=await browser(server),text=b.el('pdfError').textContent;
+ assert.match(text,/PDF-side 12: E-postmønster \(2 treff\)/);
+ assert.match(text,/Dokumentmetadata · Annet metadatafelt/);assert.match(text,/Filnavn/);
+ assert.match(text,/Visningen er avgrenset/);assert.match(text,/Kontroller originalfilen lokalt/);
+ assert.doesNotMatch(text,/secret|91234567|<img|<script|snippet/);
+ assert.equal(b.el('pdfError').children.length,0);assert.equal(b.el('pdfAnswer').textContent,'');
+ assert.equal(b.el('pdfPreparation').classList.contains('hidden'),true);assert.equal(b.el('pdfReviewed').checked,false);
+ b.el('pdfReconnect').click();await flush();assert.equal(b.el('pdfAnswer').textContent,'');
+ await browser(server,b.storage);assert.equal(server.routes.some(([m])=>m==='POST'),false);
+});
+
+test('synchronous question error carries safe diagnostics and does not resubmit on recovery',async()=>{
+ const server=new Server(),original=server.fetch.bind(server);let asks=0;
+ server.fetch=async(url,options={})=>{
+  if(url==='/api/pdf/ask'){
+   asks++;server.state.job={id:'rejected-question',kind:'pdf_answer',status:'failed',message:'Avvist spørsmål.',result:null};
+   return {ok:false,status:400,json:async()=>({code:'privacy_pattern_flagged',error:'Kontroller inndata.',
+    privacy_diagnostics:{version:1,items:[{category:'contact_credit_keyword',location:'question',count:1}],truncated:false}})};
+  }return original(url,options);
+ };
+ const b=await browser(server);b.el('pdfQuestion').value='Original synthetic question';b.el('pdfAsk').click();await flush();
+ assert.match(b.el('pdfError').textContent,/Spørsmålet: Kontakt- eller krediteringsord/);
+ assert.equal(b.el('pdfAnswer').textContent,'');assert.equal(b.el('pdfAsk').disabled,false);
+ b.el('pdfReconnect').click();await flush();assert.equal(asks,1);assert.equal(b.el('pdfAnswer').textContent,'');
 });

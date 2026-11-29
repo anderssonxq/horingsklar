@@ -74,6 +74,23 @@ class PdfPrivacy(unittest.TestCase):
                 self.assertEqual(rejected['metadata']['privacy_diagnostics']['items'][0]['location'],'question')
                 self.assertFalse(Path(rejected['directory']).exists());self.assertEqual(service.model.calls,0)
 
+    def test_rejected_answer_point_reports_only_fixed_diagnostics_in_failure_metadata(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'document.pdf').write_bytes(b'original synthetic bytes')
+            doc=document('Annen mobil forbrenning.');doc['directory']=str(root)
+            service=ProductService(root,PdfModel(root));row=doc['passages'][0]
+            raw=canonical({'points':[{'text':'mobil forbrenning. secret@example.test','evidence':[row['id']]}]})
+            # Replay an original synthetic response at the service boundary;
+            # no model completion, tokenizer request or journal intent.
+            def replay(stage,chat,schema,validator,*args,**kwargs):return validator(raw)
+            with patch.object(service,'completion',side_effect=replay):
+                value=answer(service,doc,'Hva sier teksten om mobil forbrenning?',RequestStop(root=root))
+            self.assertIsNone(value['result']);meta=value['metadata']
+            self.assertEqual(meta['failure_code'],'privacy_pattern_flagged')
+            self.assertEqual(meta['privacy_diagnostics']['items'],[{'category':'email_pattern','location':'answer_point','count':1}])
+            self.assertNotIn('secret',json.dumps(meta));self.assertEqual(meta['model_calls'],0)
+            self.assertEqual(service.model.calls,0);self.assertFalse(list(root.rglob('request-intent.json')))
+
     def test_evaluator_known_prose_only_exact_context_and_provisional_gates(self):
         base=PROJECT_ROOT/'examples/retrieval-evaluation'
         doc,identity=ev.load_document(base/'synthetic-document.json',PROJECT_ROOT/'examples/pdf/synthetic-library.pdf')

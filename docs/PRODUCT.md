@@ -9,6 +9,47 @@ source fetch is involved. [Method, template and student handoff](RETRIEVAL-EVALU
 describe the provisional/verified gate and distinct synthetic diagnostic scores;
 these do not establish answer correctness or user value.
 
+## PDF prose checks and rejection guidance — 29 November 2026
+
+Choose the local PDF normally, click **Klargjør PDF for gjennomgang**, open the
+exact prepared copy and actually review it before confirming. Metadata preparation
+does not remove visible page content or establish privacy clearance. No review is
+automatically asserted, and preparation/viewing/refresh never generates an answer.
+
+The PDF guard now accepts the technical expression **mobil forbrenning**, including
+**Annen mobil forbrenning**, case changes and whitespace (LF/tab/NBSP) variants.
+Only that individual keyword occurrence is excepted, in PDF page/question/answer
+prose. A separate contact keyword, email or telephone/identifier pattern still
+blocks the same text. Bare **mobil**, hyphenated or extended-word near matches
+remain conservative. Metadata, page labels, filenames and review/provenance fields
+retain the generic check; notice admission is unchanged. The existing labelled
+PLAN-ID header handling is still page-only. This uses a validation decision, never
+rewrites the source, questions, answers, document identity or evidence positions.
+
+For a pattern rejection, the PDF interface shows the fixed category, physical
+PDF page or input location and number of hits. Metadata labels come from a fixed
+list; custom keys are shown generically. Diagnostics cover preparation/intake,
+submitted questions, resolved answer points and review-form fields. Up to 12
+location/category groups and 99 hits per group are displayed, with an explicit
+truncation indication. Counts are pattern occurrences, not counts of people.
+The code remains `privacy_pattern_flagged`; no suspect value, snippet, filename,
+custom metadata key or rejected answer point is included in these diagnostics.
+Other PDF errors keep their fixed preparation/unsupported/limit messages.
+
+If intake rejects the document, inspect the original locally at the indicated
+page/location. There is no viewer link to a rejected PDF. Repeating an upload
+does not resolve a genuine flag. The app does not automatically remove visible
+information or grant public-contact exceptions; teacher clarification on public
+contact details remains pending. Pattern checks cannot establish that a document
+is free of personal information. Genuine review of the exact prepared file is
+still required, with the same expiry and identity binding as before.
+
+The offline evaluator applies this same exception only to known authored prose
+(question, expected answer, qualifications, unsupported-scope explanation).
+Quotes must bind exactly and pass the complete source-page check. Identifiers,
+unknown/extra fields and metadata keep generic checks; provisional cases remain
+non-runnable/unassessable. No ranking, scoring, prompt or evaluation-input change.
+
 ## Focused interface pass — 28 November 2026
 
 The start screen explains both functions under **Finn informasjon i høringen og

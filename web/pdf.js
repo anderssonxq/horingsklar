@@ -6,7 +6,28 @@
  function remember(){sessionStorage.setItem(key,JSON.stringify({session:sessionId(),pending,hiddenJob,instance}));}
  function node(tag,text,parent){const n=document.createElement(tag);if(text!==null)n.textContent=text;if(parent)parent.append(n);return n;}
  function link(text,url,parent){const a=node('a',text,parent);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
- function error(text){el('pdfError').textContent=text;el('pdfError').classList.remove('hidden');}
+ function diagnosticText(value){
+  if(value?.version!==1||!Array.isArray(value.items))return '';
+  const categories={email_pattern:'E-postmønster',telephone_or_identifier:'Telefon- eller identifikatornummer',contact_credit_keyword:'Kontakt- eller krediteringsord'};
+  const locations={filename:'Filnavn',question:'Spørsmålet',answer_point:'Svarpunktet',review_fields:'Opplysninger om gjennomgangen',other_input:'Andre inndata'};
+  const fields={Title:'Tittel',Author:'Forfatter',Subject:'Emne',Keywords:'Nøkkelord',Creator:'Opprettet med',Producer:'PDF-produsent',CreationDate:'Opprettelsesdato',ModDate:'Endringsdato',Trapped:'Trapped',Order:'Order',Other:'Annet metadatafelt'};
+  const lines=[];let local=false;
+  for(const row of value.items.slice(0,12)){
+   if(!Object.hasOwn(categories,row?.category)||!Number.isInteger(row.count)||row.count<1)continue;
+   let location=Object.hasOwn(locations,row.location)?locations[row.location]:null;
+   if(row.location==='pdf_page'||row.location==='page_label'){
+    if(!Number.isInteger(row.page)||row.page<1||row.page>(limits?.max_pages||0))continue;
+    location=(row.location==='page_label'?'Sidemerke på PDF-side ':'PDF-side ')+row.page;local=true;
+   }else if(row.location==='document_metadata'){location='Dokumentmetadata · '+(Object.hasOwn(fields,row.field)?fields[row.field]:fields.Other);local=true;}
+   else if(row.location==='filename')local=true;
+   if(location)lines.push(location+': '+categories[row.category]+' ('+Math.min(row.count,99)+' treff).');
+  }
+  if(!lines.length)return '';
+  if(value.truncated===true||value.items.length>12)lines.push('Visningen er avgrenset; flere treff kan finnes.');
+  if(local)lines.push('Kontroller originalfilen lokalt. En avvist PDF er ikke gjort tilgjengelig i appens PDF-viser.');
+  return ' '+lines.join(' ');
+ }
+ function error(text,diagnostics){el('pdfError').textContent=text+diagnosticText(diagnostics);el('pdfError').classList.remove('hidden');}
  function clearAnswer(){saved=null;el('pdfAnswer').replaceChildren();el('pdfDownload').classList.add('hidden');}
  function busy(value){working=value;for(const id of ['pdfExample','pdfFile','pdfIsExcerpt','pdfCoverage','pdfOriginalPages','pdfReviewed','pdfUpload','pdfConfirm','pdfQuestion'])el(id).disabled=value||!limits;
   for(const starter of document.querySelectorAll('[data-pdf-starter]'))starter.disabled=value||!limits;
@@ -14,7 +35,7 @@
  function pageLabel(number,label){return 'Side '+number+' i PDF-filen'+(label!==null&&label!==undefined&&String(label)!==''&&String(label)!==String(number)?' · PDF-ens sidemerke: '+label:'');}
  async function api(path,body){
   const response=await fetch(path,{method:body?'POST':'GET',headers:{'X-Horingsklar-Token':TOKEN,'X-Horingsklar-Session':sessionId(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
-  const data=await response.json();if(!response.ok){const error=Error(data.error||'PDF-handlingen feilet.');error.status=response.status;error.code=data.code;throw error;}return data;
+  const data=await response.json();if(!response.ok){const error=Error(data.error||'PDF-handlingen feilet.');error.status=response.status;error.code=data.code;error.diagnostics=data.privacy_diagnostics;throw error;}return data;
  }
  function renderPreparation(value){
   if(prepared?.preparation_id!==value?.preparation_id)el('pdfReviewed').checked=false;
@@ -72,7 +93,7 @@
    if(value.kind==='pdf_extract'){const state=await api('/api/pdf/session');renderDocument(state.document);renderPreparation(state.prepared);}
    else {renderAnswer(value.result,value.id);if(deliberate&&saved){el('pdfAnswer').focus();el('pdfAnswer').scrollIntoView({block:'start'});}}
   }else {
-   error(value.status==='cancelled'?'PDF-handlingen er avbrutt. Ingen forespørsel gjentas automatisk.':'PDF-handlingen feilet. '+value.message);
+   error(value.status==='cancelled'?'PDF-handlingen er avbrutt. Ingen forespørsel gjentas automatisk.':'PDF-handlingen feilet. '+value.message,value.privacy_diagnostics);
    if(value.kind==='pdf_extract'){const state=await api('/api/pdf/session');renderDocument(state.document);renderPreparation(state.prepared);}
   }
  }
@@ -83,13 +104,13 @@
    instance=state.instance;remember();renderDocument(state.document);renderPreparation(state.prepared);el('pdfReconnect').classList.add('hidden');
    if(pending&&!state.job){busy(true);error('Sending er ikke bekreftet. Hent PDF-status igjen; ikke send et nytt spørsmål.');el('pdfReconnect').classList.remove('hidden');return;}
    pending=null;if(revision!==questionRevision&&state.job?.kind==='pdf_answer')hiddenJob=state.job.id;remember();if(state.job){await present(state.job);if(job)timer=setTimeout(poll,400);}else busy(false);
-  }catch(e){error(e.message);el('pdfReconnect').classList.remove('hidden');}
+  }catch(e){error(e.message,e.diagnostics);el('pdfReconnect').classList.remove('hidden');}
  }
  async function send(path,body){
   if(working||pending)return;clearAnswer();el('pdfError').classList.add('hidden');hiddenJob=null;pending=crypto.randomUUID();remember();busy(true);
   el('pdfProgressText').textContent=path==='/api/pdf/upload'?'Laster opp PDF …':path==='/api/pdf/confirm'?'Kontrollerer gjennomgang og lagrer PDF …':'Finner relevante tekstutdrag …';
   try{const value=await api(path,{...body,action_id:pending});pending=null;remember();await present(value,true);if(job)poll();}
-  catch(e){error(e.message);if(e.status>=400&&e.status<500){pending=null;job=null;remember();busy(false);if(e.code==='pdf_preparation_expired')await recover();return;}el('pdfReconnect').classList.remove('hidden');await recover();}
+  catch(e){error(e.message,e.diagnostics);if(e.status>=400&&e.status<500){pending=null;job=null;remember();busy(false);if(e.code==='pdf_preparation_expired')await recover();return;}el('pdfReconnect').classList.remove('hidden');await recover();}
  }
  el('pdfExample').onclick=()=>{if(working||pending)return;renderDocument(null);renderPreparation(null);el('pdfQuestion').value='';el('pdfReviewed').checked=false;send('/api/pdf/upload',{synthetic_example:true});};
  el('pdfUpload').onclick=async()=>{

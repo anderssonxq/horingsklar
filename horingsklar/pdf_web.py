@@ -13,6 +13,7 @@ from .product import RequestStop,user_error
 from .pdf_document import POLICY,review_spec,admit_pdf,intake_pdf,store_pdf
 from .pdf_policy import limits
 from .pdf_answer import answer
+from .pdf_privacy import PrivacyPatternFailure,safe_diagnostics
 
 ERRORS={
  'pdf_preparation_failed':'Dokumentmetadata kunne ikke klargjøres. Ingen PDF er tatt i bruk.',
@@ -40,6 +41,13 @@ ERRORS={
  'pdf_answer_citation':'Modellsvaret hadde ugyldige kildebelegg. Ingen godkjent PDF-besvarelse vises.',
  'pdf_answer_shape':'Modellsvaret kunne ikke godkjennes. Ingen ny forespørsel sendes automatisk.',
 }
+
+
+def pdf_error(code):
+    if code=='privacy_pattern_flagged':
+        return ('Automatisk kontroll fant et mønster som kan være personopplysninger. '
+                'Kontroller det angitte stedet manuelt. Dette er et mønsterutslag, ikke en full vurdering av personvern.')
+    return ERRORS.get(code,user_error(code))
 
 
 def decode_upload(body):
@@ -172,14 +180,15 @@ class PdfFeature:
                 else:
                     value=answer(self.app.service,doc,body.get('question'),stop,lambda msg:job.update(message=msg))
                     code=value['metadata'].get('failure_code','pdf_processing_error')
-                    job.update(answer=value,status=value['metadata']['status'],message='PDF-svaret er lagret.' if value['metadata']['status']=='saved' else ERRORS.get(code,user_error(code)))
+                    job.update(answer=value,status=value['metadata']['status'],message='PDF-svaret er lagret.' if value['metadata']['status']=='saved' else pdf_error(code))
             except Exception as exc:
                 if unpublished_directory:shutil.rmtree(unpublished_directory)
                 if confirm:
                     with self.app.lock:self.discard_prepared(session)
                 code=str(exc) if isinstance(exc,Failure) else 'pdf_processing_error'
+                if isinstance(exc,PrivacyPatternFailure):job['privacy_diagnostics']=exc.diagnostics
                 job.update(status='cancelled' if code=='stop_requested' else 'failed',failure_code=code,
-                    message='PDF-handlingen er avbrutt. Ingen forespørsel gjentas automatisk.' if code=='stop_requested' else ERRORS.get(code,user_error(code)))
+                    message='PDF-handlingen er avbrutt. Ingen forespørsel gjentas automatisk.' if code=='stop_requested' else pdf_error(code))
         threading.Thread(target=work,daemon=True).start()
         return job
 
@@ -188,4 +197,5 @@ class PdfFeature:
         return {'id':job['id'],'kind':job['kind'],'stage':job['stage'],'status':job['status'],'message':job['message'],
                 'elapsed':meta['elapsed_seconds'] if meta else round(time.monotonic()-job['started'],2),
                 'result':job['answer']['result'] if job.get('answer') else None,'metadata':meta,
+                'privacy_diagnostics':safe_diagnostics(job.get('privacy_diagnostics') or (meta.get('privacy_diagnostics') if meta else None)),
                 'failure_code':job.get('failure_code') or (meta.get('failure_code') if meta else None)}

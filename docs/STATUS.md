@@ -1,4 +1,48 @@
-# Current status — evaluator consistency and provisional student pack, 28 November 2026
+# Current status — narrow PDF prose fix and safe diagnostics, 29 November 2026
+
+The shared matcher ignores only the individual **mobil** contact-keyword hit
+followed by whitespace and the whole word **forbrenning**, case-insensitively.
+Spaces, tabs, extracted line breaks and NBSP are supported. This PDF-only policy
+applies to page prose, submitted questions, resolved answer points and the offline
+evaluator's known authored prose. Stored text, questions, point wording, hashes,
+offsets and citations are unchanged. Other hits in the same string still reject.
+Notice checks, metadata, page labels, filenames and review fields remain generic;
+the existing PLAN-ID exception remains restricted to labelled page headers.
+
+`privacy_pattern_flagged` now carries bounded, value-free PDF diagnostics:
+category, physical page/fixed input location, recognised metadata label (unknown
+keys become **Other**) and capped counts. The API/browser cover intake/preparation,
+question, answer-point and review-form rejection. No matched text, custom keys,
+suspect filenames or rejected answer wording is echoed. A failed intake publishes
+no document/viewer. Non-pattern PDF failures retain their existing fixed errors.
+
+**327 Python tests, 26 controller checks and the documented synthetic CLI
+run/verify pass.** Original synthetic controls exercise all prose paths, exact
+bindings, remaining contacts, unchanged generic contexts/PLAN-ID, evaluator
+provisional gates, bounded diagnostics and real HTTP upload/error/recovery routes.
+An offline answer-response replay verifies safe answer-point failure metadata;
+it is not a new model result. Edge checked actual synthetic uploads, refresh,
+unchecked prepared review and the exact PDF link; desktop/390px error renderings
+and desktop prepared-file screen were visually inspected. An isolated harness
+forbids analysis/review actions and reports zero model-boundary calls.
+
+The exact locally retained 38-page transport-strategy PDF was rechecked **read-only**
+(SHA-256 `0639592b82f084ae86c13cb628d3c7b5ecdc5dd3d9a3aa60085f852e9a7412a9`).
+Generic contact-keyword hits occurred on physical pages 25 (one) and 26 (two).
+The revised PDF guard passes; extraction/check took 1.031 seconds. Original bytes
+are unchanged. It was not prepared, admitted, reviewed or sent to a model.
+This is neither privacy clearance nor an answer/retrieval evaluation.
+
+Local-only checks/screenshots: `tmp/pdf-privacy-20261129/`. Matching/consistency
+commit: `566f90f`. Prior student-review files remain provisional and untouched;
+their human verification and the first frozen real retrieval run are separate
+next steps. Teacher clarification about public contact details is still pending.
+No public-email allowance, automatic redaction, review renewal or retry was added.
+A pattern pass does not establish absence of personal information. No task model,
+runtime/tokenizer or completion request; the normal app startup is checked
+separately without loading the model. No prompt/retrieval/runtime/paper change.
+
+## Previous checkpoint — evaluator consistency and provisional student pack
 
 `retrieval-evaluation-2` makes every provisional case unassessable regardless of
 origin, retaining it with a clear exclusion. Exact-bound quotations use their
