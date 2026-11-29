@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.ps1 text eol=lf
+evidence/checkpoints-ab/** -text
+reviews/d6f933e/** -text
+evidence/github-migration/** -text
+diagnostics/original-v1/*.py -text
+evidence/task001/** -text
+diagnostics/llama-b12110/** -text
+evidence/task002/** -text
+evidence/product/** -text
+*.pdf binary
+evaluation/current-product-cases.json -text whitespace=cr-at-eol
+evaluation/results/*.json -text whitespace=cr-at-eol
+evaluation/results/*console*.txt -text whitespace=cr-at-eol

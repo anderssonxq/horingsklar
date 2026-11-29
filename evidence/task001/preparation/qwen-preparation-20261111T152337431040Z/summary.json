@@ -1,0 +1,10 @@
+{
+  "accepted_real_model_proposal": false,
+  "evidence_class": "ARTIFICIAL_MOCK_AND_SYNTHETIC_SETUP",
+  "mock_requests": 1,
+  "real_completion_requests_completed": 0,
+  "real_completion_requests_reserved": 0,
+  "real_completion_requests_sent": 0,
+  "replay_new_model_calls": 0,
+  "setup_verdict": "pinned_assets_missing_or_mismatched"
+}

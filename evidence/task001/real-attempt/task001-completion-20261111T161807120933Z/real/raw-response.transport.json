@@ -1,0 +1,8 @@
+{
+  "max_bytes": 2000000,
+  "prefix_only": false,
+  "response_complete": true,
+  "retained_bytes": 16265,
+  "status": 200,
+  "transport_error": null
+}

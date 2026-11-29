@@ -1,0 +1,16 @@
+{
+  "R4": "deferred",
+  "all_required_commands_passed": true,
+  "classification": "SYNTHETIC_DEVELOPMENT_REPAIR",
+  "fixed_probe_cases": [
+    "negated_before_cue",
+    "negated_after_date",
+    "former_deadline",
+    "event_only_audience",
+    "cross_reference",
+    "raw_text_bound",
+    "unknown_result_schema",
+    "invalid_temporal_types"
+  ],
+  "native_environment": "linux"
+}

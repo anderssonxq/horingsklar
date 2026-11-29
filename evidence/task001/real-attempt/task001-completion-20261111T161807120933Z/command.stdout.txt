@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\task001-completion-20261111T161807120933Z\\real", "status": "unsuccessful_attempt", "code": "unexpected_prompt_cache_reuse", "requests_reserved": 1, "requests_sent": 1, "requests_completed": 1}

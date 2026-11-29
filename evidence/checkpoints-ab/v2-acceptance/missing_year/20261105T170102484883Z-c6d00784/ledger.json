@@ -1,0 +1,268 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "v2_missing_year",
+    "packet_sha256": "538506f67d79b39ea8a067466d5ca2bbe943d6bd88c46985dbf34169690a3dff",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db"
+    }
+  },
+  "candidates": [
+    {
+      "context": "Høring om bibliotekplan i Innlandet",
+      "context_end": 102,
+      "context_start": 67,
+      "end": 102,
+      "hint": null,
+      "id": "ev-d7957eae5b871bb9a7ab61a0",
+      "kind": "subject",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 67,
+      "value": [
+        "culture"
+      ]
+    },
+    {
+      "context": "Publisert: 2. november 2026.",
+      "context_end": 131,
+      "context_start": 103,
+      "end": 130,
+      "hint": "publication",
+      "id": "ev-2bd7b04e447e95c8b62e40c4",
+      "kind": "date",
+      "problem": null,
+      "quote": "2. november 2026",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 114,
+      "value": {
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-02"
+        },
+        "date_wording": "2. november 2026",
+        "time": {
+          "reasons": [],
+          "state": "unspecified",
+          "value": null
+        }
+      }
+    },
+    {
+      "context": "Saksnummer: 2026/123.",
+      "context_end": 153,
+      "context_start": 132,
+      "end": 152,
+      "hint": "current",
+      "id": "ev-eef666d6b359208360ef49ec",
+      "kind": "reference",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 132,
+      "value": "2026/123"
+    },
+    {
+      "context": "Høringsfrist: 20. november kl. 14.00.",
+      "context_end": 191,
+      "context_start": 154,
+      "end": 190,
+      "hint": "deadline",
+      "id": "ev-bc4ffb50a609bce8199f141d",
+      "kind": "date",
+      "problem": null,
+      "quote": "20. november kl. 14.00",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 168,
+      "value": {
+        "date": {
+          "reasons": [
+            "missing_year"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "date_wording": "20. november",
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      }
+    },
+    {
+      "context": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "context_end": 231,
+      "context_start": 192,
+      "end": 230,
+      "hint": "meeting",
+      "id": "ev-d49ee13c49bc416bb3df3801",
+      "kind": "date",
+      "problem": null,
+      "quote": "10. november 2026 kl. 18.00",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 203,
+      "value": {
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-10"
+        },
+        "date_wording": "10. november 2026",
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "18:00"
+        }
+      }
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 66,
+      "hint": null,
+      "id": "ev-80f51bb7acc1d021628e57e4",
+      "kind": "passage",
+      "problem": null,
+      "quote": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 0,
+      "value": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 374,
+      "hint": null,
+      "id": "ev-885cf628759e1f033374084c",
+      "kind": "passage",
+      "problem": null,
+      "quote": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 0,
+      "value": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 102,
+      "hint": null,
+      "id": "ev-5118e7507c7258d79a73f3a3",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 67,
+      "value": "Høring om bibliotekplan i Innlandet"
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 131,
+      "hint": null,
+      "id": "ev-ae3b0c7ff9f0b27231b8886a",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Publisert: 2. november 2026.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 103,
+      "value": "Publisert: 2. november 2026."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 153,
+      "hint": null,
+      "id": "ev-769030cc2ad5b0c68e03a1fc",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 132,
+      "value": "Saksnummer: 2026/123."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 191,
+      "hint": null,
+      "id": "ev-01ad717d1873eafcd34fe91e",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Høringsfrist: 20. november kl. 14.00.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 154,
+      "value": "Høringsfrist: 20. november kl. 14.00."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 231,
+      "hint": null,
+      "id": "ev-5cf2c97378c73f0e7aba5b36",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 192,
+      "value": "Folkemøte: 10. november 2026 kl. 18.00."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 331,
+      "hint": "consultation",
+      "id": "ev-e702b6306469decf95b66b12",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 232,
+      "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+    },
+    {
+      "context": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november kl. 14.00.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.",
+      "context_end": 374,
+      "context_start": 0,
+      "end": 374,
+      "hint": "event",
+      "id": "ev-3d45a6c1187956a722c8acee",
+      "kind": "passage",
+      "problem": null,
+      "quote": "Folkemøtet er åpent for alle interesserte.",
+      "source_id": "s1",
+      "source_sha256": "7bc73fc9bffd2c6316608b1e56b45c7cbeec3d16f97675736ca054d204fca7db",
+      "start": 332,
+      "value": "Folkemøtet er åpent for alle interesserte."
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 2
+}

@@ -1,0 +1,1 @@
+﻿PowerShell Parser.ParseFile scripts/download_task001_assets.ps1: 0 syntax errors. No download script execution.

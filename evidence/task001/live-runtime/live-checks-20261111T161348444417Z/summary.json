@@ -1,0 +1,5 @@
+{
+  "mock_and_harmless_process_tests": true,
+  "non_generating_real_preflight": true,
+  "real_completion_requests": 0
+}

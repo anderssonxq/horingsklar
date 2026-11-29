@@ -1,0 +1,3 @@
+# Only for regenerating and visually inspecting the original synthetic fixture.
+reportlab==5.1.0
+pypdfium2==5.15.2

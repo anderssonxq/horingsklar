@@ -1,0 +1,36 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_qwen_live.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_owned_process.py",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 1
+  }
+]

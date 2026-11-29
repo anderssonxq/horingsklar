@@ -1,0 +1,117 @@
+{
+  "adjudicator_code": "R1",
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "normal",
+    "packet_sha256": "58600b779d53527e2a1bbc5bed4f19240e8704a56ec27f581c542cd6abe39428",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "05c134c246e40d6ea8ef3b553ab015a60712d39d828c8d51ec3c19d50474992b"
+    }
+  },
+  "completed_on": "2026-11-05",
+  "completion": "complete",
+  "decision_attestation": "artificial_test_data",
+  "labels": {
+    "audience": {
+      "evidence": [
+        {
+          "end": 336,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "source_id": "s1",
+          "start": 237
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": {
+        "qualifications": [
+          "inkludert lokale biblioteklag"
+        ],
+        "wording": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      }
+    },
+    "case_reference": {
+      "evidence": [
+        {
+          "end": 153,
+          "quote": "Saksnummer: 2026/123.",
+          "source_id": "s1",
+          "start": 132
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "2026/123"
+    },
+    "deadline": {
+      "evidence": [
+        {
+          "end": 196,
+          "quote": "Høringsfrist: 20. november 2026 kl. 14.00.",
+          "source_id": "s1",
+          "start": 154
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "2026-11-20"
+    },
+    "deadline_time": {
+      "evidence": [
+        {
+          "end": 195,
+          "quote": "kl. 14.00",
+          "source_id": "s1",
+          "start": 186
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "14:00"
+    },
+    "events": {
+      "evidence": [],
+      "note": null,
+      "state": "supported",
+      "value": [
+        {
+          "date": "2026-11-10",
+          "date_state": "supported",
+          "evidence": [
+            {
+              "end": 236,
+              "quote": "Folkemøte: 10. november 2026 kl. 18.00.",
+              "source_id": "s1",
+              "start": 197
+            }
+          ],
+          "role": "meeting",
+          "time": "18:00",
+          "time_state": "supported"
+        }
+      ]
+    },
+    "subject": {
+      "evidence": [
+        {
+          "end": 102,
+          "quote": "Høring om bibliotekplan i Innlandet",
+          "source_id": "s1",
+          "start": 67
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "culture"
+    }
+  },
+  "original_sha256": {
+    "R1": "4950cb3b0257a9abe30e5fdd397d76932e8e464cf1fe2130941610a54c0acfb3",
+    "R2": "e79be76e2758d16c18e2cb19fdde07429c42375fecadf4c5176459cfaa5a5cbd"
+  },
+  "rationale": "Artificial software-test adjudication. Not a student annotation or human consensus.",
+  "record_kind": "ARTIFICIAL_DEVELOPMENT",
+  "schema_version": 1
+}

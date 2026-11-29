@@ -1,0 +1,11 @@
+{
+  "scope": "reachable branch history plus staged files; limited pattern/path scan, not proof of absence",
+  "objects": 1583,
+  "blobs": 1138,
+  "bytes_scanned": 9018409,
+  "oversized_over_10MB": [],
+  "forbidden_path_flags": [],
+  "credential_signature_paths": [],
+  "execution": "batched local Git object reads; no network",
+  "earlier_audit": "per-object scan interrupted for excessive subprocess overhead before report; replaced by this complete scan"
+}

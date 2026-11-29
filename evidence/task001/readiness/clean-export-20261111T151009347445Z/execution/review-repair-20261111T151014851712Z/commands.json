@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/check_phase1.py"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "scripts/check_annotations.py"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "evidence/review-repair/supplied/reproduce_findings.py",
+      "--project",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\review-repair-20261111T151014851712Z\\probes"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  }
+]

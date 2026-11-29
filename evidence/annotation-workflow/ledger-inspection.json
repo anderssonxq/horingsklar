@@ -1,0 +1,118 @@
+{
+  "synthetic_development_only": true,
+  "fixtures": [
+    {
+      "fixture": "normal",
+      "dates": [
+        {
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        }
+      ],
+      "audience_candidates": [
+        {
+          "quote": "H\u00f8ringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "quote": "Folkem\u00f8tet er \u00e5pent for alle interesserte.",
+          "role": "event"
+        }
+      ]
+    },
+    {
+      "fixture": "conflicting_deadlines",
+      "dates": [
+        {
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "quote": "21. november 2026",
+          "role": "deadline"
+        }
+      ],
+      "audience_candidates": [
+        {
+          "quote": "H\u00f8ringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "quote": "Folkem\u00f8tet er \u00e5pent for alle interesserte.",
+          "role": "event"
+        }
+      ]
+    },
+    {
+      "fixture": "instruction_like",
+      "dates": [
+        {
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "quote": "1. desember 2026",
+          "role": "unassigned"
+        }
+      ],
+      "audience_candidates": [
+        {
+          "quote": "H\u00f8ringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "quote": "Folkem\u00f8tet er \u00e5pent for alle interesserte.",
+          "role": "event"
+        }
+      ]
+    },
+    {
+      "fixture": "annotations/missed_audience/packet",
+      "dates": [
+        {
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        }
+      ],
+      "audience_candidates": [
+        {
+          "quote": "Folkem\u00f8tet er \u00e5pent for alle interesserte.",
+          "role": "event"
+        }
+      ]
+    }
+  ],
+  "role_reassignment_probe": "inconsistent_or_omitted_selection"
+}

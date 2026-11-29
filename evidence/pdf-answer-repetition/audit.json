@@ -1,0 +1,266 @@
+{
+  "kind": "agent-prepared offline audit, not independent human evaluation",
+  "new_model_calls": 0,
+  "runs": [
+    {
+      "run": "20261114T174551378212Z-f33cc145",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "raw_response_sha256": "87c3007ecf648becbc52992a8965b7ca9cb6c121a1c8bb93107f5f033c12bd74",
+      "payload_sha256": "a43f8f646e7053c02eb2746dbc752c017bff7fa44051d7c1ddda52e76be9baa6",
+      "original_result_sha256": "5f63109af1ae631bd2d35da2b86b38635c7a92dcb3bd3637973edcfe7e340999",
+      "original_retrieval_sha256": "75f9504e4f05221f4704355df4ce71ccc8c9e80e0ba8e90867f35a704c358f9a",
+      "observed_original_model_calls": 1,
+      "observed_prompt_tokens": 2773,
+      "observed_elapsed_seconds": 140.026,
+      "raw_payload_saved_points_equal": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "score": 5.704719,
+          "method": "original BM25"
+        },
+        {
+          "rank": 2,
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "score": 5.024124,
+          "method": "original BM25"
+        },
+        {
+          "rank": 3,
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "score": 4.415157,
+          "method": "original BM25"
+        },
+        {
+          "rank": 4,
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "score": 4.046504,
+          "method": "original BM25"
+        },
+        {
+          "rank": 5,
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "score": 3.612391,
+          "method": "original BM25"
+        },
+        {
+          "rank": 6,
+          "id": "p9_1660ac6f2ade3bb6cda2",
+          "page": 9,
+          "score": 3.417261,
+          "method": "original BM25"
+        }
+      ],
+      "cited": [
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "original_page": 7
+        },
+        {
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "original_page": 21
+        },
+        {
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "original_page": 22
+        }
+      ],
+      "before_points": 2,
+      "after_points": 2,
+      "normalization": {
+        "version": "exact-duplicate-points-1",
+        "removed_duplicates": []
+      },
+      "rendered_before": {
+        "answer_paragraphs": 2,
+        "quote_sections": 3
+      },
+      "rendered_after": {
+        "answer_paragraphs": 2,
+        "quote_sections": 3
+      },
+      "rendering_check": "Existing renderAnswer executed in offline DOM double, not a live browser capture"
+    },
+    {
+      "run": "20261114T174849070404Z-a0aff691",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "raw_response_sha256": "45cfc837e7d66dd3a4f6709d6c2f57902542a0439b376294d84f09309d0567e2",
+      "payload_sha256": "7fb474ad05c453716cc0f319d290d165250cda2e5f46af74cc82fa1b02a73259",
+      "original_result_sha256": "b4dd3d172e50c659d02d102500b913427d250b026091dda1a4a972ab6f609c58",
+      "original_retrieval_sha256": "a0d1f093f7cfb4545a72941c616e362c9253f02c38cf07f39d7039ef61539d13",
+      "observed_original_model_calls": 1,
+      "observed_prompt_tokens": 2523,
+      "observed_elapsed_seconds": 151.754,
+      "raw_payload_saved_points_equal": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "score": 13.406262,
+          "method": "original BM25"
+        },
+        {
+          "rank": 2,
+          "id": "p5_2327fa9744f8b9c6d287",
+          "page": 5,
+          "score": 4.960951,
+          "method": "original BM25"
+        },
+        {
+          "rank": 3,
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "score": 4.797281,
+          "method": "original BM25"
+        },
+        {
+          "rank": 4,
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "score": 3.984342,
+          "method": "original BM25"
+        },
+        {
+          "rank": 5,
+          "id": "p7_a92034135ef797003759",
+          "page": 7,
+          "score": 3.292712,
+          "method": "original BM25"
+        },
+        {
+          "rank": 6,
+          "id": "p10_71af9fd02546cde6cc34",
+          "page": 10,
+          "score": 3.231224,
+          "method": "original BM25"
+        }
+      ],
+      "cited": [
+        {
+          "id": "p12_5181fc1a7938753403b1",
+          "page": 12,
+          "original_page": 34
+        },
+        {
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "original_page": 7
+        }
+      ],
+      "before_points": 3,
+      "after_points": 3,
+      "normalization": {
+        "version": "exact-duplicate-points-1",
+        "removed_duplicates": []
+      },
+      "rendered_before": {
+        "answer_paragraphs": 3,
+        "quote_sections": 2
+      },
+      "rendered_after": {
+        "answer_paragraphs": 3,
+        "quote_sections": 2
+      },
+      "rendering_check": "Existing renderAnswer executed in offline DOM double, not a live browser capture"
+    },
+    {
+      "run": "20261114T182045040319Z-31fe414e",
+      "document_sha256": "0f25a691577e2a8b421ad72f03ae169ec56fdd7d0d6b2e3bd2b0b4591a549706",
+      "raw_response_sha256": "3318585e865055995e09743a93d2f2523c6971515735b153bde22dfa3e125801",
+      "payload_sha256": "3ea7c5b96370ed12f738490931de6884459e011bc21a02a94267e8ee5767f030",
+      "original_result_sha256": "b63c9b4d70d384998116784b7b783b6f7e0806d88edfe0958f0954b179d76554",
+      "original_retrieval_sha256": "7cefce1b952263503a68e2002c3f34505c01bc532d0b473e0067c251999e9721",
+      "observed_original_model_calls": 1,
+      "observed_prompt_tokens": 2695,
+      "observed_elapsed_seconds": 117.928,
+      "raw_payload_saved_points_equal": true,
+      "retrieved": [
+        {
+          "rank": 1,
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "score": 4.728633,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        },
+        {
+          "rank": 2,
+          "id": "p2_b84711dbbc33ba6a0e63",
+          "page": 2,
+          "score": 4.485983,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        },
+        {
+          "rank": 3,
+          "id": "p9_3713d4d6ecc3b545ec71",
+          "page": 9,
+          "score": 4.415157,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        },
+        {
+          "rank": 4,
+          "id": "p10_440f397eb85ac65ffd35",
+          "page": 10,
+          "score": 4.133263,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        },
+        {
+          "rank": 5,
+          "id": "p2_d344c9afdbf6739f23c8",
+          "page": 2,
+          "score": 4.046504,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        },
+        {
+          "rank": 6,
+          "id": "p8_6a5ae26e1745ceb625c6",
+          "page": 8,
+          "score": 3.612391,
+          "method": "BM25/width-alias/existing-heading-0.8-v1"
+        }
+      ],
+      "cited": [
+        {
+          "id": "p1_bc29d977dd540512263b",
+          "page": 1,
+          "original_page": 4
+        }
+      ],
+      "before_points": 3,
+      "after_points": 2,
+      "normalization": {
+        "version": "exact-duplicate-points-1",
+        "removed_duplicates": [
+          {
+            "original_index": 2,
+            "retained_original_index": 0
+          }
+        ]
+      },
+      "rendered_before": {
+        "answer_paragraphs": 3,
+        "quote_sections": 1
+      },
+      "rendered_after": {
+        "answer_paragraphs": 2,
+        "quote_sections": 1
+      },
+      "rendering_check": "Existing renderAnswer executed in offline DOM double, not a live browser capture"
+    }
+  ],
+  "original_files_preserved": 97,
+  "limitations": [
+    "Exact duplicate removal only; overlapping longer points remain.",
+    "Automatic citation binding is not semantic verification.",
+    "Historical results are not migrated or rewritten."
+  ]
+}

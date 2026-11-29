@@ -1,0 +1,10 @@
+{
+  "schema_version": 2,
+  "policy_id": "local-product-development-2026-11-14",
+  "authorization": "Explicit user instruction, 14 November 2026",
+  "supersedes": "github-issue-2-prototype-development lifetime cap only",
+  "lifetime_request_limit": null,
+  "max_requests_per_analysis": 2,
+  "automatic_retries": false,
+  "historical_experiment_limits_unchanged": true
+}

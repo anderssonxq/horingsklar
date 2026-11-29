@@ -1,0 +1,134 @@
+{
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "missing_year",
+    "packet_sha256": "4b3aed22dbede98410b276299f4bae485e2c2dcc7df6c34cbea071c0c5206d42",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "393cfb7cc58724e3b9a7ffb35693d9cf26f75d24e95dca2df35b4420bc4a9e74"
+    }
+  },
+  "catalogue_options": {
+    "business": "Næring og reiseliv",
+    "care_services": "Helse- og omsorgstjenester (overordnet)",
+    "culture": "Kultur og bibliotek",
+    "education": "Utdanning",
+    "environment": "Miljø og klima",
+    "governance": "Styring og medvirkning",
+    "land_use": "Areal og bolig",
+    "outdoors": "Idrett og friluftsliv",
+    "transport": "Samferdsel",
+    "water_waste": "Vann og avfall"
+  },
+  "completed_on": "2026-11-05",
+  "completion": "complete",
+  "independence_attestation": "artificial_test_data",
+  "labels": {
+    "audience": {
+      "evidence": [
+        {
+          "end": 321,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "source_id": "s1",
+          "start": 222
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": {
+        "qualifications": [
+          "inkludert lokale biblioteklag"
+        ],
+        "wording": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      }
+    },
+    "case_reference": {
+      "evidence": [
+        {
+          "end": 153,
+          "quote": "Saksnummer: 2026/123.",
+          "source_id": "s1",
+          "start": 132
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "2026/123"
+    },
+    "deadline": {
+      "evidence": [
+        {
+          "end": 180,
+          "quote": "Høringsfrist: 20. november",
+          "source_id": "s1",
+          "start": 154
+        }
+      ],
+      "note": "År mangler i den kunstige testteksten.",
+      "state": "ambiguous",
+      "value": null
+    },
+    "deadline_time": {
+      "evidence": [],
+      "note": null,
+      "state": "not_stated",
+      "value": null
+    },
+    "events": {
+      "evidence": [],
+      "note": null,
+      "state": "supported",
+      "value": [
+        {
+          "date": "2026-11-10",
+          "date_state": "supported",
+          "evidence": [
+            {
+              "end": 221,
+              "quote": "Folkemøte: 10. november 2026 kl. 18.00.",
+              "source_id": "s1",
+              "start": 182
+            }
+          ],
+          "role": "meeting",
+          "time": "18:00",
+          "time_state": "supported"
+        }
+      ]
+    },
+    "subject": {
+      "evidence": [
+        {
+          "end": 102,
+          "quote": "Høring om bibliotekplan i Innlandet",
+          "source_id": "s1",
+          "start": 67
+        }
+      ],
+      "note": null,
+      "state": "supported",
+      "value": "culture"
+    }
+  },
+  "packet": {
+    "input_kind": "SYNTHETIC",
+    "packet_id": "missing_year",
+    "schema_version": 1,
+    "sources": [
+      {
+        "captured_on": "2026-11-05",
+        "locator": "Hele det originale syntetiske utviklingseksemplet",
+        "publisher": "Høringsklar – syntetisk utviklingsmateriale",
+        "review": null,
+        "source_id": "s1",
+        "text": "SYNTHETIC – originalt utviklingseksempel, ikke en virkelig høring.\nHøring om bibliotekplan i Innlandet\nPublisert: 2. november 2026.\nSaksnummer: 2026/123.\nHøringsfrist: 20. november.\nFolkemøte: 10. november 2026 kl. 18.00.\nHøringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.\nFolkemøtet er åpent for alle interesserte.\n",
+        "text_sha256": "393cfb7cc58724e3b9a7ffb35693d9cf26f75d24e95dca2df35b4420bc4a9e74",
+        "url": null
+      }
+    ]
+  },
+  "record_kind": "ARTIFICIAL_DEVELOPMENT",
+  "reviewer_code": "R2",
+  "schema_version": 1
+}

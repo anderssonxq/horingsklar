@@ -1,0 +1,17 @@
+{
+  "input_kind": "SYNTHETIC",
+  "packet_id": "notice_af79a0a6894f1285",
+  "schema_version": 1,
+  "sources": [
+    {
+      "captured_on": "2026-11-13",
+      "locator": "Digital rutine · emne uten katalogstøtte",
+      "publisher": "Egen syntetisk utviklingstekst",
+      "review": null,
+      "source_id": "s1",
+      "text": "SYNTHETIC – egen utviklingstekst, ikke en virkelig høring.\nHøring om rutine for dokumentformater\nSaksnummer: 2026/321.\nFrist for merknader: 10. januar 2027.\nHøringsinstanser: Kommunene i Innlandet.\n",
+      "text_sha256": "af79a0a6894f12850d2c699d01828c7811038272fec25b067846f410396fa958",
+      "url": null
+    }
+  ]
+}

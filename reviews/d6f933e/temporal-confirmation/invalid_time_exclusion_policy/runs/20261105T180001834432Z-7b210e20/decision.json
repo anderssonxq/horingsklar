@@ -1,0 +1,49 @@
+{
+  "audience": [
+    "ev-d7e240aea18705c62552a47e"
+  ],
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "temporal_invalid_time_exclusion",
+    "packet_sha256": "4d3a9f4c49ea1a1d546ce8760caee3a70ed93575da759e5d182536b53d600f0f",
+    "reference_clock": "2026-11-05T12:00:00+01:00",
+    "source_sha256": {
+      "s1": "3265680c3ddcd30f405c20834028c17cdd934e2d061b91820a66343066808f33"
+    }
+  },
+  "case_reference": [
+    "ev-4a0b3b2ec23efc05581f7ad7"
+  ],
+  "event_audience": [
+    "ev-f81bb7bb5d1a46b4c3e51598"
+  ],
+  "method": "supplied-synthetic-v2",
+  "schema_version": 2,
+  "subject": {
+    "category": "culture",
+    "id": "ev-b95183768fcd8c6f38b8f29b"
+  },
+  "temporal": [
+    {
+      "id": "ev-bc9aa9a6c3a8af72287fd597",
+      "reason": null,
+      "role": "publication"
+    },
+    {
+      "id": "ev-1947c85cd09aceef2f49f4a4",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-d348ab6d1738419b349936ea",
+      "reason": null,
+      "role": "meeting"
+    },
+    {
+      "id": "ev-07ca9c3aa9aaa12f82ce9579",
+      "reason": "qualified_or_invalid",
+      "role": "excluded"
+    }
+  ]
+}

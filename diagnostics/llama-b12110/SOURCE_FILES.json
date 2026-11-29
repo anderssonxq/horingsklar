@@ -1,0 +1,38 @@
+{
+  "repository": "ggml-org/llama.cpp",
+  "commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+  "files": [
+    {
+      "path": "server-context.cpp",
+      "upstream_url": "https://github.com/ggml-org/llama.cpp/blob/cd959bae99ff4bed22bef2604f45241c09bbb8c8/tools/server/server-context.cpp",
+      "upstream_git_blob_sha1": "48f1e93a21b3049f920d1d68f691cb9f7c979ee2",
+      "bytes": 306078,
+      "sha256": "bc44c602e3638f81ce0ea2300f6f3dc1ea4599f42dc9f32bd3e555de214c6ee3",
+      "retrieval": "GitHub connector read-only pinned ref"
+    },
+    {
+      "path": "server-task.cpp",
+      "upstream_url": "https://github.com/ggml-org/llama.cpp/blob/cd959bae99ff4bed22bef2604f45241c09bbb8c8/tools/server/server-task.cpp",
+      "upstream_git_blob_sha1": "1a0d434a1f3169bd591a662874de5d8096fa94e3",
+      "bytes": 68949,
+      "sha256": "9e52cb9eee85c26994695436c3bbc4a6d68afa430f6d38ae8886f4f189720a58",
+      "retrieval": "GitHub connector read-only pinned ref"
+    },
+    {
+      "path": "server-common.cpp",
+      "upstream_url": "https://github.com/ggml-org/llama.cpp/blob/cd959bae99ff4bed22bef2604f45241c09bbb8c8/tools/server/server-common.cpp",
+      "upstream_git_blob_sha1": "311eb4f12fb4c5f1d3efd5e455997735fb3a59bf",
+      "bytes": 79532,
+      "sha256": "b686729ed7d098e2f0c3da1ba28325d0e6d30721dab09f71cb9b53f342710ddb",
+      "retrieval": "GitHub connector read-only pinned ref"
+    },
+    {
+      "path": "server-README.md",
+      "upstream_url": "https://github.com/ggml-org/llama.cpp/blob/cd959bae99ff4bed22bef2604f45241c09bbb8c8/tools/server/README.md",
+      "bytes": 136429,
+      "sha256": "eafc1b53abd787613d13d1fb9a86a1fc9f90b59f1240b3eeb88c85ea08d9a137",
+      "retrieval": "reused verified Task001 small metadata; no new download"
+    }
+  ],
+  "no_execution_or_compilation": true
+}

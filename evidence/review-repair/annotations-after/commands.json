@@ -1,0 +1,294 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-template",
+      "fixtures/normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\blank"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "blank",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-check",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\blank\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\blank\\R2.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\pending-check"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 1,
+    "name": "pending_rejected",
+    "observed_exit": 1
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-check",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\R2.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\checked"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "normal_check",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-agree",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\R2.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\adjudication.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\agreed"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "normal_agreement",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\normal\\packet.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\predictions"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "normal_prediction",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-compare",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\predictions\\20261105T161920098880Z-5fdbadab",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\agreed",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\comparison"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "normal_comparison",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-check",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\R2.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\checked"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missing_year_check",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-agree",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\R2.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\adjudication.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\agreed"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missing_year_agreement",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missing_year\\packet.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\predictions"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missing_year_prediction",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-compare",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\predictions\\20261105T161920731785Z-6c717302",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\agreed",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missing_year\\comparison"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missing_year_comparison",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-check",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\R2.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\checked"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missed_audience_check",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-agree",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\R1.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\R2.json",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\adjudication.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\agreed"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missed_audience_agreement",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "run",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\fixtures\\annotations\\missed_audience\\packet.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\predictions"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missed_audience_prediction",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-compare",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\predictions\\20261105T161921428817Z-1b50c1e8",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\agreed",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\missed_audience\\comparison"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "missed_audience_comparison",
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-m",
+      "horingsklar",
+      "annotation-compare",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\evidence\\phase1-checkpoint\\acceptance\\normal\\20261105T151345816481Z-2b0a0fb9",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\normal\\agreed",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\annotations-20261105T161919419021Z\\historical-comparison"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "expected_exit": 0,
+    "name": "historical_prediction",
+    "observed_exit": 0
+  }
+]

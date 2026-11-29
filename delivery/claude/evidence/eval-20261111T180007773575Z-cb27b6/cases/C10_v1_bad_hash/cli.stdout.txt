@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\aleks\\horingsklar-assignment-audit\\horingsklar-demo-pack\\source\\delivery\\claude\\runs\\eval-20261111T180007773575Z-cb27b6\\cases\\C10_v1_bad_hash\\out\\20261111T180010417508Z-1bee4005", "status": "rejected", "failure_code": "source_hash_mismatch"}

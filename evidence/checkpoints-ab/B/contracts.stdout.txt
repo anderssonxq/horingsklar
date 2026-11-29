@@ -1,0 +1,98 @@
+{
+  "output": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\contracts",
+  "observations": [
+    {
+      "case": "unknown_result_schema",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "unsupported_saved_result_version",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_temporal_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "invalid_saved_prediction_contract",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "bad_metadata_boolean",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "invalid_saved_prediction_contract",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "big_elapsed_integer",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "invalid_saved_prediction_contract",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_result_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "unreadable_or_invalid_json",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "duplicate_result_key",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "duplicate_json_key",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "malformed_metadata_json",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "exception",
+      "exception_type": "Failure",
+      "code": "unreadable_or_invalid_json",
+      "invalid_output_record": true,
+      "ordinary_comparison_record": false,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "historical_engine_control",
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "outcome": "comparison_written",
+      "wrong_asserted_fields": [],
+      "invalid_output_record": false,
+      "ordinary_comparison_record": true,
+      "invalid_retention_gap_observed": false,
+      "uncaught_exception_observed": false
+    },
+    {
+      "case": "invalid_agreement_control",
+      "outcome": "rejected",
+      "code": "agreement_artifact_mismatch",
+      "invalid_output_record": false
+    }
+  ]
+}

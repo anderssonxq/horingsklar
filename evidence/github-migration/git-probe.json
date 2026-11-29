@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "git",
+    "ls-remote",
+    "--heads",
+    "github"
+  ],
+  "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+  "exit_code": 128,
+  "environment_overrides": {
+    "GIT_TERMINAL_PROMPT": "0",
+    "GCM_INTERACTIVE": "never"
+  }
+}

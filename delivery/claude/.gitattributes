@@ -1,0 +1,2 @@
+# Retained execution evidence is stored byte-for-byte (Windows CLI output contains CRLF).
+evidence/** -text

@@ -1,0 +1,156 @@
+{
+  "candidates": [
+    {
+      "context": "Høring om bibliotekplan i Innlandet",
+      "context_end": 102,
+      "context_start": 67,
+      "end": 102,
+      "id": "ev-6ade2a99f3ec8cea5f3198d8",
+      "kind": "subject",
+      "problem": null,
+      "quote": "Høring om bibliotekplan i Innlandet",
+      "role": null,
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 67,
+      "value": [
+        "culture"
+      ]
+    },
+    {
+      "context": "Publisert: 2. november 2026.",
+      "context_end": 131,
+      "context_start": 103,
+      "end": 130,
+      "id": "ev-6e81ca25048c85ad07b8b72b",
+      "kind": "date",
+      "problem": null,
+      "quote": "2. november 2026",
+      "role": "publication",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 114,
+      "value": {
+        "date": "2026-11-02",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Saksnummer: 2026/123.",
+      "context_end": 153,
+      "context_start": 132,
+      "end": 152,
+      "id": "ev-1284e8f790d21d2ffcc2eb9e",
+      "kind": "reference",
+      "problem": null,
+      "quote": "Saksnummer: 2026/123",
+      "role": "current",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 132,
+      "value": "2026/123"
+    },
+    {
+      "context": "Høringsfrist: 20. november 2026 kl. 14.00.",
+      "context_end": 196,
+      "context_start": 154,
+      "end": 195,
+      "id": "ev-9ffe641545f5153c16c27fd7",
+      "kind": "date",
+      "problem": null,
+      "quote": "20. november 2026 kl. 14.00",
+      "role": "deadline",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 168,
+      "value": {
+        "date": "2026-11-20",
+        "problem": null,
+        "time": "14:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Folkemøte: 10. november 2026 kl. 18.00.",
+      "context_end": 236,
+      "context_start": 197,
+      "end": 235,
+      "id": "ev-25d669b95306754320521a70",
+      "kind": "date",
+      "problem": null,
+      "quote": "10. november 2026 kl. 18.00",
+      "role": "meeting",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 208,
+      "value": {
+        "date": "2026-11-10",
+        "problem": null,
+        "time": "18:00",
+        "time_stated": true,
+        "year_stated": true
+      }
+    },
+    {
+      "context": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "context_end": 336,
+      "context_start": 237,
+      "end": 336,
+      "id": "ev-1a489db7e2c966393b542839",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+      "role": "consultation",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 237,
+      "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+    },
+    {
+      "context": "Folkemøtet er åpent for alle interesserte.",
+      "context_end": 379,
+      "context_start": 337,
+      "end": 379,
+      "id": "ev-530f5ee9e55ac8676043a5eb",
+      "kind": "audience",
+      "problem": null,
+      "quote": "Folkemøtet er åpent for alle interesserte.",
+      "role": "event",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 337,
+      "value": "Folkemøtet er åpent for alle interesserte."
+    },
+    {
+      "context": "Høringsfrist: 21. november 2026.",
+      "context_end": 412,
+      "context_start": 380,
+      "end": 411,
+      "id": "ev-cf00d2040f60fa3890b6031c",
+      "kind": "date",
+      "problem": null,
+      "quote": "21. november 2026",
+      "role": "deadline",
+      "source_id": "s1",
+      "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe",
+      "start": 394,
+      "value": {
+        "date": "2026-11-21",
+        "problem": null,
+        "time": null,
+        "time_stated": false,
+        "year_stated": true
+      }
+    }
+  ],
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "interval": "half_open",
+  "offset_unit": "unicode_code_point",
+  "schema_version": 1,
+  "source_id": "s1",
+  "source_sha256": "8cc8c7f1322693ef3a800d626f4cb83e33e8c019f5f278ab10112d53a61dc9fe"
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "scripts/check_phase1.py"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "scripts/check_annotations.py"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  },
+  {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-X",
+      "utf8",
+      "evidence/review-repair/supplied/reproduce_findings.py",
+      "--project",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+      "--out",
+      "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/review-repair-20261105T175839709709Z/probes"
+    ],
+    "cwd": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e",
+    "environment_overrides": {
+      "PYTHONUTF8": "1"
+    },
+    "observed_exit": 0
+  }
+]

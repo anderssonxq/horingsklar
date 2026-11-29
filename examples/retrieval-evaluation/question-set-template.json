@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "students-provisional-v1",
+  "purpose": "human_evaluation",
+  "status": "provisional",
+  "note": "Incomplete template: replace source/record hashes, page mapping, wording and exact evidence. Human fields must stay unverified/null until genuinely supplied.",
+  "document": {
+    "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "record_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "original_sha256": null,
+    "physical_pages": [
+      1
+    ],
+    "original_pages": [
+      null
+    ]
+  },
+  "cases": [
+    {
+      "id": "student-q01",
+      "family_id": "student-q01",
+      "variant": "base",
+      "question": "Hva foreslår dokumentet om [tema]?",
+      "category": "single_fact",
+      "status": "provisional",
+      "expected_evidence_origin": "provisional",
+      "document_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "scope_pages": [
+        1
+      ],
+      "answerability": "answerable",
+      "human_verification": {
+        "status": "unverified",
+        "date": null,
+        "reviewer_code": null
+      },
+      "components": [
+        {
+          "id": "proposal",
+          "expected_answer": "FYLL INN forventede elementer etter kildekontroll.",
+          "qualifications": [
+            "FYLL INN vesentlige forbehold som må bevares."
+          ],
+          "evidence_requirements": [
+            {
+              "alternatives": [
+                {
+                  "page": 1,
+                  "quote": "FYLL INN eksakt sitat",
+                  "start": null,
+                  "end": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

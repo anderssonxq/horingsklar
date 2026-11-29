@@ -1,0 +1,11 @@
+{
+  "all_expected_outcomes_observed": true,
+  "engine_sha256": "2a982a8cc2d8c87cb423ba3e7fbb2d80233ed8e174a3520ef37b03c200bb56bb",
+  "independent_evaluation": false,
+  "normal_run": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\phase1-20261111T151020886955Z\\normal\\20261111T151026671695Z-57c1d3d6",
+  "normal_run_id": "20261111T151026671695Z-57c1d3d6",
+  "rejected_run": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\phase1-20261111T151020886955Z\\pending-review\\20261111T151033449946Z-d1ff1621",
+  "stopped_run": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\phase1-20261111T151020886955Z\\stopped\\20261111T151036460104Z-ca0d05f1",
+  "tampered_copy": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\phase1-20261111T151020886955Z\\tampered-copy",
+  "uncertainty_run": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmpxykkyfo5\\checkout\\runs\\phase1-20261111T151020886955Z\\missing-year\\20261111T151030417989Z-092062fe"
+}

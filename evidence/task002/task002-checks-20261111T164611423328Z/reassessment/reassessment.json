@@ -1,0 +1,93 @@
+{
+  "accepted_prediction_created": false,
+  "budget_remaining": 0,
+  "contract": "llama-b12110-native-response-v3",
+  "corrector_engine_sha256": "a54d528d2561732c92eca15f0ef0bc7695d76bd4fdff238d78f2856a2f42ee99",
+  "historical_completion_requests": 1,
+  "new_model_calls": 0,
+  "new_requests_reserved": 0,
+  "new_requests_sent": 0,
+  "original": {
+    "attempt_sha256": "78c6ac1eac98ffb21c0d442931ce7772694d347caae67e99e8385afa26c86dd2",
+    "binding": {
+      "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+      "catalogue_version": "development-1",
+      "packet_id": "v2_alternative",
+      "packet_sha256": "c5db9acda5dbea3d150fb380989f65dd7ffb81edebeaf44e99a505d2d5858251",
+      "reference_clock": "2026-11-05T12:00:00+01:00",
+      "source_sha256": {
+        "s1": "8c72204d71c9d2a91b8f8df10bfb9031cf70c6216d0b28b15fea6302c4ccc8a1"
+      }
+    },
+    "execution_verdict": "unexpected_prompt_cache_reuse",
+    "frozen_manifest_sha256": "a1b1c774fa4e923658cf0fccdfa0fb5f9e9425044240b67a46b426ace2626870",
+    "historical_engine_sha256": "ad135def7ccb2674dbb39f13db282baee48c0d7017348e8833e1b8b09cb3e10a",
+    "implementation_commit": "ab113fec974883569469d547c57db1c7e75bfa7e",
+    "original_commit": "4c578e228856780deb085927a8325b1ac36e9180",
+    "original_manifest_sha256": "b6fc4788f40e63fb0e383f56bcb065547de243302fe8271ae0b9ec37a39934f0",
+    "original_response_sha256": "66401209b8e49771c1d16ccd1369b0922570d4854e1f08e545b7140e3fe631a8",
+    "verified_artifacts": 28,
+    "verified_frozen_artifacts": 19
+  },
+  "original_attempt_modified": false,
+  "proposal": {
+    "code": "v2_temporal_coverage",
+    "payload_sha256": "626e4e74eeadf4a3ea3a1c14eb67f697fb71379586d2637a452d143b50aeb7bf",
+    "status": "rejected",
+    "temporal_inventory": {
+      "available": true,
+      "duplicates": [
+        {
+          "count": 2,
+          "id": "ev-130cdba39938a5439d6e948b",
+          "roles": [
+            "meeting",
+            "webinar"
+          ]
+        }
+      ],
+      "missing_ids": [
+        "ev-e838aa81160ef1ba7d2f85b6"
+      ],
+      "rows": [
+        {
+          "id": "ev-130cdba39938a5439d6e948b",
+          "reason": null,
+          "role": "meeting"
+        },
+        {
+          "id": "ev-1c54eefebd396227782f0010",
+          "reason": null,
+          "role": "publication"
+        },
+        {
+          "id": "ev-130cdba39938a5439d6e948b",
+          "reason": null,
+          "role": "webinar"
+        }
+      ],
+      "unknown_ids": []
+    }
+  },
+  "recorded_at": "2026-11-11T16:46:16.400263+00:00",
+  "runtime_contract": {
+    "accounting": {
+      "actual_cache_reuse": 0,
+      "context": 8192,
+      "contract": "llama-b12110-native-response-v3",
+      "generated_token_ids": 297,
+      "generated_tokens": 297,
+      "processed_prompt_tokens": 3992,
+      "prompt_tokens": 3992,
+      "slot_history_tokens": 4288,
+      "slot_id": 0,
+      "stop_reason": "eos",
+      "truncated": false
+    },
+    "status": "accepted"
+  },
+  "runtime_source_commit": "cd959bae99ff4bed22bef2604f45241c09bbb8c8",
+  "schema_version": 1,
+  "semantic_correctness_proven": false,
+  "type": "OFFLINE_RUNTIME_REASSESSMENT"
+}

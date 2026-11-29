@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "kind": "original_project_synthetic",
+  "file": "synthetic-library.pdf",
+  "sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+  "authorship": "Agent-authored original synthetic development fixture; no real/private source; not human gold.",
+  "human_review": null,
+  "physical_pages": 3,
+  "printed_page_labels": [
+    "i",
+    "1",
+    "2"
+  ]
+}

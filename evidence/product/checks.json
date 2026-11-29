@@ -1,0 +1,77 @@
+{
+  "unit_tests": {
+    "command": ".venv/Scripts/python.exe -X utf8 -m unittest discover -s tests -v",
+    "passed": 145,
+    "log_sha256": "e3886b1fa6036017d87ed138da9e76a3e55fa2836613b4cb7e6362f8abdc0110"
+  },
+  "checkpoint_B": {
+    "directory": "runs\\checkpoint-B-20261113T193351856911Z",
+    "commands": [
+      {
+        "argv": [
+          "D:\\Projects\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "scripts/check_review_repairs.py"
+        ],
+        "cwd": "D:\\Projects\\horingsklar",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "D:\\Projects\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "D:\\Projects\\horingsklar\\diagnostics\\original-v1\\reproduce_semantic_residuals.py",
+          "--project",
+          "D:\\Projects\\horingsklar",
+          "--out",
+          "D:\\Projects\\horingsklar\\runs\\checkpoint-B-20261113T193351856911Z\\semantics"
+        ],
+        "cwd": "D:\\Projects\\horingsklar",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "D:\\Projects\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "D:\\Projects\\horingsklar\\diagnostics\\original-v1\\reproduce_contract_audit.py",
+          "--project",
+          "D:\\Projects\\horingsklar",
+          "--out",
+          "D:\\Projects\\horingsklar\\runs\\checkpoint-B-20261113T193351856911Z\\contracts"
+        ],
+        "cwd": "D:\\Projects\\horingsklar",
+        "exit": 0
+      },
+      {
+        "argv": [
+          "D:\\Projects\\horingsklar\\.venv\\Scripts\\python.exe",
+          "-X",
+          "utf8",
+          "scripts/check_v2.py"
+        ],
+        "cwd": "D:\\Projects\\horingsklar",
+        "exit": 0
+      }
+    ]
+  },
+  "teammate_demo": {
+    "exit": 0,
+    "log_sha256": "ca7a2a904c5d12f12b0cffbb3a8b47533b2278e35a06943f8cf366a78027694f"
+  },
+  "teammate_evaluation": {
+    "matched_cases": 18,
+    "cases": 18,
+    "passed_checks": 187,
+    "checks": 187,
+    "model_calls": 0
+  },
+  "teammate_harness": {
+    "passed": 10,
+    "controls": 10
+  },
+  "historical_preservation_files_matched": 67,
+  "new_model_completions_in_these_checks": 0
+}

@@ -1,0 +1,17 @@
+{
+  "input_kind": "SYNTHETIC",
+  "packet_id": "unknown",
+  "schema_version": 1,
+  "sources": [
+    {
+      "captured_on": "2026-11-05",
+      "locator": "Hele det originale syntetiske utviklingseksemplet",
+      "publisher": "Høringsklar – syntetisk utviklingsmateriale",
+      "review": null,
+      "source_id": "s1",
+      "text": "SYNTHETIC – et utviklingseksempel uten datoer, emne eller målgruppe.\n",
+      "text_sha256": "114b1cca9df44fa87a5ad4253d6c59628437bd4eca7e97c5ea9b240b15236ee6",
+      "url": null
+    }
+  ]
+}

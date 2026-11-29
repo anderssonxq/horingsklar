@@ -1,0 +1,780 @@
+{
+  "classification": "SYNTHETIC_DEVELOPMENT_REVIEW",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "runs/independent-temporal/reproduce.py",
+    "--out",
+    "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution"
+  ],
+  "environment": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+    "python": "3.12.14"
+  },
+  "observations": [
+    {
+      "case": "normal_control",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/normal_control/runs/20261105T180001658561Z-b179eb48",
+      "expected": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "missing_year",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/missing_year/runs/20261105T180001671552Z-5544530b",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown_date"
+        },
+        "date": {
+          "reasons": [
+            "missing_year"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "invalid_date",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/invalid_date/runs/20261105T180001682632Z-1e6cb561",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown_date"
+        },
+        "date": {
+          "reasons": [
+            "invalid_date"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "invalid_time",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/invalid_time/runs/20261105T180001691915Z-f3d57552",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": null,
+          "status": "unknown_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [
+            "invalid_time"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "no_time",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/no_time/runs/20261105T180001699753Z-0b9bb627",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "unspecified",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": null,
+          "status": "future_date"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [],
+          "state": "unspecified",
+          "value": null
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "explicit_zone",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/explicit_zone/runs/20261105T180001708739Z-0ed34180",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": null,
+          "status": "unknown_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [
+            "explicit_timezone_unsupported"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "extra_seconds",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/extra_seconds/runs/20261105T180001716589Z-36156fc0",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": null,
+          "status": "unknown_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [
+            "unsupported_time_precision"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "same_date_time_conflict",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/same_date_time_conflict/runs/20261105T180001727993Z-403e8d19",
+      "expected": {
+        "calendar": {
+          "days": 15,
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": null,
+          "status": "unknown_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [
+            "conflicting_time"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "distinct_dates_same_time",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/distinct_dates_same_time/runs/20261105T180001738749Z-198fa37f",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown_date"
+        },
+        "date": {
+          "reasons": [
+            "conflicting_date"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "reasons": [
+            "different_date_candidates"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "same_date_different_notation",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/same_date_different_notation/runs/20261105T180001746907Z-273bbdfb",
+      "expected": {
+        "calendar": {
+          "instant": "2026-11-20T13:00:00+00:00"
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "qualified_supplied_deadline",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/qualified_supplied_deadline/runs/20261105T180001762386Z-e5108809",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown_date"
+        },
+        "date": {
+          "reasons": [
+            "qualified_role"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "reasons": [
+            "qualified_role"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "event_invalid_date",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/event_invalid_date/runs/20261105T180001773065Z-056585bc",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "state": "known",
+          "value": "18:00"
+        }
+      },
+      "failure": null,
+      "group": "events",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown_date"
+        },
+        "date": {
+          "reasons": [
+            "invalid_date"
+          ],
+          "state": "unclear",
+          "value": null
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "18:00"
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "publication_invalid_time",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/publication_invalid_time/runs/20261105T180001781937Z-ab0fbfc0",
+      "expected": {
+        "calendar": {
+          "instant": null
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-02"
+        },
+        "time": {
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "failure": null,
+      "group": "publication_dates",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": -3,
+          "instant": null,
+          "status": "unknown_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-02"
+        },
+        "time": {
+          "reasons": [
+            "invalid_time"
+          ],
+          "state": "unclear",
+          "value": null
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "event_dst_gap",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/event_dst_gap/runs/20261105T180001794681Z-ec0d4ea6",
+      "expected": {
+        "calendar": {
+          "instant": null,
+          "status": "ambiguous_or_nonexistent_local_time"
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-03-29"
+        },
+        "time": {
+          "state": "known",
+          "value": "02:30"
+        }
+      },
+      "failure": null,
+      "group": "events",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": -221,
+          "instant": null,
+          "status": "ambiguous_or_nonexistent_local_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-03-29"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "02:30"
+        }
+      },
+      "status": "needs_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "publication_dst_fold",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/publication_dst_fold/runs/20261105T180001814849Z-2f15ecc1",
+      "expected": {
+        "calendar": {
+          "instant": null,
+          "status": "ambiguous_or_nonexistent_local_time"
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-10-25"
+        },
+        "time": {
+          "state": "known",
+          "value": "02:30"
+        }
+      },
+      "failure": null,
+      "group": "publication_dates",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": -11,
+          "instant": null,
+          "status": "ambiguous_or_nonexistent_local_time"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-10-25"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "02:30"
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "reference_clock_oslo_date",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/reference_clock_oslo_date/runs/20261105T180001823915Z-7565b74d",
+      "expected": {
+        "calendar": {
+          "days": 14
+        },
+        "date": {
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": true,
+      "observed": {
+        "calendar": {
+          "days": 14,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    },
+    {
+      "case": "invalid_time_exclusion_policy",
+      "directory": "/workspace/scratch/b890227a0950/review/horingsklar-v2-d6f933e/runs/independent-temporal/final-execution/invalid_time_exclusion_policy/runs/20261105T180001834432Z-7b210e20",
+      "expected": {},
+      "failure": null,
+      "group": "deadline",
+      "matches_expected": null,
+      "observed": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "date": {
+          "reasons": [],
+          "state": "known",
+          "value": "2026-11-20"
+        },
+        "time": {
+          "reasons": [],
+          "state": "known",
+          "value": "14:00"
+        }
+      },
+      "status": "ready_for_review",
+      "verify": {
+        "model_calls": 0,
+        "schema_version": 2,
+        "semantic_correctness_proven": false,
+        "verified": true
+      }
+    }
+  ]
+}

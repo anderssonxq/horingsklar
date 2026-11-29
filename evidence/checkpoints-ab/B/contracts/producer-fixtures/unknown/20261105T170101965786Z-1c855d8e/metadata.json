@@ -1,0 +1,23 @@
+{
+  "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+  "elapsed_seconds": 0.0,
+  "engine_sha256": "6bcefe4c789d8109cef34a72ec29be15c684a6dbe78b29866a464ecb4f2d7ffd",
+  "failure_code": null,
+  "finished_at": "2026-11-05T17:01:01.971784+00:00",
+  "model_calls": 0,
+  "python": "3.12.14",
+  "reference_clock": "2026-11-05T12:00:00+01:00",
+  "run_id": "20261105T170101965786Z-1c855d8e",
+  "schema_version": 1,
+  "stages_completed": [
+    "admission",
+    "ledger",
+    "interpretation",
+    "resolution",
+    "rendering"
+  ],
+  "started_at": "2026-11-05T17:01:01.965786+00:00",
+  "status": "abstain",
+  "stop_checks": 6,
+  "version": "0.1.0"
+}

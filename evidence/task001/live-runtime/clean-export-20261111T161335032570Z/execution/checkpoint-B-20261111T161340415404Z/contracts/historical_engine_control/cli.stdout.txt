@@ -1,0 +1,1 @@
+{"directory": "C:\\Users\\Brage\\Documents\\horingsklar\\tmp\\tmp0q7vkny8\\checkout\\runs\\checkpoint-B-20261111T161340415404Z\\contracts\\historical_engine_control\\cli-comparison", "status": "comparison_written"}

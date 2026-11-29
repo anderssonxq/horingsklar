@@ -1,0 +1,942 @@
+{
+  "classification": "ARTIFICIAL_DEVELOPMENT",
+  "command_argv": [
+    "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\Brage\\Documents\\reproduce_semantic_residuals.py",
+    "--project",
+    "C:\\Users\\Brage\\Documents\\horingsklar",
+    "--out",
+    "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics"
+  ],
+  "environment": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.14"
+  },
+  "observations": [
+    {
+      "audience": {
+        "evidence": [
+          "ev-c197578d93e2fd5676d58bd3"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "normal_control",
+      "case_reference": {
+        "evidence": [
+          "ev-cb1a44a014ed34ecb19b73d0"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-eb786d80a21d13e83a6ab236"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-c0e3466a33422681df47f02f",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "Normal synthetic notice should remain useful.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\normal_control\\outputs\\20261105T170059987889Z-6fd45f61",
+      "status": "ready_for_review",
+      "target": "control",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "ready_for_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-98c0cc0adc6a2344422ca476"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": "qualified_date",
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "repaired_negation_control",
+      "case_reference": {
+        "evidence": [
+          "ev-59141f922672a85f3dc202b3"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown"
+        },
+        "evidence": [
+          "ev-3a270f378aaa7bcf69540c8a"
+        ],
+        "reasons": [
+          "qualified_date"
+        ],
+        "state": "unclear",
+        "value": null
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-7e3f85557d97e20690643cce",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "The supplied negation-after-date defect should remain withheld.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\repaired_negation_control\\outputs\\20261105T170100051916Z-7669711e",
+      "status": "needs_review",
+      "target": "deadline",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-f3d9df6267543de6ba6b3680"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": "qualified_date",
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "postponed_after_date",
+      "case_reference": {
+        "evidence": [
+          "ev-bcaaf4e777c0a69c91d04a63"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown"
+        },
+        "evidence": [
+          "ev-86c6dbe4b5164acf415d740f"
+        ],
+        "reasons": [
+          "qualified_date"
+        ],
+        "state": "unclear",
+        "value": null
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-b51fcb110372448bf276bb1a",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "A date explicitly postponed is not established as the current deadline.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\postponed_after_date\\outputs\\20261105T170100081934Z-88d70910",
+      "status": "needs_review",
+      "target": "deadline",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-02e63daf7260f75f31ba8715"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": "qualified_date",
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "parenthetical_invalid_deadline",
+      "case_reference": {
+        "evidence": [
+          "ev-106f5f70a8917fc2b396c5c1"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": null,
+          "instant": null,
+          "status": "unknown"
+        },
+        "evidence": [
+          "ev-f99106552d12c8e436806aa1"
+        ],
+        "reasons": [
+          "qualified_date"
+        ],
+        "state": "unclear",
+        "value": null
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-e6449b7e323929621dd7b927",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "A date explicitly marked expired/withdrawn is not established as the current deadline.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\parenthetical_invalid_deadline\\outputs\\20261105T170100113942Z-fcf9035f",
+      "status": "needs_review",
+      "target": "deadline",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [],
+        "reasons": [],
+        "state": "unspecified",
+        "value": null
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        }
+      ],
+      "case": "event_scope_prefix",
+      "case_reference": {
+        "evidence": [
+          "ev-0f822b05b13cdf7ba77a457f"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-49cac18cec6f4526e41449bf"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [],
+      "expected_interpretation": "An invitation scoped to participants speaking at the meeting does not establish a consultation audience.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\event_scope_prefix\\outputs\\20261105T170100140949Z-0c83c29b",
+      "status": "needs_review",
+      "target": "audience",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [],
+        "reasons": [],
+        "state": "unspecified",
+        "value": null
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Kun møtedeltakerne inviteres til å gi uttalelse på folkemøtet.",
+          "role": "event"
+        }
+      ],
+      "case": "event_scope_suffix",
+      "case_reference": {
+        "evidence": [
+          "ev-8f0f0c941b3741fc60cfc77d"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-3c94ab704680e0c04cb48893"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-892183995819f68806d80574",
+          "problem": null,
+          "wording": "Kun møtedeltakerne inviteres til å gi uttalelse på folkemøtet."
+        }
+      ],
+      "expected_interpretation": "Only meeting participants are invited to speak at the meeting; the consultation audience is not established.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\event_scope_suffix\\outputs\\20261105T170100169975Z-6240e38c",
+      "status": "needs_review",
+      "target": "audience",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-e6612a8a6cfadaf926a7ebf3"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "sak 2025/456",
+          "role": "cross_reference"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "cross_reference_intervening_words",
+      "case_reference": {
+        "evidence": [],
+        "reasons": [],
+        "state": "unspecified",
+        "value": null
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-9f58b837354d5e4b848a7d3c"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-9043798f3559b2b696b6b866",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "An explicit see-also reference with intervening words does not establish the current case reference.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\cross_reference_intervening_words\\outputs\\20261105T170100196984Z-746e5ae5",
+      "status": "needs_review",
+      "target": "case_reference",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "needs_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-7b1842d0720bfb279dddf082"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "valid_deadline_unrelated_negation",
+      "case_reference": {
+        "evidence": [
+          "ev-3675b86d40aa5a35f44ef5ee"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-d696ee8fddd9afda62facfff"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-6303f8e7e1f0d217730cb397",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "Unrelated negation across a semicolon should not suppress a valid deadline.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\valid_deadline_unrelated_negation\\outputs\\20261105T170100226989Z-11e16271",
+      "status": "ready_for_review",
+      "target": "control",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "ready_for_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-7a27ec3ed9f78b76470c4d89"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Kommuner inviteres til å sende høringssvar."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Kommuner inviteres til å sende høringssvar.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "valid_consultation_invitation",
+      "case_reference": {
+        "evidence": [
+          "ev-6c3e0017e2e75f21ee570781"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-5d5b459a344a4af93b0f2a73"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-f4a6f4a8f6175ebad2fd5f72",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "A genuine consultation invitation should remain known.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\valid_consultation_invitation\\outputs\\20261105T170100261500Z-3e6fecf7",
+      "status": "ready_for_review",
+      "target": "control",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "ready_for_review",
+        "verified": true
+      }
+    },
+    {
+      "audience": {
+        "evidence": [
+          "ev-134676016728d5c9254832ce"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag."
+      },
+      "candidate_roles": [
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "2. november 2026",
+          "role": "publication"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "Saksnummer: 2026/123",
+          "role": "current"
+        },
+        {
+          "kind": "reference",
+          "problem": null,
+          "quote": "sak 2025/456",
+          "role": "cross_reference"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "20. november 2026 kl. 14.00",
+          "role": "deadline"
+        },
+        {
+          "kind": "date",
+          "problem": null,
+          "quote": "10. november 2026 kl. 18.00",
+          "role": "meeting"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Høringsinstanser: Kommuner og frivillige organisasjoner i Innlandet, inkludert lokale biblioteklag.",
+          "role": "consultation"
+        },
+        {
+          "kind": "audience",
+          "problem": null,
+          "quote": "Folkemøtet er åpent for alle interesserte.",
+          "role": "event"
+        }
+      ],
+      "case": "valid_current_with_simple_cross_reference",
+      "case_reference": {
+        "evidence": [
+          "ev-f2d233f034e9030fc446a65e"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": "2026/123"
+      },
+      "classification": "ARTIFICIAL_DEVELOPMENT",
+      "deadline": {
+        "calendar": {
+          "days": 15,
+          "instant": "2026-11-20T13:00:00+00:00",
+          "status": "future"
+        },
+        "evidence": [
+          "ev-606cca8a3452a95eaa4a09da"
+        ],
+        "reasons": [],
+        "state": "known",
+        "value": {
+          "date": "2026-11-20",
+          "problem": null,
+          "time": "14:00",
+          "time_stated": true,
+          "year_stated": true
+        }
+      },
+      "event_audience": [
+        {
+          "evidence": "ev-8fa566a50bd1a34d56a620a1",
+          "problem": null,
+          "wording": "Folkemøtet er åpent for alle interesserte."
+        }
+      ],
+      "expected_interpretation": "The current reference should remain useful alongside a straightforward cross-reference.",
+      "failure": null,
+      "run_directory": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\checkpoint-B-20261105T170051973891Z\\semantics\\valid_current_with_simple_cross_reference\\outputs\\20261105T170100289011Z-0e054e17",
+      "status": "ready_for_review",
+      "target": "control",
+      "target_still_asserted_known": false,
+      "verification": {
+        "model_calls": 0,
+        "semantic_correctness_proven": false,
+        "status": "ready_for_review",
+        "verified": true
+      }
+    }
+  ],
+  "snapshot": "d88d6c800bb7272338e23bab5d25c9c9fe8a4a62"
+}

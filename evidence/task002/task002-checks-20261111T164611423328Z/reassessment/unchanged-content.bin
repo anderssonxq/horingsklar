@@ -1,0 +1,32 @@
+{
+  "audience": [
+    "ev-a51aed933b3a787158492739"
+  ],
+  "case_reference": [
+    "ev-fa7ec66fc0a74af45e7295bd"
+  ],
+  "event_audience": [
+    "ev-431329cf75701e03ee6368b2"
+  ],
+  "subject": {
+    "category": "culture",
+    "id": "ev-7dff619e0afb645969f268cc"
+  },
+  "temporal": [
+    {
+      "id": "ev-130cdba39938a5439d6e948b",
+      "reason": null,
+      "role": "meeting"
+    },
+    {
+      "id": "ev-1c54eefebd396227782f0010",
+      "reason": null,
+      "role": "publication"
+    },
+    {
+      "id": "ev-130cdba39938a5439d6e948b",
+      "reason": null,
+      "role": "webinar"
+    }
+  ]
+}

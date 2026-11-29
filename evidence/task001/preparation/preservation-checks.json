@@ -1,0 +1,83 @@
+{
+  "checked_head": "200e48344ae8d5c2c94a5f483625702c7511dc9c",
+  "records": [
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "79d5ea765fde5ef9c14afcbf7381566de0c5d3ad",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "365e1a1465d40b403aefcd6d421cd690635e2db6",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "4c1b52abb6f2cea9e03a626510d6eccdc23c6821",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "d6f933e4d3a6efc10377896763b90f8c418bdaab",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "merge-base",
+        "--is-ancestor",
+        "3a4ca07f9e110fd9bd42cef3505565df4340c5ec",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--name-only",
+        "79d5ea765fde5ef9c14afcbf7381566de0c5d3ad",
+        "--",
+        "reviews",
+        "fixtures",
+        "evidence/phase1-checkpoint",
+        "evidence/annotation-workflow",
+        "evidence/checkpoints-ab",
+        "evidence/github-migration"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

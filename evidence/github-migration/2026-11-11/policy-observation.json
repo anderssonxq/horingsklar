@@ -1,0 +1,14 @@
+{
+  "provided_session_policy": {
+    "filesystem": "workspace-write",
+    "command_network": "restricted",
+    "sandbox_approval": "automatically rejected; not a permitted escalation route"
+  },
+  "selected_local_config_lines": [],
+  "selected_network_environment": {},
+  "git_executable": "C:\\Program Files\\Git\\cmd\\git.exe",
+  "git_version": "2.51.0.windows.2",
+  "classification": "connection failure before any reported TLS or authentication; DNS failure not separately established",
+  "external_powershell_test": "user-reported successful; not executed by this agent",
+  "security_settings_changed": false
+}

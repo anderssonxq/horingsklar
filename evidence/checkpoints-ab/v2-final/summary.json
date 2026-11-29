@@ -1,0 +1,19 @@
+{
+  "model_calls": 0,
+  "runs": {
+    "alternative": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\alternative\\20261105T170226726633Z-b1004cd3",
+    "conflict_date": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_date\\20261105T170225318790Z-acb6f36f",
+    "conflict_time": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_time\\20261105T170225038673Z-e80cd017",
+    "dst_fold": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_fold\\20261105T170225880385Z-58be0842",
+    "dst_gap": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_gap\\20261105T170225600758Z-cbf60cf7",
+    "invalid_date": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_date\\20261105T170224215326Z-4c1b8143",
+    "invalid_time": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_time\\20261105T170224492438Z-6de54ef3",
+    "missing_year": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\missing_year\\20261105T170223934669Z-6ae7ac81",
+    "no_time": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\no_time\\20261105T170224763523Z-96ece659",
+    "normal": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\normal\\20261105T170223656513Z-726dc815",
+    "postponed": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\postponed\\20261105T170226176469Z-4a11c54c",
+    "withdrawn": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\withdrawn\\20261105T170226452569Z-fa61d2be"
+  },
+  "supplied_run": "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\supplied\\20261105T170226998693Z-43f4a4f5",
+  "synthetic_development_only": true
+}

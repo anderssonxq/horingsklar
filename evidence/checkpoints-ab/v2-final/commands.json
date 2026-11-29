@@ -1,0 +1,420 @@
+[
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/normal.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\normal"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\normal\\20261105T170223656513Z-726dc815"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/missing_year.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\missing_year"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\missing_year\\20261105T170223934669Z-6ae7ac81"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/invalid_date.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_date"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_date\\20261105T170224215326Z-4c1b8143"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/invalid_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_time"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\invalid_time\\20261105T170224492438Z-6de54ef3"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/no_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\no_time"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\no_time\\20261105T170224763523Z-96ece659"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/conflict_time.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_time"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_time\\20261105T170225038673Z-e80cd017"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/conflict_date.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_date"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\conflict_date\\20261105T170225318790Z-acb6f36f"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/dst_gap.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_gap"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_gap\\20261105T170225600758Z-cbf60cf7"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/dst_fold.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_fold"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\dst_fold\\20261105T170225880385Z-58be0842"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/postponed.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\postponed"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\postponed\\20261105T170226176469Z-4a11c54c"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/withdrawn.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\withdrawn"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\withdrawn\\20261105T170226452569Z-fa61d2be"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/alternative.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\alternative"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\alternative\\20261105T170226726633Z-b1004cd3"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "run-v2",
+      "fixtures/v2/alternative.json",
+      "--clock",
+      "2026-11-05T12:00:00+01:00",
+      "--proposal",
+      "fixtures/v2/alternative.proposal.json",
+      "--out",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\supplied"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "C:\\Users\\Brage\\Documents\\horingsklar\\.venv\\Scripts\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "horingsklar",
+      "verify",
+      "C:\\Users\\Brage\\Documents\\horingsklar\\runs\\v2-acceptance-20261105T170223569465Z\\supplied\\20261105T170226998693Z-43f4a4f5"
+    ],
+    "cwd": "C:\\Users\\Brage\\Documents\\horingsklar",
+    "exit": 0,
+    "expected": 0
+  }
+]

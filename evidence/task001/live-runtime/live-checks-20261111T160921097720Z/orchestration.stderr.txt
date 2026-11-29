@@ -1,0 +1,25 @@
+test_close_before_socket_creation_cannot_reconnect (test_qwen_live.ArtificialHTTP.test_close_before_socket_creation_cannot_reconnect) ... ok
+test_forbidden_path_and_closed_transport_send_nothing (test_qwen_live.ArtificialHTTP.test_forbidden_path_and_closed_transport_send_nothing) ... ok
+test_http_failure_is_one_request_with_body_preserved (test_qwen_live.ArtificialHTTP.test_http_failure_is_one_request_with_body_preserved) ... ok
+test_transport_overflow_is_bounded_and_explicit (test_qwen_live.ArtificialHTTP.test_transport_overflow_is_bounded_and_explicit) ... ok
+test_artifact_failure_is_separate_and_cannot_allow_retry (test_qwen_live.LiveOrchestration.test_artifact_failure_is_separate_and_cannot_allow_retry) ... ok
+test_completion_request_is_not_retried_on_transport_failure (test_qwen_live.LiveOrchestration.test_completion_request_is_not_retried_on_transport_failure) ... ok
+test_failed_cleanup_rejects_success_and_still_retains_outcome (test_qwen_live.LiveOrchestration.test_failed_cleanup_rejects_success_and_still_retains_outcome) ... ok
+test_invalid_runtime_json_remains_available (test_qwen_live.LiveOrchestration.test_invalid_runtime_json_remains_available) ... ok
+test_malformed_or_reserved_journal_prevents_start (test_qwen_live.LiveOrchestration.test_malformed_or_reserved_journal_prevents_start) ... ok
+test_preflight_never_reserves_or_sends (test_qwen_live.LiveOrchestration.test_preflight_never_reserves_or_sends) ... ok
+test_response_constraints_and_full_sampling_preserved (test_qwen_live.LiveOrchestration.test_response_constraints_and_full_sampling_preserved) ... ok
+test_saved_output_tampering_and_binding_rejected (test_qwen_live.LiveOrchestration.test_saved_output_tampering_and_binding_rejected) ... ok
+test_simulated_success_and_replay_with_historical_call_accounting (test_qwen_live.LiveOrchestration.test_simulated_success_and_replay_with_historical_call_accounting) ... ok
+test_startup_timeout_and_token_budget_do_not_reserve (test_qwen_live.LiveOrchestration.test_startup_timeout_and_token_budget_do_not_reserve) ... ok
+test_stop_at_send_intent_prevents_transport (test_qwen_live.LiveOrchestration.test_stop_at_send_intent_prevents_transport) ... ok
+test_stop_during_generation_retains_and_cancels (test_qwen_live.LiveOrchestration.test_stop_during_generation_retains_and_cancels) ... ok
+test_strict_proposal_failure_retains_raw_payload_and_usage (test_qwen_live.LiveOrchestration.test_strict_proposal_failure_retains_raw_payload_and_usage) ... ok
+test_timeout_preserves_partial_response_and_unknown_send (test_qwen_live.LiveOrchestration.test_timeout_preserves_partial_response_and_unknown_send) ... ok
+test_usage_and_raw_retained_before_limit_rejection (test_qwen_live.LiveOrchestration.test_usage_and_raw_retained_before_limit_rejection) ... ok
+test_usage_retained_when_stop_arrives_with_completed_transport (test_qwen_live.LiveOrchestration.test_usage_retained_when_stop_arrives_with_completed_transport) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.561s
+
+OK

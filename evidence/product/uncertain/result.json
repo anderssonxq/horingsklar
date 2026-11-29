@@ -1,0 +1,106 @@
+{
+  "audience": {
+    "evidence": [],
+    "state": "unspecified",
+    "value": null
+  },
+  "binding": {
+    "catalogue_sha256": "4151cf8f711d974e0c4b9e49dbb8943efa470dae845be97896d96f037f38efd3",
+    "catalogue_version": "development-1",
+    "packet_id": "notice_8c147b8f775e2716",
+    "packet_sha256": "b66cc6ab6ba28679fed2b0dad08a8a6555026093d96d4cfb0554aa20760b9a38",
+    "reference_clock": "2026-11-13T20:31:20.383697+01:00",
+    "source_sha256": {
+      "s1": "8c147b8f775e271682139481c86bff2a453bcc129ccca301c8b9b20bfc8cb618"
+    }
+  },
+  "case_reference": {
+    "evidence": [
+      "ev-39c6f80c891cab084fc6da74"
+    ],
+    "state": "known",
+    "value": "2026/789"
+  },
+  "deadline": {
+    "calendar": {
+      "days": null,
+      "instant": null,
+      "status": "unknown_date"
+    },
+    "date": {
+      "reasons": [
+        "missing_year"
+      ],
+      "state": "unclear",
+      "value": null
+    },
+    "evidence": [
+      "ev-1804f7274c3ecc2b689d218c"
+    ],
+    "time": {
+      "reasons": [],
+      "state": "unspecified",
+      "value": null
+    }
+  },
+  "draft_only": true,
+  "event_audience": [
+    {
+      "evidence": "ev-c5c80016aa0e9f43c379ae6d",
+      "wording": "Møtet er åpent for alle interesserte."
+    }
+  ],
+  "events": [
+    {
+      "calendar": {
+        "days": 24,
+        "instant": null,
+        "status": "future_date"
+      },
+      "date": {
+        "reasons": [],
+        "state": "known",
+        "value": "2026-12-07"
+      },
+      "evidence": [
+        "ev-b39bbde3dffb5ca40c23b34e"
+      ],
+      "role": "meeting",
+      "time": {
+        "reasons": [],
+        "state": "unspecified",
+        "value": null
+      }
+    }
+  ],
+  "input_kind": "SYNTHETIC",
+  "method": "local-qwen3-prototype-v1",
+  "model_calls": 1,
+  "packet_id": "notice_8c147b8f775e2716",
+  "publication_dates": [],
+  "reference_clock": "2026-11-13T20:31:20.383697+01:00",
+  "schema_version": 4,
+  "semantic_correctness_proven": false,
+  "status": "needs_review",
+  "subject": {
+    "evidence": [
+      "ev-aa5095ee2f8f54d61961974e"
+    ],
+    "label": "Idrett og friluftsliv",
+    "state": "known",
+    "value": "outdoors"
+  },
+  "temporal_dispositions": [
+    {
+      "id": "ev-1804f7274c3ecc2b689d218c",
+      "reason": null,
+      "role": "deadline"
+    },
+    {
+      "id": "ev-b39bbde3dffb5ca40c23b34e",
+      "reason": null,
+      "role": "meeting"
+    }
+  ],
+  "unassigned_dates": []
+}
