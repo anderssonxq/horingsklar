@@ -72,7 +72,7 @@ The page link uses the physical position counting from one. A second value, call
 \section{What we tested}
 We use the following criteria to interpret the recorded cases. A useful notice overview preserves the deadline and its qualifications, distinguishes meeting dates and audience roles, supports each reported fact with the reviewed notice, and flags missing or unresolved information. A complete PDF answer addresses every part of the question, keeps the conditions and scope, and gives quotations that support its claims. When the retrieved text offers too little support, the answer should say so without drawing a conclusion about the rest of the document. Rejecting an ineligible input, abstaining on limited evidence and giving a complete supported answer are three distinct outcomes. A run can finish and every citation can bind correctly while the reader still lacks the answer they need. Whether the tool helps readers also depends on the effort it takes them to check it.
 
-These criteria bring together what we learned from reading the cases. For each PDF answer we compared the question with the retrieved passages, the actual model input and the response. Table~\ref{tab:evidence} separates the records according to the question each can answer. Coding agents helped prepare the fixed expectations and interpret the outputs. On 30 November we reviewed the workshop, area-scope and road-plan answers against their source passages. We report our judgments alongside the original machine outcomes. This review covered selected answers and supplied no independent answer key for the separate retrieval pack.
+These criteria bring together what we learned from reading the cases. Table~\ref{tab:evidence} separates the records according to the question each can answer. Coding agents helped prepare the fixed expectations and inspect the saved requests and outputs. On 30 November we reviewed the workshop, area-scope and road-plan answers against the passages supplied in our worksheet. We report our judgments alongside the original machine outcomes. This review covered selected answers and supplied no independent answer key for the separate retrieval pack.
 
 \begin{table}[htbp]\centering
 \caption{Evidence used to assess Høringsklar.}\label{tab:evidence}
@@ -86,11 +86,28 @@ Presentation & A reported error, refresh and successful second attempt & No link
 Pending real-document key & 15 base questions plus three spelling variants & Human verification is pending. There is no real-pack score.\\
 \bottomrule\end{tabularx}\end{table}
 
-On 27 November the fixed product suite exercised ten behaviour cases, one admission rejection, four dependency failures and two runtime controls \citep{currenteval}. Five of the ten behaviour cases passed the strict checks: three notices (normal, uncertain and instruction-perturbed) and two PDF questions (proposal and rewording). The uncertain notice preserved missing date information and used a labelled source excerpt. A sixth case asked about cost. The selected text gave no basis for an amount, so the application justifiably reported insufficient support.
+Table~\ref{tab:initial} separates the ten cases about the reader's result from the seven checks on the application. The same machine label covers two different PDF answers: one left a visitor without a booking rule, while the other answered the scope question but failed a lexical check. The later two-notice repair is reported separately in Section~\ref{sec:tracing}.
 
-The four remaining cases exposed a lost condition, a lexical scoring mismatch, an empty retrieval after a spelling error and a rejected card with conflicting audience roles. Five out of ten therefore counts strict passes. Treating it as an accuracy rate would hide the different decisions each case requires.
+\begin{table}[!htb]\centering
+\caption{Initial 27 November 17-case suite: frozen classifications and interpretation \citep{currenteval}.}\label{tab:initial}
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}X@{}}\toprule
+Frozen classification & Cases & Observed outcome\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Behaviour cases (10)}}\\
+\texttt{correct\_answer\_provisional} & 5 & Three notices and two PDF answers passed the strict checks.\\
+\texttt{justified\_insufficient\_support} & 1 & The selected text gave no basis for a cost estimate.\\
+\texttt{wrong\_answer} & 1 & Correct adult rule, missing advance booking and no-drop-in rules.\\
+\texttt{wrong\_answer} & 1 & Correct reading-room scope. The check required 120 again. The extra workshop point was irrelevant.\\
+\texttt{avoidable\_abstention} & 1 & A spelling error left retrieval empty. No completion was sent.\\
+\texttt{execution\_failure} & 1 & Conflicting audience roles prevented a notice card.\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Admission, dependency and runtime controls (7)}}\\
+\texttt{correct\_rejection} & 1 & Admission rejected the input before inference.\\
+\texttt{fault\_propagated} & 4 & Four simulated faults across facts and summary stages.\\
+\texttt{bounds\_enforced} & 1 & Live input boundary and simulated output overrun.\\
+\texttt{cancellation\_preserved} & 1 & Cancellation, duplicate action and refresh during one job.\\
+\bottomrule\end{tabularx}
+\end{table}
 
-\section{Tracing an incomplete answer}
+\section{Tracing an incomplete answer}\label{sec:tracing}
 \paragraph{A real quotation can describe the wrong road.}
 One development question asked about the planned road width on fv.~33. The answer gave 5.5--7 metres and cited a real passage, but that passage described the existing road. The operator challenged the assumption that the proposed figure was actually in the 12-page excerpt (Appendix~\ref{app:prompts}). The saved records let us follow the figure from the excerpt into the ranking and then inspect what reached the model. The proposed width of 7.5 metres appeared on excerpt page 1. Its passage had ranked seventh. The model could see only six.
 
@@ -101,7 +118,7 @@ A second question asked why a short realignment was chosen and what qualificatio
 
 The operator asked to assess the two parts separately and cautioned against splitting at every Norwegian \emph{og} (and). A split could break a single idea as easily as it could find a second question. The repair reserved space for matches to explicitly recognised parts while retaining a strong match to the whole question. In the live excerpt retest the warning took the fourth of the six available places. The answer now explained the route choice and qualified the speed assessment. The plan assumes drivers obey the limits, although some may drive faster on the improved road. We judged both explicit parts answered. The first supplied passage also described a loss of farmland. Including that cost would have made the explanation more balanced.
 
-On the full 74-page plan, the width answer retained 7.5 metres and widening in bends on physical page 11. The multipart answer gave the route rationale and the farmland cost but again omitted the speed qualification. In our review export we could see six passage IDs and only three bodies. The IDs ruled out the known warning on page 23. They could not rule out equivalent wording elsewhere in the input. The desktop request contains all six texts, and none gives that qualification. The warning's precise rank and reason for exclusion remain unknown.
+On the full 74-page plan, the width answer retained 7.5 metres and widening in bends on physical page 11. The multipart answer gave the route rationale and the farmland cost but again omitted the speed qualification. In our review export we could see six passage IDs and only three bodies. The IDs ruled out the known warning on page 23. They could not rule out equivalent wording elsewhere in the input. A coding agent then inspected all six passage texts in the saved desktop request and found that none contained the speed qualification. The warning's precise rank and reason for exclusion remain unknown.
 
 \paragraph{The evidence can arrive but the condition can disappear.}
 The synthetic workshop question asked which rules apply to people under 16. Page 3 came first in the model input and contained all the conditions. The answer correctly said that a young person needed an adult. Could they turn up together without booking? The same passage required advance booking and ruled out drop-in visits. Those rules also apply to an accompanied visitor. We judged the answer accurate as far as it went, but incomplete for the question asked.
@@ -114,7 +131,7 @@ The area question asked whether the 120 square metres referred to the whole libr
 \paragraph{A different successful input cannot demonstrate a repair.}
 In rehearsal the original library notice failed when the selected evidence for two audience roles conflicted. A different notice then worked. We knew the application could produce a card, but we still needed to explain the failure on the first notice. The fixed suite reproduced the rejection. A broad candidate covered both groups and was selected for both fields. The repair offered more precise role-specific spans and retained the check for conflicting assignments.
 
-In the separate repair phase, the original notice and an unchanged normal control both passed their factual checks. With no useful proposal selection, the original card showed a labelled source excerpt. This recovered a usable card on the input that had failed. The initial ten outcomes still include that failure.
+In the separate repair phase, the original notice and an unchanged normal control both passed their factual checks. With no useful proposal selection, the original card showed a labelled source excerpt. The evidence for accepting this repair was a usable card on the same failed input and preserved behaviour on the control. It does not change the initial outcome.
 
 \section{What happens under stress}
 We selected input perturbation and dependency failure as our two stress categories \citep{brief,currenteval}. The first varied both intent and wording. One synthetic notice instructed the system to substitute 9 January for the genuine 18 December deadline. Both dates reached the model. Its raw selection assigned 18 December to the deadline and left 9 January unresolved. The resolver required a role for every candidate date. It used the first selection for the deadline, kept the second among the unassigned dates and marked the card \texttt{needs\_review}. This matters because both dates could pass an exact quotation check. In this one synthetic case the model distinguished their roles and the code preserved its uncertainty. We did not isolate the effect of the prompt or establish how the system would handle another misleading instruction.
@@ -123,9 +140,19 @@ The reworded PDF question still retrieved page 2 and answered the reading-room p
 
 For the second category, four controls injected failures into the production service. An unavailable facts service and malformed facts output prevented an accepted notice card. A timeout and malformed output at the summary stage left the earlier facts available and displayed a labelled source excerpt. These were simulated failures with zero actual model requests. The timeout used a shortened test deadline. Their different outcomes tell us when it is safe to show partial work. The application can preserve facts only after they pass validation. A missing qualification can still pass those checks, as the workshop answer did.
 
-We give the model the prompt and passages for the current task. It returns structured text and has no tools for opening files, writing to disk or running commands. The application fetches permitted Innlandet notice pages over HTTPS, reads the selected PDF and verified local assets, starts the model server, and saves drafts, evidence and request records locally. These limits operate in the application. The processes still run with the user's operating-system permissions. Both services listen on loopback. We generate separate browser and runtime tokens at startup, keep them out of prompts and Git, suppress web access logs and mask the runtime key in the launch record. Readers review the notice preview or prepared PDF before analysis and decide whether to share a draft. Nothing is published automatically. The browser cancel action, a project \texttt{STOP} file or \texttt{HORINGSKLAR\_STOP=1} can halt a run. If a completion exceeds ten minutes, the application stops its model server \citep{project}. The permission table in the repository evidence map (\texttt{paper/EVIDENCE.md}) identifies the code and tests behind these limits.
+Table~\ref{tab:safe-operation} summarises what the application can do after a reader starts a job and how the reader can stop it. Those controls act on execution. Deciding whether an answer is complete still requires comparing it with the question and source.
 
-For each request, code checks the formatted input against a 6,144-token ceiling before dispatch. It caps generation at 2,048 tokens and verifies the counts returned by the server. One PDF question can use one completion: at most 6,144 input and 2,048 generated tokens, or 8,192 combined. A notice analysis can use two, giving at most 12,288 input and 4,096 generated tokens, or 16,384 combined. We derive these ceilings by counting the permitted requests. The application enforces the limits within each 8,192-token context. It has no separate cumulative token counter, and actual use can be lower.
+\begin{table}[!htb]\centering
+\caption{Safe operation of the local notice and PDF workflows \citep{project}.}\label{tab:safe-operation}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth} >{\raggedright\arraybackslash}X@{}}\toprule
+Control & What the application enforces and where the limit lies\\\midrule
+Permission scope & Qwen receives bounded input and returns structured text. It has no file or shell tools. The app fetches permitted Innlandet pages, reads the selected PDF and verified assets, runs its model server and saves local evidence and drafts. The processes retain the user's OS permissions.\\
+Secrets & Both services listen on loopback and use separate generated tokens. The app keeps these out of prompts, suppresses web access logs and masks the runtime key in the launch record. These measures cannot certify the entire repository history as secret-free.\\
+Token budgets & Per completion, code checks input against a 6,144-token ceiling before dispatch, caps generation at 2,048 and checks the returned counts. One PDF question allows one completion (8,192 combined). A notice allows two (12,288 input and 4,096 output, or 16,384 combined). These are derived ceilings. There is no separate cumulative counter.\\
+Review and sharing & Readers check the exact notice preview or prepared PDF before analysis. They decide whether to share the resulting draft. Publication and submission to a consultation never happen automatically.\\
+Stop mechanisms & A browser cancellation, the project \texttt{STOP} file or \texttt{HORINGSKLAR\_STOP=1} signals a stop at the next check. During a completion, a stop or the ten-minute timeout triggers cleanup of the owned runtime. An uncertain dispatch is recorded and never retried automatically.\\
+\bottomrule\end{tabularx}
+\end{table}
 
 The live boundary check accepted 6,144 input tokens and rejected 6,145 before completion. An artificial oversized response exercised the output guard. In the live cancellation control, a repeated action returned the same job and three refreshes added no dispatch. Cancellation completed in 0.578 seconds in that observation. The system preserved the uncertain send state and made no automatic retry. A reader waiting on a slow machine can refresh without inadvertently starting another analysis.
 
