@@ -1,0 +1,523 @@
+{
+  "execution": {
+    "available": true,
+    "dirty": false,
+    "head": "d45df129f9503c2353238cbf8aa1e3ad64eac145"
+  },
+  "before": 52,
+  "after": 64,
+  "events": [
+    {
+      "native_file": "request-000053.accepted.json",
+      "sha256": "2027f140025c62457cffa2c4f2f84f3102beb8d119496b52fe6372ea86da094b",
+      "record": {
+        "code": null,
+        "number": 53,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:06.277093+00:00",
+        "run_id": "20261201T191644884747Z-0ac15af2",
+        "stage": "facts",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000053.completed.json",
+      "sha256": "91e4bedfda7bc0e3469d3d573c861ed0f6b95caea9ecf1f555ae59e4b6b2af19",
+      "record": {
+        "code": null,
+        "number": 53,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:06.170359+00:00",
+        "run_id": "20261201T191644884747Z-0ac15af2",
+        "stage": "facts",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000053.intent.json",
+      "sha256": "1e6b240d289613815830b9f91f219dd9985f191bed22c7a7a97cad6f5d2d4b39",
+      "record": {
+        "number": 53,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:16:56.236349+00:00",
+        "run_id": "20261201T191644884747Z-0ac15af2",
+        "stage": "facts",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000054.accepted.json",
+      "sha256": "711b71874debf227e889bb1bc11238c97b6c0ed515e899c32ff4f04a2a572c7d",
+      "record": {
+        "code": null,
+        "number": 54,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:14.957236+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "facts",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000054.completed.json",
+      "sha256": "0a199188bbede55fdcf28c0ec5b9e5a3dbd2a5e6948215f50408fb3322935956",
+      "record": {
+        "code": null,
+        "number": 54,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:14.899860+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "facts",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000054.intent.json",
+      "sha256": "19b7a52c4b28b517ca927fb9e1a46405f831f6a65c6feedc2fcbede7f3b5c3de",
+      "record": {
+        "number": 54,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:06.511659+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "facts",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000055.accepted.json",
+      "sha256": "074a4956e08124853a34483ae21575e39e9345d0951fb65dbc53f8fdee507f0c",
+      "record": {
+        "code": null,
+        "number": 55,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:16.291833+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "summary",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000055.completed.json",
+      "sha256": "3a5dc27aba1e8b132b7892a1131bb0dc686e6e5ae93652bc4cf34aa4659db7f8",
+      "record": {
+        "code": null,
+        "number": 55,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:16.214982+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "summary",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000055.intent.json",
+      "sha256": "b1a242b9b8dba2c50dac12ad51df2ecf00c89084f9cf5b92266b132a37f7d4bb",
+      "record": {
+        "number": 55,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:15.056543+00:00",
+        "run_id": "20261201T191706431966Z-216e0fd8",
+        "stage": "summary",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000056.accepted.json",
+      "sha256": "6caf7c10dbe925fc34920cc2b9fc7fccaeb5345819aee75d049dd4151c5aa94d",
+      "record": {
+        "code": null,
+        "number": 56,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:23.375661+00:00",
+        "run_id": "20261201T191716480401Z-0e212b2c",
+        "stage": "facts",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000056.completed.json",
+      "sha256": "177821ce7625e21dd464e294058dae0567650f27f08c4ce1fb74696e802821b3",
+      "record": {
+        "code": null,
+        "number": 56,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:23.319604+00:00",
+        "run_id": "20261201T191716480401Z-0e212b2c",
+        "stage": "facts",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000056.intent.json",
+      "sha256": "dc2d2bdc843de5eb29d697783c008a418a9b73a88c4e3db6886b6f5a0f881bfb",
+      "record": {
+        "number": 56,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:16.524347+00:00",
+        "run_id": "20261201T191716480401Z-0e212b2c",
+        "stage": "facts",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000057.accepted.json",
+      "sha256": "b75c6b53bfd3106202638f5731e1851514dcfc7941fc9aced47af1ae9f008dcb",
+      "record": {
+        "code": null,
+        "number": 57,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:33.771506+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "facts",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000057.completed.json",
+      "sha256": "a23a1257279ac03c1e9aad0c2cd689d9a34cd4569bb6ec1e5902ba4798c2953d",
+      "record": {
+        "code": null,
+        "number": 57,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:33.714886+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "facts",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000057.intent.json",
+      "sha256": "8aadb1a3301a9458ecb5207fcbdc2efae2a518897986814904bf40001a17781b",
+      "record": {
+        "number": 57,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:23.592063+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "facts",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000058.accepted.json",
+      "sha256": "c864036d2e8f7295af34b28e6abcd914d27c9b60bb6710f456b62a79ad316f46",
+      "record": {
+        "code": null,
+        "number": 58,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:34.933673+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "summary",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000058.completed.json",
+      "sha256": "673ddadb1f0cbbdd7bb7adedd29ac2115d1ec0000e6aa65f4d91be0f4b3c5046",
+      "record": {
+        "code": null,
+        "number": 58,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:34.879038+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "summary",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000058.intent.json",
+      "sha256": "44e3ad9d15ec886c4f07510dcdb469a7c069974aba371d751edecb124c93e5c5",
+      "record": {
+        "number": 58,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:33.871670+00:00",
+        "run_id": "20261201T191723511100Z-661044c6",
+        "stage": "summary",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000059.accepted.json",
+      "sha256": "9f99f67969f7a088a916f298b8b3ec9a5aad29945f09213f80c1ceb144015c4b",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 59,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:37.974923+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191735130289Z-ac066061",
+        "stage": "pdf_answer",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000059.completed.json",
+      "sha256": "b71c2fcbb82bce93590532aed95c4f22fcb6f7af0b81723ee321468f34148336",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 59,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:37.923743+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191735130289Z-ac066061",
+        "stage": "pdf_answer",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000059.intent.json",
+      "sha256": "8ebbf47c093a6287d05b8b3eada9fe56f6e39e257cd4f2d3e4ffa8abd0228f30",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 59,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:35.192675+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191735130289Z-ac066061",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000060.accepted.json",
+      "sha256": "c7a3017b3e2e0115f47311f947dbddbcc78e5a1efa0deb2ce6a8bb4de1b6f268",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 60,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:39.510172+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191738050627Z-0367474a",
+        "stage": "pdf_answer",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000060.completed.json",
+      "sha256": "f8463bb1a3363c92bded7f44a5c321fca1395c3a078f67e63fec4080b63c5a7f",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 60,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:39.423325+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191738050627Z-0367474a",
+        "stage": "pdf_answer",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000060.intent.json",
+      "sha256": "bf54128120fd06f3f4618af1e566aea491ee82c6d2e6f1e4324c60296c57d09f",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 60,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:38.081866+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191738050627Z-0367474a",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000061.accepted.json",
+      "sha256": "d257b8c1e1b0ac190798c71217c0b66af282c69347fcc6db44fa94863391faac",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 61,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:41.546444+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191739578366Z-ac473da4",
+        "stage": "pdf_answer",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000061.completed.json",
+      "sha256": "c9c78f911d36d1cd7b92f8528ead226fdf06db0459fc95f19c61bf1af1357ef5",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 61,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:41.487247+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191739578366Z-ac473da4",
+        "stage": "pdf_answer",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000061.intent.json",
+      "sha256": "e7fb1de94f7d3ced1f838945ad7dcbfc3f9d9d05165ddee11d39d2799d4e9fb4",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 61,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:39.644979+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191739578366Z-ac473da4",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000062.accepted.json",
+      "sha256": "7bb7619f5181f2f342642327a97f3de9de73ffaa27a22e8cecd170c827e11b16",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 62,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:42.319073+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191741625844Z-731f70c7",
+        "stage": "pdf_answer",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000062.completed.json",
+      "sha256": "27dc03c2639b39457872affff5b2e2e1e100526bb473f5a2352976866d38e468",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 62,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:42.263303+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191741625844Z-731f70c7",
+        "stage": "pdf_answer",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000062.intent.json",
+      "sha256": "16d5da4d3ebb52c4db7fcd1e1529f5cefeeec9483a21d090959e80b5ea03ac5e",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 62,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:41.694716+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191741625844Z-731f70c7",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000063.accepted.json",
+      "sha256": "3b9669d124c75122ee3c0fec90baf19b78d7f8e7a8a4b612b52047371b677ff2",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 63,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:44.948187+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191742417306Z-0421d6f3",
+        "stage": "pdf_answer",
+        "state": "accepted"
+      }
+    },
+    {
+      "native_file": "request-000063.completed.json",
+      "sha256": "49154185f3fa51a24e29eb73a176a9fd8bceb15dbbdf2d41dc7f4e449b9f291f",
+      "record": {
+        "code": null,
+        "max_completions_per_question": 1,
+        "number": 63,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:44.892863+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191742417306Z-0421d6f3",
+        "stage": "pdf_answer",
+        "state": "completed"
+      }
+    },
+    {
+      "native_file": "request-000063.intent.json",
+      "sha256": "be7f9495037de8c69f93d9309e8093f18825d952f0e29e2ce91351db65cc150b",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 63,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:42.481999+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191742417306Z-0421d6f3",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000064.intent.json",
+      "sha256": "01aad0a27dba7304e7326933281510841c410eb0a0ebfd0c69c545be60c5cc11",
+      "record": {
+        "max_completions_per_question": 1,
+        "number": 64,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:48.315700+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191748293266Z-c3f4277b",
+        "stage": "pdf_answer",
+        "state": "send_intent"
+      }
+    },
+    {
+      "native_file": "request-000064.unknown.json",
+      "sha256": "f4f89f7628a1f54a29db654465062ff1e90185fef1b7a9ca3df71980bdc1b2d6",
+      "record": {
+        "code": "stop_requested",
+        "max_completions_per_question": 1,
+        "number": 64,
+        "origin": "autonomous_development",
+        "policy_id": "local-product-development-2026-11-14",
+        "recorded_at": "2026-12-01T19:17:48.960007+00:00",
+        "request_contract": "pdf-answer-1",
+        "run_id": "20261201T191748293266Z-c3f4277b",
+        "stage": "pdf_answer",
+        "state": "unknown"
+      }
+    }
+  ]
+}

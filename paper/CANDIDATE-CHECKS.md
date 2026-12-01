@@ -2,7 +2,18 @@
 
 Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.
 
-## Current author-review paper
+## Current paper and final phase, 1 December
+
+The [final desktop record](../evaluation/results/20261201-final/README.md) preserves the exact execution commit, observed configuration, accounting and both native aggregate files. This paper checkpoint compares those outcomes with the original suite. It keeps the author-review banner.
+
+Tectonic 0.17.0 compiled a fresh extraction of all seven ZIP members. Main text ends on page 8, References begin on page 9, and the complete PDF has 13 pages. All pages were rendered and inspected, including the comparison table and three console transcripts. The unchanged style, meeting appendix and earlier transcripts are included. The editorial verification used the repository unit suite (328 tests passed) and the deterministic normal CLI demo (verified, zero model calls). No evaluation or application model/tokenizer call was made during this update.
+
+| Current artifact | SHA-256 |
+|---|---|
+| Revised PDF | `66fd5c622664ddfabb84ebc46644f5422a6bcb4988b60dfde068f1da15052fc5` |
+| Overleaf ZIP | `fa385bee180b4795905491124ff4b5908941bbca79d19a1fc0801a9f83c340cb` |
+
+## Earlier author-review paper at c037ea8
 
 The editorial revision starts from the private integrated checkpoint `efbd3fcf5d6484682fe237597bcd4bf6a1ff9323`. Section 7 starts on page 7. All three proposed directions are on page 8. The original meeting appendix, evaluation transcripts and NeurIPS style are retained. Application results below retain their original execution identity.
 
@@ -13,7 +24,7 @@ Tectonic 0.17.0 compiled a fresh extraction of the six-file Overleaf ZIP using c
 | Author-review PDF | `dcd8efa88586d6e06a43aa720489c54435bd086797fd6eb968b8d1e4bd49f977` |
 | Complete Overleaf ZIP | `4f604ff2d814ad9b7601edb44657378519c5bf37065504aed0e7005bbb5713eb` |
 
-## Notes for the next paper revision
+## Runtime context inspected before the final phase
 
 Source inspection at integrated revision `c037ea872cd35ef058111bd5a890bc2625eaa9a2`. These are the active runtime paths. Repository instructions for coding agents and the provisional evaluation keys do not enter these messages.
 
@@ -27,7 +38,7 @@ Source inspection at integrated revision `c037ea872cd35ef058111bd5a890bc2625eaa9
 
 ## Has an examiner's clean checkout followed the current README?
 
-**Normal run: no recorded end-to-end check at this integrated revision. Fixed evaluation: no recorded end-to-end check from a clean checkout of the current README, offline or live.** The records establish the following narrower results.
+The final desktop phase completed the fixed live suite from a fresh checkout with a fresh environment and verified cached assets. The ordinary app startup check reached the home page and health endpoint, then stopped the idle app. A cold asset download, an ordinary browser submission at that commit and examiner access remain unverified.
 
 | Execution | Revision, setup and evidence |
 |---|---|
@@ -35,7 +46,7 @@ Source inspection at integrated revision `c037ea872cd35ef058111bd5a890bc2625eaa9
 | Historical fixed evaluation | The full live phase used dirty product bytes on base `b2bf2611b91db9eef7907b86632409934114a66c`. A separate no-Git export ran the default offline suite with cached model/runtime assets and its own installed dependencies. Its recorded source-tree SHA-256 is `bb70ac2d5bd5eb3509f91207baea8e75044529623c2866b3bb62ce45b687b524`. See `phases.initial`, `phases.offline_no_git` and `setup` in the [full historical output](../evaluation/results/20261127-full.json). A cold multi-GB network download was not tested. |
 | Integrated candidate assembly | The [verification supplement](../evidence/exam-verification/candidate-checks.zip) records a dirty paper-assembly tree on product base `26d7337d1a7b7797eee0d373300227c1a821ece9` with an existing Python 3.13.7 environment. The default fixed evaluation completed offline; ten cases were `not_model_evaluated`. The separate normal/verify commands exercised the historical deterministic CLI fixture. |
 
-The [main-PC handoff](../docs/CURRENT-PRODUCT-EVALUATION.md#main-pc-handoff-for-the-final-evaluation) specifies the one authorised fixed live phase. Reusing an installed desktop environment can supply fresh evaluation evidence while leaving a first-install walkthrough of the current README open. Record the actual starting conditions.
+The [main-PC handoff](../docs/CURRENT-PRODUCT-EVALUATION.md#main-pc-handoff-for-the-final-evaluation) preceded the single authorised run. The [desktop setup and results](../evaluation/results/20261201-final/README.md) document what was exercised at `d45df12`.
 
 ## Private release-preparation checkpoint at efbd3fc
 
@@ -74,7 +85,7 @@ All 488 manifest-listed files matched both length and SHA-256 in the extracted p
 
 The bound 74-page document and extraction were present. Both real question sets retained unverified/null reviewer fields. Validation-only using the documented bound files and separate fresh output paths returned exit 2, `privacy_pattern_flagged`, for both sets. The production document-binding step passed. The check of top-level question-set data rejected the `external_preparation_provenance` field before scoring. Earlier validation at a different revision remains historical. No real retrieval run or privacy exception was used. The standalone external preparation report named in SOURCE-AND-NEXT-STEPS.md (SHA-256 `017de70b4cafb1d02037f95b0ec029828b510c6f8ad7ddff32e22eb0811a12ed`) is absent from the transferred members. The HTML worksheet and both keys are present; its Markdown counterpart and the parent CONTINUE.md are absent. These omissions do not prevent building the paper.
 
-Both Appendix C links point to the recorded product commit and their file bytes match the candidate. The launcher, declared requirements, evaluator, fixed manifest, synthetic inputs, seven bibliography file paths and local paper Markdown links are present. All sixteen SHA/path rows in the paper’s historical source list matched available files or manifest members. Private reader access still needs authorisation and an examiner-side check.
+Both Appendix C links point to the recorded product commit and their file bytes match the candidate. The launcher, declared requirements, evaluator, fixed manifest, synthetic inputs, seven bibliography file paths and local paper Markdown links are present. All sixteen SHA/path rows in the paper’s historical source list matched available files or manifest members. The lecturer subsequently permitted the additional attachment and said he would check the final version. Delivery and an examiner-side access check remain pending.
 
 ## Earlier report package at bc74cb1
 

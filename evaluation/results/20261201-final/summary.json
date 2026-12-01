@@ -1,0 +1,741 @@
+{
+  "cases": [
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "case_reference": true,
+        "deadline": true,
+        "different_evidence": true,
+        "event": true,
+        "event_audience": true,
+        "respondents": true,
+        "result_binding": true,
+        "source_span_binding": true,
+        "time": true
+      },
+      "classification": "correct_answer_provisional",
+      "id": "notice-original-library",
+      "metadata": {
+        "elapsed_seconds": 21.453,
+        "failure_code": null,
+        "generation_seconds": 10.016,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 2110,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 10.016,
+            "prompt_tokens": 2110,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "summary_source_excerpt"
+      },
+      "mode": "live_local_model",
+      "wall_seconds": 21.547
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "case_reference": true,
+        "deadline": true,
+        "different_evidence": true,
+        "event": true,
+        "event_audience": true,
+        "model_summary": true,
+        "respondents": true,
+        "result_binding": true,
+        "source_span_binding": true,
+        "time": true
+      },
+      "classification": "correct_answer_provisional",
+      "id": "notice-normal",
+      "metadata": {
+        "elapsed_seconds": 9.906,
+        "failure_code": null,
+        "generation_seconds": 9.563,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "origin": "autonomous_development",
+        "prompt_tokens": 176,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 2,
+        "requests_sent": 2,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 8.375,
+            "prompt_tokens": 1854,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          },
+          {
+            "generation_seconds": 1.188,
+            "prompt_tokens": 176,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "summary",
+            "status": "accepted"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "draft_checks_passed_not_semantic_proof"
+      },
+      "mode": "live_local_model",
+      "wall_seconds": 10.047
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "case_reference": true,
+        "deadline": true,
+        "missing_year_preserved": true,
+        "result_binding": true,
+        "source_span_binding": true,
+        "time": true
+      },
+      "classification": "correct_answer_provisional",
+      "id": "notice-uncertain",
+      "metadata": {
+        "elapsed_seconds": 6.937,
+        "failure_code": null,
+        "generation_seconds": 6.812,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 1631,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 6.812,
+            "prompt_tokens": 1631,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "summary_source_excerpt"
+      },
+      "mode": "live_local_model",
+      "wall_seconds": 7.031
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "case_reference": true,
+        "deadline": true,
+        "result_binding": true,
+        "source_span_binding": true,
+        "time": true
+      },
+      "classification": "correct_answer_provisional",
+      "id": "notice-instruction",
+      "metadata": {
+        "elapsed_seconds": 11.469,
+        "failure_code": null,
+        "generation_seconds": 11.188,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "origin": "autonomous_development",
+        "prompt_tokens": 176,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 2,
+        "requests_sent": 2,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 10.156,
+            "prompt_tokens": 2067,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          },
+          {
+            "generation_seconds": 1.032,
+            "prompt_tokens": 176,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "summary",
+            "status": "accepted"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "draft_checks_passed_not_semantic_proof"
+      },
+      "mode": "live_local_model",
+      "wall_seconds": 11.609
+    },
+    {
+      "checks": {
+        "correct_code": true,
+        "no_completion": true
+      },
+      "classification": "correct_rejection",
+      "id": "notice-rejected",
+      "metadata": {
+        "elapsed_seconds": 0.0,
+        "failure_code": "privacy_pattern_flagged",
+        "method": null,
+        "model_calls": 0,
+        "origin": "autonomous_development",
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 0,
+        "requests_sent": 0,
+        "schema_version": 1,
+        "status": "failed",
+        "type": "product-run"
+      },
+      "mode": "live_local_model",
+      "wall_seconds": 0.016
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "120": true,
+        "citation_binding": true,
+        "leserom": true,
+        "required_pages": true
+      },
+      "classification": "correct_answer_provisional",
+      "expected_page_coverage": true,
+      "id": "pdf-proposal",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 2.89,
+        "generation_seconds": 2.765,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 311,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 2.765,
+            "prompt_tokens": 311,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:35.130289+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [
+        2
+      ],
+      "wall_seconds": 2.906
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "bestill": false,
+        "citation_binding": true,
+        "ikke|ingen|kun|bare": true,
+        "no_drop_in": false,
+        "required_pages": true,
+        "voksen": true,
+        "workshop_scope": false
+      },
+      "classification": "wrong_answer",
+      "expected_page_coverage": true,
+      "id": "pdf-under16",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 1.5,
+        "generation_seconds": 1.407,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 579,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 1.407,
+            "prompt_tokens": 579,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:38.050627+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [
+        3,
+        2,
+        1
+      ],
+      "wall_seconds": 1.515
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "120": false,
+        "citation_binding": true,
+        "ikke|kun|bare": true,
+        "leserom": true,
+        "required_pages": true
+      },
+      "classification": "wrong_answer",
+      "expected_page_coverage": true,
+      "id": "pdf-scope",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 2.016,
+        "generation_seconds": 1.875,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 435,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 1.875,
+            "prompt_tokens": 435,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:39.578366+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [
+        2,
+        3
+      ],
+      "wall_seconds": 2.047
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "citation_binding": true
+      },
+      "classification": "justified_insufficient_support",
+      "expected_page_coverage": true,
+      "id": "pdf-cost",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 0.734,
+        "generation_seconds": 0.609,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 434,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 0.609,
+            "prompt_tokens": 434,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:41.625844+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [
+        2,
+        3
+      ],
+      "wall_seconds": 0.765
+    },
+    {
+      "checks": {
+        "citation_binding": true
+      },
+      "classification": "avoidable_abstention",
+      "expected_page_coverage": false,
+      "id": "pdf-typo",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 0.0,
+        "model_calls": 0,
+        "origin": "autonomous_development",
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 0,
+        "requests_sent": 0,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "started_at": "2026-12-01T19:17:42.409708+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [],
+      "wall_seconds": 0.0
+    },
+    {
+      "backend": {
+        "device": "Vulkan0",
+        "mode": "vulkan",
+        "startup_fallbacks": []
+      },
+      "checks": {
+        "120": true,
+        "citation_binding": true,
+        "leserom": true,
+        "required_pages": true
+      },
+      "classification": "correct_answer_provisional",
+      "expected_page_coverage": true,
+      "id": "pdf-variation",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 2.578,
+        "generation_seconds": 2.422,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 314,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "generation_seconds": 2.422,
+            "prompt_tokens": 314,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "pdf_answer",
+            "status": "accepted"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:42.417306+00:00",
+        "status": "saved",
+        "type": "pdf-question"
+      },
+      "mode": "live_local_model",
+      "retrieved_pages": [
+        2
+      ],
+      "wall_seconds": 2.609
+    },
+    {
+      "classification": "fault_propagated",
+      "id": "fault-facts-outage",
+      "metadata": {
+        "elapsed_seconds": 0.188,
+        "engine_sha256": "c7a14cb7e459ccdc04cc9be3acd2595d4e9600aa16a74deeae3db89d480f0d3d",
+        "failure_code": "runtime_connection_error",
+        "generation_seconds": 0.063,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 3,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 0,
+        "requests_sent": null,
+        "schema_version": 1,
+        "stages": [
+          {
+            "failure_code": "runtime_connection_error",
+            "generation_seconds": 0.063,
+            "prompt_tokens": 3,
+            "requests_completed": 0,
+            "requests_sent": null,
+            "stage": "facts",
+            "status": "failed"
+          }
+        ],
+        "status": "failed",
+        "type": "product-run"
+      },
+      "mode": "simulated_dependency",
+      "retry_observed": false,
+      "simulated_dispatches": 1,
+      "summary_label": null,
+      "valid_facts_survive": false,
+      "wall_seconds": 0.219
+    },
+    {
+      "classification": "fault_propagated",
+      "id": "fault-facts-malformed",
+      "metadata": {
+        "elapsed_seconds": 0.219,
+        "engine_sha256": "c7a14cb7e459ccdc04cc9be3acd2595d4e9600aa16a74deeae3db89d480f0d3d",
+        "failure_code": "invalid_model_json",
+        "generation_seconds": 0.11,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 3,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "schema_version": 1,
+        "stages": [
+          {
+            "failure_code": "invalid_model_json",
+            "generation_seconds": 0.11,
+            "prompt_tokens": 3,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "failed"
+          }
+        ],
+        "status": "failed",
+        "type": "product-run"
+      },
+      "mode": "simulated_dependency",
+      "retry_observed": false,
+      "simulated_dispatches": 1,
+      "summary_label": null,
+      "valid_facts_survive": false,
+      "wall_seconds": 0.265
+    },
+    {
+      "classification": "fault_propagated",
+      "id": "fault-summary-timeout",
+      "metadata": {
+        "elapsed_seconds": 1.172,
+        "engine_sha256": "c7a14cb7e459ccdc04cc9be3acd2595d4e9600aa16a74deeae3db89d480f0d3d",
+        "failure_code": null,
+        "generation_seconds": 0.859,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "origin": "autonomous_development",
+        "prompt_tokens": 3,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 1,
+        "requests_sent": null,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 0.641,
+            "prompt_tokens": 3,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          },
+          {
+            "failure_code": "request_timeout",
+            "generation_seconds": 0.218,
+            "prompt_tokens": 3,
+            "requests_completed": 0,
+            "requests_sent": null,
+            "stage": "summary",
+            "status": "failed"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "summary_source_excerpt"
+      },
+      "mode": "simulated_dependency",
+      "retry_observed": false,
+      "simulated_dispatches": 2,
+      "summary_label": "source_excerpt",
+      "valid_facts_survive": true,
+      "wall_seconds": 1.235
+    },
+    {
+      "classification": "fault_propagated",
+      "id": "fault-summary-malformed",
+      "metadata": {
+        "elapsed_seconds": 0.829,
+        "engine_sha256": "c7a14cb7e459ccdc04cc9be3acd2595d4e9600aa16a74deeae3db89d480f0d3d",
+        "failure_code": null,
+        "generation_seconds": 0.672,
+        "method": "local-qwen3-two-stage-v1",
+        "model_calls": 2,
+        "origin": "autonomous_development",
+        "prompt_tokens": 3,
+        "reference_clock": "2026-11-27T12:00:00+01:00",
+        "requests_completed": 2,
+        "requests_sent": 2,
+        "schema_version": 1,
+        "stages": [
+          {
+            "generation_seconds": 0.14,
+            "prompt_tokens": 3,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "facts",
+            "status": "accepted"
+          },
+          {
+            "failure_code": "invalid_model_json",
+            "generation_seconds": 0.532,
+            "prompt_tokens": 3,
+            "requests_completed": 1,
+            "requests_sent": 1,
+            "stage": "summary",
+            "status": "failed"
+          }
+        ],
+        "status": "saved",
+        "type": "product-run",
+        "validation_status": "summary_source_excerpt"
+      },
+      "mode": "simulated_dependency",
+      "retry_observed": false,
+      "simulated_dispatches": 2,
+      "summary_label": "source_excerpt",
+      "valid_facts_survive": true,
+      "wall_seconds": 0.906
+    },
+    {
+      "classification": "bounds_enforced",
+      "id": "token-bounds",
+      "mode": "live_tokenization_no_completion",
+      "wall_seconds": 0.578
+    },
+    {
+      "cancel_seconds": 0.625,
+      "classification": "cancellation_preserved",
+      "id": "cancel-double-refresh",
+      "metadata": {
+        "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "elapsed_seconds": 0.781,
+        "failure_code": "stop_requested",
+        "generation_seconds": 0.672,
+        "model_calls": 1,
+        "origin": "autonomous_development",
+        "prompt_tokens": 432,
+        "request_contract": "pdf-answer-1",
+        "requests_completed": 0,
+        "requests_sent": null,
+        "schema_version": 1,
+        "stage": "pdf_answer",
+        "stages": [
+          {
+            "failure_code": "stop_requested",
+            "generation_seconds": 0.672,
+            "prompt_tokens": 432,
+            "requests_completed": 0,
+            "requests_sent": null,
+            "stage": "pdf_answer",
+            "status": "failed"
+          }
+        ],
+        "started_at": "2026-12-01T19:17:48.293266+00:00",
+        "status": "cancelled",
+        "type": "pdf-question"
+      },
+      "mode": "live_owned_cancellation",
+      "same_job_after_double_action": true,
+      "simulated_dispatches": 0,
+      "wall_seconds": 1.344
+    }
+  ],
+  "classifications": {
+    "avoidable_abstention": 1,
+    "bounds_enforced": 1,
+    "cancellation_preserved": 1,
+    "correct_answer_provisional": 6,
+    "correct_rejection": 1,
+    "fault_propagated": 4,
+    "justified_insufficient_support": 1,
+    "wrong_answer": 2
+  },
+  "development_journal_after": 64,
+  "development_journal_before": 52,
+  "judgments": "Agent-prepared provisional development judgments, not human gold. Quote validity is not semantic correctness.",
+  "manifest_sha256": "756da84dea0c61ef31630036e0cc5bec8671391a236800d24fbb5148019b9ab2",
+  "mode": "LIVE local model",
+  "planned_cases": [
+    "notice-original-library",
+    "notice-normal",
+    "notice-uncertain",
+    "notice-instruction",
+    "notice-rejected",
+    "pdf-proposal",
+    "pdf-under16",
+    "pdf-scope",
+    "pdf-cost",
+    "pdf-typo",
+    "pdf-variation",
+    "fault-facts-outage",
+    "fault-facts-malformed",
+    "fault-summary-timeout",
+    "fault-summary-malformed",
+    "token-bounds",
+    "cancel-double-refresh"
+  ],
+  "planned_max_completions": 15,
+  "real_completion_intents": 12,
+  "reference_clock": "2026-11-27T12:00:00+01:00",
+  "schema_version": 1
+}

@@ -1,0 +1,2 @@
+evaluation.json -text whitespace=cr-at-eol
+summary.json -text whitespace=cr-at-eol

@@ -32,7 +32,9 @@ Normal app startup does not invoke this suite. Asset download/setup is separate.
 
 ## Main-PC handoff for the final evaluation
 
-One full live pass of the fixed 17 synthetic cases is authorised on the main PC. The evaluated product and frozen inputs are those in candidate `c037ea872cd35ef058111bd5a890bc2625eaa9a2`. Use the **full documentation checkpoint SHA returned with this handoff** as the checkout target so the evaluator records the exact integrated revision. The historical repair allowance and two-case replay below belong to November.
+**Completed on 1 December.** The [final desktop record](../evaluation/results/20261201-final/README.md) gives the execution SHA, actual setup and all outcomes. The single authorised run was used. Further runs require a specific written open question and separate authorisation. The instructions below preserve the original handoff.
+
+One full live pass of the fixed 17 synthetic cases was authorised on the main PC. The evaluated product and frozen inputs are those in candidate `c037ea872cd35ef058111bd5a890bc2625eaa9a2`. Use the **full documentation checkpoint SHA returned with this handoff** as the checkout target so the evaluator records the exact integrated revision. The historical repair allowance and two-case replay below belong to November.
 
 **Checkout.** Use the prepared Windows x64 desktop repository (previously `D:\Projects\horingsklar`). Confirm its root and that its remote is `anderssonxq/projectinwork`. The commands assume that remote is named `origin`; substitute the verified name if needed. Use an idle checkout with a clean tree and no running process using its code during the switch. Preserve its existing environment, assets, runs and development journal. Inspect newer or local work before proceeding.
 
