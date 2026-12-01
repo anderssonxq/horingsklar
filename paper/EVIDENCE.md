@@ -1,3 +1,11 @@
+# Methods and reproduction clarification
+
+At product revision `26d7337d1a7b7797eee0d373300227c1a821ece9`, `horingsklar/evaluate_product.py::classify` compares saved notice fields and PDF answers with the declared case expectations. The separate dependency, bounds and cancellation functions check application behaviour. The `pdf-scope` manifest entry requires page 2 and the literal pattern `120`. The retained results and 30 November author review distinguish the scope answer's missing numeral and irrelevant workshop point from the booking conditions omitted in `pdf-under16`. These are clarifications of existing records.
+
+Appendix C links directly to the product README and fixed-suite guide at that revision. The paper branch alone lacks the current harness. At handoff, verify the links, tested inputs and examiner access against the approved integrated commit as specified in STUDENT-INPUTS.md. No adopted repair-abandonment policy was recorded at this checkpoint.
+
+Tectonic 0.17.0 built the six-input Overleaf ZIP from a fresh extraction. The distributed PDF matches that build (SHA-256 `36bba872e08cc603e8f65f5a1e6cc07b1215b5b6a1371f0c37354dc907b7743b`). All twelve pages were inspected, with eight pages of main text, 14 resolved citations and eight resolved internal reference targets. The three Appendix C web link destinations and copyable `--live` spelling were checked in the PDF. The supplied style, bibliography, meeting reports and console transcripts match the preceding ZIP. All 264 paper-worktree tests passed and the deterministic CLI demo verified. Neither fixed-suite mode was run and there were zero application model or tokenizer requests.
+
 # Results and safe-operation tables, 1 December 2026
 
 The paper revision starts from `7b548e7b5ca2c1455288eddbf3295d51f4f107d6` and uses product evidence at `26d7337d1a7b7797eee0d373300227c1a821ece9`. Table 2 was checked by group and classification against `phases.initial.cases` in `evaluation/results/20261127-full.json`. Its ten behaviour cases retain both original `wrong_answer` labels. The workshop and reading-room interpretations come from the authors' 30 November review. Seven cases cover admission, simulated faults and runtime controls. The two-notice audience repair has its own phase and contributes no cases to Table 2.
