@@ -2,7 +2,18 @@
 
 Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.
 
-## Private release-preparation checkpoint
+## Current author-review paper
+
+The editorial revision starts from the private integrated checkpoint `efbd3fcf5d6484682fe237597bcd4bf6a1ff9323`. Section 7 starts on page 7. All three proposed directions are on page 8. The original meeting appendix, evaluation transcripts and NeurIPS style are retained. Application results below retain their original execution identity.
+
+Tectonic 0.17.0 compiled a fresh extraction of the six-file Overleaf ZIP using cached resources. All six extracted files matched the paper sources. All 17 cited keys and nine distinct internal reference targets resolved. The PDF contains the three verified official-source links and the three reserved Appendix C exam links. Public access to the latter still depends on release. All twelve pages were rendered and inspected. The first eight are main text. No overfull boxes, missing characters or unresolved references appeared in the build log. Both authors' approval is pending.
+
+| Current artifact | SHA-256 |
+|---|---|
+| Author-review PDF | `dcd8efa88586d6e06a43aa720489c54435bd086797fd6eb968b8d1e4bd49f977` |
+| Complete Overleaf ZIP | `4f604ff2d814ad9b7601edb44657378519c5bf37065504aed0e7005bbb5713eb` |
+
+## Private release-preparation checkpoint at efbd3fc
 
 The [verification supplement](../evidence/exam-verification/candidate-checks.zip) contains 26 selected execution files with original and included hashes. Eleven copies have workstation paths redacted. The originals remain private. The [examiner index](../docs/EXAM-EVIDENCE.md) identifies the separate, restricted primary records. See the [disclosure findings and final release sequence](../docs/RELEASE-REVIEW.md).
 
@@ -12,7 +23,7 @@ The three Appendix C links now target the intended `exam` tree, root README and 
 
 The revised six-file source ZIP passed CRC and exact member-byte comparisons. Tectonic 0.17.0 compiled its fresh extraction using `--only-cached --keep-logs --keep-intermediates main.tex`. References begin on page 9 after eight main-text pages. All twelve pages were rendered and inspected. Only page 10 differed visually from the prior candidate. There were no overfull boxes, unresolved references or missing-character warnings. The existing underfull boxes, lineno encoding warning and Fontconfig diagnostic remain. Both authors' final approval is pending.
 
-| Current artifact | SHA-256 |
+| Artifact at efbd3fc | SHA-256 |
 |---|---|
 | Author-review PDF | `9951450863058bf03ce5f3a390d5783a60fab972199f7f1c376cb6c477cdeee3` |
 | Complete Overleaf ZIP | `b53eb7a95f4c09c2375dd111232f34952298df12a61ec9f264317b84a240d323` |
