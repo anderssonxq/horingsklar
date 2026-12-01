@@ -30,6 +30,41 @@ the evaluator owns its model/service process and closes it afterwards. Initial
 manifest maximum is 15 completions, including one intentionally cancelled request.
 Normal app startup does not invoke this suite. Asset download/setup is separate.
 
+## Main-PC handoff for the final evaluation
+
+One full live pass of the fixed 17 synthetic cases is authorised on the main PC. The evaluated product and frozen inputs are those in candidate `c037ea872cd35ef058111bd5a890bc2625eaa9a2`. Use the **full documentation checkpoint SHA returned with this handoff** as the checkout target so the evaluator records the exact integrated revision. The historical repair allowance and two-case replay below belong to November.
+
+**Checkout.** Use the prepared Windows x64 desktop repository (previously `D:\Projects\horingsklar`). Confirm its root and that its remote is `anderssonxq/projectinwork`. The commands assume that remote is named `origin`; substitute the verified name if needed. Use an idle checkout with a clean tree and no running process using its code during the switch. Preserve its existing environment, assets, runs and development journal. Inspect newer or local work before proceeding.
+
+```powershell
+$checkpoint = Read-Host 'Paste the full private checkpoint SHA from the handoff'
+git fetch origin refs/heads/exam-candidate/laptop-20261201
+if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }
+$fetched = git rev-parse FETCH_HEAD
+if ($LASTEXITCODE -ne 0 -or $fetched -ne $checkpoint) { throw 'Candidate moved or SHA differs. Inspect before running.' }
+$changes = git status --porcelain
+if ($LASTEXITCODE -ne 0 -or $changes) { throw 'Inspect the existing checkout first' }
+git switch --no-overwrite-ignore --detach $checkpoint
+if ($LASTEXITCODE -ne 0) { throw 'Checkout was not prepared' }
+git status -sb
+git rev-parse HEAD
+```
+
+**Before dispatch.** Use a working project `.venv` with 64-bit CPython 3.11–3.14 and [requirements.txt](../requirements.txt), an available Vulkan0 device (previously RX 6950 XT), and writable space for the run. [The pins](../config/prototype-model.json) specify the existing `model-assets/prototype/Qwen3-8B-Q4_K_M.gguf`, its accompanying Apache LICENSE, and `runtime-assets/prototype/llama-b12110-bin-win-vulkan-x64.zip`. The runtime verifies the pinned assets locally. Use the [setup guide](SETUP.md) for an existing verified cache if needed. Check the app is idle, no other evaluation is running, and neither repository `STOP` nor `HORINGSKLAR_STOP=1` is active. Leave stop controls in place.
+
+**Run once from the verified root.** The output directory must be new. If it exists, inspect it for a prior or partial attempt before taking further action.
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m horingsklar.evaluate_product --live --backend vulkan --device Vulkan0 --out runs\current-product-evaluation\exam-candidate-final-live-01
+$evaluationExit = $LASTEXITCODE
+```
+
+The manifest allows up to **15 completion attempts** in total: eight across the notice cases, six across PDF cases, and one intentionally cancelled attempt. Model-backed token preparation in the bounds control sends zero completions. The four dependency faults are simulated. An uncertain send consumes its attempt. Preserve a partial run or failure without repeating the command or adding a repair phase.
+
+**Return evidence.** Record the exit code, checkout SHA and status. Keep the output directory with its `plan.json`, per-case intent/observations, `evaluation.json` and `summary.json` where produced. Retain the native runs and append-only `task-state/prototype-development/policy-v2/` records on the desktop. Report actual backend, source/input hashes, per-case classifications, actual completion intents and any cancellation or unknown state. Exit zero alone says nothing about answer completeness. Keep this phase separate from the saved laptop offline results and the unscored 18-entry real-document pack.
+
+## Historical repair replay, 27 November
+
 The actual bounded repair replay used exactly:
 
 ```bat

@@ -13,6 +13,30 @@ Tectonic 0.17.0 compiled a fresh extraction of the six-file Overleaf ZIP using c
 | Author-review PDF | `dcd8efa88586d6e06a43aa720489c54435bd086797fd6eb968b8d1e4bd49f977` |
 | Complete Overleaf ZIP | `4f604ff2d814ad9b7601edb44657378519c5bf37065504aed0e7005bbb5713eb` |
 
+## Notes for the next paper revision
+
+Source inspection at integrated revision `c037ea872cd35ef058111bd5a890bc2625eaa9a2`. These are the active runtime paths. Repository instructions for coding agents and the provisional evaluation keys do not enter these messages.
+
+| User action | What happens automatically and what Qwen receives |
+|---|---|
+| Confirm and analyse the exact notice preview | [Product web](../horingsklar/product_web.py) checks the confirmed revision. [ProductService.analyse](../horingsklar/product.py) admits the packet, builds the ledger and calls [product_selection.messages and output_schema](../horingsklar/product_selection.py). The facts-stage system message specifies roles and allowed decisions. The user message contains candidate IDs, kinds, quotations, hints, problems, applicable values, deduplicated context strings, eligible evidence IDs and category labels. Code validates the selected IDs and resolves the facts. |
+| Continue the same notice action | Only if proposal/purpose sources are selected, `summary_messages` supplies their quoted text under `utdrag` with an instruction to write one or two Norwegian sentences. Code validates the response, attaches the source group and saves the draft. Summary failure can retain the checked facts and labelled source excerpt. Facts failure produces no accepted card. At most two sequential completions, with no approval between stages or automatic retry. |
+| Confirm a prepared local PDF, then separately ask a question | [PDF web](../horingsklar/pdf_web.py) stages preparation and extraction before confirmation, binds the reviewed copy and stores it with its passages. Confirmation uses zero completions. On Ask, [pdf_answer.answer, messages and schema_for](../horingsklar/pdf_answer.py) retrieve passages, verify quotations and fit the context. The user message contains the question and only the fitted passage IDs, physical page numbers and text. The system message asks for supported points or an empty list. Empty retrieval abstains. Fitting can drop trailing passages before a single dispatch. Code binds the returned citations, normalises exact duplicates and saves the result. |
+
+[LocalModel.prepare and complete](../horingsklar/product_runtime.py) apply the chat template with thinking disabled, tokenize and check the formatted prompt, then send the token IDs and stage JSON schema to the local completion endpoint. The per-request limits are 6,144 formatted input tokens and 2,048 generated tokens within 8,192 context tokens. To inspect an actual request, use the native run's `messages.json`, `schema.json`, `formatted-prompt.json` and `request.json`. Notice facts use the run root under `runs/product/`, summaries its `summary/` subdirectory, and PDF questions the `pdf_answer/` stage under `runs/pdf-questions/`. For PDFs, compare `retrieval.json` and `context-fit.json` with the final messages before attributing an omission to the model.
+
+## Has an examiner's clean checkout followed the current README?
+
+**Normal run: no recorded end-to-end check at this integrated revision. Fixed evaluation: no recorded end-to-end check from a clean checkout of the current README, offline or live.** The records establish the following narrower results.
+
+| Execution | Revision, setup and evidence |
+|---|---|
+| Normal notice and PDF via the browser | A fresh Git archive of `ddbb40a5ba9e624cb61751b68b7503a9a6367979`, initially without Git metadata, an environment, assets or runs. The documented launcher installed dependencies with independent CPython 3.12.10 and reused an explicitly verified desktop asset cache. Edge exercised both workflows on Vulkan0. [Acceptance record](../evaluation/results/20261127-acceptance.md). |
+| Historical fixed evaluation | The full live phase used dirty product bytes on base `b2bf2611b91db9eef7907b86632409934114a66c`. A separate no-Git export ran the default offline suite with cached model/runtime assets and its own installed dependencies. Its recorded source-tree SHA-256 is `bb70ac2d5bd5eb3509f91207baea8e75044529623c2866b3bb62ce45b687b524`. See `phases.initial`, `phases.offline_no_git` and `setup` in the [full historical output](../evaluation/results/20261127-full.json). A cold multi-GB network download was not tested. |
+| Integrated candidate assembly | The [verification supplement](../evidence/exam-verification/candidate-checks.zip) records a dirty paper-assembly tree on product base `26d7337d1a7b7797eee0d373300227c1a821ece9` with an existing Python 3.13.7 environment. The default fixed evaluation completed offline; ten cases were `not_model_evaluated`. The separate normal/verify commands exercised the historical deterministic CLI fixture. |
+
+The [main-PC handoff](../docs/CURRENT-PRODUCT-EVALUATION.md#main-pc-handoff-for-the-final-evaluation) specifies the one authorised fixed live phase. Reusing an installed desktop environment can supply fresh evaluation evidence while leaving a first-install walkthrough of the current README open. Record the actual starting conditions.
+
 ## Private release-preparation checkpoint at efbd3fc
 
 The [verification supplement](../evidence/exam-verification/candidate-checks.zip) contains 26 selected execution files with original and included hashes. Eleven copies have workstation paths redacted. The originals remain private. The [examiner index](../docs/EXAM-EVIDENCE.md) identifies the separate, restricted primary records. See the [disclosure findings and final release sequence](../docs/RELEASE-REVIEW.md).
