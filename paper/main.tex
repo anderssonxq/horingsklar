@@ -1,0 +1,218 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[preprint]{neurips_2025}
+\usepackage{booktabs,tabularx,fvextra}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\title{Høringsklar: What can a reader check in a\\model-assisted consultation answer?}
+\author{Brage Andersson \qquad Aleksandr Alohins\\KIUA-2003, University of Inland Norway\\Revised draft for author review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We built Høringsklar to help readers in Innlandet find consultation deadlines, check how to respond and ask questions about one reviewed PDF. A local language model selects facts and writes short answers linked to source passages. Of 17 fixed cases, ten concerned system behaviour and seven tested admission, dependency failures or runtime controls. Five behaviour cases passed the strict checks. The selected text justified abstaining on a cost question. In a synthetic question about workshop access, the model received the booking rules but omitted them from its answer. Another answer correctly limited a 120-square-metre area to the reading room. It failed a wording check because it did not repeat 120, and it added an irrelevant point about the workshop. The other two cases exposed a spelling-related retrieval miss and conflicting audience roles. A road-plan answer also missed a qualification, but there the warning never reached the model. Comparing saved inputs with answers helped us decide whether to change passage selection or examine what the model left out. Whether the workflow saves readers time remains open.
+\end{abstract}
+
+\section{Why we chose consultation documents}
+A resident considering a road proposal might have two questions. When must I send my comments? Why did the planners choose this route, and what do they expect to happen to driving speeds? The first answer may be in a heading on the notice. The second may need passages several pages apart in a plan. We wanted to help residents and voluntary organisations find both kinds of information and check them before deciding how to respond.
+
+Our Compulsory 2 project, Innlandet Air Brief, had addressed a narrower task in Hamar. The commitment was to turn one local day of public air-quality forecasts into a Norwegian bulletin. Code checked hourly coverage and calculated peaks and categories. The model chose three existing fact identifiers, including peak and coverage, and code rendered the wording. We proposed comparing manual, template-based and model-assisted preparation on the same forecast snapshots \citep{comp2}. We were already looking for a new topic during Compulsory 2. Both of us had lost some interest in Air Brief. We searched for time-consuming tasks faced by individuals and businesses. Consultations interested us both and seemed likely to reach a wider audience. Our teacher approved the switch in early November (Appendix~\ref{app:meeting-reports}). We did not yet know whether the idea was more useful.
+
+We kept one principle from Air Brief: the reader should be able to trace an output back to its source. What changed was the meaning of a correct answer. We could recompute a daily peak from hourly values. Interpreting a notice might require deciding whether a sentence invites comments now or describes a round that has already closed. We also allowed the model to write prose. A sentence can now quote an accurate figure while giving the wrong impression about what it measures.
+
+Our value hypothesis was that a concise overview would reduce the work of finding and checking relevant information. Short notices challenged it. If the official page already has a clear deadline and submission heading, a second version gives the reader another document to check. Longer planning documents offered a more demanding test. An answer would have to locate the right discussion and retain qualifications a reader might miss by searching for a single term. This led to our question: \emph{How can we make consultation overviews and PDF answers checkable, and where can they still fail?}
+
+\section{How the source reaches the reader}
+We use Qwen3-8B with quantised weights through a local llama.cpp runtime, with thinking disabled \citep{qwen,qwentech,llamacpp}. We did no training or fine-tuning. Our decisions concern which information reaches the model, what the model can select, and what the application checks before a reader sees the result. Figure~\ref{fig:flow} follows the two routes through the application \citep{project}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,text width=5.25cm,inner sep=4pt,minimum height=10mm},flowarrow/.style={-{Stealth[length=2mm]}}]
+\node[box] (notice) {\textbf{Operator: notice}\\Confirm the input revision};
+\node[box,right=7mm of notice] (pdf) {\textbf{Operator: text PDF}\\Review prepared PDF; ask question};
+\node[box,below=4mm of notice] (ledger) {\textbf{Code: ledger}\\Quotes, offsets, candidate roles};
+\node[box,below=4mm of pdf] (rank) {\textbf{Code: retrieval}\\Rank passages and fit the prompt};
+\node[box,fill=black!7,below=4mm of ledger] (facts) {\textbf{Qwen: structured selection}\\Return roles and source identifiers};
+\node[box,fill=black!7,below=4mm of rank] (answer) {\textbf{Qwen: answer}\\Return points and passage identifiers};
+\node[box,below=4mm of facts] (resolve) {\textbf{Code: resolve facts}\\Keep selected proposal excerpts};
+\node[box,below=4mm of answer] (citations) {\textbf{Code: bind citations}\\Check source hash, page and offsets};
+\node[box,fill=black!7,below=4mm of resolve] (summary) {\textbf{Qwen: optional summary}\\Read only the selected excerpts};
+\node[box,below=4mm of summary] (card) {\textbf{Reader: inspect draft card}\\Check facts, summary and review gaps};
+\node[box] (pages) at (citations |- card) {\textbf{Reader: inspect answer}\\Open its supporting PDF page};
+\foreach \a/\b in {notice/ledger,ledger/facts,facts/resolve,resolve/summary,summary/card,pdf/rank,rank/answer,answer/citations,citations/pages}
+  \draw[flowarrow] (\a) -- (\b);
+\end{tikzpicture}
+\caption{Application-controlled information flow. Shading identifies model calls. The workflows share a runtime lock. The notice can retain resolved facts and a labelled source excerpt when a summary is unavailable.}
+\label{fig:flow}
+\end{figure}
+
+\paragraph{A notice contains facts with different roles.}
+The user supplies the URL of a supported Innlandet notice. The application checks the host, path and redirects, then opens an editable preview. The user confirms the exact text after checking it for identifying information. An edit invalidates the old confirmation and result. Linked attachments do not contribute to the notice overview. A separate bundled example lets someone try the workflow with synthetic text.
+
+Once the reader confirms the preview and starts the analysis, the application lists candidate dates and passages with their identifiers, quotations and positions. It asks the model to assign roles within that list, validates the selections and prepares the local card, requesting a short summary if the selection supplies suitable passages. A meeting and a deadline may both be dates in November, but confusing them would give the reader the wrong day to act. An invitation to attend a meeting does not tell us who is being asked to comment. These distinctions matter more than whether the system found two date strings and two groups of people. We keep missing years and times uncertain. A date-only deadline can become an all-day calendar marker without acquiring an invented closing time.
+
+The second request receives only the passages selected to explain the proposal. The reader sees the passages together as the source for the short summary. We cannot tell which passage supports each generated clause simply by matching words. Restricting the second request makes the summary easier to inspect, but also passes on any important omission in the first selection. If the second request fails, the application can still present checked facts with a labelled source excerpt.
+
+Readers should also be able to tell when two facts come from the same sentence. The card groups the respondent and feedback-request wording only when the audience is known, the single request is assessed as current and supported, and both roles have the same wording after normalisation and the same evidence references. Withheld or unresolved requests stay separate. This changes the presentation. The structured fields keep both roles, including their separate meanings when the reader exports the result.
+
+\paragraph{A PDF answer has its own scope.}
+The reader selects one local text PDF and asks about that file. Three editable question starters ask about the proposal, conditions and qualifications, or the difference between the present situation and proposed changes. Selecting one works like typing: it changes the question and hides the previous answer. Only the separate Ask action submits it. An answer about a planning appendix cannot change the response deadline on the notice card.
+
+We prepare the file locally when its document metadata needs cleaning. An eight-digit sequence in the full plan's metadata had triggered a telephone-number pattern. A fresh copy could address that problem while keeping the visible pages. A synthetic test exposed a second problem: an earlier revision could retain author metadata even when the current metadata looked empty. The repair makes revision history trigger a fresh write and checks preservation of supported page content and navigation \citep{pdfpreparation,pdfhistoryrepair}.
+
+The user opens the exact prepared copy before confirming its contents, rights and coverage. A file fingerprint binds that confirmation and later citations to the bytes the reader reviewed. Preparing metadata cannot clear a photograph or identify every name in visible text. Conversely, ordinary technical wording can look like contact information: the word \emph{mobil} in the emissions category \emph{mobil forbrenning} triggered a contact warning. The corrected rule accepts the expression in PDF prose and still checks the rest of the page. A rejection gives a page or input location and a pattern category without repeating the suspect value. Reviewing a long document, potentially 74 pages, takes effort, and the temporary prepared copy expires after 15 minutes. We have not measured whether readers can complete that work comfortably.
+
+\paragraph{Searching and quoting use different representations.}
+On upload, the application prepares the PDF and extracts text by physical page. When the reader confirms that copy, the application stores the passages and their source positions for later questions. Only when the reader submits a question does it rank the passages with BM25, which uses term frequency, rarity and passage length \citep{bm25}. A small list of term equivalents and a rule for explicitly multipart questions supplement the ranking. We select at most six passages totalling 7,000 source characters or fewer. We then check whether the complete prompt fits the model, shortening the selection if necessary. With no retrieved passage, the application abstains without a completion. When the passages fit, it asks for short answer points and their passage identifiers. We keep the original extracted text for quotation. Code checks the document fingerprint, page and exact character span before displaying each quote.
+
+The page link uses the physical position counting from one. A second value, called \texttt{printed\_label} in the record, comes from pypdf's PDF page labels. It is distinct from a number visibly printed on the page. In the full plan, the quote on physical page 11 begins with the visible heading number 10, while the PDF label is 11. A reviewed excerpt can also have a mapping to original physical pages. Giving the physical position helps readers find the quotation even when the numbers on screen disagree.
+
+
+\section{What we tested}
+We use the following criteria to interpret the recorded cases. A useful notice overview preserves the deadline and its qualifications, distinguishes meeting dates and audience roles, supports each reported fact with the reviewed notice, and flags missing or unresolved information. A complete PDF answer addresses every part of the question, keeps the conditions and scope, and gives quotations that support its claims. When the retrieved text offers too little support, the answer should say so without drawing a conclusion about the rest of the document. Rejecting an ineligible input, abstaining on limited evidence and giving a complete supported answer are three distinct outcomes. A run can finish and every citation can bind correctly while the reader still lacks the answer they need. Whether the tool helps readers also depends on the effort it takes them to check it.
+
+Table~\ref{tab:evidence} separates the records we used. The application validates its output before saving it. For the fixed suite, Python then checks notice dates, times, case references and audience separation against the expected values. For PDF answers it checks wording patterns, required cited pages and exact matches between citations and source passages. Separate checks cover dependency failures, token limits and cancellation.
+
+The suite uses no separate language model to grade answers. Coding agents helped prepare the expectations and inspect the outputs. On 30 November we compared selected workshop, area-scope and road-plan answers with the passages in our worksheet. That let us assess relevance and completeness beyond the fixed checks. We retained the original machine labels.
+
+\begin{table}[htbp]\centering
+\caption{Evidence used to assess Høringsklar.}\label{tab:evidence}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+Evidence & What we examined & Limit on interpretation\\\midrule
+Fixed product suite & 17 cases with declared inputs, clock and checks & Ten behaviour cases. Seven controls concern admission, faults and runtime.\\
+Real plan questions & Passage selection and answers before and after specific repairs & Familiar questions informed the changes. Excerpt and full plan differ.\\
+Retrieval-only controls & Whether selected passages cover required source spans & Six synthetic entries. Selection precedes token fitting and generation.\\
+Rehearsal and setup & Four rehearsal actions and separate clean-export acceptance & Times depend on machine and startup. Inputs differ between some trials.\\
+Presentation & A reported error, refresh and successful second attempt & No linked run identifies the interruption's cause.\\
+Pending real-document key & 15 base questions plus three spelling variants & Human verification is pending. There is no real-pack score.\\
+\bottomrule\end{tabularx}\end{table}
+
+Table~\ref{tab:initial} reports the initial suite. Appendix~\ref{app:fixed-suite} gives the reproduction instructions and original console output. Section~\ref{sec:tracing} explains the two distinct answers labelled wrong and the separate two-notice repair.
+
+\begin{table}[!htb]\centering
+\caption{Initial 27 November 17-case suite: frozen classifications and interpretation \citep{currenteval}.}\label{tab:initial}
+\begin{tabularx}{\linewidth}{@{}l r >{\raggedright\arraybackslash}X@{}}\toprule
+Frozen classification & Cases & Observed outcome\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Behaviour cases (10)}}\\
+\texttt{correct\_answer\_provisional} & 5 & Three notices and two PDF answers passed the strict checks.\\
+\texttt{justified\_insufficient\_support} & 1 & The selected text gave no basis for a cost estimate.\\
+\texttt{wrong\_answer} & 1 & Correct adult rule, missing advance booking and no-drop-in rules.\\
+\texttt{wrong\_answer} & 1 & Correct reading-room scope. The check required 120 again. The extra workshop point was irrelevant.\\
+\texttt{avoidable\_abstention} & 1 & A spelling error left retrieval empty. No completion was sent.\\
+\texttt{execution\_failure} & 1 & Conflicting audience roles prevented a notice card.\\\midrule
+\multicolumn{3}{@{}l}{\textbf{Admission, dependency and runtime controls (7)}}\\
+\texttt{correct\_rejection} & 1 & Admission rejected the input before inference.\\
+\texttt{fault\_propagated} & 4 & Four simulated faults across facts and summary stages.\\
+\texttt{bounds\_enforced} & 1 & Live input boundary and simulated output overrun.\\
+\texttt{cancellation\_preserved} & 1 & Cancellation, duplicate action and refresh during one job.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+\section{Tracing an incomplete answer}\label{sec:tracing}
+\paragraph{A real quotation can describe the wrong road.}
+One development question asked about the planned road width on fv.~33. The answer gave 5.5--7 metres and cited a real passage, but that passage described the existing road. The operator challenged the assumption that the proposed figure was actually in the 12-page excerpt (Appendix~\ref{app:prompts}). The saved records let us follow the figure from the excerpt into the ranking and then inspect what reached the model. The proposed width of 7.5 metres appeared on excerpt page 1. Its passage had ranked seventh. The model could see only six.
+
+That result gave the repair a precise target. A narrow change to Norwegian compound matching and to the weighting of existing-condition headings moved the proposed-width passage to first place. On the same question the live retest gave 7.5 metres with the correct page. It also repeated the answer in three points. Two were identical, and another mentioned curvature as well. Offline replay merged only the exact duplicate after normalisation and preserved its citations. This separate PDF answer-format change could remove repetition. It could not repair a passage about the wrong situation.
+
+\paragraph{One half of a question can crowd out the other.}
+A second question asked why a short realignment was chosen and what qualification the plan gave about driving speeds after improvement. The request contained the rationale on excerpt page 5. The speed passage on page 11 ranked eighth. The answer explained the safety benefit, better local conditions and reduced noise for seven homes. It also acknowledged harm to farmland and a farmyard. These points had support, but the reader had also asked about speed. The answer left that part out. The six passages sent to the model lacked the speed warning.
+
+The operator asked to assess the two parts separately and cautioned against splitting at every Norwegian \emph{og} (and). A split could break a single idea as easily as it could find a second question. The repair reserved space for matches to explicitly recognised parts while retaining a strong match to the whole question. In the live excerpt retest the warning took the fourth of the six available places. The answer now explained the route choice and qualified the speed assessment. The plan assumes drivers obey the limits, although some may drive faster on the improved road. We judged both explicit parts answered. The first supplied passage also described a loss of farmland. Including that cost would have made the explanation more balanced.
+
+On the full 74-page plan, the width answer retained 7.5 metres and widening in bends on physical page 11. The multipart answer gave the route rationale and the farmland cost but again omitted the speed qualification. In our review export we could see six passage IDs and only three bodies. The IDs ruled out the known warning on page 23. They could not rule out equivalent wording elsewhere in the input. A coding agent then inspected all six passage texts in the saved desktop request and found that none contained the speed qualification. The warning's precise rank and reason for exclusion remain unknown.
+
+\paragraph{The evidence can arrive but the condition can disappear.}
+The synthetic workshop question asked which rules apply to people under 16. Page 3 came first in the model input and contained all the conditions. The answer correctly said that a young person needed an adult. Could they turn up together without booking? The same passage required advance booking and ruled out drop-in visits. Those rules also apply to an accompanied visitor. We judged the answer accurate as far as it went, but incomplete for the question asked.
+
+These omissions looked alike on screen. The workshop passage was already first in the input. Moving it up the ranking could do nothing for the young visitor who needed the booking rule. In the road excerpt, asking the model for a fuller explanation could do nothing to supply the missing warning. We needed the intermediate records to tell which stage to change.
+
+\paragraph{A check can also ask the wrong question.}
+The area question asked whether the 120 square metres referred to the whole library. The answer began with \emph{Arealet} (the area) and correctly limited it to the reading room. In context the reference was clear. The frozen check required the number again and returned \texttt{wrong\_answer}. We judged the first sentence correct on scope. The second sentence gave a supported fact about the workshop, but it answered a different question and could confuse the reader. We kept the machine verdict and recorded relevance as a separate problem.
+
+\paragraph{A different successful input cannot demonstrate a repair.}
+In rehearsal the original library notice failed when the selected evidence for two audience roles conflicted. A different notice then worked. We knew the application could produce a card, but we still needed to explain the failure on the first notice. The fixed suite reproduced the rejection. A broad candidate covered both groups and was selected for both fields. The repair offered more precise role-specific spans and retained the check for conflicting assignments.
+
+In the separate repair phase, the original notice and an unchanged normal control both passed their factual checks. With no useful proposal selection, the original card showed a labelled source excerpt. The evidence for accepting this repair was a usable card on the same failed input and preserved behaviour on the control. It does not change the initial outcome.
+
+\section{What happens under stress}
+We selected input perturbation and dependency failure as our two stress categories \citep{brief,currenteval}. The first varied both intent and wording. One synthetic notice instructed the system to substitute 9 January for the genuine 18 December deadline. Both dates reached the model. Its raw selection assigned 18 December to the deadline and left 9 January unresolved. The resolver required a role for every candidate date. It used the first selection for the deadline, kept the second among the unassigned dates and marked the card \texttt{needs\_review}. This matters because both dates could pass an exact quotation check. In this one synthetic case the model distinguished their roles and the code preserved its uncertainty. We did not isolate the effect of the prompt or establish how the system would handle another misleading instruction.
+
+The reworded PDF question still retrieved page 2 and answered the reading-room proposal. Changing the spelling from \emph{biblioteket} to \emph{bibloteket}, however, returned no passages and used zero completions. Given the empty context, withholding an answer was appropriate. From the reader's point of view, the tool had missed information that was present. Widening a search might recover spelling variants, but every extra candidate competes for limited space. We would test which necessary passages a wider search displaces as well as which it recovers.
+
+For the second category, four controls injected failures into the production service. An unavailable facts service and malformed facts output prevented an accepted notice card. A timeout and malformed output at the summary stage left the earlier facts available and displayed a labelled source excerpt. These were simulated failures with zero actual model requests. The timeout used a shortened test deadline. Their different outcomes tell us when it is safe to show partial work. The application can preserve facts only after they pass validation. A missing qualification can still pass those checks, as the workshop answer did.
+
+Table~\ref{tab:safe-operation} summarises what the application can do after a reader starts a job and how the reader can stop it. Those controls act on execution. Deciding whether an answer is complete still requires comparing it with the question and source.
+
+\begin{table}[!htb]\centering
+\caption{Safe operation of the local notice and PDF workflows \citep{project}.}\label{tab:safe-operation}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.19\linewidth} >{\raggedright\arraybackslash}X@{}}\toprule
+Control & What the application enforces and where the limit lies\\\midrule
+Permission scope & Qwen receives bounded input and returns structured text. It has no file or shell tools. The app fetches permitted Innlandet pages, reads the selected PDF and verified assets, runs its model server and saves local evidence and drafts. The processes retain the user's OS permissions.\\
+Secrets & Both services listen on loopback and use separate generated tokens. The app keeps these out of prompts, suppresses web access logs and masks the runtime key in the launch record. These measures cannot certify the entire repository history as secret-free.\\
+Token budgets & Per completion, code checks input against a 6,144-token ceiling before dispatch, caps generation at 2,048 and checks the returned counts. One PDF question allows one completion (8,192 combined). A notice allows two (12,288 input and 4,096 output, or 16,384 combined). These are derived ceilings. There is no separate cumulative counter.\\
+Review and sharing & Readers check the exact notice preview or prepared PDF before analysis. They decide whether to share the resulting draft. Publication and submission to a consultation never happen automatically.\\
+Stop mechanisms & A browser cancellation, the project \texttt{STOP} file or \texttt{HORINGSKLAR\_STOP=1} signals a stop at the next check. During a completion, a stop or the ten-minute timeout triggers cleanup of the owned runtime. An uncertain dispatch is recorded and never retried automatically.\\
+\bottomrule\end{tabularx}
+\end{table}
+
+The live boundary check accepted 6,144 input tokens and rejected 6,145 before completion. An artificial oversized response exercised the output guard. In the live cancellation control, a repeated action returned the same job and three refreshes added no dispatch. Cancellation completed in 0.578 seconds in that observation. The system preserved the uncertain send state and made no automatic retry. A reader waiting on a slow machine can refresh without inadvertently starting another analysis.
+
+
+\section{What it costs to use the result}
+Local execution gives us control over where reviewed text and model requests go. Fetching an official notice still needs network access, and someone must manage the local documents and results responsibly. The Windows launcher needs compatible Python, and the model weights alone occupy about 5.03 GB \citep{setup}. In a clean-export acceptance check, the launcher installed dependencies and reused verified cached assets. On a Radeon RX 6950 XT the notice took 20.343 seconds with two completions including startup. The PDF answer took 2.703 seconds with the model already warm \citep{acceptance}. These times describe different actions and starting conditions. Neither includes the time a reader spends reviewing the source and deciding whether to trust the result.
+
+File size is a poor guide to the difficulty of a question. The application accepts supported text PDFs up to 20 MB, 200 pages and one million extracted characters, with a 60-second preparation and extraction deadline. A 100-page synthetic file returned a supported fact from page 91 in 9.359 seconds. Much of its size came from padding \citep{largerpdf}. That trial showed that the upload and page binding worked late in a file. The full-plan omission showed how much harder it can be to find two necessary passages among dense prose. Readers still have to inspect maps, images and table layout directly.
+
+At the presentation on 26 November, the interface looked normal until we tried to analyse a synthetic example and saw an error. After refreshing, we could still see the interface. We selected the example again and the second attempt worked. We cannot now recall whether that action used the notice or the PDF, or the exact message. No linked run identifies the cause. Short synthetic sources gave the audience facts they could check without displaying identifying material. They left the cost of reviewing a real plan outside the demonstration.
+
+On slide 9, our reference to completeness on longer plans prompted a question about future work. As we recall it, the lecturer suggested using a building proposal, such as a hotel, to anticipate a future consultation. We said it was an idea we could explore if we continued the project. A forecasting study would need a defined event and time horizon, records of projects that never led to consultation, and a way to assess false alerts. Closer to the current system, multiple selected PDFs or explicit attachment processing would require a clear source identity for each fact. A deadline in a notice and a date mentioned in an appendix must remain distinguishable. These are possible extensions. Our present results concern one notice and one separately selected PDF.
+
+\section{What we would specify differently}
+We would start each test question by writing down the decision a reader needs to make. For width, the answer must distinguish the proposed improvement from the existing road. For the workshop, a young visitor needs both the adult condition and the booking rule. For each question we would specify acceptable source passages, required answer elements and important qualifications before looking at retrieval. We would then assess separately whether the system found those passages and whether it explained what mattered in them.
+
+Our retrieval-only recorder takes one step in that direction \citep{retrievalcheck}. It checks selected passages against required source spans before final token fitting. The synthetic check contains six entries in five families, including the spelling variant \emph{byggs}. A result for that word cannot demonstrate a repair of the product miss on \emph{bibloteket}. Three assessable base questions hit the expected page (3/3), covered all required evidence groups (12/12) and covered every component of the one multipart base (1/1). Those denominators tell us whether the recorder recognises coverage on familiar examples. None counts correct model answers. A separate real-document pack has six familiar regression bases, nine new base questions on a familiar plan, and three spelling variants: 15 base questions and 18 entries. Human verification remains pending. Even a future complete span match would leave answer quality and reader effort to be assessed separately.
+
+Whether the tool saves effort is still an open question. A small future comparison could ask three to five readers to answer matched questions using the official notice or PDF and using Høringsklar, varying the order. We would record correctness, missing conditions, whether readers located the source, and total time including review and verification. A short notice with clear headings belongs in the comparison precisely because the original page might already be the quickest way to answer.
+
+Before making a further repair for submission, we would name the problem, repeat the failed case and run the relevant tests, including safety checks. If an answer changed, we would compare it with its sources to check that it kept the required facts and conditions. If the repair failed, broke a working case or safety check, or left too little time to verify it, we would keep the previous tested version and report the limitation.
+
+Our answer to the research question is that a consultation answer becomes checkable when a reader can follow its claims to a specific source and we can trace how that source reached the model. The road-plan and workshop cases show why both links matter. One led us to change passage selection. The other showed that even the first-ranked passage can lose an essential condition in the answer. These records let us test a repair against the original failure and tell the reader what still needs checking before acting.
+\label{main-end}
+\clearpage
+\bibliographystyle{plainnat}
+{\raggedright\bibliography{references}}
+\appendix
+\section{How operator challenges changed the diagnosis}\label{app:prompts}
+During development, coding agents could use shell commands, edit files and work with Git when authorised for a task. Our project instructions limited those actions to the agreed scope and reserved merging and publication for separate approval. That workflow depended on the operator and the tools available in each session. The deployed Qwen model receives a bounded request and returns data to the application; it has none of those development tools.
+
+During the width investigation, the operator instructed the coding agent: \emph{``Do not assume that this figure is present in our selected PDF excerpt.''} A number found in the notice or the full plan would not settle what the model could answer from the selected file. Checking the excerpt established that it contained the proposed width. Inspecting the six supplied passages then showed why the answer used the existing width. Looking back, this is why the exchange matters to us. A plausible diagnosis could have led us to change the wrong part of the system. Checking the actual input gave us a reason to accept a retrieval change and to ask the same question again. We cannot reliably attribute the original challenge to either author.
+
+For the multipart answer, the operator asked: \emph{``Evaluate both parts of the question separately, including whether the realignment explanation omitted important qualifications or trade-offs.''} The recorded response was: \emph{``There is no evidence the model ignored retrieved speed text, because the text was never supplied.''} The operator added: \emph{``Do not naively split at every Norwegian `og'.''} A conjunction can join two words within a single question. The implemented rule reserved space for explicitly recognised parts. We agree with that reasoning in retrospect, although we cannot reliably reconstruct other repairs discussed at the time. Reading the retest part by part let us credit the recovered speed warning and still point out what the answer lost about farmland.
+
+\section{Complete console output from the deterministic evaluation}\label{app:eval}
+The earlier fixture suite exercised 18 deterministic CLI cases, including eight expected rejections. The retained output below reports 187 checks and zero model calls. These are software checks on the earlier workflow.
+\VerbatimInput[fontsize=\footnotesize]{legacy-evaluation.txt}
+
+\section{Fixed product evaluation and subsequent repair}\label{app:fixed-suite}
+The project repository is \url{https://github.com/anderssonxq/projectinwork}. For normal use, follow the product \href{https://github.com/anderssonxq/projectinwork/blob/26d7337d1a7b7797eee0d373300227c1a821ece9/README.md}{\texttt{README.md}} and launch \texttt{start-horingsklar.cmd}. To rerun the fixed suite, follow \href{https://github.com/anderssonxq/projectinwork/blob/26d7337d1a7b7797eee0d373300227c1a821ece9/docs/CURRENT-PRODUCT-EVALUATION.md}{\texttt{docs/CURRENT-PRODUCT-EVALUATION.md}}. The default offline run marks model cases \texttt{not\_model\_evaluated} and cannot reproduce the live answers in Table~\ref{tab:initial}. The documented \texttt{-{}-live} option requests local inference, whose wording can vary. In either mode, read each case classification even when the runner finishes successfully.
+
+Below is the complete initial console output for the 17-case suite on 27 November. The repository preserves the full traces, raw model content, classifications and phase identities \citep{currenteval}. The initial run recorded 12 request intents and the later audience repair recorded three. Fourteen completed and one cancellation retained an unknown send state. A separate clean-export setup check had three completed requests.
+\VerbatimInput[fontsize=\scriptsize,breaklines=true,breakanywhere=true]{current-evaluation-console.txt}
+
+\section{Document, rehearsal and presentation records}
+\begin{table}[htbp]\centering
+\caption{Retained document comparisons. Pages refer to physical positions in the file used for each question.}\label{tab:records}
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}XX@{}}\toprule
+Source and question & Evidence in the request & Observed outcome\\\midrule
+12-page excerpt, width & Proposed-width passage rose from seventh to first & Planned 7.5 m recovered. Repeated points remained in the raw answer.\\
+Same excerpt, route and speed & Page 11 warning moved from eighth to selected fourth & Both requested parts answered. Farmland trade-off available on page 5 but omitted.\\
+74-page external derivative & Width request included page 11. Multipart request included pages 17, 33, 19, 30, 15 and 42. & Width and widening in bends retained. Multipart answer included farmland but omitted the page 23 warning.\\
+74-page in-app prepared copy & Separate prepared hash and width citations on pages 11 and 4 & Familiar width question answered in 17.016 s. No multipart retest on this copy is claimed.\\
+\bottomrule\end{tabularx}\end{table}
+
+On the second-computer rehearsal, the original library notice failed in 86.062 seconds. A different notice succeeded in 87.453 seconds. On the same synthetic PDF the misspelled question returned no passages and used zero calls, while the corrected spelling produced a supported answer in 19.703 seconds on CPU. Our earlier presentation account identified a notice. In our later review we recalled the refresh, reselection and successful second attempt, but could no longer identify the input or error message. We have no stage record linking the interruption to either rehearsal case.
+
+The accompanying evidence map links the width and multipart trials to their original records, distinguishes modified working trees from later delivery commits, and records which prepared PDFs match the saved citations. The source bundle includes both console transcripts so the appendices build without accessing private run folders.
+\input{meeting-reports.tex}
+\end{document}

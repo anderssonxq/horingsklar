@@ -1,0 +1,32 @@
+# Private integrated candidate | 1 December 2026
+
+Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.
+
+## Reproduction on the laptop
+
+The working directory was the candidate root. The existing project interpreter was Python 3.13.7, with pypdf 7.1.0, tzdata 2026.6 and pypdfium2 5.15.2. Below, `python` denotes that interpreter and `OUT` denotes the fresh directory `tmp/candidate-verification`. TEMP/TMP and Python and pip caches were scoped to the candidate’s ignored tmp directory. Each command’s literal arguments, exit status and console output are saved there. Use another fresh directory for a subsequent phase.
+
+| Executed command | Exit | Observed outcome |
+|---|---:|---|
+| `python -X utf8 -m unittest discover -s tests -v` | 0 | 328 tests passed. |
+| `node --test tests/product_ui.test.cjs tests/pdf_ui.test.cjs` | 0 | 26 controller tests passed. |
+| `python -X utf8 -m horingsklar.evaluate_product --out OUT/current` | 0 | 17 cases. Ten were `not_model_evaluated`. The others recorded one admission rejection, four simulated dependency failures with the expected propagation, the bounds control and simulated cancellation. Zero real completion intents. |
+| `python -X utf8 -m horingsklar run fixtures/normal.json --clock 2026-11-05T12:00:00+01:00 --out OUT/normal`, followed by `python -X utf8 -m horingsklar verify <returned-directory>` | 0, 0 | Deterministic normal draft ready for review, then verified. |
+| `python -X utf8 delivery/claude/run_evaluation.py --out OUT/legacy` and `python -X utf8 delivery/claude/check_harness.py` | 0, 0 | Historical v1/v2 pipeline matched 18/18 cases, 187/187 checks and 8/8 expected rejections. The harness checker passed 10/10 negative controls. |
+| `python -X utf8 -m horingsklar.retrieval_evaluation run --document examples/retrieval-evaluation/synthetic-document.json --pdf examples/pdf/synthetic-library.pdf --questions examples/retrieval-evaluation/synthetic-questions.json --out OUT/retrieval` | 0 | Six synthetic entries. Three assessable bases had expected-page hits, all twelve required evidence groups were covered and the one multipart base had full component coverage. This measures selection before token fitting. |
+
+The new offline phase is separate from the frozen live results. Its evaluation.json records the 85 source/configuration hashes, model/runtime pins and individual input hashes. It records the product base HEAD and a dirty working tree during paper assembly. Source tree SHA-256: `b4589e5b9a5b182bd88a9ccd910d1a321d7f347facbf9bd0ca8067f62b2b8297`. Fixed manifest: `756da84dea0c61ef31630036e0cc5bec8671391a236800d24fbb5148019b9ab2`. Zero real tokenizer or model requests were made.
+
+## Evidence checks and limits
+
+All 488 manifest-listed files matched both length and SHA-256 in the extracted private transfer. All archive member digests and CRCs passed. Five aliases matched their retained members, and the 17 listed run/document bindings matched the manifest. The calculated outer ZIP SHA-256 was `fc97a06a825719f7dec32c4749f80afb9d0739b74d70ed9ebb0d61d508339136`; no independently supplied outer digest was available for comparison. Both original laptop rehearsal ZIPs matched the paper’s recorded digests. The joint review, Compulsory 2 submission and course handout also matched their recorded digests. Accounting and raw source materials stayed in private storage.
+
+The bound 74-page document and extraction were present. Both real question sets retained unverified/null reviewer fields. Validation-only using the documented bound files and separate fresh output paths returned exit 2, `privacy_pattern_flagged`, for both sets. The production document-binding step passed. The check of top-level question-set data rejected the `external_preparation_provenance` field before scoring. Earlier validation at a different revision remains historical. No real retrieval run or privacy exception was used. The standalone external preparation report named in SOURCE-AND-NEXT-STEPS.md (SHA-256 `017de70b4cafb1d02037f95b0ec029828b510c6f8ad7ddff32e22eb0811a12ed`) is absent from the transferred members. The HTML worksheet and both keys are present; its Markdown counterpart and the parent CONTINUE.md are absent. These omissions do not prevent building the paper.
+
+Both Appendix C links point to the recorded product commit and their file bytes match the candidate. The launcher, declared requirements, evaluator, fixed manifest, synthetic inputs, seven bibliography file paths and local paper Markdown links are present. All sixteen SHA/path rows in the paper’s historical source list matched available files or manifest members. Private reader access still needs authorisation and an examiner-side check.
+
+## Report package
+
+The Overleaf ZIP has six root-level inputs. A fresh extraction compiled with portable Tectonic 0.17.0 using `tectonic --keep-logs --keep-intermediates main.tex`. Public TeX resources were fetched for the local compiler. The PDF has twelve pages, with eight main-text pages and references beginning on page nine. All fourteen citation keys and eight internal reference targets resolved. All twelve pages were rendered and inspected, including the flow diagram, tables and appendices. The final log contains underfull boxes and an encoding warning in lineno.sty. There were no overfull boxes, missing-character messages or unresolved references. Fontconfig also emitted a configuration diagnostic during the first build. No clipping was seen on the rendered pages.
+
+PDF SHA-256: `9abd93144e7fced1b968815f39578c2631517ef1d791587e54dc304f1b85e950`. Source ZIP: `6daca94c66bc137aa517b8c3fda9548bc9ef0c27c9daa0b08bfa7b01bdc7279d`. Final author review, disclosure rights, examiner access including Compulsory 2, publication, the fixed exam tag and WISEflow submission remain open.

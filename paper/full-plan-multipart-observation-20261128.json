@@ -1,0 +1,248 @@
+{
+  "schema": "horingsklar-paper-full-plan-multipart-observation-1",
+  "received_on": "2026-11-28",
+  "source": {
+    "kind": "user_uploaded_original_answer_export",
+    "original_filename": "horingsklar-pdf-svar (1).json",
+    "original_size_bytes": 17859,
+    "original_sha256": "856cdc63e52190d7275d58decbc6d0a19f07b429593c309f1d33a93e99305d72",
+    "full_original_export_committed": false,
+    "derived_record_omits": [
+      "absolute local run directory",
+      "runtime/model/log paths"
+    ],
+    "run_id": "20261127T230356496071Z-838e7bac",
+    "runtime_commit_in_export": null,
+    "source_code_checked_at": "921909b0576c169a2b183748aba14cc31cc6d33c"
+  },
+  "reported_document_scope": {
+    "description": "Full 74-page neutral-metadata plan copy, as stated in user test context",
+    "page_count_and_filename_in_export": false,
+    "pdf_bytes_independently_verified": false,
+    "same_recorded_document_hash_as_width_test": true
+  },
+  "exported_run": {
+    "started_at": "2026-11-27T23:03:56.496071+00:00",
+    "status": "saved",
+    "origin": "deliberate_user_action",
+    "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+    "model_calls": 1,
+    "requests_sent": 1,
+    "requests_completed": 1,
+    "elapsed_seconds": 10.297,
+    "generation_seconds": 9.969,
+    "prompt_tokens": 2427,
+    "request_contract": "pdf-answer-1",
+    "stage": "pdf_answer",
+    "stages": [
+      {
+        "generation_seconds": 9.969,
+        "prompt_tokens": 2427,
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "stage": "pdf_answer",
+        "status": "accepted"
+      }
+    ]
+  },
+  "started_at_oslo": "2026-11-28T00:03:56.496071+01:00",
+  "exported_runtime": {
+    "device": "Vulkan0",
+    "mode": "vulkan",
+    "model_name": "Qwen/Qwen3-8B-GGUF · Q4_K_M",
+    "startup_fallbacks": []
+  },
+  "exported_result": {
+    "citations": [
+      {
+        "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+        "end": 1083,
+        "id": "p17_842674dd037de7978a68",
+        "original_page": null,
+        "page": 17,
+        "printed_label": "17",
+        "quote": "16 | Planbeskrivelse  Reguleringsplan \n  \nUtbedring av eksisterende veg ble valgt bort som følge av mangelfull trafikksikkerhet og \nbehov for omfattende inngrep og erverv i en rekke boligeiendommer som følge av omlegging \nav avkjørsler og støyskjerming.   \nLang omlegging valgt bort som løsning på bakgrunn av stor negativ virkning for gang- og \nsykkelvegen og en rekke boligeiendommer, samt inngrep i en naturtype ved Mjærum.  \nKort omlegging ble valgt da den gir en klar positiv virkning for trafikksikkerheten og stor \nbedring for nærmiljø og reduksjon i støynivå for sju boliger. Løsningen gir negativ virkning for \ndyrket mark inkludert gårdstun på det aktuelle småbruket.  \n4.3.2. Bilitt-krysset \nInnlandet fylkeskommune har i prosessen sett på ulike løsninger for Bilitt-krysset, og da i \nhovedsak løsninger som kan gi bedre trafikksikkerhet for gående og syklende. Dialog med \nulike brukergrupper og vurderingene som er gjort i prosessen tilsier at det ikke er utfordringer \nmed verken kapasitet eller trafikksikkerhet for kjørende trafikk.  \nFor gående kan kryssing av fv.",
+        "start": 2
+      },
+      {
+        "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+        "end": 1094,
+        "id": "p15_f09b96ffc0f3878b3a04",
+        "original_page": null,
+        "page": 15,
+        "printed_label": "15",
+        "quote": "14 | Planbeskrivelse  Reguleringsplan \n4.3.1. Veglinjer vurdert i reguleringsplanprosessen \nI varsel om planoppstart informerte Innlandet fylkeskommune om at utbedring av \nfylkesvegen i hovedsak ville skje innenfor eller langs eksisterende trase, men at det i \nreguleringsplanprosessen skulle vurdere omlegging av fylkesvegen på deler av strekningen \ndersom det kunne gi økt trafikksikkerhet og samlet sett en bedring av bomiljø.  \nI første del av reguleringsplanprosessen ble det vurdert ulike alternative løsninger for \nstrekningen mellom Vennevold-krysset og Hjemli. Bakgrunnen for at ulike alternativer ble \nvurdert for denne strekningen er at den er mest ulykkesbelastet og har høy grad av nærføring \nmot boligområdet rundt Beinvegen. Tre ulike alternativer ble vurdert innenfor denne \nstrekningen \n- utbedre eksisterende veg Vennevold-Hjemli  \n- kort omlegging Vennevold-Bernsgutua.  \n- lengre omlegging langs Skreiabanen: Vennevold-Hjemli  \n \nUtbedring av \neksisterende veg \nmellom Vennevold \nog hjemlig var \nutgangspunktet for \nvurderingene. Denne \nløsningen gir behov \nfor omfattende",
+        "start": 2
+      },
+      {
+        "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+        "end": 2141,
+        "id": "p42_e874f2a4c6a98b7f2cc0",
+        "original_page": null,
+        "page": 42,
+        "printed_label": "42",
+        "quote": "For strekningen mellom Vennevold og Hjemli ble flere alternative løsninger vurdert i \nplanprosessen (se beskrivelse i kap. 4.3.1). De to kurvene på eksisterende veg er blant de \nmest trafikksikkerhetsmessig utfordrende på hele planstrekningen, særlig den østlige kurven \nmed skarp kurvatur og begrenset sikt. Her har det skjedd ulykker med utfall i både alvorlige \nskader og drepte.  \nDen valgte løsningen, kort omlegging, innebærer beslag av landbruksjord og er dermed i strid \nmed nasjonale og lokale mål for jordvern. Samtidig er trafikksikkerhet en tungtveiende \nsamfunnsinteresse, hvor vegeier også har nasjonale målsettinger å forholde seg til. Det \nsamme gjelder støy, som er et alvorlig samfunnsproblem. Tiltaket slik det ligger i \nreguleringsplanen gir en betydelig forbedring av trafikksikkerheten, redusert støybelastning \nog et bedre nærmiljø for flere boliger langs strekningen hvor fylkesvegen får en kort \nomlegging.  \nArealet med landbruksjord som beslaglegges er allerede splittet opp fra de større \nsammenhengende landbruksområdene mot Balke, av gamle Skreiabanen, nå gang- og",
+        "start": 1047
+      }
+    ],
+    "contract": "pdf-answer-1",
+    "document_id": "pdf_d037078ed1b85ee1eb5f1d26d84ac4e6",
+    "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+    "draft_only": true,
+    "insufficient_support": false,
+    "message": null,
+    "model_calls": 1,
+    "original_points": [
+      {
+        "evidence": [
+          "p17_842674dd037de7978a68",
+          "p15_f09b96ffc0f3878b3a04"
+        ],
+        "text": "Kort omlegging ble valgt da den gir en klar positiv virkning for trafikksikkerheten og stor bedring for nærmiljø og reduksjon i støynivå for sju boliger."
+      },
+      {
+        "evidence": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ],
+        "text": "Tiltaket slik det ligger i reguleringsplanen gir en betydelig forbedring av trafikksikkerheten, redusert støybelastning og et bedre nærmiljø for flere boliger langs strekningen hvor fylkesvegen får en kort omlegging."
+      },
+      {
+        "evidence": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ],
+        "text": "Den valgte løsningen, kort omlegging, innebærer beslag av landbruksjord og er dermed i strid med nasjonale og lokale mål for jordvern."
+      }
+    ],
+    "point_normalization": {
+      "removed_duplicates": [],
+      "version": "exact-duplicate-points-1"
+    },
+    "points": [
+      {
+        "evidence": [
+          "p17_842674dd037de7978a68",
+          "p15_f09b96ffc0f3878b3a04"
+        ],
+        "text": "Kort omlegging ble valgt da den gir en klar positiv virkning for trafikksikkerheten og stor bedring for nærmiljø og reduksjon i støynivå for sju boliger."
+      },
+      {
+        "evidence": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ],
+        "text": "Tiltaket slik det ligger i reguleringsplanen gir en betydelig forbedring av trafikksikkerheten, redusert støybelastning og et bedre nærmiljø for flere boliger langs strekningen hvor fylkesvegen får en kort omlegging."
+      },
+      {
+        "evidence": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ],
+        "text": "Den valgte løsningen, kort omlegging, innebærer beslag av landbruksjord og er dermed i strid med nasjonale og lokale mål for jordvern."
+      }
+    ],
+    "question": "Hvorfor ble kort omlegging valgt, og hvilket forbehold gir planen om trafikantenes fartsnivå etter utbedringen?",
+    "retrieved_passage_ids": [
+      "p17_842674dd037de7978a68",
+      "p33_30b0e743d834b2a87069",
+      "p19_5515b21fc9f4040020a6",
+      "p30_eb2bb92c86123b5c6f9c",
+      "p15_f09b96ffc0f3878b3a04",
+      "p42_e874f2a4c6a98b7f2cc0"
+    ],
+    "schema_version": 1,
+    "semantic_correctness_proven": false
+  },
+  "paper_session_checks": {
+    "metadata_and_result_hash_agree": true,
+    "citations": [
+      {
+        "id": "p17_842674dd037de7978a68",
+        "page": 17,
+        "quote_length_matches_offsets": true,
+        "passage_id_recomputed": true,
+        "hash_matches_result": true,
+        "is_retrieved": true
+      },
+      {
+        "id": "p15_f09b96ffc0f3878b3a04",
+        "page": 15,
+        "quote_length_matches_offsets": true,
+        "passage_id_recomputed": true,
+        "hash_matches_result": true,
+        "is_retrieved": true
+      },
+      {
+        "id": "p42_e874f2a4c6a98b7f2cc0",
+        "page": 42,
+        "quote_length_matches_offsets": true,
+        "passage_id_recomputed": true,
+        "hash_matches_result": true,
+        "is_retrieved": true
+      }
+    ],
+    "points": [
+      {
+        "point": 1,
+        "all_ids_resolve": true,
+        "verbatim_after_whitespace_normalization_in_cited_ids": [
+          "p17_842674dd037de7978a68"
+        ]
+      },
+      {
+        "point": 2,
+        "all_ids_resolve": true,
+        "verbatim_after_whitespace_normalization_in_cited_ids": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ]
+      },
+      {
+        "point": 3,
+        "all_ids_resolve": true,
+        "verbatim_after_whitespace_normalization_in_cited_ids": [
+          "p42_e874f2a4c6a98b7f2cc0"
+        ]
+      }
+    ],
+    "original_and_displayed_points_identical": true,
+    "retrieved_physical_pages": [
+      17,
+      33,
+      19,
+      30,
+      15,
+      42
+    ]
+  },
+  "interpretation": {
+    "classification": "supported rationale and farmland trade-off; missing requested speed qualification",
+    "provisional_agent_assessment": true,
+    "human_gold_label": false,
+    "answers_rationale": true,
+    "retains_farmland_tradeoff": true,
+    "answers_speed_qualification": false,
+    "known_warning_physical_page": 23,
+    "known_warning_page_source": "earlier user-supplied excerpts and development records",
+    "known_warning_page_supplied_in_this_result": false,
+    "retrieval_conclusion": "Known page-23 warning is absent from the six post-fit supplied passage IDs. The export does not include uncited passage bodies or complete clause/global rankings; exact ranking cause and equivalent wording elsewhere remain unverified.",
+    "saved_does_not_establish_semantic_completeness": true
+  },
+  "current_admission_source_review": {
+    "revision": "921909b0576c169a2b183748aba14cc31cc6d33c",
+    "reads_Info_metadata": true,
+    "applies_privacy_pattern_to_metadata": true,
+    "automatic_PDF_metadata_neutralisation": false,
+    "accepted_document_bytes_are_input_bytes": true,
+    "preparation_for_this_copy_was_separate": true,
+    "review_gate_unchanged": true
+  },
+  "limits": [
+    "No independent comparison with full PDF bytes, actual page offsets or source review record.",
+    "Export identifies supplied passage IDs but includes text only for cited passages. Native retrieval.json, complete rankings and sent prompt were not supplied.",
+    "A previously successful excerpt test does not establish full-document retrieval reliability.",
+    "These familiar questions do not create a general-accuracy denominator or rescore the frozen suite.",
+    "Recorded request counts apply only to this action; no global journal total is inferred."
+  ],
+  "paper_session_actions": {
+    "new_model_requests": 0,
+    "product_code_changes": false,
+    "historical_outputs_or_scores_changed": false
+  }
+}

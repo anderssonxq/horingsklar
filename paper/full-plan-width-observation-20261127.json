@@ -1,0 +1,175 @@
+{
+  "schema": "horingsklar-paper-full-plan-width-observation-1",
+  "received_on": "2026-11-27",
+  "source": {
+    "kind": "user_uploaded_original_answer_export",
+    "original_filename": "horingsklar-pdf-svar(1).json",
+    "original_size_bytes": 14335,
+    "original_sha256": "2e918609792c5d1b0922ee802f4b2fe79bd562058413f08cff3a57a0acb5cca2",
+    "full_original_export_committed": false,
+    "derived_record_omits": [
+      "absolute local run directory",
+      "local model and runtime filesystem paths",
+      "runtime log paths"
+    ],
+    "run_id": "20261127T224800551603Z-04583e88",
+    "runtime_commit_in_export": null,
+    "citation_id_algorithm_checked_at": "921909b0576c169a2b183748aba14cc31cc6d33c"
+  },
+  "reported_document_scope": {
+    "description": "Full 74-page planbeskrivelse-neutral-metadata-v2.pdf, from the user test context following preparation",
+    "scope_source": "conversation context; filename/page count not in the export",
+    "total_pages_from_context": 74,
+    "original_pdf_bytes_supplied": false,
+    "prepared_v2_hash_independently_matched": false,
+    "actual_human_review_independently_established": false
+  },
+  "exported_run": {
+    "started_at": "2026-11-27T22:48:00.553114+00:00",
+    "status": "saved",
+    "origin": "deliberate_user_action",
+    "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+    "model_calls": 1,
+    "requests_sent": 1,
+    "requests_completed": 1,
+    "elapsed_seconds": 25.672,
+    "generation_seconds": 9.547,
+    "prompt_tokens": 2792,
+    "request_contract": "pdf-answer-1",
+    "stage": "pdf_answer",
+    "stages": [
+      {
+        "generation_seconds": 9.547,
+        "prompt_tokens": 2792,
+        "requests_completed": 1,
+        "requests_sent": 1,
+        "stage": "pdf_answer",
+        "status": "accepted"
+      }
+    ]
+  },
+  "exported_runtime": {
+    "device": "Vulkan0",
+    "mode": "vulkan",
+    "model_name": "Qwen/Qwen3-8B-GGUF · Q4_K_M",
+    "device_description": "AMD Radeon RX 6950 XT",
+    "startup_fallbacks": []
+  },
+  "exported_result": {
+    "question": "Hvilken vegbredde er planlagt på fv. 33 mellom Skreia og Bilitt?",
+    "document_id": "pdf_d037078ed1b85ee1eb5f1d26d84ac4e6",
+    "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+    "contract": "pdf-answer-1",
+    "draft_only": true,
+    "insufficient_support": false,
+    "message": null,
+    "semantic_correctness_proven": false,
+    "original_points": [
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "Reguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m vegbredde"
+      },
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for hengeren til vogntog"
+      },
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "Vegen med tilhørende grøfter og sideterreng er dimensjonert for 60 km/t"
+      }
+    ],
+    "points": [
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "Reguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m vegbredde"
+      },
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for hengeren til vogntog"
+      },
+      {
+        "evidence": [
+          "p11_44bb88ffe804494407fb"
+        ],
+        "text": "Vegen med tilhørende grøfter og sideterreng er dimensjonert for 60 km/t"
+      }
+    ],
+    "point_normalization": {
+      "removed_duplicates": [],
+      "version": "exact-duplicate-points-1"
+    },
+    "retrieved_passage_ids": [
+      "p11_44bb88ffe804494407fb",
+      "p21_0403ba5a7aa2153ac479",
+      "p4_e6e56b12cd8dbdb6cae4",
+      "p7_bce0585664234daa2a01",
+      "p33_85f103cf41e058d40a6d",
+      "p7_9a8df8513944a72aa88e"
+    ],
+    "citations": [
+      {
+        "document_sha256": "d037078ed1b85ee1eb5f1d26d84ac4e696ceabeec7e9ad2042f7853d770dfe82",
+        "end": 1032,
+        "id": "p11_44bb88ffe804494407fb",
+        "original_page": null,
+        "page": 11,
+        "printed_label": "11",
+        "quote": "10 | Planbeskrivelse  Reguleringsplan \nTabell 3: Tabellen viser omfang av hensynssoner \n \nTabell 4: Tabellen viser omfang av bestemmelsesområder \n \n4.2. Beskrivelse av regulerte løsninger \n \n4.2.1. Vegløsninger \nReguleringsplanen innebærer at fv. 33 mellom Skreia og Bilitt får gjennomgående 7,5 m \nvegbredde, pluss normert breddeutvidelse i svinger, som tar høyde for sleperadius for \nhengeren til vogntog. Vegen med tilhørende grøfter og sideterreng er dimensjonert for 60 \nkm/t. Fartsgrense er ikke en formell del av reguleringsplanen. Reguleringsplanens løsninger \nlegger til grunn at i eksisterende fartsgrenser i hovedsak opprettholdes. Dette innebærer 60 \nkm/t fra Bilitt til Vennevold, og 50 km/t mellom Vennevold og Skolevegen. Eksisterende 40-\nsone i Skreia sentrum vil forlenges til nord for krysset med Skolevegen.  \nMellom Bilitt og Vennevold ligger utbedret veg i grove trekk i eksisterende trase, men ikke i \nsamme linje.  \nNord for Vennevold-krysset vil vegen forskyves en kjørebane mot sørvest. Sør for Vennevold-",
+        "start": 2
+      }
+    ]
+  },
+  "paper_session_checks": {
+    "document_hashes_agree": true,
+    "citation_ids_resolve": true,
+    "quote_length_matches_offsets": true,
+    "passage_id_recomputed": true,
+    "answer_points_occurring_in_quote": [
+      true,
+      true,
+      true
+    ],
+    "cited_id_in_retrieved_list": true
+  },
+  "interpretation": {
+    "classification": "core width answer supported by stored quotation, with relevant bend-widening qualification",
+    "provisional_agent_assessment": true,
+    "human_gold_label": false,
+    "relevant_points": [
+      1,
+      2
+    ],
+    "surplus_context_point": 3,
+    "surplus_context_explanation": "The 60 km/h design statement is source-supported but unnecessary for width. The adjacent caveat distinguishes design from formal speed-limit decisions; the answer does not explicitly assert a decided speed limit.",
+    "presentation_issue": "The second point is a sentence fragment continuing the first; no exact duplicate was removed.",
+    "page_label_issue": {
+      "physical_page": 11,
+      "exported_printed_label": "11",
+      "visible_heading_number_in_quote": "10",
+      "interpretation": "Use physical PDF page 11 as locator. The exported printed_label is not the visible number in this quotation."
+    }
+  },
+  "limits": [
+    "Only one familiar planned-width question was tested; this is not a held-out accuracy benchmark.",
+    "The export supports internal consistency checks but not independent verification of actual PDF bytes, its hash or quote offsets on the original page.",
+    "The recorded service and generation timings do not identify the cause of their difference.",
+    "One sent/completed request is recorded for this action; this does not establish totals for other actions or the current development journal.",
+    "Recorded source support does not prove every semantic property or general document comprehension.",
+    "The full-plan file identity and total page count depend on user context and the separately reported preparation, not fields present in this export."
+  ],
+  "paper_session_actions": {
+    "new_model_requests": 0,
+    "product_code_changes": false,
+    "historical_outputs_or_scores_changed": false
+  }
+}

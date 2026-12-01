@@ -1,0 +1,158 @@
+{
+  "description": "Derived observations from four selected rehearsal actions. Not an accuracy estimate, fixed evaluation or live presentation record. No new inference.",
+  "inspection_date": "2026-11-27",
+  "observations": [
+    {
+      "run_id": "20261125T164122172108Z-6123ca66",
+      "archive_name": "horingsklar-notice-rehearsal-20261125.zip",
+      "archive_sha256": "170594658a9eba9d026390dce0e374d3405003189497a231a3e08297ef2a1071",
+      "status": "failed",
+      "failure_code": "v2_conflicting_audience_roles",
+      "elapsed_seconds": 86.062,
+      "model_calls": 1,
+      "requests_completed": 1,
+      "stages": [
+        {
+          "failure_code": "v2_conflicting_audience_roles",
+          "generation_seconds": 74.703,
+          "prompt_tokens": 2162,
+          "requests_completed": 1,
+          "requests_sent": 1,
+          "stage": "facts",
+          "status": "failed"
+        }
+      ],
+      "source_member_sha256": {
+        "metadata.json": "ee1b5b539496990e7f1eb51918b347a83dbd2534a37d0d5040fba85a1cb2d0d2",
+        "payload.bin": "5284a4184c3aa1759d67cc12d42471779367544c4a16226105045dde98bfb05e",
+        "packet.json": "65924a0ea2b2db2fd098180959bc2d50e39a6c57c2194a73cf159d8e4bad568a"
+      },
+      "code_revision_recorded": false,
+      "recorded_runtime_mode": "cpu"
+    },
+    {
+      "run_id": "20261125T170134219727Z-e70da9ce",
+      "archive_name": "horingsklar-notice-rehearsal-20261125.zip",
+      "archive_sha256": "170594658a9eba9d026390dce0e374d3405003189497a231a3e08297ef2a1071",
+      "status": "saved",
+      "failure_code": null,
+      "elapsed_seconds": 87.453,
+      "model_calls": 2,
+      "requests_completed": 2,
+      "stages": [
+        {
+          "generation_seconds": 67.797,
+          "prompt_tokens": 1854,
+          "requests_completed": 1,
+          "requests_sent": 1,
+          "stage": "facts",
+          "status": "accepted"
+        },
+        {
+          "generation_seconds": 8.375,
+          "prompt_tokens": 176,
+          "requests_completed": 1,
+          "requests_sent": 1,
+          "stage": "summary",
+          "status": "accepted"
+        }
+      ],
+      "source_member_sha256": {
+        "metadata.json": "1616d6a2539705b4a1b19da1f58a5b613586539c43f6254944f834435e06bbd3",
+        "payload.bin": "382c48f69885fb27c76e614b35d3c4f99a40b1db8c9c87c97991af8abb647260",
+        "result.json": "48c6798f1e61c25fa3f419d8a399208ac4e50d5f78f52de4b2be477ff8320923",
+        "packet.json": "a0990adf1a54f768fae6b747e71bd14851c86063e81fe12d4f8ef9ce68c89dd8"
+      },
+      "code_revision_recorded": false,
+      "recorded_runtime_mode": "cpu"
+    },
+    {
+      "run_id": "20261125T170753443904Z-7c53d657",
+      "archive_name": "horingsklar-pdf-rehearsal-20261125.zip",
+      "archive_sha256": "6db8caa12e429b9b29fca8001db4e0f09d3ffdee2658c2180c81ebbd476995f2",
+      "status": "saved",
+      "failure_code": null,
+      "elapsed_seconds": 0.015,
+      "model_calls": 0,
+      "requests_completed": 0,
+      "stages": [],
+      "source_member_sha256": {
+        "metadata.json": "6f20405a11dac186e4eeb22c637c270e38621fa98b16b83bf54fcc53ee8c4c10",
+        "question.json": "3acae6dc70355469c17a19fc2b65e8247a79f5b1385f9434dfebefaa5a190d7e",
+        "retrieval.json": "339936843bb52487ffe6bf0ccfe21ee1ff4c5e1d5ef610e7f7afb97928b9ddff",
+        "result.json": "8466284006906bb704c665fb808cf8506de47d03c17dc7c9c2aa688f7a76c341"
+      },
+      "code_revision_recorded": false,
+      "question": "Hva skal bygges ved bibloteket?",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "retrieved_passage_count": 0,
+      "retrieved_physical_pages": [],
+      "insufficient_support": true,
+      "answer_points": []
+    },
+    {
+      "run_id": "20261125T170915351249Z-0787a12e",
+      "archive_name": "horingsklar-pdf-rehearsal-20261125.zip",
+      "archive_sha256": "6db8caa12e429b9b29fca8001db4e0f09d3ffdee2658c2180c81ebbd476995f2",
+      "status": "saved",
+      "failure_code": null,
+      "elapsed_seconds": 19.703,
+      "model_calls": 1,
+      "requests_completed": 1,
+      "stages": [
+        {
+          "generation_seconds": 19.609,
+          "prompt_tokens": 311,
+          "requests_completed": 1,
+          "requests_sent": 1,
+          "stage": "pdf_answer",
+          "status": "accepted"
+        }
+      ],
+      "source_member_sha256": {
+        "metadata.json": "02363bfe72b57b808b102c2bd4de661a8820c3d87a0ce7d428dffaaae5a8ae5c",
+        "question.json": "b039345393468e2161827cd4a690604832b8305e2f15adb1522f98ff2390fab9",
+        "retrieval.json": "1dcf39347aad3d894ad8e9a37b189b4b84d79dabaf9ce5563dd85cd481e4d34a",
+        "result.json": "0fd915f054cf5e3bf5ac194a6ac61c187640da416bcafabb0c11c33090c00659"
+      },
+      "code_revision_recorded": false,
+      "question": "Hva skal bygges ved biblioteket?",
+      "document_sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+      "retrieved_passage_count": 1,
+      "retrieved_physical_pages": [
+        2
+      ],
+      "insufficient_support": false,
+      "answer_points": [
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Forslaget ved biblioteket Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+        },
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Formålet er å gi et roligere sted for lesing og selvstendig arbeid."
+        },
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Arealet gjelder leserommet, ikke resten av biblioteket."
+        }
+      ],
+      "recorded_runtime_mode": "cpu"
+    }
+  ],
+  "interpretation": {
+    "notice_pair": "Different source text; later success is not a regression repair of the first input.",
+    "pdf_pair": "Same document hash. Typo returned no retrieved passages and zero completions. Corrected spelling retrieved page 2 and generated one answer.",
+    "limitations": [
+      "Selected troubleshooting cases; no held-out accuracy denominator.",
+      "Rehearsal records do not establish actual on-stage outcome.",
+      "Model/document identity available; no code SHA recorded in these metadata."
+    ]
+  }
+}

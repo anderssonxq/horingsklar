@@ -1,0 +1,137 @@
+{
+  "schema": "horingsklar-paper-automatic-pdf-preparation-observation-1",
+  "received_on": "2026-11-28",
+  "source": {
+    "kind": "user_supplied_local_coding_agent_transcript_and_pinned_source_review",
+    "attachment_filename": "Pasted markdown(7).md",
+    "attachment_bytes": 32201,
+    "attachment_sha256": "c221fb05ab43922d3b1507df4cce9101d612ec66b5eb7f049785932e1f062d45",
+    "reported_implementation_commit": "adf86171cb5a78ed120303559a168173cf23bb73",
+    "verified_delivery_commit": "046a341ebfbf18af5d5f85d56ad0f2652db04467",
+    "branch": "feature/working-prototype"
+  },
+  "verified_in_pinned_source": {
+    "ordinary_upload_prepares_before_admission": true,
+    "document_info_xmp_preparation_present": true,
+    "review_binds_session_preparation_id_and_prepared_hash": true,
+    "questions_require_admitted_document": true,
+    "existing_guard_runs_on_prepared_data": true,
+    "source_and_prepared_hashes_recorded": true,
+    "review_checkbox_not_persisted": true,
+    "preparation_timeout_seconds": 60,
+    "pending_review_expiry_seconds": 900,
+    "bundled_synthetic_original_bytes_retained": true,
+    "model_or_retrieval_changes_in_this_feature": false
+  },
+  "coding_agent_reported_checks": {
+    "python_tests": 295,
+    "controller_checks": 20,
+    "historical_demo_passed": true,
+    "synthetic_browser_flow_passed": true,
+    "representative_synthetic_rendering_identical": true,
+    "full_plan_pages": 74,
+    "full_plan_worker_seconds": 4.547,
+    "full_plan_total_seconds": 4.578,
+    "full_plan_prepared_bytes": 4557504,
+    "full_plan_extraction_json_bytes": 176151,
+    "full_plan_admitted": false,
+    "real_human_review_asserted": false,
+    "new_model_requests": 0,
+    "existing_files_preserved": 13700,
+    "development_count": 52,
+    "app_health": "ok",
+    "model_state": "not_loaded",
+    "verification_attribution": "reported in supplied transcript and committed status; not independently rerun on Windows by the paper session"
+  },
+  "independent_synthetic_reproduction": {
+    "product_commit": "046a341ebfbf18af5d5f85d56ad0f2652db04467",
+    "pypdf_version": "7.1.0",
+    "execution": "exact pinned prepare() with exact pinned imports and policy",
+    "synthetic_only": true,
+    "app_admission": false,
+    "model_requests": 0,
+    "original_current_info": {},
+    "original_has_prev": true,
+    "prepared_current_info": {},
+    "prepared_has_prev": true,
+    "source_unchanged": true,
+    "output_byte_identical": true,
+    "synthetic_author_marker_retained": true,
+    "preparation": {
+      "version": "pdf-metadata-preparation-1",
+      "changed": false,
+      "original_sha256": "224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c",
+      "prepared_sha256": "224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c",
+      "changes": [],
+      "checks": [
+        "root_graph_and_streams",
+        "page_text_order_labels",
+        "fresh_metadata_and_reachability"
+      ],
+      "physical_page_mapping": "identity",
+      "page_count": 1
+    },
+    "page_count": 1,
+    "text": "Original synthetic text for metadata review."
+  },
+  "reproduction_source_fingerprints": {
+    "horingsklar/pdf_prepare.py": {
+      "git_blob_sha": "4c524b116f3e1f7133d268c60f5e607b5eef8e15",
+      "sha256": "c91314ddd15770abadd966527b43da9c12c3a18c26049192117847076cb7bd50"
+    },
+    "horingsklar/pdf_extract.py": {
+      "git_blob_sha": "8c43099983596596df40a2b4d378b7b1b5621880",
+      "sha256": "3f6813dd4e48052bdd45a871f0afa4f21e9a9cd97485662eb2c73c3dc121bf7a"
+    },
+    "horingsklar/pdf_policy.py": {
+      "git_blob_sha": "5f573b485352bc3ae5a8770273a6c219f5faf53c",
+      "sha256": "6925a1311dde570f566b533d54573df46003a8038a6b13425bb6deedc0eebbcf"
+    },
+    "horingsklar/common.py": {
+      "git_blob_sha": "7d6cfb0ffde0e62beacd3e808d5ee9ba74873ae9",
+      "sha256": "f54927296828293503990254697426405889788bdcd4c6b85508415a95ae963b"
+    },
+    "horingsklar/admission.py": {
+      "git_blob_sha": "c39e7b12bc2f4f84b9136c350497385773b53092",
+      "sha256": "2495f41619f10a16bfb3d3d36f1ffb7e791d62ec63fc8474683b16e1f1ef20a3"
+    },
+    "config/pdf-product-policy.json": {
+      "git_blob_sha": "b17f9b3b97116c86a4466fc701f48e64aae70e4b",
+      "sha256": "654c1acded18ae28718459eb8ad4088561b1c9f20af308bbd79f8fdc463b67fa"
+    }
+  },
+  "reproduction_fixture": {
+    "sha256": "224ec02b3847e0a5973af68a22f6fd369568d3433fb723dea491ababbd02810c",
+    "bytes": 859,
+    "base64": "JVBERi0xLjYKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAzMDAgMzAwXSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA1IDAgUiA+PiA+PiAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA3NCA+PgpzdHJlYW0KQlQgL0YxIDEyIFRmIDMwIDMwIFRkIChPcmlnaW5hbCBzeW50aGV0aWMgdGV4dCBmb3IgbWV0YWRhdGEgcmV2aWV3LikgVGogRVQKZW5kc3RyZWFtCmVuZG9iago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSA+PgplbmRvYmoKNiAwIG9iago8PCAvQXV0aG9yIChTWU5USEVUSUMtT0xELUFVVEhPUi1NQVJLRVIpID4+CmVuZG9iagp4cmVmCjAgNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwMDkgMDAwMDAgbiAKMDAwMDAwMDA1OCAwMDAwMCBuIAowMDAwMDAwMTE1IDAwMDAwIG4gCjAwMDAwMDAyNDEgMDAwMDAgbiAKMDAwMDAwMDM2NSAwMDAwMCBuIAowMDAwMDAwNDM1IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNyAvUm9vdCAxIDAgUiAvSW5mbyA2IDAgUiA+PgpzdGFydHhyZWYKNDk0CiUlRU9GCjYgMCBvYmoKPDwgPj4KZW5kb2JqCnhyZWYKMCAxCjAwMDAwMDAwMDAgNjU1MzUgZiAKNiAxCjAwMDAwMDA3MDkgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290IDEgMCBSIC9JbmZvIDYgMCBSIC9QcmV2IDQ5NCA+PgpzdGFydHhyZWYKNzMwCiUlRU9GCg==",
+    "synthetic_marker": "SYNTHETIC-OLD-AUTHOR-MARKER",
+    "instructions": "Decode to a temporary PDF and call horingsklar.pdf_prepare.prepare(source, destination) from product commit046a341 with pypdf7.1.0. This bypasses app admission and makes no model request. Compare preparation.changed, presence of /Prev, and marker bytes before/after."
+  },
+  "review_findings": [
+    {
+      "status": "independently_reproduced",
+      "issue": "No-rewrite path retains prior incremental metadata when current Info is empty",
+      "cause": "changed checks current Info/XMP and stale current objects, but /Prev alone does not force a fresh write; /Prev rejection is conditional on changed being true.",
+      "scope": "Confirmed with harmless synthetic input and pinned prepare function/dependency; does not invalidate the separately reported74-page preparation.",
+      "recommendation": "Force a fresh rewrite or explicitly reject incremental history, add regression and make provenance checks truthful."
+    },
+    {
+      "status": "source_verified_usability_limit",
+      "issue": "Prepared review copy expires after15minutes; interface discloses this.",
+      "scope": "May be too short for first review of74pages; no observed user failure is claimed."
+    }
+  ],
+  "limits": [
+    "Full real PDF bytes and native Windows verification artifacts were not supplied for independent reproduction.",
+    "The actual app health is reported, not checked from this cloud session.",
+    "Successful preparation is neither human privacy clearance nor successful model answering.",
+    "The earlier full-plan multipart answer still lacks its requested speed qualification; retrieval is unchanged."
+  ],
+  "paper_session_actions": {
+    "product_code_changes": false,
+    "new_model_requests": 0,
+    "real_document_admissions": 0,
+    "human_review_asserted": false,
+    "frozen_evaluation_scores_changed": false
+  }
+}

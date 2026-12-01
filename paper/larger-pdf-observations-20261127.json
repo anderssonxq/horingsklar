@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "record_kind": "Paper-derived index of committed agent-operated observations; not a new model run or independent human gold",
+  "account_received": "2026-11-27",
+  "product_delivery_commit": "921909b0576c169a2b183748aba14cc31cc6d33c",
+  "tested_source_commit": "dadb35b520ae70301e4b3f9d82de501669b2000b",
+  "source_path": "evidence/product/larger-pdf-20261127.json",
+  "source_sha256": "412b4f426e0be5fe9ccaa34f0ae86efa8a9a4afb15d5d6f4ad3c6e0f80d40cdf",
+  "policy": {
+    "authorization": "Explicit user instruction: first usable reviewed local-PDF question feature",
+    "automatic_retries": false,
+    "contract": "pdf-answer-1",
+    "extraction_seconds": 60,
+    "max_base64_chars": 26666668,
+    "max_completions_per_question": 1,
+    "max_context_chars": 7000,
+    "max_extract_result_bytes": 8000000,
+    "max_file_bytes": 20000000,
+    "max_mapping_chars": 2000,
+    "max_original_page_number": 1000000,
+    "max_page_chars": 60000,
+    "max_pages": 200,
+    "max_passages": 6,
+    "max_question_chars": 600,
+    "max_stream_bytes": 2000000,
+    "max_total_chars": 1000000,
+    "max_upload_body_bytes": 26683052,
+    "schema_version": 1,
+    "upload_metadata_bytes": 16384
+  },
+  "actual_question_actions": 2,
+  "requests_sent": 2,
+  "requests_completed": 2,
+  "development_total_before": 50,
+  "development_total_after": 52,
+  "fixture": {
+    "answer_page": 91,
+    "authorship": "Original agent-authored development fixture, not a real source or independent human gold.",
+    "bytes": 9103341,
+    "filename": "large-synthetic-walkway.pdf",
+    "generator_id": "large-pdf-original-1",
+    "human_review": null,
+    "id": "large-pdf-original-1",
+    "kind": "original_project_synthetic",
+    "padding_comment_bytes_per_page": 90000,
+    "physical_pages": 100,
+    "question": "Hvor bred skal den nye gangbrua over Elvebekken være?",
+    "schema_version": 1,
+    "scope": "Text-page/file transport validation; uncompressed comments account for most bytes; no claim about images/maps/tables.",
+    "sha256": "052bb35656b92bbe8e6309e2df1ffa24a638f6cdd563f26339b478a3e93ba78a"
+  },
+  "cases": [
+    {
+      "id": "large-page-91",
+      "run_id": "20261127T170529293329Z-7340cd55",
+      "question": "Hvor bred skal den nye gangbrua over Elvebekken være?",
+      "document": {
+        "bytes": 9103341,
+        "extraction_result_bytes": 45908,
+        "extraction_seconds": 0.89,
+        "pages": 100,
+        "readable_pages": 100,
+        "review": {
+          "human_review": null,
+          "kind": "original_project_synthetic",
+          "synthetic_validation_fixture_sha256": "052bb35656b92bbe8e6309e2df1ffa24a638f6cdd563f26339b478a3e93ba78a"
+        },
+        "sha256": "052bb35656b92bbe8e6309e2df1ffa24a638f6cdd563f26339b478a3e93ba78a",
+        "text_characters": 35968
+      },
+      "service_seconds": 9.359,
+      "generation_seconds": 1.328,
+      "browser_question_seconds": 9.521,
+      "browser_upload_seconds": 2.422,
+      "formatted_prompt_tokens": 394,
+      "selected_passages": 1,
+      "answer_points": [
+        {
+          "evidence": [
+            "p91_4022f68f8d019ee0807f"
+          ],
+          "text": "Den nye gangbrua over Elvebekken skal være fire meter bred."
+        }
+      ],
+      "supporting_pages": [
+        91
+      ],
+      "printed_labels": [
+        "90"
+      ],
+      "checks_reported": {
+        "download_matches": true,
+        "expected_answer": true,
+        "expected_page": true,
+        "human_review_null": true,
+        "lazy_one_page_only": true,
+        "no_eager_page_text": true,
+        "one_completion": true,
+        "page_link_opened": true,
+        "page_summaries_only": true,
+        "pdf_link_hash": true,
+        "quote_focus": true,
+        "refresh_not_eager": true,
+        "refresh_retains_answer": true
+      },
+      "citation_bindings_rechecked_from_committed_trace": true,
+      "requests_sent": 1,
+      "requests_completed": 1
+    },
+    {
+      "id": "unchanged-library",
+      "run_id": "20261127T170540186009Z-c9536de4",
+      "question": "Hva skal bygges ved biblioteket?",
+      "document": {
+        "bytes": 2881,
+        "extraction_result_bytes": 1169,
+        "extraction_seconds": 0.438,
+        "pages": 3,
+        "readable_pages": 3,
+        "review": {
+          "human_review": null,
+          "kind": "original_project_synthetic"
+        },
+        "sha256": "a8faba22569513d32dd5654d35a73d95015e4869628bb5ba583b5e385597a0d3",
+        "text_characters": 794
+      },
+      "service_seconds": 3.062,
+      "generation_seconds": 2.922,
+      "browser_question_seconds": 3.149,
+      "browser_upload_seconds": 0.66,
+      "formatted_prompt_tokens": 311,
+      "selected_passages": 1,
+      "answer_points": [
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Forslaget ved biblioteket Planen foreslår et nytt leserom på 120 kvadratmeter ved biblioteket."
+        },
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Formålet er å gi et roligere sted for lesing og selvstendig arbeid."
+        },
+        {
+          "evidence": [
+            "p2_4224c64e5ea2d82ebbf0"
+          ],
+          "text": "Arealet gjelder leserommet, ikke resten av biblioteket."
+        }
+      ],
+      "supporting_pages": [
+        2
+      ],
+      "printed_labels": [
+        "1"
+      ],
+      "checks_reported": {
+        "download_matches": true,
+        "expected_answer": true,
+        "expected_page": true,
+        "human_review_null": true,
+        "lazy_one_page_only": true,
+        "no_eager_page_text": true,
+        "one_completion": true,
+        "page_link_opened": true,
+        "page_summaries_only": true,
+        "pdf_link_hash": true,
+        "quote_focus": true,
+        "refresh_not_eager": true,
+        "refresh_retains_answer": true
+      },
+      "citation_bindings_rechecked_from_committed_trace": true,
+      "requests_sent": 1,
+      "requests_completed": 1
+    }
+  ],
+  "harness_scope": "Only the isolated server replaces the review gate for one exact named/hash-bound synthetic upload; actual file input, encoded POST, size limits, extraction, question and current UI are exercised. Ordinary production has no fixture configuration.",
+  "offline_controls": [
+    "actual 200 pages accepted / 201 rejected",
+    "small artificial file/base64/text/result limits",
+    "unchanged 2 MB stream guard",
+    "200 original-page numbers",
+    "session-bound lazy raw page endpoint",
+    "friendly asynchronous page-limit error",
+    "actual owned extraction child cancelled/timed out and own temporary folder cleaned",
+    "actual 9 MB browser upload cancelled then explicitly uploaded again, lazy page 91 and refresh, zero completions"
+  ],
+  "regression_results_reported_not_rerun": {
+    "controller": 20,
+    "historical_demo": "passed; zero fresh completions",
+    "python": 288
+  },
+  "normal_application_check": {
+    "url_at_observation": "http://127.0.0.1:8502",
+    "production_review_gate_preserved": true,
+    "model_completions": 0
+  },
+  "preservation": {
+    "append_only_runtime_logs": [
+      {
+        "appended_bytes": 55,
+        "file": "runs/product-runtime/23474fb4a8ff4a4fb5eea3017194db8a/stderr.txt",
+        "note": "Native log of preserved running desktop session; original prefix unchanged. No log contents published.",
+        "original_prefix_bytes": 18027,
+        "original_prefix_sha256": "3881e88703d8f8f1dc42fc62885c92a7bd8f84f60404d1157b48372c8e2d422d"
+      }
+    ],
+    "files_compared": 13611,
+    "historical_source_responses_journals_and_frozen_results_unchanged": true,
+    "unchanged_files": 13610
+  },
+  "limits_of_claim": [
+    "Valid uncompressed comments account for most fixture bytes; not an image-heavy capacity claim.",
+    "One original synthetic 100-page upload plus mechanical 200-page boundary, not proof every 20 MB/200-page PDF is suitable.",
+    "The real 4.3 MB/74-page fv.33 plan already fit old size/page limits; remains unreviewed/unadmitted by this task.",
+    "No multi-PDF, remote attachment ingestion, OCR or map/table reasoning.",
+    "Older model failures and frozen labels remain unchanged.",
+    "The full 20 MB ceiling was not exercised with a browser upload.",
+    "Both live requests supplied one passage, with 394 and 311 formatted tokens; no broad retrieval-accuracy or multi-page synthesis conclusion."
+  ],
+  "new_model_requests_during_paper_revision": 0,
+  "student_verification_required": true
+}

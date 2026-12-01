@@ -1,0 +1,75 @@
+{
+  "schema": "horingsklar-paper-reported-pdf-preparation-1",
+  "received_on": "2026-11-27",
+  "source": {
+    "kind": "user_supplied_local_coding_agent_preparation_transcript",
+    "independently_reproduced_by_paper_session": false,
+    "original_or_derivative_pdf_inspected_by_paper_session": false,
+    "execution_commit": null,
+    "execution_date_independently_verified": false,
+    "underlying_preparation_record_supplied": false,
+    "reported_preparation_record_relative_path": "tmp/neutral-plan-prep-20261127/preparation-record-v2.json",
+    "prior_diagnosis_record": "admission-observations-20261127.json"
+  },
+  "reported_output": {
+    "relative_path": "tmp/planbeskrivelse-neutral-metadata-v2.pdf",
+    "physical_pages": 74,
+    "original_page_mapping": "identity: physical pages 1 through 74",
+    "is_excerpt": false,
+    "pdf_header": "%PDF-1.6",
+    "size_bytes": null,
+    "sha256": null,
+    "normal_windows_account_readable": true,
+    "document_info_keys": ["/Producer", "/Title"],
+    "document_info_neutral": true,
+    "xmp_removed": true
+  },
+  "reported_verification": {
+    "all_pages_extracted_text_equal": true,
+    "all_pages_decoded_content_streams_equal": true,
+    "encoded_image_data_equal": true,
+    "page_labels_preserved": true,
+    "rendered_pages_compared": 74,
+    "render_dpi": 144,
+    "pixel_equality_at_reported_resolution": true,
+    "bookmarks_preserved": 48,
+    "internal_links_preserved": 48,
+    "navigation_destinations_resolved_by_two_parsers": true,
+    "unused_metadata_objects_removed_as_reported": true,
+    "preflight_executable_actions_or_embedded_files_found": false,
+    "unchanged_extraction_check_passed": true,
+    "unchanged_privacy_pattern_check_passed": true,
+    "representative_visual_inspection": "masked layout previews only"
+  },
+  "reported_preparation_corrections": {
+    "preliminary_copy_preserved": true,
+    "initial_issues": [
+      "Writer changed PDF format header",
+      "Output inherited restrictive temporary-folder permissions and normal-account read failed"
+    ],
+    "final_checks": [
+      "Original PDF format header preserved in corrected copy",
+      "Corrected copy reopened successfully under normal Windows account"
+    ]
+  },
+  "reported_preservation_and_accounting": {
+    "originals_unchanged": true,
+    "application_code_changed": false,
+    "privacy_rules_changed": false,
+    "admitted_to_app": false,
+    "human_review": null,
+    "new_model_requests": 0,
+    "development_total": 52,
+    "app_restart": false,
+    "commit_or_push": false
+  },
+  "interpretation_limits": [
+    "This record reports checks performed by the local coding agent; it is not independent reproduction by the paper session.",
+    "Pixel equality is reported at 144 dpi; no universal equivalence claim across every viewer or rendering configuration is made.",
+    "Masked layout previews cannot establish that visible content contains no identifying information.",
+    "The full selected copy, including its 17 image-bearing pages, still needs genuine operator review under the application's workflow.",
+    "Passing the standalone extraction/privacy checks is not completed application admission.",
+    "No full-plan model answer, retrieval-quality result or semantic success is established.",
+    "Original and derivative hash values and final output size were not visible in the supplied transcript; they remain unknown here."
+  ]
+}
