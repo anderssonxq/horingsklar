@@ -1,6 +1,6 @@
-# Final answers for author review
+# Selected final answers reviewed by the authors
 
-Execution commit `d45df129f9503c2353238cbf8aa1e3ad64eac145`. These are synthetic inputs and saved outputs. The 30 November judgments concern earlier answers. Both authors still need to assess these final answers. The [native evaluation](evaluation.json) contains the actual messages, raw selections and resolved results under each case ID.
+Execution commit `d45df129f9503c2353238cbf8aa1e3ad64eac145`. These are synthetic inputs and saved outputs. The 30 November judgments concern earlier answers. Both authors confirmed reviewing these six cases against their supplied passages with the help of coding-agent analysis. The classifications below are the original harness outcomes. The [native evaluation](evaluation.json) contains the actual messages, raw selections and resolved results under each case ID.
 
 ## notice-original-library
 

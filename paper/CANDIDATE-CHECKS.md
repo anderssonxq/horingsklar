@@ -2,13 +2,24 @@
 
 Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.
 
-## Current paper and final phase, 1 December
+## Paper prepared for the authors’ final PDF check
+
+Both authors confirmed the six selected final-run answer readings listed in [STUDENT-INPUTS.md](STUDENT-INPUTS.md). The manuscript records their judgement and the role of the coding-agent analysis. The title page no longer carries a review banner. The following files are ready for both authors’ final PDF check.
+
+| Artifact | SHA-256 |
+|---|---|
+| PDF | 20c30a659291adf1787f774c565ae84262e5649ecc525b476b1a3760e4c0ebcb |
+| Overleaf ZIP | a64c382384bdb8fd78d4152556f5883014aba67edeb455560ebf2d300380f0cd |
+
+A fresh extraction of all seven sources compiled with Tectonic 0.17.0. All 13 pages were rendered and inspected. Main text ends on page 8 and References begin on page 9. All 18 citation keys and nine internal reference targets resolved. The six source files other than the manuscript match the previous ZIP byte for byte, including all three console transcripts and the meeting appendix. All 328 unit tests passed, and the deterministic CLI demo verified. The retained evaluation ran at `d45df129f9503c2353238cbf8aa1e3ad64eac145`. Final paper approval, publication and examiner access follow the [release sequence](../docs/RELEASE-REVIEW.md).
+
+## Earlier paper and final phase at 35de20e
 
 The [final desktop record](../evaluation/results/20261201-final/README.md) preserves the exact execution commit, observed configuration, accounting and both native aggregate files. This paper checkpoint compares those outcomes with the original suite. It keeps the author-review banner.
 
 Tectonic 0.17.0 compiled a fresh extraction of all seven ZIP members. Main text ends on page 8, References begin on page 9, and the complete PDF has 13 pages. All pages were rendered and inspected, including the comparison table and three console transcripts. The unchanged style, meeting appendix and earlier transcripts are included. The editorial verification used the repository unit suite (328 tests passed) and the deterministic normal CLI demo (verified, zero model calls). No evaluation or application model/tokenizer call was made during this update.
 
-| Current artifact | SHA-256 |
+| Artifact at 35de20e | SHA-256 |
 |---|---|
 | Revised PDF | `66fd5c622664ddfabb84ebc46644f5422a6bcb4988b60dfde068f1da15052fc5` |
 | Overleaf ZIP | `fa385bee180b4795905491124ff4b5908941bbca79d19a1fc0801a9f83c340cb` |

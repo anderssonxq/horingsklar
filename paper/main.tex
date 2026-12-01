@@ -7,7 +7,7 @@
 \usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \title{Høringsklar: What can a reader check in a\\model-assisted consultation answer?}
-\author{Brage Andersson \qquad Aleksandr Alohins\\KIUA-2003, University of Inland Norway\\Revised draft for author review}
+\author{Brage Andersson \qquad Aleksandr Alohins\\KIUA-2003, University of Inland Norway}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -24,7 +24,7 @@ We kept one principle from Air Brief: the reader should be able to trace an outp
 Our value hypothesis was that a concise overview would reduce the work of finding and checking relevant information. Short notices challenged it. If the official page already has a clear deadline and submission heading, a second version gives the reader another document to check. Longer planning documents offered a more demanding test. An answer would have to locate the right discussion and retain qualifications a reader might miss by searching for a single term. This led to our question: \emph{How can we make consultation overviews and PDF answers checkable, and where can they still fail?}
 
 \section{How the source reaches the reader}
-Our technical minimum was a local model that could select evidence and return a short answer for the reader to check. We used Qwen3-8B with Q4\_K\_M quantisation and llama.cpp b12110, with thinking disabled, temperature 0.2 and seed 42 \citep{qwen,qwentech,llamacpp,project}. Recording the seed identifies a setting; we did not test identical wording across machines. Figure~\ref{fig:flow} shows the autonomous parts of each workflow and where the reader acts.
+The four parts of the technical minimum \citep{brief} are visible in Figure~\ref{fig:flow}. First, a reader can check a notice card or PDF answer against its source passages. Second, the application prepares evidence, requests a model selection or answer, and checks the result in separate stages. Third, it uses tools to fetch an official notice or extract text from a local PDF. Fourth, once the reader confirms the notice and starts analysis, or submits a question about a reviewed PDF, the remaining stages run automatically. We used Qwen3-8B with Q4\_K\_M quantisation and llama.cpp b12110, with thinking disabled, temperature 0.2 and seed 42 \citep{qwen,qwentech,llamacpp,project}. Recording the seed identifies a setting; we did not test identical wording across machines.
 
 \begin{figure}[htbp]
 \centering
@@ -74,7 +74,7 @@ We use the following criteria to interpret the recorded cases. A useful notice o
 
 Table~\ref{tab:evidence} separates the records we used. The application validates its output before saving it. For the fixed suite, Python then checks notice dates, times, case references and audience separation against the expected values. For PDF answers it checks wording patterns, required cited pages and exact matches between citations and source passages. Separate checks cover dependency failures, token limits and cancellation.
 
-The suite uses no separate language model to grade answers. Coding agents helped prepare the expectations and inspect the outputs. On 30 November we compared selected workshop, area-scope and road-plan answers with the passages in our worksheet. That let us assess relevance and completeness beyond the fixed checks. We retained the original machine labels. The interpretations of the 1 December answers below are coding-agent assessments awaiting our review.
+The suite uses no separate language model to grade answers. Coding agents helped prepare the expectations and inspect the outputs. On 30 November we compared selected workshop, area-scope and road-plan answers with the passages in our worksheet. Following the 1 December run, we reviewed selected notice and PDF answers against their supplied passages, using the coding-agent analysis to support our checks. We retained the frozen machine classifications and assessed completeness and relevance separately.
 
 \begin{table}[htbp]\centering
 \caption{Evidence used to assess Høringsklar.}\label{tab:evidence}
@@ -169,7 +169,7 @@ On 26 November the interface looked normal until we tried a synthetic example an
 Slide 9 prompted a question about completeness on longer plans. As we recall it, the lecturer suggested following a building proposal, such as a hotel, to anticipate a future consultation. We said we might explore it if we continued. Section~\ref{sec:future} places that idea after the more immediate task of finding published cases.
 
 \section{Lessons and future work}\label{sec:future}
-We would define each test around the reader's decision. The width question needs the proposed width. The young visitor needs both the adult condition and the booking rule. Before inspecting retrieval we would specify acceptable passages, facts and qualifications, then judge selection and completeness separately.
+We would define each test around the reader's decision. The two answers labelled \texttt{wrong\_answer} show where we needed human judgement. We could tell from the question what \emph{the area} referred to, even though the answer left out the numeral. For the workshop, we had to ask whether an accompanied visitor could simply turn up. The answer still left them without the booking rule. Checking the quotations established where the words came from. Deciding whether they answered the reader's question was our responsibility. Before inspecting retrieval we would specify acceptable passages, facts and qualifications, then judge selection and completeness separately.
 
 Our retrieval check compares selected passages with required spans before token fitting \citep{retrievalcheck}. Across six synthetic entries in five families, three assessable bases hit the expected page (3/3), all required evidence groups were covered (12/12), and the multipart base had full coverage (1/1). The spelling variant \emph{byggs} leaves the product miss on \emph{bibloteket} untested. These counts measure selection alone. The separate real-document pack contains six regression bases, nine new questions on a familiar plan and three spelling variants. All 18 entries await human verification and remain unscored.
 
