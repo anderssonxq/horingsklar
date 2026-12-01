@@ -12,6 +12,8 @@ Extract the ZIP into an empty directory. With Tectonic 0.17.0 and the required T
 
 ## Evidence and handoff
 
+[Candidate verification and release artifact hashes](CANDIDATE-CHECKS.md) · [Examiner evidence index](../docs/EXAM-EVIDENCE.md). Appendix C points to the reserved exam tag. Check the public URLs after release.
+
 The 29 November desktop comparison bound the two external-derivative runs and later prepared-width run to their retained PDF hashes and citation slices. It also established the six physical pages actually supplied for the full-plan multipart question. Older caveats about missing bytes describe the earlier export-only inspection. No archived execution SHA was inferred from later code. The recovered Compulsory 2 submission now supports the original-to-delivered comparison.
 
 This checkpoint is private. The intended final handoff is a public repository with a fixed exam tag. After author approval, check that the designated submission revision contains the approved paper, product and reproduction inputs. Verify examiner access at that revision when publication and tagging are separately authorised.

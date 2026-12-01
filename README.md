@@ -4,8 +4,19 @@ Lim inn lenken til en offisiell høring. Få en kort norsk omtale, svarfrist,
 opplysninger om innspill og møter, og kildepassasjer du kan kontrollere.
 Alle resultater er utkast som må gjennomgås før bruk.
 
-**Første oppsett og senere start:** Last ned ZIP av `feature/working-prototype`
-eller klon denne grenen, pakk ut hele mappen og åpne den. Du trenger Windows x64,
+## Exam submission
+
+For the submitted version, open the [fixed exam tag](https://github.com/anderssonxq/projectinwork/tree/exam) or extract its complete source ZIP. During private author review the relative links below work in this integrated checkout. The tag is reserved for the approved revision.
+
+- [Read the paper (PDF)](paper/horingsklar-exam-draft.pdf) or [download its complete Overleaf source](paper/horingsklar-overleaf.zip).
+- [Install and start the Windows application](docs/SETUP.md). Choose **Prøv et eksempel** to use a supplied notice.
+- [Run the fixed product evaluation](docs/CURRENT-PRODUCT-EVALUATION.md). The default run uses synthetic inputs and sends zero model requests.
+- [Inspect the executed checks](paper/CANDIDATE-CHECKS.md) and [download their verification supplement](evidence/exam-verification/candidate-checks.zip).
+- [Find public inputs and request the course-only evidence](docs/EXAM-EVIDENCE.md).
+
+## Normal oppstart
+
+Pakk ut hele eksamensversjonen i en skrivbar mappe. Du trenger Windows x64,
 PowerShell 5.1+ og en tilgjengelig CPython 3.11–3.14 x64 med pip/venv.
 Codex, Git, en kopiert `.venv` og gamle kjøringer er ikke nødvendige.
 
@@ -28,10 +39,6 @@ ledig før første oppsett. Senere start gjenbruker friske filer. Ingen analyse
 eller nettleser starter automatisk. Bruk `--backend cpu` for eksplisitt CPU eller
 `--backend vulkan --device Vulkan0` for en enumerert GPU. Se
 [oppsett, feilretting og verifisert cache](docs/SETUP.md).
-På denne utviklingsmaskinen kjører den oppdaterte appen på
-**http://127.0.0.1:8502** (`start-horingsklar.cmd --port 8502`), slik at en eldre
-brukerøkt på 8501 kunne beholdes. En ny installasjon bruker normalt 8501.
-
 **Aktuell produktprøve:** [fast syntetisk testsett og kommandoer](docs/CURRENT-PRODUCT-EVALUATION.md),
 [faktiske resultater og begrensninger](evaluation/results/20261127-results.md).
 Standardkommandoen sender ingen fullføringer; `--live` må velges eksplisitt.
@@ -171,7 +178,7 @@ and model advantage remain unvalidated hypotheses.
 Use Python 3.11 or newer. With a normal Python installation:
 
 ```powershell
-Set-Location C:\Users\Brage\Documents\horingsklar
+# Run from the extracted project root.
 py -3 -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $python = '.\.venv\Scripts\python.exe'
@@ -185,13 +192,7 @@ after setup. On systems with an installed IANA database no package is needed.
 No models or PDFs are downloaded. The supplied assignment PDF was read during
 development using an existing `pypdf`; PDF tools are not application dependencies.
 
-The runtime actually found and used in this development session is Python 3.12.14:
-
-```powershell
-$python = 'C:\Users\Brage\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
-Set-Location C:\Users\Brage\Documents\horingsklar
-& $python scripts/check_phase1.py
-```
+The historical Phase 1 checks used a managed Python 3.12.14 interpreter.
 
 The managed runtime already includes timezone data. A subsequent checkpoint task
 created a fresh project `.venv` with this interpreter. Online pip installation was

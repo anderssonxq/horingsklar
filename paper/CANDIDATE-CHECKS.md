@@ -2,6 +2,22 @@
 
 Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.
 
+## Private release-preparation checkpoint
+
+The [verification supplement](../evidence/exam-verification/candidate-checks.zip) contains 26 selected execution files with original and included hashes. Eleven copies have workstation paths redacted. The originals remain private. The [examiner index](../docs/EXAM-EVIDENCE.md) identifies the separate, restricted primary records. See the [disclosure findings and final release sequence](../docs/RELEASE-REVIEW.md).
+
+All 85 file hashes in the saved offline evaluation identity still match this checkout. The executed commands and outcomes below carry forward from the dirty product-base run during paper assembly. This packaging pass made zero model/tokenizer requests and ran no application tests or scoring. Both validation failures are included.
+
+The three Appendix C links now target the intended `exam` tree, root README and fixed evaluation guide. Their candidate counterparts were checked locally. Public URL resolution must be checked after tagging and publication. The check of the older product-revision links below belongs to the earlier PDF.
+
+The revised six-file source ZIP passed CRC and exact member-byte comparisons. Tectonic 0.17.0 compiled its fresh extraction using `--only-cached --keep-logs --keep-intermediates main.tex`. References begin on page 9 after eight main-text pages. All twelve pages were rendered and inspected. Only page 10 differed visually from the prior candidate. There were no overfull boxes, unresolved references or missing-character warnings. The existing underfull boxes, lineno encoding warning and Fontconfig diagnostic remain. Both authors' final approval is pending.
+
+| Current artifact | SHA-256 |
+|---|---|
+| Author-review PDF | `9951450863058bf03ce5f3a390d5783a60fab972199f7f1c376cb6c477cdeee3` |
+| Complete Overleaf ZIP | `b53eb7a95f4c09c2375dd111232f34952298df12a61ec9f264317b84a240d323` |
+| Verification supplement ZIP | `3c04d117f42e4a6d05dc6b66bf67d09865861ecb7b77cceba4d8d2c6368bd455` |
+
 ## Reproduction on the laptop
 
 The working directory was the candidate root. The existing project interpreter was Python 3.13.7, with pypdf 7.1.0, tzdata 2026.6 and pypdfium2 5.15.2. Below, `python` denotes that interpreter and `OUT` denotes the fresh directory `tmp/candidate-verification`. TEMP/TMP and Python and pip caches were scoped to the candidate’s ignored tmp directory. Each command’s literal arguments, exit status and console output are saved there. Use another fresh directory for a subsequent phase.
@@ -25,7 +41,7 @@ The bound 74-page document and extraction were present. Both real question sets 
 
 Both Appendix C links point to the recorded product commit and their file bytes match the candidate. The launcher, declared requirements, evaluator, fixed manifest, synthetic inputs, seven bibliography file paths and local paper Markdown links are present. All sixteen SHA/path rows in the paper’s historical source list matched available files or manifest members. Private reader access still needs authorisation and an examiner-side check.
 
-## Report package
+## Earlier report package at bc74cb1
 
 The Overleaf ZIP has six root-level inputs. A fresh extraction compiled with portable Tectonic 0.17.0 using `tectonic --keep-logs --keep-intermediates main.tex`. Public TeX resources were fetched for the local compiler. The PDF has twelve pages, with eight main-text pages and references beginning on page nine. All fourteen citation keys and eight internal reference targets resolved. All twelve pages were rendered and inspected, including the flow diagram, tables and appendices. The final log contains underfull boxes and an encoding warning in lineno.sty. There were no overfull boxes, missing-character messages or unresolved references. Fontconfig also emitted a configuration diagnostic during the first build. No clipping was seen on the rendered pages.
 

@@ -1,8 +1,8 @@
 # Windows setup and restart
 
-Use the **feature/working-prototype** branch ZIP or clone. Extract the whole
-checkout to a writable local directory. Spaces and drive letters are supported;
-do not copy another computer's `.venv`. Historical runs/handoff files are optional.
+Use the integrated [exam version](https://github.com/anderssonxq/projectinwork/tree/exam) after release. Before the tag exists, use this private candidate to review the same instructions. Extract the whole checkout to a writable directory. The development branch named in historical records predates paper integration.
+
+[Paper PDF](../paper/horingsklar-exam-draft.pdf) · [Overleaf source](../paper/horingsklar-overleaf.zip) · [Fixed evaluation](CURRENT-PRODUCT-EVALUATION.md) · [Recorded checks](../paper/CANDIDATE-CHECKS.md) · [Verification ZIP](../evidence/exam-verification/candidate-checks.zip) · [Evidence access](EXAM-EVIDENCE.md)
 
 Prerequisites: Windows x64, Windows PowerShell 5.1+, and accessible **CPython
 3.11–3.14 x64 with pip, venv and ensurepip** (for example a normal python.org
@@ -18,11 +18,6 @@ From Command Prompt, in the extracted folder:
 ```bat
 start-horingsklar.cmd
 ```
-
-Current desktop instance after the larger-PDF update is
-**http://127.0.0.1:8502**, launched with `start-horingsklar.cmd --port 8502` to
-preserve an older user session on 8501. The default remains 8501 on a fresh PC.
-PDF limits/method and the two bounded live observations: [LARGER-PDF.md](LARGER-PDF.md).
 
 Double-clicking the same file also works. Failures remain visible with a pause.
 From PowerShell use:
@@ -97,6 +92,8 @@ License/readme are metadata, not cryptographically pinned content. `--backend
 cpu` omits Vulkan downloading. `--offline` disallows asset/network downloads;
 fresh offline dependency installation additionally needs compatible wheels in
 `tmp/cache/wheels/`. It is not a claim that public-notice fetching works offline.
+
+## Historical setup observations
 
 Verified isolated export: `tmp/First run with spaces 20261127`, initially without
 `.git`, `.venv` or `runs`. Independent CPython 3.12.10 x64 was prepared from the
