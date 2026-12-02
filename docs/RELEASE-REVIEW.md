@@ -1,5 +1,13 @@
 # Publication review and final handoff
 
+## Author approval for the fixed exam release · 2 December 2026
+
+Brage Andersson and Aleksandr Alohins approved the exact submission PDF (SHA-256 `20c30a659291adf1787f774c565ae84262e5649ecc525b476b1a3760e4c0ebcb`). The matching Overleaf ZIP has SHA-256 `a64c382384bdb8fd78d4152556f5883014aba67edeb455560ebf2d300380f0cd`. Both files come from candidate `f4e98ceaba95a36a61e3ad3f3c86214729796157`. The final live evaluation ran at `d45df129f9503c2353238cbf8aa1e3ad64eac145`. The authors previously assessed six selected answers. Their subsequent approval covers this PDF for submission.
+
+Both authors explicitly cleared both contributors’ existing Git email addresses, the historical Windows profile paths in command records and issue #2, the identified hardware, timing and historical request records, the attributed public road-plan quotations, and the author and meeting accounts in the paper and its history. The follow-up review covered the four tracked synthetic screenshot images, hosted issue #2, PRs #1 and #3, their available edits and the PR #3 comment. No embedded upload links were found in those discussions.
+
+The authors authorised the annotated `exam` tag on the integrated approval commit, the prepared README on the default branch, and public repository access. The larger private transfer, working journals and curated course attachment stay outside this release. Course attachment delivery, examiner access to the restricted materials and WISEflow submission remain separate. The entries below document the earlier review and the release procedure.
+
 The 1 December read-only review examined the integrated candidate at `bc74cb1` and locally reachable branch/tag history (82 commits, 2,129 distinct blobs), including text from tracked archives and PDFs. The credential-pattern scan found no high-confidence credential. Screenshot pixels, server-only objects, hosted comments and attachments were outside that scan. The private checkpoint adds documentation, reviewed verification copies and a rebuilt paper.
 
 | File or location | Information | Publication decision or treatment |
