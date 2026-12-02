@@ -1,146 +1,76 @@
-# Høringsklar — fra høringslenke til oversikt
+# Høringsklar — from consultation notice to overview
 
-Lim inn lenken til en offisiell høring. Få en kort norsk omtale, svarfrist,
-opplysninger om innspill og møter, og kildepassasjer du kan kontrollere.
-Alle resultater er utkast som må gjennomgås før bruk.
+Paste a link to an official Innlandet consultation notice to get a short Norwegian summary, the response deadline, submission instructions, meeting details and passages you can check against the source. Review every draft before using it.
 
 ## Exam submission
 
-For the submitted version, open the [fixed exam tag](https://github.com/anderssonxq/projectinwork/tree/exam) or extract its complete source ZIP. During private author review the relative links below work in this integrated checkout. The tag is reserved for the approved revision.
+Open the [public exam tag](https://github.com/anderssonxq/horingsklar/tree/exam) for the published submission. The relative links below open the files in this checkout.
 
 - [Read the paper (PDF)](paper/horingsklar-exam-draft.pdf) or [download its complete Overleaf source](paper/horingsklar-overleaf.zip).
-- [Install and start the Windows application](docs/SETUP.md). Choose **Prøv et eksempel** to use a supplied notice.
+- [Install and start the Windows application](docs/SETUP.md). Choose **Prøv et eksempel** to try a supplied notice.
 - [Run the fixed product evaluation](docs/CURRENT-PRODUCT-EVALUATION.md). The default run uses synthetic inputs and sends zero model requests.
 - [Inspect the executed checks](paper/CANDIDATE-CHECKS.md) and [download their verification supplement](evidence/exam-verification/candidate-checks.zip).
-- [Find public inputs and request the course-only evidence](docs/EXAM-EVIDENCE.md).
+- [Find public inputs and the index of course-only evidence](docs/EXAM-EVIDENCE.md).
 
-## Normal oppstart
+## Start on Windows
 
-Pakk ut hele eksamensversjonen i en skrivbar mappe. Du trenger Windows x64,
-PowerShell 5.1+ og en tilgjengelig CPython 3.11–3.14 x64 med pip/venv.
-Codex, Git, en kopiert `.venv` og gamle kjøringer er ikke nødvendige.
+Extract the complete project to a writable folder. You need Windows x64, PowerShell 5.1+ and an accessible x64 CPython 3.11–3.14 installation with pip and venv. The launcher creates its own environment. You do not need Codex, Git, a copied `.venv` or previous runs.
 
-Fra vanlig ledetekst (CMD), eller ved dobbeltklikk:
+Double-click the launcher, or run this in Command Prompt from the project folder:
 
 ```bat
 start-horingsklar.cmd
 ```
 
-Fra PowerShell i prosjektmappen:
+From PowerShell in the same folder:
 
 ```powershell
 .\start-horingsklar.cmd
 ```
 
-Åpne den utskrevne adressen, normalt `http://127.0.0.1:8501`, manuelt. Oppsettet
-lager miljøet, installerer avhengigheter og laster ned/verifiserer de pinnede
-Qwen3-/llama.cpp-filene ved behov. Modellen alene er 5.03 GB; beregn minst 6.1 GB
-ledig før første oppsett. Senere start gjenbruker friske filer. Ingen analyse
-eller nettleser starter automatisk. Bruk `--backend cpu` for eksplisitt CPU eller
-`--backend vulkan --device Vulkan0` for en enumerert GPU. Se
-[oppsett, feilretting og verifisert cache](docs/SETUP.md).
-**Aktuell produktprøve:** [fast syntetisk testsett og kommandoer](docs/CURRENT-PRODUCT-EVALUATION.md),
-[faktiske resultater og begrensninger](evaluation/results/20261127-results.md).
-Standardkommandoen sender ingen fullføringer; `--live` må velges eksplisitt.
+Open the address printed by the launcher, normally `http://127.0.0.1:8501`. Setup installs `requirements.txt` in the project environment and downloads and verifies the pinned Qwen3 and llama.cpp assets as needed. Allow at least 6.1 GB free for first setup. The model alone is 5.03 GB. Later starts reuse verified files. Startup leaves the browser and analysis under your control. Use `--backend cpu` to select CPU or `--backend vulkan --device Vulkan0` for an enumerated GPU. See [setup, troubleshooting and verified asset caches](docs/SETUP.md).
 
-For demonstrasjon: [operatørguide og lagrede reserveeksempler](docs/DEMO-GUIDE.md).
-`python -m horingsklar.saved_demo --port 59003` åpner en separat, skrivebeskyttet
-lokal visning av utvalgte tidligere svar. Alle er merket som lagret resultat;
-visning sender ingen modellforespørsel eller kildehenting. Universitetets krav
-om en live arbeidsflyt må demonstreres separat.
+## Make a notice overview
 
-**Spør ett PDF-dokument** ligger under høringsoversikten. Velg **Prøv syntetisk
-PDF**, skriv under **Hva vil du finne ut?**, og velg **Spør valgt PDF** én gang.
-Svaret har eksakte støttesitater og lenker merket **PDF-side N** (fysiske sider;
-trykte sidemerker vises separat). Høringsoversiktens felter endres ikke av svaret.
+1. Paste a consultation article link from **innlandetfylke.no** and select **Hent høring**. One supported notice is [fv. 33 Skreia–Bilitt](https://innlandetfylke.no/politikk/horinger/horing-fv-33-skreia-bilitt-i-ostre-toten-kommune.82893.aspx).
+2. Review the editable text. You can expand it to full width. The app fills in the title, publisher, actual source URL and retrieval time. Remove any identifying personal information.
+3. Select **Bekreft og lag oversikt** once to confirm your review of that exact text revision. Read the summary and deadline, then follow the numbered references to check the evidence. Download the card as Markdown, JSON or a calendar file (.ics).
 
-For egen fil: åpne **Velg en lokal PDF og gjennomgå den**, velg originalfilen og
-trykk **Klargjør PDF for gjennomgang**. Appen lager lokalt en kopi med nøytrale
-dokumentmetadata når det trengs. Åpne **nøyaktig PDF som skal brukes**, gjennomgå
-hele filen, inkludert bilder, for persondata, bruksrett og avgrensning, og velg
-**Bekreft og bruk denne PDF-en**. Ingen ekstern metadataredigering er nødvendig
-for støttede filer. Dette er ikke full anonymisering eller personvernklarering.
-Utdrag kan beskrives og kobles til opprinnelige PDF-sider. Ingen
-bekreftelse settes automatisk. Maks. 20 000 000 byte / 200 sider og 1 000 000
-teksttegn totalt; klargjøring og uthenting har samlet grense på 60 sekunder. En side kan ha høyst
-60 000 teksttegn, med beholdt kompleksitetsgrense for PDF-strømmer. Ingen OCR, kart- eller
-tabellresonnering. PDF-er hentes ikke fra nettet. Innlasting, gjenoppfrisking,
-sideåpning og JSON-nedlasting bruker ingen fullføring; ett spørsmål bruker høyst én.
-Startkommandoen installerer `requirements.txt` i prosjektets virtuelle miljø.
-Sidens tekst åpnes ved behov, og feilmeldinger forklarer hvilken grense som er
-nådd. [Større PDF-er og kontrollert syntetisk verifikasjon](docs/LARGER-PDF.md).
+For a local example, select **Prøv et eksempel** and choose a synthetic notice. Choosing it does not start analysis. After an analysis the input collapses. **Endre** reopens it and **Ny høring** starts with a blank URL field. The card distinguishes missing information from passages withheld as evidence of a current request or offer.
 
-1. Lim inn en høringslenke fra **innlandetfylke.no** og velg **Hent høring**.
-2. Se over den store, redigerbare forhåndsvisningen, eventuelt i full bredde. Tittel, utgiver, faktisk
-   kildeadresse og hentetid fylles inn automatisk. Fjern eventuelle
-   identifiserende personopplysninger.
-3. Velg **Bekreft og lag oversikt** én gang. Handlingen bekrefter
-   gjennomgangen av akkurat denne tekstversjonen. Les omtalen, fristen og de
-   nummererte kildebeleggene. Last ned Markdown, JSON eller en kalenderfil (.ics).
+The overview covers the notice page only. The app does not follow article links or download attachments. Its [official-source policy](config/official-sources.json) accepts public HTML notices under `/politikk/horinger/`. It rejects other hosts, PDFs, private destinations, unsuitable pages and oversized pages. It does not silently truncate them. URL parameters are retained and TLS verification is enabled.
 
-**Prøv et eksempel** åpner de eksisterende syntetiske eksemplene uten å starte
-analyse. Etter en ferdig analyse blir inputfeltet kompakt: **Endre** åpner det
-igjen, mens **Ny høring** starter med blankt URL-felt. Manglende opplysninger og
-sitater som ikke kan brukes som aktuelle forespørsler/tilbud forklares separat.
+**Lim inn tekst i stedet / prøv et eksempel** provides the secondary input routes. A manually supplied real excerpt still requires its provenance checks. A normal URL user confirms the reviewed preview without filling out five attestations or R1/R2 codes. The app records the fetch and review separately. Confirming a preview says nothing about usage rights or the correctness of an answer.
 
-Støttet eksempel: [fv. 33 Skreia–Bilitt](https://innlandetfylke.no/politikk/horinger/horing-fv-33-skreia-bilitt-i-ostre-toten-kommune.82893.aspx).
+Refreshing the same browser tab restores the preview, active analysis or saved card without another model request. Editing clears the old result and invalidates the confirmation. The browser stores a random key and revision; the text stays in application memory. Restarting the app ends session recovery. Saved analyses remain local and Git ignores them.
 
-**Oversikten gjelder kunngjøringssiden. Vedlegg er ikke analysert.** Appen følger
-ikke artikkellenker eller laster ned vedlegg. Støtten gjelder offentlige HTML-
-kunngjøringer under `/politikk/horinger/`; kildepolitikken står i
-[config/official-sources.json](config/official-sources.json). Andre verter,
-PDF, private mål og uegnede eller for store sider avvises uten automatisk kutting.
-URL-parametere beholdes; TLS-verifisering er på.
+### Read the result
 
-**Lim inn tekst i stedet / prøv et eksempel** er sekundære valg. Den gamle
-manuelle realutdragsruten beholder sine faktiske dokumentasjonskrav; normale
-URL-brukere skal ikke fylle ut fem attestasjoner eller R1/R2-koder. Maskinell
-henting og den konkrete personvernbekreftelsen lagres med egne, sannferdige
-proveniensfelt. En slik bekreftelse er ingen rettighets- eller fasitgjennomgang.
+An analysis uses up to two sequential local requests. The first selects facts and relevant passages. When suitable passages are available, the second receives only those passages and writes the short Norwegian summary. Code attaches the actual source passages. If the summary fails, validated facts remain available with a labelled source excerpt. There is no automatic retry or silent baseline replacement.
 
-Oppdatering av samme nettleserfane gjenoppretter forhåndsvisning, løpende analyse
-eller lagret kort uten ny modellforespørsel. Endringer fjerner gammel oversikt
-og ugyldiggjør personvernbekreftelsen. Nettleseren lagrer bare en tilfeldig nøkkel
-og revisjon; teksten ligger i appminnet. En omstart av appen avslutter denne
-øktgjenopprettingen. Lagrede analyser forblir lokale og ignoreres av Git.
+A source ID lets you check a claim. It does not prove the claim is true. If no feedback request is extracted, the card refers you to the notice. Unspecified years, times and audiences remain unknown. A general request for comments can appear without a separate list of questions. The card separates individual conversations from public meetings and places secondary qualifications in the details. For repeated facts, it shows one primary passage with further occurrences available to open. If the summary merely repeats the validated deadline, the card omits the repetition. JSON retains the original wording and the editorial reason.
 
-Analysen bruker nå to korte, sekvensielle lokale forespørsler: først fakta og
-relevante kildepassasjer, deretter en norsk omtale fra bare de valgte passasjene.
-Kode legger ved det faktiske kildegrunnlaget. Hvis omtalen svikter, beholdes
-gyldige fakta med et tydelig merket kildeutdrag. Ingen automatisk ny forespørsel.
+The deadline and next upcoming event appear first. Norwegian dates include relative times calculated with the current Europe/Oslo clock, available under **Analysemetode**. A calendar download for a date without a time uses a labelled all-day marker. It does not supply a 23:59 cutoff. Missing or ambiguous dates produce no entry. Downloads do not modify an external calendar.
 
-Fv. 33 ble hentet på **0.422s** og analysert på **44.266s**, inkludert oppstart.
-Omtalen beskriver vegbredde, kurvatur, grøfter og sideterreng med kildegrunnlag.
-Et annet, tydelig syntetisk bibliotekeksempel tok **10.500s**. Frist, møter,
-saksreferanse, innspill og svarinstruksjoner ble kontrollert mot tekstene.
-Generelle innspill til planforslaget krever ingen egen spørsmålsliste. Individuelle
-samtaler vises adskilt fra offentlige møter; andre begrensninger ligger i detaljer.
-Gjentakelser av samme faktum har ett hovedbelegg og flere forekomster som kan åpnes.
-En ren gjentakelse av den validerte fristen i omtalen utelates som redigering,
-med original modelltekst og redigeringsgrunn bevart i JSON. Det er ingen kildefeil.
+## Ask a question about one PDF
 
-Brukerens instruksjon 14. november fjernet levetidskvoten for produktutvikling.
-[Gjeldende policy](config/product-development-policy.json) og append-only sporing
-bevarer den gamle kvoteheaderen og alle 20 forsøk. Historiske eksperimentgrenser
-er uendret. Se [aktuell status](docs/STATUS.md). Ingen gamle resultater er omskrevet.
+In **Spør ett PDF-dokument**, choose **Prøv syntetisk PDF**, enter a question under **Hva vil du finne ut?** and select **Spør valgt PDF** once. The answer includes exact quotations and links labelled **PDF-side N**. These count physical pages from one; PDF page labels appear separately. The PDF answer leaves the notice overview’s fields unchanged.
 
-Omtale med kilde-ID er ikke bevist sann. Modellen kan avstå fra å hente ut
-spørsmål; da vises en ærlig henvisning til kunngjøringen. Fraværende år, tid og
-målgruppe skal forbli ukjent. Ingen automatisk baseline erstatter modellfeil.
-Kortet prioriterer svarfrist og neste kommende hendelse. Norske datoer suppleres
-med relative dager beregnet fra en aktuell Europe/Oslo-klokke, synlig under
-**Analysemetode**. Kalenderfilene er nedlastinger: manglende klokkeslett gir en
-merket heldagsmarkør, aldri en oppdiktet frist kl. 23:59. Manglende/uklare datoer
-gir ingen kalenderoppføring. Ingen ekstern kalenderkonto endres.
+For your own file, open **Velg en lokal PDF og gjennomgå den**, select the original file and choose **Klargjør PDF for gjennomgang**. The app prepares a local copy with neutral document metadata when needed. Select **Åpne nøyaktig PDF som skal brukes** and review the whole file, including images, for identifying personal information, usage rights and coverage. Then select **Bekreft og bruk denne PDF-en**. Supported files need no external metadata editing. Preparation alone cannot establish privacy clearance. You can describe an excerpt and map its pages to the original PDF. The app never confirms review for you.
 
-Installert Edge er visuelt og funksjonelt kontrollert i hodeløs modus på desktop,
-smal skjerm og projektorformat med lagrede resultater og syntetisk URL-henting.
-Tastaturstyrte kildehenvisninger, nedlastinger, redigering/bekreftelse,
-gjenoppkobling og avbrutt henting er kontrollert uten nye modellkall. Fysisk
-projektor, skjermleser og import i eksterne kalenderprogrammer er ikke kontrollert.
+Limits are 20,000,000 bytes, 200 pages, 1,000,000 extracted characters in total and 60,000 characters per page. Preparation and extraction share a 60-second deadline. PDF stream complexity is also bounded. Page text opens on demand, and errors identify the limit reached. The app accepts local text PDFs; it does not fetch remote PDFs, perform OCR or interpret maps and table relationships. Loading, refreshing, opening a source page and downloading JSON use zero completions. Each submitted question uses at most one. See [larger PDFs and synthetic verification](docs/LARGER-PDF.md).
 
-Oppsett, kontrakter, kontroller og begrensninger: [PRODUCT.md](docs/PRODUCT.md).
-Modell-/runtimepinner og katalog er bevart; ingen trening eller betalt inferens.
+## Recorded checks and demonstrations
+
+The fv. 33 notice took **0.422s** to fetch and **44.266s** to analyse, including startup. The source-linked summary covered road width, curvature, ditches and the roadside terrain. A synthetic library notice took **10.500s**. The deadline, meetings, case reference, feedback request and submission instructions were checked against the respective texts.
+
+The [fixed synthetic suite and commands](docs/CURRENT-PRODUCT-EVALUATION.md), [November results and limitations](evaluation/results/20261127-results.md) and [final desktop results](evaluation/results/20261201-final/README.md) describe the evaluation. The default command sends no completions. Live evaluation requires explicit `--live` opt-in.
+
+For a demonstration, see the [operator guide and saved examples](docs/DEMO-GUIDE.md). Running `python -m horingsklar.saved_demo --port 59003` serves a separate read-only local viewer. The examples are labelled as saved results. Viewing them makes no model request or network source fetch. The university’s live-workflow requirement is separate from showing saved results.
+
+Headless Edge checks covered desktop, narrow and projector-sized layouts using saved results and synthetic URL fetching. Keyboard source navigation, downloads, editing and confirmation, reconnection and fetch cancellation were checked without new model calls. Physical projection, screen-reader operation and import into external calendar applications were outside those checks.
+
+The 14 November instruction removed the lifetime quota for product development. The [current policy](config/product-development-policy.json) and append-only accounting preserve the original header and all 20 attempts. Historical experiment limits and saved results remain intact. See the [product status](docs/STATUS.md) and [product guide](docs/PRODUCT.md) for contracts, checks and limitations. The system uses the pinned model, runtime and catalogue, with no training or paid inference.
 
 ## Historical foundation documentation
 
@@ -173,7 +103,7 @@ separate meeting and publication dates, consultation audience, case reference an
 provisional subject. Missing years and times are never filled in. User benefit
 and model advantage remain unvalidated hypotheses.
 
-## Run on Windows (PowerShell)
+### Historical Phase 1 setup on Windows (PowerShell)
 
 Use Python 3.11 or newer. With a normal Python installation:
 
@@ -198,10 +128,10 @@ The managed runtime already includes timezone data. A subsequent checkpoint task
 created a fresh project `.venv` with this interpreter. Online pip installation was
 blocked by socket permissions; an explicitly documented offline copy of tzdata
 2026.5 into the venv passed dependency checks and all acceptance tests. The managed
-environment was not changed. Independent online installation remains unverified;
+environment was not changed. Independent online installation was unverified at that checkpoint;
 see [checkpoint evidence](evidence/phase1-checkpoint/README.md).
 
-## Run and verify one packet
+### Run and verify one historical packet
 
 ```powershell
 $run = & $python -m horingsklar run fixtures/normal.json --clock '2026-11-05T12:00:00+01:00' --out runs | ConvertFrom-Json
@@ -234,7 +164,7 @@ and an environment stop request. It saves exact argv, exit codes, stdout, stderr
 and summary in a new `runs/phase1-*` directory. It is a development acceptance
 procedure, **not** the final frozen experiment or independent human-labelled test.
 
-## Stop controls
+### Phase 1 stop controls
 
 Create a file named `STOP` in this project root, or pass `--stop-file PATH`, or:
 
@@ -251,7 +181,7 @@ guarantee. The application bounds bytes, source length, line length and candidat
 count. These controls are **not an OS sandbox**. The process retains the executing
 account's filesystem permissions. There are no model calls or token costs.
 
-## Human annotations (added after the Phase 1 checkpoint)
+### Human annotations (added after the Phase 1 checkpoint)
 
 Use `annotation-template`, `annotation-check`, `annotation-agree` and
 `annotation-compare` through the same `python -m horingsklar` CLI. See
@@ -266,7 +196,7 @@ The Phase 1 acceptance script is still the normal regression entry point and now
 also discovers the annotation tests. [Ledger readiness](docs/ledger-readiness.md)
 explains the existing model-interpretation boundary without changing the baseline.
 
-## Layout and further documentation
+### Earlier layout and further documentation
 
 Task 001's separately authorized development preparation is documented in
 [the development record](docs/TASK001.md). Its non-generating `qwen-prepare`
@@ -302,7 +232,4 @@ or accepted card is authorized or produced.
 - `runs/`: local generated evidence, excluded from Git; retain explicitly selected
   synthetic evidence when preparing the eventual submission.
 
-No remote repository is configured by this phase. Development should remain
-private as requested. The supplied assignment separately requires a publicly
-accessible repository and an immutable `exam` tag for the final submission;
-neither publication nor tagging is performed here.
+Phase 1 had no configured remote and remained private. The later integrated release is available at the public exam link above.

@@ -1,5 +1,7 @@
 # Current product checks — 27 November 2026
 
+For the published release, start with the [exam tag](https://github.com/anderssonxq/horingsklar/tree/exam) and the [setup guide](SETUP.md).
+
 The fixed [manifest](../evaluation/current-product-cases.json) and
 `horingsklar.evaluate_product` exercise the current ProductService/PDF path.
 Inputs, expectations and reference clock were frozen before inference.

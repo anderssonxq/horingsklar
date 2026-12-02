@@ -1,6 +1,6 @@
 # Windows setup and restart
 
-Use the integrated [exam version](https://github.com/anderssonxq/projectinwork/tree/exam) after release. Before the tag exists, use this private candidate to review the same instructions. Extract the whole checkout to a writable directory. The development branch named in historical records predates paper integration.
+Use the [published exam version](https://github.com/anderssonxq/horingsklar/tree/exam) for the tagged release or the relative links below for the version in this checkout. Extract the whole checkout to a writable directory. The development branch named in historical records predates paper integration.
 
 [Paper PDF](../paper/horingsklar-exam-draft.pdf) · [Overleaf source](../paper/horingsklar-overleaf.zip) · [Fixed evaluation](CURRENT-PRODUCT-EVALUATION.md) · [Recorded checks](../paper/CANDIDATE-CHECKS.md) · [Verification ZIP](../evidence/exam-verification/candidate-checks.zip) · [Evidence access](EXAM-EVIDENCE.md)
 

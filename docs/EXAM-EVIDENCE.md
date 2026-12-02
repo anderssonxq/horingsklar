@@ -1,6 +1,6 @@
 # Examiner evidence access
 
-Start with the [submission README](../README.md). The synthetic inputs and procedures below are included at this revision. The final public tag and the private course attachment still require access checks from outside the authors' accounts.
+Start with the [submission README](../README.md). The synthetic inputs and procedures below are included at this revision. Signed-out access was verified for the original public exam release at `43e395e`. The correction candidate needs its own access check after tagging. Examiner access to the private course attachment is separate.
 
 | What to inspect | Where to find it | What it establishes |
 |---|---|---|

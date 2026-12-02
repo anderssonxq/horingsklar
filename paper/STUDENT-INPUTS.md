@@ -1,5 +1,7 @@
 # Final reading and submission
 
+**Correction candidate.** Approval recorded below applies to the named PDF at `43e395e`. Approval of the revised PDF and explicit permission to replace the exam tag are pending. The public repository and the course-only attachment identify contributors. Confirm the required scope of anonymous delivery with the course before submitting.
+
 **Received.** Brage Andersson and Aleksandr Alohins dated their joint review 30 November 2026. It covers the pivot, operator challenges, workshop and area answers, three road-plan observations and their recollection of the presentation. Appendix E contains the confirmed retrospective reports for 13 past meetings, including one date-only entry. The planned 2 December review is separate.
 
 **For both authors**
