@@ -1,3 +1,16 @@
+# Ten-case review candidate · 2 December 2026
+
+Based on the submitted report at `bd1c997621f52ba93692cc04d28864294ae53653`. The authors approved the [case assessments](ten-case-review-20261202.md). Approval of this PDF is pending. The final live evaluation retains execution identity `d45df129f9503c2353238cbf8aa1e3ad64eac145`. This editorial pass made zero application model or tokenizer requests.
+
+| Updated artifact | SHA-256 |
+|---|---|
+| Report PDF | `e4f3e7563349f0159e9422e96d8a9691db26f90e9d0d503738e867f9aaf51033` |
+| Complete Overleaf ZIP | `fee0ff101caa6588c75c33d8714e613b7cf0d1173f8c2ad1665cd7da114c06cd` |
+
+The seven-file ZIP passed its integrity check. The extracted manuscript matched the candidate and the other six members matched the submitted ZIP. Tectonic compiled a fresh extraction with `--only-cached --keep-logs --keep-intermediates main.tex`. All 13 pages were rendered and inspected, including the revised methods and findings. References begin on page 9. The 18 cited keys and nine referenced labels resolved. The repository links embedded in the PDF retain their exam-tag destinations. Neither the PDF text and metadata nor the seven source files contain the authors’ names. TeX reported underfull boxes and an encoding warning in the installed lineno.sty. The final build log contained no missing characters or overfull boxes.
+
+The following records describe earlier revisions and approvals.
+
 # Private integrated candidate | 1 December 2026
 
 Product source `26d7337d1a7b7797eee0d373300227c1a821ece9`; paper source `b54d4280ca1fd429326f459d3df010d8a9407a34`. The candidate starts at the product revision and imports only the paper directory. Section 7 adds the authors’ prospective rule for deciding whether to include further repairs. Both authors still need to approve this PDF. The 30 November review of selected historical answers contributes zero decisions to the separate real-document pack.

@@ -1,5 +1,9 @@
 # Final reading and submission
 
+Both authors approved the joint review of all ten saved behaviour cases on 2 December. Claude assisted the review, and ChatGPT subsequently helped check factual details and revise the wording. The review covers four notice and six PDF cases. The seven controls retain their automatic classifications, and the separate 18-entry real-document pack remains deferred and unscored. See the [Joint ten-case review](ten-case-review-20261202.md). Both authors approved the preceding PDF at `bd1c997`. Their final approval of this revised PDF is pending.
+
+## Earlier checklist, retained as recorded
+
 **Correction candidate.** Approval recorded below applies to the named PDF at `43e395e`. Approval of the revised PDF and explicit permission to replace the exam tag are pending. The public repository and the course-only attachment identify contributors. Confirm the required scope of anonymous delivery with the course before submitting.
 
 **Received.** Brage Andersson and Aleksandr Alohins dated their joint review 30 November 2026. It covers the pivot, operator challenges, workshop and area answers, three road-plan observations and their recollection of the presentation. Appendix E contains the confirmed retrospective reports for 13 past meetings, including one date-only entry. The planned 2 December review is separate.
